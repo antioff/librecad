@@ -1,0 +1,3 @@
+copy: .gear/*.patch
+tar: .
+spec: .gear/librecad.spec
