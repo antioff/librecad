@@ -1,6 +1,8 @@
+# This spec is backported to ALTLinux t6 automatically by rpmbph script. Do not edit it.
+#
 Name: librecad
 Version: 1.0.0
-Release: alt1
+Release: alt0.M60T.1
 
 Summary: Computer-aided design (CAD) system
 Packager: Vitaly Lipatov <lav@altlinux.ru>
@@ -58,7 +60,7 @@ Contains the plugins files for LibreCAD.
 %prep
 %setup
 
-%patch0 -p1
+%patch -p1
 %patch1 -p1
 find . -type f -executable -a \( -name '*.cpp' -o -name '*.h' \) | xargs -i{} chmod 644 {}
 
@@ -70,10 +72,10 @@ export PATH=$PATH:$QTDIR/bin
 %qmake_qt4 librecad.pro
 %make_build
 
-pushd plugins
+cd plugins >/dev/null
 	%qmake_qt4
 	%make_build plugins.pro
-popd
+cd - >/dev/null
 
 %install
 %makeinstall INSTALL_ROOT=%buildroot
@@ -124,6 +126,9 @@ install -Dm 644 res/main/%name.png %buildroot%_pixmapsdir/%name.png
 %_libdir/%name/plugins/
 
 %changelog
+* Tue Jan 24 2012 Vitaly Lipatov <lav@altlinux.ru> 1.0.0-alt0.M60T.1
+- backport to ALTLinux t6 (by rpmbph script)
+
 * Fri Jan 13 2012 Vitaly Lipatov <lav@altlinux.ru> 1.0.0-alt1
 - initial build for ALT Linux Sisyphus
 
