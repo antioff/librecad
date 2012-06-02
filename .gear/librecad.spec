@@ -1,6 +1,6 @@
 Name: librecad
-Version: 1.0.0
-Release: alt1
+Version: 2.0.0
+Release: alt0.alpha3
 
 Summary: Computer-aided design (CAD) system
 Packager: Vitaly Lipatov <lav@altlinux.ru>
@@ -17,9 +17,10 @@ Requires: librecad-data
 #Suggests:	librecad-doc
 #Suggests:	librecad-plugins
 
-# Automatically added by buildreq on Fri Jan 13 2012
-# optimized out: fontconfig libfreetype-devel libqt4-clucene libqt4-core libqt4-devel libqt4-gui libqt4-help libqt4-network libqt4-sql libqt4-xml libstdc++-devel
-BuildRequires: boost-devel-headers gcc-c++ git-core glibc-devel-static phonon-devel
+# Removed manually: git-core glibc-devel-static 
+# Automatically added by buildreq on Sat Jun 02 2012
+# optimized out: fontconfig libfreetype-devel libqt4-clucene libqt4-core libqt4-devel libqt4-gui libqt4-help libqt4-network libqt4-sql libqt4-sql-sqlite libstdc++-devel
+BuildRequires: boost-devel-headers gcc-c++ libmuparser-devel libqt4-sql-interbase libqt4-sql-mysql libqt4-sql-odbc libqt4-sql-postgresql libqt4-sql-sqlite2 phonon-devel
 
 %description
 LibreCAD is an application for computer aided design (CAD) in two
@@ -93,7 +94,7 @@ cp -r unix/resources/library/* %buildroot%_datadir/%name/library/
 cp unix/resources/patterns/*.dxf %buildroot%_datadir/%name/patterns/
 cp unix/resources/qm/*.qm %buildroot%_datadir/%name/qm/
 cp unix/resources/plugins/* %buildroot%_libdir/%name/plugins/
-mv gpl-2.0.txt LICENSE
+cp gpl-2.0.txt LICENSE
 chmod 644 LICENSE
 chmod 644 README
 find %buildroot%_datadir/%name -type f -exec chmod 644 {} \;
@@ -101,13 +102,14 @@ find %buildroot%_datadir/%name -type f -exec chmod 644 {} \;
 install -Dm 755 unix/%name %buildroot%_bindir/%name
 install -Dm 644 desktop/%name.desktop %buildroot%_desktopdir/%name.desktop
 install -Dm 644 desktop/%name.sharedmimeinfo %buildroot%_datadir/mime/packages/%name.xml
-install -Dm 644 res/main/%name.png %buildroot%_pixmapsdir/%name.png
+install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.svg %buildroot%_iconsdir/hicolor/scalable/apps/%name.svg
 
 %files
 %doc LICENSE README
 %_bindir/%name
 %_desktopdir/%name.desktop
-%_pixmapsdir/%name.png
+#%_iconsdir/hicolor/48x48/apps/%name.png
+%_iconsdir/hicolor/scalable/apps/%name.svg
 %_datadir/mime/packages/%name.xml
 
 %files data
@@ -124,6 +126,9 @@ install -Dm 644 res/main/%name.png %buildroot%_pixmapsdir/%name.png
 %_libdir/%name/plugins/
 
 %changelog
+* Sat Jun 02 2012 Vitaly Lipatov <lav@altlinux.ru> 2.0.0-alt0.alpha3
+- build 2.0.0 alpha3
+
 * Fri Jan 13 2012 Vitaly Lipatov <lav@altlinux.ru> 1.0.0-alt1
 - initial build for ALT Linux Sisyphus
 
