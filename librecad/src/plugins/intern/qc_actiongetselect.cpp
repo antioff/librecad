@@ -65,7 +65,7 @@ void QC_ActionGetSelect::setMesage(QString msg){
 void QC_ActionGetSelect::init(int status) {
         RS_ActionInterface::init(status);
         graphicView->setCurrentAction(
-                new RS_ActionSelectSingle(*container, *graphicView));
+                new RS_ActionSelectSingle(*container, *graphicView, this));
 }
 
 
@@ -94,12 +94,12 @@ void QC_ActionGetSelect::updateToolBar() {
 /**
  * Adds all selected entities from 'container' to the selection.
  */
-void QC_ActionGetSelect::getSelected(QList<Plug_Entity *> *se) {
+void QC_ActionGetSelect::getSelected(QList<Plug_Entity *> *se, Doc_plugin_interface* d) {
     for (RS_Entity* e= container->firstEntity();
             e!=NULL; e= container->nextEntity()) {
 
         if (e->isSelected()) {
-            Plugin_Entity *pe = new Plugin_Entity(e);
+            Plugin_Entity *pe = new Plugin_Entity(e, d);
             se->append(reinterpret_cast<Plug_Entity*>(pe));
         }
     }

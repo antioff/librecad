@@ -72,6 +72,7 @@ public:
 
     static QString formatAngle(double angle, RS2::AngleFormat format,
                                  int prec);
+    static RS2::AngleFormat numberToAngleFormat(int num);
 
 	static RS_Vector paperFormatToSize(RS2::PaperFormat p);
 	static RS2::PaperFormat paperSizeToFormat(const RS_Vector s);
@@ -80,6 +81,9 @@ public:
         static RS2::PaperFormat stringToPaperFormat(const QString& p);
 
 	static void test();
+    static double dpiToScale(double dpi, RS2::Unit unit);
+    static double scaleToDpi(double scale, RS2::Unit unit);
+
 };
 
 

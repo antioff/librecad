@@ -65,17 +65,32 @@ bool blockLessThan(const RS_Block *s1, const RS_Block *s2) {
 }
 
 void QG_BlockModel::setBlockList(RS_BlockList* bl) {
+	/* since 4.6 the recomended way is to use begin/endResetModel()
+	 * TNick <nicu.tofan@gmail.com>
+	 */
+#if QT_VERSION >= 0x040600
+    beginResetModel();
+#endif
     listBlock.clear();
     if (bl == NULL){
+#if QT_VERSION >= 0x040600
+        endResetModel();
+#else
         reset();
+#endif
         return;
     }
     for (int i=0; i<bl->count(); ++i) {
-        listBlock.append(bl->at(i));
+        if ( !bl->at(i)->isUndone() )
+            listBlock.append(bl->at(i));
     }
     qSort ( listBlock.begin(), listBlock.end(), blockLessThan );
 //called to force redraw
+#if QT_VERSION >= 0x040600
+    endResetModel();
+#else
     reset();
+#endif
 }
 
 
@@ -116,7 +131,7 @@ QVariant QG_BlockModel::data ( const QModelIndex & index, int role ) const {
  * Constructor.
  */
 QG_BlockWidget::QG_BlockWidget(QG_ActionHandler* ah, QWidget* parent,
-                               const char* name, Qt::WFlags f)
+                               const char* name, Qt::WindowFlags f)
         : QWidget(parent, f) {
 
     setObjectName(name);
@@ -159,11 +174,19 @@ QG_BlockWidget::QG_BlockWidget(QG_ActionHandler* ah, QWidget* parent,
     connect(but, SIGNAL(clicked()),
             actionHandler, SLOT(slotBlocksFreezeAll()));
     layButtons->addWidget(but);
+    // create block:
+    but = new QToolButton(this);
+    but->setIcon(QIcon(":/extui/menublock.png"));
+    but->setMinimumSize(QSize(22,22));
+    but->setToolTip(tr("Create Block"));
+    connect(but, SIGNAL(clicked()),
+            actionHandler, SLOT(slotBlocksCreate()));
+    layButtons->addWidget(but);
     // add block:
     but = new QToolButton(this);
     but->setIcon(QIcon(":/ui/blockadd.png"));
     but->setMinimumSize(QSize(22,22));
-    but->setToolTip(tr("Add a block"));
+    but->setToolTip(tr("Add an empty block"));
     connect(but, SIGNAL(clicked()),
             actionHandler, SLOT(slotBlocksAdd()));
     layButtons->addWidget(but);
@@ -182,7 +205,7 @@ QG_BlockWidget::QG_BlockWidget(QG_ActionHandler* ah, QWidget* parent,
     but->setToolTip(tr("Rename the active block"));
     connect(but, SIGNAL(clicked()),
             actionHandler, SLOT(slotBlocksAttributes()));
-    layButtons->addWidget(but);
+    layButtons2->addWidget(but);
     // edit block:
     but = new QToolButton(this);
     but->setIcon(QIcon(":/ui/blockedit.png"));

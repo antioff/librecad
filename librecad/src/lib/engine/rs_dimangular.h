@@ -36,9 +36,14 @@
 class RS_DimAngularData {
 public:
     /**
-     * Default constructor. Leaves the data object uninitialized.
+	 * Default constructor
      */
-    RS_DimAngularData() {}
+	RS_DimAngularData():
+		definitionPoint1(false),
+		definitionPoint2(false),
+		definitionPoint3(false),
+		definitionPoint4(false)
+	{}
 
     /**
      * Constructor with initialisation.
@@ -111,11 +116,11 @@ public:
 
     virtual QString getMeasuredLabel();
     double getAngle();
-    RS_Vector getCenter();
+    RS_Vector getCenter() const;
         bool getAngles(double& ang1, double& ang2, bool& reversed,
                 RS_Vector& p1, RS_Vector& p2);
 
-    virtual void update(bool autoText=false);
+    virtual void updateDim(bool autoText=false);
 
     RS_Vector getDefinitionPoint1() {
         return edata.definitionPoint1;

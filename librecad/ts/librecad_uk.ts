@@ -9,7 +9,7 @@
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation>Скасувати</translation>
     </message>
 </context>
 <context>
@@ -20,7 +20,7 @@
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation>Скасувати</translation>
     </message>
 </context>
 <context>
@@ -31,7 +31,7 @@
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation>Скасувати</translation>
     </message>
 </context>
 <context>
@@ -376,14 +376,78 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Su&amp;b-Window mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Режим &amp;підвікон</translation>
     </message>
     <message>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>Кахлями по &amp;вертикалі</translation>
     </message>
     <message>
         <source>Ta&amp;b mode</source>
+        <translation>Режим вкладки</translation>
+    </message>
+    <message>
+        <source>Draw &amp;Order</source>
+        <translation>Поря&amp;док промальовки</translation>
+    </message>
+    <message>
+        <source>New document from template: </source>
+        <translation>Новий документ із шаблону:</translation>
+    </message>
+    <message>
+        <source>Select Template aborted</source>
+        <translation>Вибір шаблону перервано</translation>
+    </message>
+    <message>
+        <source>Auto-saving failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pen Selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap Selection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tool Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CAD Tools</source>
+        <translation type="unfinished">Інструменти САПР</translation>
+    </message>
+    <message>
+        <source>Export as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compiler: Clang %1.%2.%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compiler: GNU GCC %1.%2.%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Qt Version: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1228,7 +1292,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Free</source>
-        <translation>&amp;Без прив’язок</translation>
+        <translation type="obsolete">&amp;Без прив’язок</translation>
     </message>
     <message>
         <source>Free positioning</source>
@@ -1276,7 +1340,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Center</source>
-        <translation>&amp;Центр</translation>
+        <translation type="obsolete">&amp;Центр</translation>
     </message>
     <message>
         <source>Snap to centers</source>
@@ -1288,7 +1352,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Middle</source>
-        <translation>&amp;Середина</translation>
+        <translation type="obsolete">&amp;Середина</translation>
     </message>
     <message>
         <source>Snap to middle points</source>
@@ -1300,7 +1364,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Distance from Endpoint</source>
-        <translation>&amp;На відстані від точки</translation>
+        <translation type="obsolete">&amp;На відстані від точки</translation>
     </message>
     <message>
         <source>Snap to points with a given distance to an endpoint</source>
@@ -1312,7 +1376,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Intersection</source>
-        <translation>&amp;Перетин</translation>
+        <translation type="obsolete">&amp;Перетин</translation>
     </message>
     <message>
         <source>Snap to intersection points</source>
@@ -1336,7 +1400,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Restrict &amp;Nothing</source>
-        <translation>Без &amp;обмежень</translation>
+        <translation type="obsolete">Без &amp;обмежень</translation>
     </message>
     <message>
         <source>No snap restriction</source>
@@ -1348,7 +1412,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Restrict &amp;Orthogonally</source>
-        <translation>Обмежити ор&amp;тогонально</translation>
+        <translation type="obsolete">Обмежити ор&amp;тогонально</translation>
     </message>
     <message>
         <source>Restrict snapping orthogonally</source>
@@ -1360,7 +1424,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Restrict &amp;Horizontally</source>
-        <translation>Обмежити &amp;горизонтально</translation>
+        <translation type="obsolete">Обмежити &amp;горизонтально</translation>
     </message>
     <message>
         <source>Restrict snapping horizontally</source>
@@ -1372,7 +1436,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Restrict &amp;Vertically</source>
-        <translation>Обмежити &amp;вертикально</translation>
+        <translation type="obsolete">Обмежити &amp;вертикально</translation>
     </message>
     <message>
         <source>Restrict snapping vertically</source>
@@ -1908,11 +1972,11 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Endpoint</source>
-        <translation>&amp;Кінцева точка</translation>
+        <translation type="obsolete">&amp;Кінцева точка</translation>
     </message>
     <message>
         <source>&amp;OnEntity</source>
-        <translation>На к&amp;ривій</translation>
+        <translation type="obsolete">На к&amp;ривій</translation>
     </message>
 </context>
 <context>
@@ -1950,7 +2014,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Total subtending angle of the tangential arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Повний стягуючий кут дотичної дуги</translation>
     </message>
     <message>
         <source>Radius</source>
@@ -1998,7 +2062,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Renaming Block</source>
@@ -2010,22 +2074,22 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
     <name>QG_BlockWidget</name>
     <message>
         <source>Add a block</source>
-        <translation>Додати блок</translation>
+        <translation type="obsolete">Додати блок</translation>
     </message>
     <message>
         <source>Remove the active block</source>
@@ -2093,6 +2157,18 @@ in a separate window</source>
         <source>&amp;Create New Block</source>
         <translation>С&amp;творити новий блок</translation>
     </message>
+    <message>
+        <source>Create Block</source>
+        <translation>Створити блок</translation>
+    </message>
+    <message>
+        <source>Add an empty block</source>
+        <translation>Додати порожній блок</translation>
+    </message>
+    <message>
+        <source>save the active block to a file</source>
+        <translation>Зберегти активний блок у файл</translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBar</name>
@@ -2125,7 +2201,7 @@ in a separate window</source>
     </message>
     <message>
         <source>Arc tangential to base entity with radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Дуга, дотична до основи, радіусом у </translation>
     </message>
 </context>
 <context>
@@ -2169,6 +2245,62 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Побудувати коло, вписане в трикутник, &lt;span style=&quot; font-style:italic;&quot;&gt;тобто&lt;/span&gt; дотичне до 3 ліній&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Накреслити коло з заданим радіусом, дотичне до двох кіл&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of three circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Накреслити коло, дотичне до трьох кіл&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of a circle, passing two given points&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Накреслити коло, дотичне до іншого кола та проходить через дві точки&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, passing a given point&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Накреслити коло, дотичне до двох кіл і проходить через задану точку&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2266,7 +2398,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Накреслити еліпс за центром та трьома точками&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2480,7 +2612,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Insert Text</source>
-        <translation>Вставити текст</translation>
+        <translation type="obsolete">Вставити текст</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Dimensions&quot;</source>
@@ -2505,6 +2637,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Show toolbar &quot;Select&quot;</source>
         <translation>Показати панель інструментів „Вибір“</translation>
+    </message>
+    <message>
+        <source>Insert Multi-line Text</source>
+        <translation>Вставити багаторядковий текст</translation>
     </message>
 </context>
 <context>
@@ -2603,11 +2739,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Rotate Two</source>
-        <translation type="unfinished">Обертати навколо двох</translation>
+        <translation>Повернути навколо двох центрів</translation>
     </message>
     <message>
         <source>Offset (Experimental Feature, work in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>Еквідистанта (інструмент ще в розробці)</translation>
     </message>
 </context>
 <context>
@@ -2828,6 +2964,25 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
+    <name>QG_CircleTan2Options</name>
+    <message>
+        <source>Circle Tangential2 Options</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Радіус дотичного кола&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Radius:</source>
+        <translation>Радіус: </translation>
+    </message>
+    <message>
+        <source>Radius of tangential circle</source>
+        <translation>Радіус дотичного кола</translation>
+    </message>
+</context>
+<context>
     <name>QG_ColorBox</name>
     <message>
         <source>By Layer</source>
@@ -2911,6 +3066,13 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
+    <name>QG_CommandEdit</name>
+    <message>
+        <source>clear</source>
+        <translation>очистити</translation>
+    </message>
+</context>
+<context>
     <name>QG_CommandWidget</name>
     <message>
         <source>Command Line</source>
@@ -2926,7 +3088,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Command history and output</source>
-        <translation type="unfinished"></translation>
+        <translation>Історія команд та виведення</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Очистити</translation>
     </message>
 </context>
 <context>
@@ -3069,19 +3235,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -3096,19 +3262,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -3139,19 +3305,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -3174,19 +3340,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -3201,19 +3367,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>Dimension</source>
@@ -3269,19 +3435,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -3316,15 +3482,74 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
+    </message>
+</context>
+<context>
+    <name>QG_DlgImage</name>
+    <message>
+        <source>Image</source>
+        <translation>Зображення</translation>
+    </message>
+    <message>
+        <source>Layer:</source>
+        <translation>Шар:</translation>
+    </message>
+    <message>
+        <source>Geometry</source>
+        <translation>Геометрія</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Ширина: </translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Висота: </translation>
+    </message>
+    <message>
+        <source>insert (x):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scale:</source>
+        <translation>Масштаб: </translation>
+    </message>
+    <message>
+        <source>Size (px):</source>
+        <translation>Розмір (пкс): </translation>
+    </message>
+    <message>
+        <source>path:</source>
+        <translation>шлях: </translation>
+    </message>
+    <message>
+        <source>insert (y):</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Кут: </translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="obsolete">Відміна</translation>
+    </message>
+    <message>
+        <source>Esc</source>
+        <translation type="obsolete">Esc</translation>
+    </message>
+    <message>
+        <source>DPI</source>
+        <translation>DPI</translation>
     </message>
 </context>
 <context>
@@ -3359,11 +3584,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>OK</source>
-        <translation>Гаразд</translation>
+        <translation type="obsolete">Гаразд</translation>
     </message>
     <message>
         <source>Enter</source>
-        <translation>Ввід</translation>
+        <translation type="obsolete">Ввід</translation>
     </message>
     <message>
         <source>&lt;font size=&quot;+1&quot;&gt;&lt;b&gt;Welcome to QCad&lt;/b&gt;
@@ -3402,7 +3627,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Scale:</source>
-        <translation>Масштаб:</translation>
+        <translation type="obsolete">Масштаб:</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -3426,15 +3651,23 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
+    </message>
+    <message>
+        <source>Scale X:</source>
+        <translation>Масштаб по X: </translation>
+    </message>
+    <message>
+        <source>Scale Y:</source>
+        <translation>Мастштаб по Y: </translation>
     </message>
 </context>
 <context>
@@ -3469,15 +3702,622 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
+    </message>
+</context>
+<context>
+    <name>QG_DlgMText</name>
+    <message>
+        <source>MText</source>
+        <translation>Багаторядковий текст</translation>
+    </message>
+    <message>
+        <source>Layer:</source>
+        <translation>Шар: </translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>Шрифт</translation>
+    </message>
+    <message>
+        <source>&amp;Height:</source>
+        <translation>Висо&amp;та: </translation>
+    </message>
+    <message>
+        <source>Line &amp;spacing:</source>
+        <translation>Мі&amp;жрядковий інтервал: </translation>
+    </message>
+    <message>
+        <source>&amp;Default line spacing</source>
+        <translation>Міжрядковий &amp;інтервал за умовчанням</translation>
+    </message>
+    <message>
+        <source>Alt+D</source>
+        <translation>Alt+D</translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation>Вирівнювання</translation>
+    </message>
+    <message>
+        <source>Top Right</source>
+        <translation>За правим верхнім краєм</translation>
+    </message>
+    <message>
+        <source>Top Left</source>
+        <translation>За лівим верхнім краєм</translation>
+    </message>
+    <message>
+        <source>Middle Left</source>
+        <translation>По середині ліворуч</translation>
+    </message>
+    <message>
+        <source>Middle Center</source>
+        <translation>По середині й по центру</translation>
+    </message>
+    <message>
+        <source>Middle Right</source>
+        <translation>По середині праворуч</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>По лівому краю внизу</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>По лівому краю вгорі</translation>
+    </message>
+    <message>
+        <source>Bottom Center</source>
+        <translation>Внизу й по центру</translation>
+    </message>
+    <message>
+        <source>Top Center</source>
+        <translation>Вгорі й по центру</translation>
+    </message>
+    <message>
+        <source>Angle</source>
+        <translation>Кут</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>Текст:</translation>
+    </message>
+    <message>
+        <source>Clear Text</source>
+        <translation>Очистити текст</translation>
+    </message>
+    <message>
+        <source>Load Text From File</source>
+        <translation>Завантажити текст з файлу</translation>
+    </message>
+    <message>
+        <source>Save Text To File</source>
+        <translation>Зберегти текст до файлу</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>Вирізати</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Вставити</translation>
+    </message>
+    <message>
+        <source>Insert Symbol</source>
+        <translation>Вставити символ</translation>
+    </message>
+    <message utf8="true">
+        <source>Diameter (ø)</source>
+        <translation> ⌀ (діаметр) </translation>
+    </message>
+    <message utf8="true">
+        <source>Degree (°)</source>
+        <translation> ° (градус) </translation>
+    </message>
+    <message utf8="true">
+        <source>Plus / Minus (±)</source>
+        <translation>Плюс/мінус (±)</translation>
+    </message>
+    <message>
+        <source>At (@)</source>
+        <translation>Жабка (@)</translation>
+    </message>
+    <message>
+        <source>Hash (#)</source>
+        <translation># (октоторп)</translation>
+    </message>
+    <message>
+        <source>Dollar ($)</source>
+        <translation>$ (знак доллара)</translation>
+    </message>
+    <message utf8="true">
+        <source>Copyright (©)</source>
+        <translation>© (знак авторського права)</translation>
+    </message>
+    <message utf8="true">
+        <source>Registered (®)</source>
+        <translation>® (знак зареєстрованої марки)</translation>
+    </message>
+    <message utf8="true">
+        <source>Paragraph (§)</source>
+        <translation type="unfinished">§ (знак параграфа)</translation>
+    </message>
+    <message utf8="true">
+        <source>Pi (π)</source>
+        <translation>Число Пі (π)</translation>
+    </message>
+    <message utf8="true">
+        <source>Pound (£)</source>
+        <translation>£ (знак фунта стерлінгів)</translation>
+    </message>
+    <message utf8="true">
+        <source>Yen (¥)</source>
+        <translation>Японська єна (¥)</translation>
+    </message>
+    <message utf8="true">
+        <source>Times (×)</source>
+        <translation>× (знак множення)</translation>
+    </message>
+    <message utf8="true">
+        <source>Division (÷)</source>
+        <translation>÷ (знак ділення)</translation>
+    </message>
+    <message>
+        <source>Insert Unicode</source>
+        <translation>Вставити символ юнікоду</translation>
+    </message>
+    <message>
+        <source>Page:</source>
+        <translation>Сторінка:</translation>
+    </message>
+    <message>
+        <source>Char:</source>
+        <translation>Символ:</translation>
+    </message>
+    <message>
+        <source>[0000-007F] Basic Latin</source>
+        <translation>[0000-007F] Основна латиниця</translation>
+    </message>
+    <message>
+        <source>[0080-00FF] Latin-1 Supplementary</source>
+        <translation>[0080-00FF] Додаткова латиниця-1</translation>
+    </message>
+    <message>
+        <source>[0100-017F] Latin Extended-A</source>
+        <translation>[0100-017F] Розширена латиниця-A</translation>
+    </message>
+    <message>
+        <source>[0180-024F] Latin Extended-B</source>
+        <translation>[0180-024F] Розширена латиниця-B</translation>
+    </message>
+    <message>
+        <source>[0250-02AF] IPA Extensions</source>
+        <translation>[0250-02AF] Розширення міжнародного фонетичного алфавіту</translation>
+    </message>
+    <message>
+        <source>[02B0-02FF] Spacing Modifier Letters</source>
+        <translation>[02B0-02FF] Модифікатори відступу букв</translation>
+    </message>
+    <message>
+        <source>[0300-036F] Combining Diacritical Marks</source>
+        <translation>[0300-036F] Поєднувальні діакритичні знаки</translation>
+    </message>
+    <message>
+        <source>[0370-03FF] Greek and Coptic</source>
+        <translation>[0370-03FF] Грецькі та коптські</translation>
+    </message>
+    <message>
+        <source>[0400-04FF] Cyrillic</source>
+        <translation>[0400-04FF] Кирилиця</translation>
+    </message>
+    <message>
+        <source>[0500-052F] Cyrillic Supplementary</source>
+        <translation>[0500-052F] Кирилиця, додаткові</translation>
+    </message>
+    <message>
+        <source>[0530-058F] Armenian</source>
+        <translation>[0530-058F] Вірменські</translation>
+    </message>
+    <message>
+        <source>[0590-05FF] Hebrew</source>
+        <translation>[0590-05FF] Іврит</translation>
+    </message>
+    <message>
+        <source>[0600-06FF] Arabic</source>
+        <translation>[0600-06FF] Арабські</translation>
+    </message>
+    <message>
+        <source>[0700-074F] Syriac</source>
+        <translation>[0700-074F] Сирійські</translation>
+    </message>
+    <message>
+        <source>[0780-07BF] Thaana</source>
+        <translation>[0780-07BF] Таана</translation>
+    </message>
+    <message>
+        <source>[0900-097F] Devanagari</source>
+        <translation>[0900-097F] Деванаґарі</translation>
+    </message>
+    <message>
+        <source>[0980-09FF] Bengali</source>
+        <translation>[0980-09FF] Бенгальські</translation>
+    </message>
+    <message>
+        <source>[0A00-0A7F] Gurmukhi</source>
+        <translation>[0A00-0A7F] Ґурмукі</translation>
+    </message>
+    <message>
+        <source>[0A80-0AFF] Gujarati</source>
+        <translation>[0A80-0AFF] Гуджараті</translation>
+    </message>
+    <message>
+        <source>[0B00-0B7F] Oriya</source>
+        <translation>[0B00-0B7F] Орія</translation>
+    </message>
+    <message>
+        <source>[0B80-0BFF] Tamil</source>
+        <translation>[0B80-0BFF] Тамільські</translation>
+    </message>
+    <message>
+        <source>[0C00-0C7F] Telugu</source>
+        <translation>[0C00-0C7F] Телугу</translation>
+    </message>
+    <message>
+        <source>[0C80-0CFF] Kannada</source>
+        <translation>[0C80-0CFF] Каннада</translation>
+    </message>
+    <message>
+        <source>[0D00-0D7F] Malayalam</source>
+        <translation>[0D00-0D7F] Малаялам</translation>
+    </message>
+    <message>
+        <source>[0D80-0DFF] Sinhala</source>
+        <translation>[0D80-0DFF] Сингальські</translation>
+    </message>
+    <message>
+        <source>[0E00-0E7F] Thai</source>
+        <translation>[0E00-0E7F] Тайські</translation>
+    </message>
+    <message>
+        <source>[0E80-0EFF] Lao</source>
+        <translation>[0E80-0EFF] Лао</translation>
+    </message>
+    <message>
+        <source>[0F00-0FFF] Tibetan</source>
+        <translation>[0F00-0FFF] Тибетські</translation>
+    </message>
+    <message>
+        <source>[1000-109F] Myanmar</source>
+        <translation>[1000-109F] М’янма</translation>
+    </message>
+    <message>
+        <source>[10A0-10FF] Georgian</source>
+        <translation>[10A0-10FF] Грузинські</translation>
+    </message>
+    <message>
+        <source>[1100-11FF] Hangul Jamo</source>
+        <translation>[1100-11FF] Хангиль Чамо</translation>
+    </message>
+    <message>
+        <source>[1200-137F] Ethiopic</source>
+        <translation>[1200-137F] Ефіопські</translation>
+    </message>
+    <message>
+        <source>[13A0-13FF] Cherokee</source>
+        <translation>[13A0-13FF] Черокі</translation>
+    </message>
+    <message>
+        <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
+        <translation>[1400-167F] Єдине канадське складове письмо</translation>
+    </message>
+    <message>
+        <source>[1680-169F] Ogham</source>
+        <translation>[1680-169F] Огам</translation>
+    </message>
+    <message>
+        <source>[16A0-16FF] Runic</source>
+        <translation>[16A0-16FF] Рунічні</translation>
+    </message>
+    <message>
+        <source>[1700-171F] Tagalog</source>
+        <translation>[1700-171F] Тагальські</translation>
+    </message>
+    <message>
+        <source>[1720-173F] Hanunoo</source>
+        <translation>[1720-173F] Хануноо</translation>
+    </message>
+    <message>
+        <source>[1740-175F] Buhid</source>
+        <translation>[1740-175F] Бухід</translation>
+    </message>
+    <message>
+        <source>[1760-177F] Tagbanwa</source>
+        <translation>[1760-177F] Тагбанва</translation>
+    </message>
+    <message>
+        <source>[1780-17FF] Khmer</source>
+        <translation>[1780-17FF] Кхмерські</translation>
+    </message>
+    <message>
+        <source>[1800-18AF] Mongolian</source>
+        <translation>[1800-18AF] Монгольські</translation>
+    </message>
+    <message>
+        <source>[1E00-1EFF] Latin Extended Additional</source>
+        <translation>[1E00-1EFF] Розширена латиниця, додаткові</translation>
+    </message>
+    <message>
+        <source>[1F00-1FFF] Greek Extended</source>
+        <translation>[1F00-1FFF] Грецькі, додаткові</translation>
+    </message>
+    <message>
+        <source>[2000-206F] General Punctuation</source>
+        <translation>[2000-206F] Знаки пунктуації</translation>
+    </message>
+    <message>
+        <source>[2070-209F] Superscripts and Subscripts</source>
+        <translation>[2070-209F] Верхні та нижні індекси</translation>
+    </message>
+    <message>
+        <source>[20A0-20CF] Currency Symbols</source>
+        <translation>[20A0-20CF] Символи валют</translation>
+    </message>
+    <message>
+        <source>[20D0-20FF] Combining Marks for Symbols</source>
+        <translation>[20D0-20FF] Об’єднувальні діакритичні знаки для символів</translation>
+    </message>
+    <message>
+        <source>[2100-214F] Letterlike Symbols</source>
+        <translation>[2100-214F] Буквоподібні символи</translation>
+    </message>
+    <message>
+        <source>[2150-218F] Number Forms</source>
+        <translation>[2150-218F] Числові форми</translation>
+    </message>
+    <message>
+        <source>[2190-21FF] Arrows</source>
+        <translation>[2190-21FF] Стрілки</translation>
+    </message>
+    <message>
+        <source>[2200-22FF] Mathematical Operators</source>
+        <translation>[2200-22FF] Математичні оператори</translation>
+    </message>
+    <message>
+        <source>[2300-23FF] Miscellaneous Technical</source>
+        <translation>[2300-23FF] Різноманітні технічні</translation>
+    </message>
+    <message>
+        <source>[2400-243F] Control Pictures</source>
+        <translation>[2400-243F] Керуючі коди</translation>
+    </message>
+    <message>
+        <source>[2440-245F] Optical Character Recognition</source>
+        <translation>[2440-245F] Оптичне розпізнавання символів</translation>
+    </message>
+    <message>
+        <source>[2460-24FF] Enclosed Alphanumerics</source>
+        <translation>[2460-24FF] Вкладені букви і цифри</translation>
+    </message>
+    <message>
+        <source>[2500-257F] Box Drawing</source>
+        <translation>[2500-257F] Символи для малювання рамок</translation>
+    </message>
+    <message>
+        <source>[2580-259F] Block Elements</source>
+        <translation>[2580-259F] Блочні елементи</translation>
+    </message>
+    <message>
+        <source>[25A0-25FF] Geometric Shapes</source>
+        <translation>[25A0-25FF] Геометричні фігури</translation>
+    </message>
+    <message>
+        <source>[2600-26FF] Miscellaneous Symbols</source>
+        <translation>[2600-26FF] Різноманітні символи</translation>
+    </message>
+    <message>
+        <source>[2700-27BF] Dingbats</source>
+        <translation>[2700-27BF] Декоративні</translation>
+    </message>
+    <message>
+        <source>[27C0-27EF] Miscellaneous Mathematical Symbols-A</source>
+        <translation>[27C0-27EF] Різноманітні математичні символи-A</translation>
+    </message>
+    <message>
+        <source>[27F0-27FF] Supplemental Arrows-A</source>
+        <translation>[27F0-27FF] Додаткові стрілки-A</translation>
+    </message>
+    <message>
+        <source>[2800-28FF] Braille Patterns</source>
+        <translation>[2800-28FF] Азбука Брайля</translation>
+    </message>
+    <message>
+        <source>[2900-297F] Supplemental Arrows-B</source>
+        <translation>[2900-297F] Додаткові стрілки-B</translation>
+    </message>
+    <message>
+        <source>[2980-29FF] Miscellaneous Mathematical Symbols-B</source>
+        <translation>[2980-29FF] Різноманітні математичні символи-B</translation>
+    </message>
+    <message>
+        <source>[2A00-2AFF] Supplemental Mathematical Operators</source>
+        <translation>[2A00-2AFF] Додаткові математичні оператори</translation>
+    </message>
+    <message>
+        <source>[2E80-2EFF] CJK Radicals Supplement</source>
+        <translation>[2E80-2EFF] Доповнення до китайсько/японсько/корейських радикалів</translation>
+    </message>
+    <message>
+        <source>[2F00-2FDF] Kangxi Radicals</source>
+        <translation>[2F00-2FDF] Радикали Кансі</translation>
+    </message>
+    <message>
+        <source>[2FF0-2FFF] Ideographic Description Characters</source>
+        <translation>[2FF0-2FFF] Символи ідеографічного опису</translation>
+    </message>
+    <message>
+        <source>[3000-303F] CJK Symbols and Punctuation</source>
+        <translation>[3000-303F] Китайсько/японсько/корейські символи та знаки пунктуації</translation>
+    </message>
+    <message>
+        <source>[3040-309F] Hiragana</source>
+        <translation>[3040-309F] Хірагана</translation>
+    </message>
+    <message>
+        <source>[30A0-30FF] Katakana</source>
+        <translation>[30A0-30FF] Катакана</translation>
+    </message>
+    <message>
+        <source>[3100-312F] Bopomofo</source>
+        <translation>[3100-312F] Чжуїнь (бопомофо)</translation>
+    </message>
+    <message>
+        <source>[3130-318F] Hangul Compatibility Jamo</source>
+        <translation>[3130-318F] Хангиль Чамо, узгодження</translation>
+    </message>
+    <message>
+        <source>[3190-319F] Kanbun</source>
+        <translation>[3190-319F] Канбун</translation>
+    </message>
+    <message>
+        <source>[31A0-31BF] Bopomofo Extended</source>
+        <translation>[31A0-31BF] Бопомофо, розширені</translation>
+    </message>
+    <message>
+        <source>[3200-32FF] Enclosed CJK Letters and Months</source>
+        <translation>[3200-32FF] Закриті китайсько/японсько/корейські символи та місяці</translation>
+    </message>
+    <message>
+        <source>[3300-33FF] CJK Compatibility</source>
+        <translation>[3300-33FF] Китайсько/японсько/корейські узгодження</translation>
+    </message>
+    <message>
+        <source>[3400-4DBF] CJK Unified Ideographs Extension A</source>
+        <translation>[3400-4DBF] Уніфіковані китайсько/японсько/корейські ієрогліфи, розширення A</translation>
+    </message>
+    <message>
+        <source>[4E00-9FAF] CJK Unified Ideographs</source>
+        <translation>[4E00-9FAF] Уніфіковані китайсько/японсько/корейські ієрогліфи</translation>
+    </message>
+    <message>
+        <source>[A000-A48F] Yi Syllables</source>
+        <translation>[A000-A48F] Склади Ї</translation>
+    </message>
+    <message>
+        <source>[A490-A4CF] Yi Radicals</source>
+        <translation>[A490-A4CF] Радикали Ї</translation>
+    </message>
+    <message>
+        <source>[AC00-D7AF] Hangul Syllables</source>
+        <translation>[AC00-D7AF] Хангиль, склади</translation>
+    </message>
+    <message>
+        <source>[D800-DBFF] High Surrogates</source>
+        <translation>[D800-DBFF] Високі сурогати</translation>
+    </message>
+    <message>
+        <source>[DC00-DFFF] Low Surrogate Area</source>
+        <translation>[DC00-DFFF] Область низьких сурогатів</translation>
+    </message>
+    <message>
+        <source>[E000-F8FF] Private Use Area</source>
+        <translation>[E000-F8FF] Область приватного використання</translation>
+    </message>
+    <message>
+        <source>[F900-FAFF] CJK Compatibility Ideographs</source>
+        <translation>[F900-FAFF] Китайсько/японсько/корейські ієрогліфи узгодження</translation>
+    </message>
+    <message>
+        <source>[FB00-FB4F] Alphabetic Presentation Forms</source>
+        <translation>[FB00-FB4F] Алфавітні декоративні форми</translation>
+    </message>
+    <message>
+        <source>[FB50-FDFF] Arabic Presentation Forms-A</source>
+        <translation>[FB50-FDFF] Арабські декоративні форми-A</translation>
+    </message>
+    <message>
+        <source>[FE00-FE0F] Variation Selectors</source>
+        <translation>[FE00-FE0F] Селектори різновидів</translation>
+    </message>
+    <message>
+        <source>[FE20-FE2F] Combining Half Marks</source>
+        <translation>[FE20-FE2F] Поєднувальні половинчасті знаки</translation>
+    </message>
+    <message>
+        <source>[FE30-FE4F] CJK Compatibility Forms</source>
+        <translation>[FE30-FE4F] Китайсько/японсько/корейські узгоджувальні форми</translation>
+    </message>
+    <message>
+        <source>[FE50-FE6F] Small Form Variants</source>
+        <translation>[FE50-FE6F] Малі форми різновидів</translation>
+    </message>
+    <message>
+        <source>[FE70-FEFF] Arabic Presentation Forms-B</source>
+        <translation>[FE70-FEFF] Арабські декоративні форми-B</translation>
+    </message>
+    <message>
+        <source>[FF00-FFEF] Halfwidth and Fullwidth Forms</source>
+        <translation>[FF00-FFEF] Форми половинної та повної ширини</translation>
+    </message>
+    <message>
+        <source>[FFF0-FFFF] Specials</source>
+        <translation>[FFF0-FFFF] Спеціальні</translation>
+    </message>
+    <message>
+        <source>[10300-1032F] Old Italic</source>
+        <translation>[10300-1032F] Старі італійські</translation>
+    </message>
+    <message>
+        <source>[10330-1034F] Gothic</source>
+        <translation>[10330-1034F] Готичні</translation>
+    </message>
+    <message>
+        <source>[10400-1044F] Deseret</source>
+        <translation>[10400-1044F] Дезеретскі</translation>
+    </message>
+    <message>
+        <source>[1D000-1D0FF] Byzantine Musical Symbols</source>
+        <translation>[1D000-1D0FF] Візантійські музичні символи</translation>
+    </message>
+    <message>
+        <source>[1D100-1D1FF] Musical Symbols</source>
+        <translation>[1D100-1D1FF] Музичні символи</translation>
+    </message>
+    <message>
+        <source>[1D400-1D7FF] Mathematical Alphanumeric Symbols</source>
+        <translation>[1D400-1D7FF] Математичні буквено-цифрові символи</translation>
+    </message>
+    <message>
+        <source>[20000-2A6DF] CJK Unified Ideographs Extension B</source>
+        <translation>[20000-2A6DF] Уніфіковані китайсько/японсько/корейські ієрогліфи, розширення B</translation>
+    </message>
+    <message>
+        <source>[2F800-2FA1F] CJK Compatibility Ideographs Supplement</source>
+        <translation>[2F800-2FA1F] Узгодження китайсько/японсько/корейських ієрогліфів, доповнення</translation>
+    </message>
+    <message>
+        <source>[E0000-E007F] Tags</source>
+        <translation>[E0000-E007F] Мітки</translation>
+    </message>
+    <message>
+        <source>[F0000-FFFFD] Supplementary Private Use Area-A</source>
+        <translation>[F0000-FFFFD] Додаткова область приватного користування -A</translation>
+    </message>
+    <message>
+        <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
+        <translation>[100000-10FFFD] Додаткова область приватного користування -B</translation>
     </message>
 </context>
 <context>
@@ -3492,7 +4332,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -3512,11 +4352,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>...</source>
@@ -3535,7 +4375,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -3559,15 +4399,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>...</source>
@@ -3579,7 +4419,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Number of copies. Maximum 100</source>
-        <translation type="unfinished"></translation>
+        <translation>Кількість копій. Максимум 100</translation>
     </message>
 </context>
 <context>
@@ -3590,7 +4430,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Number of copies</source>
@@ -3598,11 +4438,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>&amp;Angle (a):</source>
@@ -3693,7 +4533,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Paper Format</source>
@@ -3810,15 +4650,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Grid</source>
@@ -3910,7 +4750,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Верхня</translation>
     </message>
     <message>
         <source>Right crosshair with isometric grid</source>
@@ -3922,23 +4762,23 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Use orthogonal grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Використати ортогональну систему координат</translation>
     </message>
     <message>
         <source>Orthogonal Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Ортогональна система координат</translation>
     </message>
     <message>
         <source>Use isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Використати ізометричну систему координат</translation>
     </message>
     <message>
         <source>Isometric Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Ізометрична система координат</translation>
     </message>
     <message>
         <source>Tick size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Довжина засічки: </translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -3946,7 +4786,47 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>0</source>
-        <translation type="unfinished">0</translation>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Alignment:</source>
+        <translation>Вирівнювання:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Вирівнювання тексту.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Dimension Aligned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation type="unfinished">Горизонтальний</translation>
+    </message>
+    <message>
+        <source>General Scale:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>0.5</source>
+        <translation type="unfinished">0.5</translation>
+    </message>
+    <message>
+        <source>1.0</source>
+        <translation type="unfinished">1.0</translation>
+    </message>
+    <message>
+        <source>2.0</source>
+        <translation type="unfinished">2.0</translation>
+    </message>
+    <message>
+        <source>5.0</source>
+        <translation type="unfinished">5.0</translation>
     </message>
 </context>
 <context>
@@ -3977,7 +4857,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Language</source>
@@ -4049,15 +4929,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>Colors</source>
@@ -4255,6 +5135,10 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <source>Auto backup</source>
         <translation>Автоматична резервна копія</translation>
     </message>
+    <message>
+        <source>Template:</source>
+        <translation>Шаблон:</translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgOptionsVariables</name>
@@ -4315,15 +5199,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -4346,19 +5230,19 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt+O</translation>
+        <translation type="obsolete">Alt+O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -4373,15 +5257,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>Ві&amp;дміна</translation>
+        <translation type="obsolete">Ві&amp;дміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -4420,7 +5304,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Number of copies</source>
@@ -4428,7 +5312,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -4475,15 +5359,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>&amp;Відміна</translation>
+        <translation type="obsolete">&amp;Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>&amp;Factor (f):</source>
@@ -4621,7 +5505,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Font</source>
-        <translation>Шрифт</translation>
+        <translation type="obsolete">Шрифт</translation>
     </message>
     <message>
         <source>Alignment</source>
@@ -4665,11 +5549,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Angle</source>
-        <translation>Кут</translation>
+        <translation type="obsolete">Кут</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Insert Symbol</source>
@@ -5181,11 +6065,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Line &amp;spacing:</source>
-        <translation>Мі&amp;жрядковий інтервал:</translation>
+        <translation type="obsolete">Мі&amp;жрядковий інтервал:</translation>
     </message>
     <message>
         <source>&amp;Default line spacing</source>
-        <translation>Міжрядковий &amp;інтервал за умовчанням</translation>
+        <translation type="obsolete">Міжрядковий &amp;інтервал за умовчанням</translation>
     </message>
     <message>
         <source>Alt+O</source>
@@ -5193,34 +6077,86 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>Alt+D</source>
-        <translation>Alt+D</translation>
+        <translation type="obsolete">Alt+D</translation>
     </message>
     <message utf8="true">
         <source>Pi (π)</source>
         <translation>Число Пі (π)</translation>
+    </message>
+    <message>
+        <source>Layer:</source>
+        <translation>Шар: </translation>
+    </message>
+    <message>
+        <source>Font settings</source>
+        <translation>Параметри шрифту</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Кут:</translation>
+    </message>
+    <message>
+        <source>Oblique:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Width factor:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Шрифт:</translation>
+    </message>
+    <message>
+        <source>Baseline Left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>...</source>
+        <translation>…</translation>
+    </message>
+    <message>
+        <source>Baseline Right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Baseline Center</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aligned</source>
+        <translation type="unfinished">Вирівняний</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation type="unfinished">Середина</translation>
     </message>
 </context>
 <context>
     <name>QG_ExitDialog</name>
     <message>
         <source>&amp;Save</source>
-        <translation>&amp;Зберегти</translation>
+        <translation type="obsolete">&amp;Зберегти</translation>
     </message>
     <message>
         <source>Save &amp;As..</source>
-        <translation>Зберегти &amp;як …</translation>
+        <translation type="obsolete">Зберегти &amp;як …</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>Від&amp;міна</translation>
+        <translation type="obsolete">Від&amp;міна</translation>
     </message>
     <message>
         <source>No Text supplied.</source>
@@ -5236,7 +6172,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>C&amp;lose</source>
-        <translation>За&amp;чинити</translation>
+        <translation type="obsolete">За&amp;чинити</translation>
     </message>
     <message>
         <source>Alt+L</source>
@@ -5246,32 +6182,28 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <source>again Still No Text supplied.</source>
         <translation>знову ж таки, не був наданий текст</translation>
     </message>
+    <message>
+        <source>Save As...</source>
+        <translation>Зберегти як …</translation>
+    </message>
 </context>
 <context>
     <name>QG_FileDialog</name>
     <message>
         <source>Drawing Exchange DXF 2000 %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New Drawing Exchange DXF 2000 %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Формат обміну креслення DXF 2000 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF R12 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Формат обміну креслення DXF R12 %1</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
-        <translation type="unfinished">Шрифт LFF %1</translation>
+        <translation>Шрифт LFF %1</translation>
     </message>
     <message>
         <source>QCad Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Шрифт QCad %1</translation>
     </message>
     <message>
         <source>Jww Drawing %1</source>
@@ -5283,15 +6215,53 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>QCad 1.x file %1</source>
-        <translation type="unfinished">Файл QCad вер. 1.x %1</translation>
+        <translation>Файл QCad вер. 1.x %1</translation>
     </message>
     <message>
         <source>Open Drawing</source>
-        <translation type="unfinished">Відкрити креслення</translation>
+        <translation type="obsolete">Відкрити креслення</translation>
     </message>
     <message>
         <source>Save Drawing As</source>
-        <translation type="unfinished">Зберегти креслення як</translation>
+        <translation type="obsolete">Зберегти креслення як</translation>
+    </message>
+    <message>
+        <source>Drawing Exchange DXF 2007 %1</source>
+        <translation>Формат обміну креслення DXF 2007 %1</translation>
+    </message>
+    <message>
+        <source>Drawing Exchange DXF 2004 %1</source>
+        <translation>Формат обміну креслення DXF 2004 %1</translation>
+    </message>
+    <message>
+        <source>Drawing Exchange DXF R14 %1</source>
+        <translation>Формат обміну креслення DXF R14 %1</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <comment>block file</comment>
+        <translation>Блок</translation>
+    </message>
+    <message>
+        <source>Drawing</source>
+        <comment>drawing file</comment>
+        <translation>Креслення</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Відкрити %1</translation>
+    </message>
+    <message>
+        <source>Save %1 As</source>
+        <translation>Зберегти %1 як</translation>
+    </message>
+    <message>
+        <source>dwg Drawing %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5315,6 +6285,14 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>Scale Factor</source>
         <translation>Коефіцієнт масштабування</translation>
+    </message>
+    <message>
+        <source>DPI</source>
+        <translation>DPI</translation>
+    </message>
+    <message>
+        <source>DPI of Image</source>
+        <translation>DPI зображення</translation>
     </message>
 </context>
 <context>
@@ -5357,19 +6335,19 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>Resolution:</source>
@@ -5443,6 +6421,34 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <source>1200</source>
         <translation>1200</translation>
     </message>
+    <message>
+        <source>Colouring</source>
+        <translation>Забарвлення</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Чорний/білий</translation>
+    </message>
+    <message>
+        <source>Coloured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Borders</source>
+        <translation>Межі</translation>
+    </message>
+    <message>
+        <source>Top / Bottom - Border:</source>
+        <translation>Верхня/нижня межа:</translation>
+    </message>
+    <message>
+        <source>Left / Right - Border:</source>
+        <translation>Ліва/права межа:</translation>
+    </message>
+    <message>
+        <source>set same size</source>
+        <translation>встановити однаковий розмір</translation>
+    </message>
 </context>
 <context>
     <name>QG_InsertOptions</name>
@@ -5510,7 +6516,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation type="obsolete">Відміна</translation>
     </message>
     <message>
         <source>Default Pen</source>
@@ -5518,15 +6524,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;Гаразд</translation>
+        <translation type="obsolete">&amp;Гаразд</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt + O</translation>
+        <translation type="obsolete">Alt + O</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
@@ -5587,6 +6593,10 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <source>&amp;Toggle Visibility</source>
         <translation>&amp;Переключити видимість</translation>
+    </message>
+    <message>
+        <source>Looking for matching layer names</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5713,7 +6723,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Повторити останню накреслену лінію</translation>
     </message>
     <message>
         <source>Redo</source>
@@ -5907,6 +6917,21 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
 </context>
 <context>
+    <name>QG_MTextOptions</name>
+    <message>
+        <source>Text Options</source>
+        <translation>Параметри тексту</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>Текст:</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Кут:</translation>
+    </message>
+</context>
+<context>
     <name>QG_ModifyOffsetOptions</name>
     <message>
         <source>Modify Offset Options</source>
@@ -5914,7 +6939,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Distance:</source>
-        <translation type="unfinished">Відстань:</translation>
+        <translation>Відстань:</translation>
     </message>
     <message>
         <source>Offset from original entity</source>
@@ -5955,15 +6980,15 @@ The contents of a Help Layer should not appear in printout.</source>
     <name>QG_PenToolBar</name>
     <message>
         <source>Line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Колір лінії</translation>
     </message>
     <message>
         <source>Line width</source>
-        <translation type="unfinished"></translation>
+        <translation>Товщина лінії</translation>
     </message>
     <message>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Тип лінії</translation>
     </message>
 </context>
 <context>
@@ -5974,7 +6999,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Spacing:</source>
-        <translation type="unfinished">Проміжок</translation>
+        <translation>Проміжок: </translation>
     </message>
     <message>
         <source>Distance from original polyline</source>
@@ -6056,11 +7081,11 @@ The contents of a Help Layer should not appear in printout.</source>
         <translation>Вписати в сторінку</translation>
     </message>
     <message>
-        <source>Paper scale factor larger than 1.0e6</source>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Paper scale factor smaller than 1.0e-6</source>
+        <source>fixed</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6209,6 +7234,62 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Lock relative Zero</source>
         <translation>Зафіксувати відносний нуль</translation>
+    </message>
+    <message>
+        <source>Free Snap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap on grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap on Endpoints</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap on Entity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap Center</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap Middle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap Distance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snap Intersection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restrict Horizontal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restrict Vertical</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restrict Orthogonal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restrict Nothing</source>
+        <translation type="unfinished">Без обмежень</translation>
+    </message>
+    <message>
+        <source>Set relative zero position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lock relative zero position</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6678,7 +7759,99 @@ Do you want to replace it?</source>
         <translation>Усі файли зображень (%1) </translation>
     </message>
     <message>
-        <source>New Drawing Exchange %1</source>
+        <source>Scalable Vector Graphics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SGI Black &amp; White</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encapsulated PostScript</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encapsulated PostScript Format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encapsulated PostScript Interchange</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Windows Icon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JPEG 2000</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ZSoft Paintbrush</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PC Paint</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SGI-Bilddatei</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Targa Image File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tagged Image File Format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Old Drawing Exchange %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Opened dwg file version %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>unknown error opening dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>can&apos;t open this dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>unsupported dwg version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading file header in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading header vars in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading classes in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading offsets in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading tables in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading entities in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>dwg Drawing %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6796,6 +7969,17 @@ Do you want to replace it?</source>
     <message>
         <source>&amp;Remove Block</source>
         <translation>Ви&amp;лучити блок</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionBlocksSave</name>
+    <message>
+        <source>&amp;Save Block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No block activated to save</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7259,6 +8443,126 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
+    <name>RS_ActionDrawCircleTan1_2P</name>
+    <message>
+        <source>Circle Tangential 2 P&amp;oints</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Відміна</translation>
+    </message>
+    <message>
+        <source>Specify the first point on the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Specify the second point on the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify a line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan2</name>
+    <message>
+        <source>Circle Tangential &amp;2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify the first line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Відміна</translation>
+    </message>
+    <message>
+        <source>Specify the second line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan2_1P</name>
+    <message>
+        <source>Common Tangential Circle 1 Point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify a line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Відміна</translation>
+    </message>
+    <message>
+        <source>Specify the another arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Specify a point on the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan3</name>
+    <message>
+        <source>Circle Tangential &amp;3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Відміна</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify the first line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify the second line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify the third line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RS_ActionDrawEllipse4Points</name>
     <message>
         <source>Ellipse &amp;4 Point</source>
@@ -7472,6 +8776,10 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Insert &amp;Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enter dpi:</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7936,7 +9244,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select first circle or arc</source>
-        <translation>Виділіть першу коло чи дугу</translation>
+        <translation type="obsolete">Виділіть першу коло чи дугу</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -7944,11 +9252,42 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select second circle or arc</source>
-        <translation>Виділити друге коло чи дугу</translation>
+        <translation type="obsolete">Виділити друге коло чи дугу</translation>
     </message>
     <message>
         <source>Back</source>
         <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Select first circle or ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select second circle or ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawMText</name>
+    <message>
+        <source>&amp;MText</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation type="unfinished">Вкажіть точку вставки</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Відміна</translation>
+    </message>
+    <message>
+        <source>Enter text:</source>
+        <translation type="unfinished">Введіть текст: </translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
     </message>
 </context>
 <context>
@@ -8062,6 +9401,10 @@ Do you want to replace it?</source>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
+    <message>
+        <source>Specify second point</source>
+        <translation type="unfinished">Вкажіть другу точку</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionEditCopy</name>
@@ -8128,6 +9471,13 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
+    <name>RS_ActionFileNewTemplate</name>
+    <message>
+        <source>New From &amp;Template</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RS_ActionFileOpen</name>
     <message>
         <source>&amp;Open...</source>
@@ -8186,6 +9536,10 @@ Do you want to replace it?</source>
         <source>Angle: %1</source>
         <translation type="unfinished">Кут: %1</translation>
     </message>
+    <message>
+        <source> or %1%2</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionInfoArea</name>
@@ -8238,7 +9592,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Distance: %1</source>
-        <translation>Відстань: %1</translation>
+        <translation type="obsolete">Відстань: %1</translation>
     </message>
     <message>
         <source>Specify first point of distance</source>
@@ -8255,6 +9609,10 @@ Do you want to replace it?</source>
     <message>
         <source>Back</source>
         <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Distance: %1 Cartesian: (%2 , %3), Polar: (%4&lt;%5 </source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8904,6 +10262,49 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
+    <name>RS_ActionOrder</name>
+    <message>
+        <source>move to bottom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>set to bottom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>lower after entity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>lower over entity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>raise over entity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>move to top</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>set to top</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Entity found.</source>
+        <translation type="unfinished">Об’єкт не знайдено.</translation>
+    </message>
+    <message>
+        <source>Choose entity for order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Відміна</translation>
+    </message>
+</context>
+<context>
     <name>RS_ActionPolylineAdd</name>
     <message>
         <source>&amp;Add node</source>
@@ -9017,11 +10418,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Adding point is invalid.</source>
-        <translation>Додавання точки не вдалося.</translation>
+        <translation type="obsolete">Додавання точки не вдалося.</translation>
     </message>
     <message>
         <source>Adding point is not on entity.</source>
-        <translation>Додавана точка не лежить на об’єкті.</translation>
+        <translation type="obsolete">Додавана точка не лежить на об’єкті.</translation>
     </message>
     <message>
         <source>Specify polyline to delete node</source>
@@ -9038,6 +10439,14 @@ Do you want to replace it?</source>
     <message>
         <source>Back</source>
         <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Deleting point is invalid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deleting point is not on entity.</source>
+        <translation type="unfinished">Вилучувана точка не лежать на об’єкті.</translation>
     </message>
 </context>
 <context>
@@ -9089,6 +10498,10 @@ Do you want to replace it?</source>
     <message>
         <source>Specify second node</source>
         <translation>Вкажіть другий вузол</translation>
+    </message>
+    <message>
+        <source>Deleting point is invalid.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9210,7 +10623,7 @@ Do you want to replace it?</source>
         <translation>&amp;Попередній перегляд  перед друком</translation>
     </message>
     <message>
-        <source>Scale ratio too large. Keep the old scale</source>
+        <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9278,6 +10691,14 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to create offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select entities to order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select to explode block</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10290,6 +11711,14 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Accepted keycode: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>mtext</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>dpi</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

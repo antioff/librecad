@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QVector>
+#include <QDebug>
 #include "rs_ellipse.h"
 
 #include "rs_graphic.h"
@@ -32,6 +33,8 @@
 #include "rs_painter.h"
 #include "rs_information.h"
 #include "rs_linetypepattern.h"
+#include  "lc_quadratic.h"
+#include "rs_painterqt.h"
 
 #ifdef EMU_C99
 #include "emu_c99.h" /* C99 math */
@@ -137,6 +140,8 @@ RS_VectorSolutions RS_Ellipse::getRefPoints() {
     }
     ret.push_back(data.center);
     ret.appendTo(getFoci());
+    ret.push_back(getMajorPoint());
+    ret.push_back(getMinorPoint());
     return ret;
 }
 
@@ -201,7 +206,6 @@ RS_Vector RS_Ellipse::getTangentDirection(const RS_Vector& point) const {
     return direction;
 }
 
-#ifdef  HAS_BOOST
 /**
   * find total length of the ellipse (arc)
   *
@@ -333,18 +337,7 @@ RS_Vector RS_Ellipse::getNearestDist(double distance,
         return vp1;
     }
 }
-#else
 
-//todo , implement this
-RS_Vector RS_Ellipse::getNearestDist(double /*distance*/,
-                                     const RS_Vector& /*coord*/,
-                                     double* dist) {
-    if (dist!=NULL) {
-        *dist = RS_MAXDOUBLE;
-    }
-    return RS_Vector(false);
-}
-#endif
 
 /**
   * switch the major/minor axis naming
@@ -429,7 +422,7 @@ RS_Vector RS_Ellipse::getNearestPointOnEntity(const RS_Vector& coord,
     std::vector<double> roots(0,0.);
 
     //need to handle a=b
-    if(a0 > RS_TOLERANCE*RS_TOLERANCE ) { // a != b , ellipse
+    if(a0 > RS_TOLERANCE2 ) { // a != b , ellipse
         ce[0]=-2.*twoax/twoa2b2;
         ce[1]= (twoax*twoax+twoby*twoby)/a0-1.;
         ce[2]= - ce[0];
@@ -570,10 +563,10 @@ bool	RS_Ellipse::createFrom4P(const RS_VectorSolutions& sol)
     }
     if ( ! RS_Math::linearSolver(mt,dn)) return false;
     double d(1.+0.25*(dn[1]*dn[1]/dn[0]+dn[3]*dn[3]/dn[2]));
-    if(fabs(dn[0])<RS_TOLERANCE*RS_TOLERANCE
-            ||fabs(dn[2])<RS_TOLERANCE*RS_TOLERANCE
-            ||d/dn[0]<RS_TOLERANCE*RS_TOLERANCE
-            ||d/dn[2]<RS_TOLERANCE*RS_TOLERANCE
+    if(fabs(dn[0])<RS_TOLERANCE2
+            ||fabs(dn[2])<RS_TOLERANCE2
+            ||d/dn[0]<RS_TOLERANCE2
+            ||d/dn[2]<RS_TOLERANCE2
             ) {
         //ellipse not defined
         return false;
@@ -598,7 +591,7 @@ bool	RS_Ellipse::createFromCenter3Points(const RS_VectorSolutions& sol) {
     if(sol.getNumber()<3) return false; //need one center and 3 points on ellipse
     QVector<QVector<double> > mt;
     int mSize(sol.getNumber() -1);
-    if( (sol.get(mSize) - sol.get(mSize-1)).squared() < RS_TOLERANCE*RS_TOLERANCE ) {
+    if( (sol.get(mSize) - sol.get(mSize-1)).squared() < RS_TOLERANCE15 ) {
         //remove the last point
         mSize--;
     }
@@ -615,14 +608,14 @@ bool	RS_Ellipse::createFromCenter3Points(const RS_VectorSolutions& sol) {
             mt[i][2]=1.;
         }
         if ( ! RS_Math::linearSolver(mt,dn) ) return false;
-        if( dn[0]<RS_TOLERANCE*RS_TOLERANCE || dn[1]<RS_TOLERANCE*RS_TOLERANCE) return false;
+        if( dn[0]<RS_TOLERANCE15 || dn[1]<RS_TOLERANCE15) return false;
         setMajorP(RS_Vector(1./sqrt(dn[0]),0.));
         setRatio(sqrt(dn[0]/dn[1]));
         setAngle1(0.);
         setAngle2(0.);
         setCenter(sol.get(0));
         return true;
-        break;
+
     case 3:
         for(int i=0;i<mSize;i++){//form the linear equation
             mt[i].resize(mSize+1);
@@ -638,6 +631,7 @@ bool	RS_Ellipse::createFromCenter3Points(const RS_VectorSolutions& sol) {
     default:
         return false;
     }
+    return false; // only for compiler warning
 }
 
 /**create from quadratic form:
@@ -647,7 +641,7 @@ bool	RS_Ellipse::createFromCenter3Points(const RS_VectorSolutions& sol) {
   *@Author: Dongxu Li
   */
 bool RS_Ellipse::createFromQuadratic(const QVector<double>& dn){
-    if(fabs(dn[0]) <RS_TOLERANCE*RS_TOLERANCE || fabs(dn[2])<RS_TOLERANCE*RS_TOLERANCE) return false; //invalid quadratic form
+    if(fabs(dn[0]) <RS_TOLERANCE2 || fabs(dn[2])<RS_TOLERANCE2) return false; //invalid quadratic form
     //eigenvalue and eigen vectors of quadratic form
     // (dn[0] 0.5*dn[1])
     // (0.5*dn[1] dn[2])
@@ -657,10 +651,8 @@ bool RS_Ellipse::createFromQuadratic(const QVector<double>& dn){
     //        std::cout<<"s="<<s<<std::endl;
     double lambda1(0.5*(s+dn[0]+dn[2]));
     double lambda2(0.5*(-s+dn[0]+dn[2]));
-    //        std::cout<<"lambda1="<<lambda1<<std::endl;
-    //        std::cout<<"lambda2="<<lambda2<<std::endl;
-    if(lambda1<RS_TOLERANCE*RS_TOLERANCE) return false;
-    if(lambda2<RS_TOLERANCE*RS_TOLERANCE) return false;
+//            std::cout<<"lambda1="<<lambda1<<"\tlambda2="<<lambda2<<std::endl;
+    if(lambda1<RS_TOLERANCE15 || lambda2<RS_TOLERANCE15) return false;
     RS_Vector majorP(-dn[1]/(s+d),1.);
     majorP /= sqrt(majorP.squared()*lambda2);
 //    ratio=sqrt(lambda2/lambda1);
@@ -830,13 +822,13 @@ bool	RS_Ellipse::createInscribeQuadrilateral(const QVector<RS_Line*>& lines)
         //        double angle(center.angleTo(tangent[0]));
         RS_Vector majorP(tangent[0]);
         double dx(majorP.magnitude());
-        if(dx<RS_TOLERANCE*RS_TOLERANCE) return false; //refuse to return zero size ellipse
+        if(dx<RS_TOLERANCE2) return false; //refuse to return zero size ellipse
         angleVector.set(majorP.x/dx,-majorP.y/dx);
         for(int i=0;i<tangent.size();i++)tangent[i].rotate(angleVector);
 
         RS_Vector minorP(tangent[2]);
         double dy2(minorP.squared());
-        if(fabs(minorP.y)<RS_TOLERANCE || dy2<RS_TOLERANCE*RS_TOLERANCE) return false; //refuse to return zero size ellipse
+        if(fabs(minorP.y)<RS_TOLERANCE || dy2<RS_TOLERANCE2) return false; //refuse to return zero size ellipse
         // y'= y
         // x'= x-y/tan
         // reverse scale
@@ -955,7 +947,7 @@ RS_Vector RS_Ellipse::getNearestOrthTan(const RS_Vector& coord,
         return RS_Vector(false);
     }
     RS_Vector direction=normal.getEndpoint() - normal.getStartpoint();
-    if (direction.squared()< RS_TOLERANCE*RS_TOLERANCE) {
+	if (direction.squared()< RS_TOLERANCE15) {
         //undefined direction
         return RS_Vector(false);
     }
@@ -1085,7 +1077,7 @@ RS2::Ending RS_Ellipse::getTrimPoint(const RS_Vector& trimCoord,
 
     //double angEl = getEllipseAngle(trimPoint);
     double angM = getEllipseAngle(trimCoord);
-    if (RS_Math::getAngleDifference(angM, data.angle1) > RS_Math::getAngleDifference(data.angle2,angM)) {
+    if (RS_Math::getAngleDifference(angM, data.angle1,isReversed()) > RS_Math::getAngleDifference(data.angle2,angM,isReversed())) {
         return RS2::EndingStart;
     } else {
         return RS2::EndingEnd;
@@ -1213,8 +1205,8 @@ void RS_Ellipse::scale(const RS_Vector& center, const RS_Vector& factor) {
     RS_Vector vpEnd;
     if(isArc()){
         //only handle start/end points for ellipse arc
-        getStartpoint().scale(center,factor);
-        getEndpoint().scale(center,factor);
+        vpStart=getStartpoint().scale(center,factor);
+        vpEnd=getEndpoint().scale(center,factor);
     }
     data.center.scale(center, factor);
     RS_Vector vp1(getMajorP());
@@ -1232,6 +1224,10 @@ void RS_Ellipse::scale(const RS_Vector& center, const RS_Vector& factor) {
     double cA=0.5*a*a*(kx2*ct2+ky2*st2);
     double cB=0.5*b*b*(kx2*st2+ky2*ct2);
     double cC=a*b*ct*st*(ky2-kx2);
+    if (factor.x < 0)
+        setReversed(!isReversed());
+    if (factor.y < 0)
+        setReversed(!isReversed());
     RS_Vector vp(cA-cB,cC);
     vp1.set(a,b);
     vp1.scale(RS_Vector(0.5*vp.angle()));
@@ -1326,25 +1322,202 @@ double RS_Ellipse::getDirection2() const {
 }
 
 void RS_Ellipse::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
-    RS_Vector startpoint = getStartpoint();
-    RS_Vector endpoint = getEndpoint();
+    if(isArc()){
+        RS_Vector startpoint = getStartpoint();
+        RS_Vector endpoint = getEndpoint();
 
-//    if (ref.distanceTo(startpoint)<1.0e-4) {
-    if ((ref-startpoint).squared()<1.0e-8) {
-        moveStartpoint(startpoint+offset);
+        //    if (ref.distanceTo(startpoint)<1.0e-4) {
+        if ((ref-startpoint).squared()<1.0e-8) {
+            moveStartpoint(startpoint+offset);
+            correctAngles();//avoid extra 2.*M_PI in angles
+            return;
+        }
+        if ((ref-endpoint).squared()<1.0e-8) {
+            moveEndpoint(endpoint+offset);
+            correctAngles();//avoid extra 2.*M_PI in angles
+            return;
+        }
     }
-    if ((ref-endpoint).squared()<1.0e-8) {
-        moveEndpoint(endpoint+offset);
+    if ((ref-getCenter()).squared()<1.0e-8) {
+        //move center
+        setCenter(getCenter()+offset);
+        return;
     }
-    correctAngles();//avoid extra 2.*M_PI in angles
+    auto&& foci=getFoci();
+    for(size_t i=0; i< 2 ; i++){
+        if ((ref-foci.at(i)).squared()<1.0e-8) {
+            auto&& focusNew=foci.at(i) + offset;
+            //move focus
+            auto&& center = getCenter() + offset*0.5;
+            RS_Vector majorP;
+            if(getMajorP().dotP( foci.at(i) - getCenter()) >= 0.){
+                majorP = focusNew - center;
+            }else{
+                majorP = center - focusNew;
+            }
+            double d=getMajorP().magnitude();
+            double c=0.5*focusNew.distanceTo(foci.at(1-i));
+            double k=majorP.magnitude();
+            if(k<RS_TOLERANCE2 || d < RS_TOLERANCE ||
+                    c >= d - RS_TOLERANCE) return;
+            //            DEBUG_HEADER();
+            //            std::cout<<__FUNCTION__<<" : moving focus";
+            majorP *= d/k;
+            setCenter(center);
+            setMajorP(majorP);
+            setRatio(sqrt(d*d-c*c)/d);
+            correctAngles();//avoid extra 2.*M_PI in angles
+            return;
+        }
+    }
+
+    //move major/minor points
+    if ((ref-getMajorPoint()).squared()<1.0e-8) {
+        RS_Vector majorP=getMajorP()+offset;
+        double r=majorP.magnitude();
+        if(r<RS_TOLERANCE) return;
+        double ratio = getRatio()*getMajorRadius()/r;
+        setMajorP(majorP);
+        setRatio(ratio);
+        return;
+    }
+    if ((ref-getMinorPoint()).squared()<1.0e-8) {
+        RS_Vector minorP=getMinorPoint() + offset;
+        double r2=getMajorP().squared();
+        if(r2<RS_TOLERANCE2) return;
+         RS_Vector projected= getCenter() +
+                getMajorP()*getMajorP().dotP(minorP-getCenter())/r2;
+        double r=(minorP - projected).magnitude();
+        if(r<RS_TOLERANCE) return;
+        double ratio = getRatio()*r/getMinorRadius();
+        setRatio(ratio);
+        return;
+    }
+
 }
 
+/** whether the entity's bounding box intersects with visible portion of graphic view
+//fix me, need to handle overlay container separately
+*/
+bool RS_Ellipse::isVisibleInWindow(RS_GraphicView* view) const
+{
+    RS_Vector vpMin(view->toGraph(0,view->getHeight()));
+    RS_Vector vpMax(view->toGraph(view->getWidth(),0));
+    //viewport
+    QPolygonF visualBox(QRectF(vpMin.x,vpMin.y,vpMax.x-vpMin.x, vpMax.y-vpMin.y));
+    QVector<RS_Vector> vps;
+    for(unsigned short i=0;i<4;i++){
+        const QPointF& vp(visualBox.at(i));
+        vps<<RS_Vector(vp.x(),vp.y());
+    }
+    //check for intersection points with viewport
+    for(unsigned short i=0;i<4;i++){
+        RS_Line line(NULL,RS_LineData(vps.at(i),vps.at((i+1)%4)));
+        RS_Ellipse e0(NULL, getData());
+        if( RS_Information::getIntersection(&e0, &line, true).size()>0) return true;
+    }
+    //is startpoint within viewport
+    return getEllipsePoint(getAngle1()).isInWindowOrdered(vpMin,vpMax);
+}
 
-void RS_Ellipse::draw(RS_Painter* painter, RS_GraphicView* view, double& /*patternOffset*/) {
-//    std::cout<<"RS_Ellipse::draw(): begin\n";
+/** return the equation of the entity
+for quadratic,
+
+return a vector contains:
+m0 x^2 + m1 xy + m2 y^2 + m3 x + m4 y + m5 =0
+
+for linear:
+m0 x + m1 y + m2 =0
+**/
+LC_Quadratic RS_Ellipse::getQuadratic() const
+{
+    std::vector<double> ce(6,0.);
+    ce[0]=data.majorP.squared();
+    ce[2]= data.ratio*data.ratio*ce[0];
+    if(ce[0]<RS_TOLERANCE2 || ce[2]<RS_TOLERANCE2){
+        return LC_Quadratic();
+    }
+    ce[0]=1./ce[0];
+    ce[2]=1./ce[2];
+    ce[5]=-1.;
+    LC_Quadratic ret(ce);
+    ret.rotate(getAngle());
+    ret.move(data.center);
+    return ret;
+}
+
+/** find the visible part of the arc, and call drawVisible() to draw */
+void RS_Ellipse::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOffset) {
+    if(isArc()==false){
+        RS_Ellipse arc(*this);
+        arc.setAngle2(2.*M_PI);
+        arc.setReversed(false);
+        arc.draw(painter,view,patternOffset);
+        return;
+    }
+    //only draw the visible portion of line
+    RS_Vector vpMin(view->toGraph(0,view->getHeight()));
+    RS_Vector vpMax(view->toGraph(view->getWidth(),0));
+    QPolygonF visualBox(QRectF(vpMin.x,vpMin.y,vpMax.x-vpMin.x, vpMax.y-vpMin.y));
+
+    RS_Vector vpStart(isReversed()?getEndpoint():getStartpoint());
+    RS_Vector vpEnd(isReversed()?getStartpoint():getEndpoint());
+
+    QVector<RS_Vector> vertex(0);
+    for(unsigned short i=0;i<4;i++){
+        const QPointF& vp(visualBox.at(i));
+        vertex<<RS_Vector(vp.x(),vp.y());
+    }
+    /** angles at cross points */
+    QVector<double> crossPoints(0);
+
+    double baseAngle=isReversed()?getAngle2():getAngle1();
+    for(unsigned short i=0;i<4;i++){
+        RS_Line line(NULL,RS_LineData(vertex.at(i),vertex.at((i+1)%4)));
+        auto&& vpIts=RS_Information::getIntersection(
+                    static_cast<RS_Entity*>(this), &line, true);
+        if( vpIts.size()==0) continue;
+        foreach(RS_Vector vp, vpIts.getVector()){
+            auto&& ap1=getTangentDirection(vp).angle();
+            auto&& ap2=line.getTangentDirection(vp).angle();
+            //ignore tangent points, because the arc doesn't cross over
+            if( fabs( remainder(ap2 - ap1, M_PI) ) < RS_TOLERANCE_ANGLE) continue;
+            crossPoints.push_back(
+                        RS_Math::getAngleDifference(baseAngle, getEllipseAngle(vp))
+                        );
+        }
+    }
+    if(vpStart.isInWindowOrdered(vpMin, vpMax)) crossPoints.push_back(0.);
+    if(vpEnd.isInWindowOrdered(vpMin, vpMax)) crossPoints.push_back(
+                RS_Math::getAngleDifference(baseAngle,isReversed()?getAngle1():getAngle2())
+                );
+
+    //sorting
+    qSort(crossPoints.begin(),crossPoints.end());
+    //draw visible
+//    DEBUG_HEADER();
+//    std::cout<<"crossPoints.size()="<<crossPoints.size()<<std::endl;
+    RS_Ellipse arc(*this);
+    arc.setSelected(isSelected());
+    arc.setPen(getPen());
+    arc.setReversed(false);
+    for(int i=0;i<crossPoints.size()-1;i+=2){
+        arc.setAngle1(baseAngle+crossPoints[i]);
+        arc.setAngle2(baseAngle+crossPoints[i+1]);
+        arc.drawVisible(painter,view,patternOffset);
+    }
+}
+
+/** directly draw the arc, assuming the whole arc is within visible window */
+void RS_Ellipse::drawVisible(RS_Painter* painter, RS_GraphicView* view, double& /*patternOffset*/) {
+//    std::cout<<"RS_Ellipse::drawVisible(): begin\n";
+//    std::cout<<*this<<std::endl;
     if (painter==NULL || view==NULL) {
         return;
     }
+
+    //visible in grahic view
+    if(isVisibleInWindow(view)==false) return;
     double ra(getMajorRadius()*view->getFactor().x);
     double rb(getRatio()*ra);
     if(rb<RS_TOLERANCE) {//ellipse too small
@@ -1388,8 +1561,11 @@ void RS_Ellipse::draw(RS_Painter* painter, RS_GraphicView* view, double& /*patte
     int i(0),j(0);
     double* ds = new double[pat->num>0?pat->num:0];
     if(pat->num>0){
+        double dpmm=static_cast<RS_PainterQt*>(painter)->getDpmm();
         while( i<pat->num){
-            ds[i]=pat->pattern[i] ;//pattern length
+            ds[i]= dpmm * pat->pattern[i] ;//pattern length
+            if(fabs(ds[i])<1.)
+                ds[i]=(ds[i]>=0.)?1.:-1.;
             i++;
         }
         j=i;
@@ -1405,29 +1581,28 @@ void RS_Ellipse::draw(RS_Painter* painter, RS_GraphicView* view, double& /*patte
         return;
     }
 
-    double tot=0.0;
     double curA(a1);
-    double da,a3;
+    double nextA;
     bool notDone(true);
 
     for(i=0;notDone;i=(i+1)%j) {//draw patterned ellipse
 
-        a3 = curA + fabs(ds[i])/RS_Vector(ra*sin(curA),rb*cos(curA)).magnitude();
-        if(a3>a2){
-            a3=a2;
+        nextA = curA + fabs(ds[i])/
+                RS_Vector(ra*sin(curA),rb*cos(curA)).magnitude();
+        if(nextA>a2){
+            nextA=a2;
             notDone=false;
         }
-        tot += da;
         if (ds[i]>0.){
             painter->drawEllipse(cp,
                                  ra, rb,
                                  mAngle,
                                  curA,
-                                 a3,
+                                 nextA,
                                  false);
         }
 
-        curA=a3;
+        curA=nextA;
     }
 
     delete[] ds;

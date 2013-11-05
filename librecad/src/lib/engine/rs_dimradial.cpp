@@ -27,7 +27,7 @@
 
 #include "rs_dimradial.h"
 //#include "rs_constructionline.h"
-#include "rs_text.h"
+#include "rs_mtext.h"
 #include "rs_solid.h"
 #include "rs_graphic.h"
 
@@ -82,7 +82,7 @@ RS_VectorSolutions RS_DimRadial::getRefPoints() {
  *
  * @param autoText Automatically reposition the text label
  */
-void RS_DimRadial::update(bool autoText) {
+void RS_DimRadial::updateDim(bool autoText) {
 
     RS_DEBUG->print("RS_DimRadial::update");
 
@@ -96,40 +96,45 @@ void RS_DimRadial::update(bool autoText) {
     //updateCreateDimensionLine(data.definitionPoint, edata.definitionPoint,
     //false, true);
 
+    // general scale (DIMSCALE)
+    double dimscale = getGeneralScale();
+
     RS_Vector p1 = data.definitionPoint;
     RS_Vector p2 = edata.definitionPoint;
     double angle = p1.angleTo(p2);
 
     // text height (DIMTXT)
-    double dimtxt = getTextHeight();
+    double dimtxt = getTextHeight()*dimscale;
     // text distance to line (DIMGAP)
-    double dimgap = getDimensionLineGap();
+    double dimgap = getDimensionLineGap()*dimscale;
+    // arrow size:
+    double arrowSize = getArrowSize()*dimscale;
 
     // length of dimension line:
     double length = p1.distanceTo(p2);
 
-    RS_TextData textData;
+    RS_MTextData textData;
 
-    textData = RS_TextData(RS_Vector(0.0,0.0),
+    textData = RS_MTextData(RS_Vector(0.0,0.0),
                            dimtxt, 30.0,
-                           RS2::VAlignMiddle,
-                           RS2::HAlignCenter,
-                           RS2::LeftToRight,
-                           RS2::Exact,
+                           RS_MTextData::VAMiddle,
+                           RS_MTextData::HACenter,
+                           RS_MTextData::LeftToRight,
+                           RS_MTextData::Exact,
                            1.0,
                            getLabel(),
                            "standard",
                            0.0);
 
-    RS_Text* text = new RS_Text(this, textData);
+    RS_MText* text = new RS_MText(this, textData);
     double textWidth = text->getSize().x;
 
     // do we have to put the arrow / text outside of the arc?
-    bool outsideArrow = (length<getArrowSize()*2+textWidth);
+    bool outsideArrow = (length<arrowSize*2+textWidth);
     double arrowAngle;
 
     if (outsideArrow) {
-        length += getArrowSize()*2 + textWidth;
+        length += arrowSize*2 + textWidth;
         arrowAngle = angle+M_PI;
     } else {
         arrowAngle = angle;
@@ -142,7 +147,7 @@ void RS_DimRadial::update(bool autoText) {
     arrow = new RS_Solid(this, sd);
     arrow->shapeArrow(p2,
                       arrowAngle,
-                      getArrowSize());
+                      arrowSize);
     arrow->setPen(RS_Pen(RS2::FlagInvalid));
     arrow->setLayer(NULL);
     addEntity(arrow);
@@ -181,7 +186,7 @@ void RS_DimRadial::update(bool autoText) {
         textPos = data.middleOfText;
     } else {
         if (outsideArrow) {
-            textPos.setPolar(length-textWidth/2.0-getArrowSize(), angle);
+            textPos.setPolar(length-textWidth/2.0-arrowSize, angle);
         } else {
             textPos.setPolar(length/2.0, angle);
         }
@@ -253,11 +258,11 @@ void RS_DimRadial::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
                 RS_Vector v;
                 v.setPolar(d, a);
         edata.definitionPoint = data.definitionPoint + v;
-                update(true);
+                updateDim(true);
     }
         else if (ref.distanceTo(data.middleOfText)<1.0e-4) {
         data.middleOfText.move(offset);
-                update(false);
+                updateDim(false);
     }
 }
 

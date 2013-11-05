@@ -83,7 +83,7 @@ void RS_ActionInfoAngle::trigger() {
                 if(angle<0.){
                     QString str2;
                     str2.setNum(angle+360.); //positive value
-                    str += QString(" or %1%2").arg(str2).arg(QChar(0xB0));
+                    str += QString(tr(" or %1%2")).arg(str2).arg(QChar(0xB0));
                 }
                 RS_DIALOGFACTORY->commandMessage(tr("Angle: %1").arg(str));
             }
@@ -122,7 +122,7 @@ void RS_ActionInfoAngle::mouseReleaseEvent(QMouseEvent* e) {
 
         switch (getStatus()) {
         case SetEntity1:
-            entity1 = catchEntity(e);
+            entity1 = catchEntity(e, RS2::ResolveAll);
             if (entity1!=NULL && entity1->rtti()==RS2::EntityLine) {
                 point1 = entity1->getNearestPointOnEntity(mouse);
                 setStatus(SetEntity2);
@@ -130,7 +130,7 @@ void RS_ActionInfoAngle::mouseReleaseEvent(QMouseEvent* e) {
             break;
 
         case SetEntity2:
-            entity2 = catchEntity(e);
+            entity2 = catchEntity(e, RS2::ResolveAll);
             if (entity2!=NULL && entity2->rtti()==RS2::EntityLine) {
                 point2 = entity2->getNearestPointOnEntity(mouse);
                 trigger();

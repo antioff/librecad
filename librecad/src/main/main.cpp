@@ -42,13 +42,10 @@ QSplashScreen *splash;
 #include "rs_system.h"
 #include "rs_fileio.h"
 #include "rs_filtercxf.h"
-#include "rs_filterdxf.h"
 #include "rs_filterdxf1.h"
 #include "rs_filterjww.h"
 #include "rs_filterlff.h"
-#ifdef USE_DXFRW
 #include "rs_filterdxfrw.h"
-#endif
 #include "qg_dlginitial.h"
 
 #include "qc_applicationwindow.h"
@@ -98,8 +95,8 @@ int main(int argc, char** argv) {
 //	qInitImages_librecad();
 #endif
 
-        for (int i=0; i<app.argc(); i++) {
-                if (QString("--debug") == app.argv()[i]) {
+        for (int i=0; i<argc; i++) {
+                if (QString("--debug") == argv[i]) {
                 RS_DEBUG->setLevel(RS_Debug::D_DEBUGGING);
                 }
         }
@@ -110,11 +107,8 @@ int main(int argc, char** argv) {
     RS_SYSTEM->init(XSTR(QC_APPNAME), XSTR(QC_VERSION), XSTR(QC_APPDIR), prgDir);
 
         RS_FileIO::instance()->registerFilter(&( RS_FilterLFF::createFilter));
-#ifdef USE_DXFRW
         RS_FileIO::instance()->registerFilter( &(RS_FilterDXFRW::createFilter));
-#endif
         RS_FileIO::instance()->registerFilter( &(RS_FilterCXF::createFilter));
-        RS_FileIO::instance()->registerFilter( &(RS_FilterDXF::createFilter));
         RS_FileIO::instance()->registerFilter( &(RS_FilterJWW::createFilter));
         RS_FileIO::instance()->registerFilter( &(RS_FilterDXF1::createFilter));
 
@@ -241,7 +235,7 @@ int main(int argc, char** argv) {
 #ifdef QSPLASHSCREEN_H
                         if (splash) {
                                 splash->showMessage(QObject::tr("Loading File %1..")
-                                        .arg(QDir::convertSeparators(*it)),
+                                        .arg(QDir::toNativeSeparators(*it)),
                                 Qt::AlignRight|Qt::AlignBottom, QC_SPLASH_TXTCOL);
                                 qApp->processEvents();
                         }
@@ -267,7 +261,7 @@ int main(int argc, char** argv) {
         RS_DEBUG->print("main: app.exec()");
 
         if (!files_loaded) {
-                appWin->slotFileNew();
+                appWin->slotFileNewNew();
         }
 
         appWin->slotRunStartScript();
@@ -300,7 +294,7 @@ QStringList handleArgs(int argc, char** argv) {
 
         for (int i=1; i<argc; i++) {
                 if (QString(argv[i]).startsWith("-")==false) {
-                        QString fname = QDir::convertSeparators(
+                        QString fname = QDir::toNativeSeparators(
                                 QFileInfo(QFile::decodeName(argv[i])).absoluteFilePath() );
                         ret.append(fname);
                 }

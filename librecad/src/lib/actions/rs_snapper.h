@@ -46,6 +46,7 @@ class QMouseEvent;
   */
 struct RS_SnapMode {
 public:
+    bool snapFree;     /// Whether to snap freely
     bool snapGrid;     /// Whether to snap to grid or not.
     bool snapEndpoint;     /// Whether to snap to endpoints or not.
     bool snapMiddle;       /// Whether to snap to midpoints or not.
@@ -75,6 +76,7 @@ public:
       * @returns A refrence to itself.
       */
     RS_SnapMode &clear(void) {
+        snapFree     = false;
         snapGrid     = false;
         snapEndpoint     = false;
         snapMiddle       = false;
@@ -94,6 +96,7 @@ public:
      * @returns A refrence to itself.
      */
     RS_SnapMode &hardReset(void) {
+        snapFree     = false;
         snapGrid     = false;
         snapEndpoint     = false;
         snapMiddle       = false;
@@ -159,6 +162,8 @@ public:
                 snapRange = r;
         }
 
+        /**manually set snapPoint*/
+    RS_Vector snapPoint(const RS_Vector& coord, bool setSpot = false);
     RS_Vector snapPoint(QMouseEvent* e);
     RS_Vector snapFree(QMouseEvent* e);
 

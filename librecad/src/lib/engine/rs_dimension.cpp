@@ -25,9 +25,9 @@
 **********************************************************************/
 
 
+#include "rs_information.h"
 #include "rs_dimension.h"
 #include "rs_solid.h"
-#include "rs_text.h"
 #include "rs_units.h"
 
 /**
@@ -107,16 +107,20 @@ void RS_Dimension::setLabel(const QString& l) {
 void RS_Dimension::updateCreateDimensionLine(const RS_Vector& p1,
         const RS_Vector& p2, bool arrow1, bool arrow2, bool forceAutoText) {
 
+    // general scale (DIMSCALE)
+    double dimscale = getGeneralScale();
     // text height (DIMTXT)
-    double dimtxt = getTextHeight();
+    double dimtxt = getTextHeight()*dimscale;
     // text distance to line (DIMGAP)
-    double dimgap = getDimensionLineGap();
+    double dimgap = getDimensionLineGap()*dimscale;
 
     // length of dimension line:
     double distance = p1.distanceTo(p2);
+    // arrow size:
+    double arrowSize = getArrowSize()*dimscale;
 
     // do we have to put the arrows outside of the line?
-    bool outsideArrows = (distance<getArrowSize()*2.5);
+    bool outsideArrows = (distance<arrowSize*2.5);
 
     // arrow angles:
     double arrowAngle1, arrowAngle2;
@@ -136,11 +140,11 @@ void RS_Dimension::updateCreateDimensionLine(const RS_Vector& p1,
 
         // extend dimension line outside arrows
         RS_Vector dir;
-        dir.setPolar(getArrowSize()*2, arrowAngle2);
+        dir.setPolar(arrowSize*2, arrowAngle2);
         dimensionLine->setStartpoint(p1 + dir);
         dimensionLine->setEndpoint(p2 - dir);
     }
-double dimtsz=getTickSize();
+double dimtsz=getTickSize()*dimscale;
 if(dimtsz < 0.01) {
     //display arrow
     // Arrows:
@@ -152,7 +156,7 @@ if(dimtsz < 0.01) {
         arrow = new RS_Solid(this, sd);
         arrow->shapeArrow(p1,
                           arrowAngle1,
-                          getArrowSize());
+                          arrowSize);
         arrow->setPen(RS_Pen(RS2::FlagInvalid));
         arrow->setLayer(NULL);
         addEntity(arrow);
@@ -163,7 +167,7 @@ if(dimtsz < 0.01) {
         arrow = new RS_Solid(this, sd);
         arrow->shapeArrow(p2,
                           arrowAngle2,
-                          getArrowSize());
+                          arrowSize);
         arrow->setPen(RS_Pen(RS2::FlagInvalid));
         arrow->setLayer(NULL);
         addEntity(arrow);
@@ -193,48 +197,53 @@ if(dimtsz < 0.01) {
     }
 }
     // Text label:
-    RS_TextData textData;
+    RS_MTextData textData;
     RS_Vector textPos;
 
         double dimAngle1 = dimensionLine->getAngle1();
         double textAngle;
         bool corrected=false;
-        textAngle = RS_Math::makeAngleReadable(dimAngle1, true, &corrected);
+        if (getAlignText())
+            textAngle =0.0;
+        else
+            textAngle = RS_Math::makeAngleReadable(dimAngle1, true, &corrected);
 
     if (data.middleOfText.valid && !forceAutoText) {
         textPos = data.middleOfText;
     } else {
         textPos = dimensionLine->getMiddlePoint();
 
-        RS_Vector distV;
+        if (!getAlignText()) {
+            RS_Vector distV;
 
-        // rotate text so it's readable from the bottom or right (ISO)
-        // quadrant 1 & 4
-        if (corrected) {
-            distV.setPolar(dimgap + dimtxt/2.0, dimAngle1-M_PI/2.0);
-        } else {
-            distV.setPolar(dimgap + dimtxt/2.0, dimAngle1+M_PI/2.0);
+            // rotate text so it's readable from the bottom or right (ISO)
+            // quadrant 1 & 4
+            if (corrected) {
+                distV.setPolar(dimgap + dimtxt/2.0, dimAngle1-M_PI/2.0);
+            } else {
+                distV.setPolar(dimgap + dimtxt/2.0, dimAngle1+M_PI/2.0);
+            }
+
+            // move text away from dimension line:
+            textPos+=distV;
         }
-
-        // move text away from dimension line:
-        textPos+=distV;
         //// the next update should still be able to adjust this
         ////   auto text position. leave it invalid
                 data.middleOfText = textPos;
     }
 
-    textData = RS_TextData(textPos,
+    textData = RS_MTextData(textPos,
                            dimtxt, 30.0,
-                           RS2::VAlignMiddle,
-                           RS2::HAlignCenter,
-                           RS2::LeftToRight,
-                           RS2::Exact,
+                           RS_MTextData::VAMiddle,
+                           RS_MTextData::HACenter,
+                           RS_MTextData::LeftToRight,
+                           RS_MTextData::Exact,
                            1.0,
                            getLabel(),
                            "standard",
                            textAngle);
 
-    RS_Text* text = new RS_Text(this, textData);
+    RS_MText* text = new RS_MText(this, textData);
 
     // move text to the side:
     RS_Vector distH;
@@ -245,10 +254,56 @@ if(dimtsz < 0.01) {
     }
     text->setPen(RS_Pen(RS2::FlagInvalid));
     text->setLayer(NULL);
+    //horizontal text, split dimensionLine
+    if (getAlignText()) {
+        double w =text->getUsedTextWidth()/2+dimgap;
+        double h = text->getUsedTextHeight()/2+dimgap;
+        RS_Vector v1 = textPos - RS_Vector(w, h);
+        RS_Vector v2 = textPos + RS_Vector(w, h);
+        RS_Line l[] = {
+            RS_Line(NULL, RS_LineData(v1, RS_Vector(v2.x, v1.y))),
+            RS_Line(NULL, RS_LineData(RS_Vector(v2.x, v1.y), v2)),
+            RS_Line(NULL, RS_LineData(v2, RS_Vector(v1.x, v2.y))),
+            RS_Line(NULL, RS_LineData(RS_Vector(v1.x, v2.y), v1))
+        };
+        RS_VectorSolutions sol1, sol2;
+        int inters= 0;
+        do {
+            sol1 = RS_Information::getIntersection(dimensionLine, &(l[inters++]), true);
+        } while (!sol1.hasValid() && inters < 4);
+//        if (sol1.hasValid() && inters < 4) {
+        if (inters < 4) {
+            do {
+                sol2 = RS_Information::getIntersection(dimensionLine, &(l[inters++]), true);
+            } while (!sol2.hasValid() && inters < 4);
+        }
+        //are text intersecting dimensionLine?
+        if (sol1.hasValid() && sol2.hasValid()) {
+            //yes, split dimension line
+            RS_Line* dimensionLine2 = (RS_Line*)dimensionLine->clone();
+            v1 = sol1.get(0);
+            v2 = sol2.get(0);
+            if (p1.distanceTo(v1) < p1.distanceTo(v2)) {
+                dimensionLine->setEndpoint(v1);
+                dimensionLine2->setStartpoint(v2);
+            } else {
+                dimensionLine->setEndpoint(v2);
+                dimensionLine2->setStartpoint(v1);
+            }
+            addEntity(dimensionLine2);
+        }
+    }
+
     addEntity(text);
 }
 
 
+/**
+ * @return general scale for dimensions.
+ */
+double RS_Dimension::getGeneralScale() {
+    return getGraphicVariable("$DIMSCALE", 1.0, 40);
+}
 
 /**
  * @return arrow size in drawing units.
@@ -299,6 +354,20 @@ double RS_Dimension::getTextHeight() {
     return getGraphicVariable("$DIMTXT", 2.5, 40);
 }
 
+
+/**
+ * @return Dimension labels alignement text true= horizontal, false= aligned.
+ */
+bool RS_Dimension::getAlignText() {
+    bool ret;
+    int v = getGraphicVariableInt("$DIMTIH", 2);
+    if (v>1) {
+        addGraphicVariable("$DIMTIH", 0, 70);
+        getGraphicVariableInt("$DIMTIH", 0);
+    }
+    v==0 ? ret = false :ret = true;
+    return ret;
+}
 
 
 /**

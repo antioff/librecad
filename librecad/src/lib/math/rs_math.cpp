@@ -133,13 +133,16 @@ bool RS_Math::isAngleBetween(double a,
     //    bool ret = false;
 
     if (reversed) swap(a1,a2);
-    if ( ( correctAngle(a2 -a1) >= correctAngle(a - a1) + RS_TOLERANCE_ANGLE &&
-           correctAngle(a - a1) >= RS_TOLERANCE_ANGLE  ) || fabs( remainder(correctAngle(a2 - a1 ) , 2.*M_PI)) < RS_TOLERANCE_ANGLE) {
+    //a1 and a2 almost the same angle
         // the |a2-a1| % (2 pi)=0 means the whole angular range
-        return true;
-    } else {
+    if(fabs( remainder(correctAngle(a2 - a1 ) , 2.*M_PI)) < RS_TOLERANCE_ANGLE) return true;
+//    std::cout<<"correctAngle(a2 -a1) ="<<correctAngle(a2 -a1) <<std::endl;
+//    std::cout<<"correctAngle(a -a1) ="<<correctAngle(a -a1) <<std::endl;
+//    std::cout<<"correctAngle(a2 -a) ="<<correctAngle(a2 -a) <<std::endl;
+    if (  correctAngle(a2 -a1) >= correctAngle(a - a1) - 0.5*RS_TOLERANCE_ANGLE
+          || correctAngle(a2 -a1) >= correctAngle(a2 - a) -0.5*RS_TOLERANCE_ANGLE
+          ) return true;
         return false;
-    }
 }
 
 //    if(a1>=a2-RS_TOLERENCE) {
@@ -177,20 +180,11 @@ double RS_Math::correctAngle(double a) {
  * @return The angle that needs to be added to a1 to reach a2.
  *         Always positive and less than 2*pi.
  */
-double RS_Math::getAngleDifference(double a1, double a2) {
-    double ret;
-    ret=M_PI + remainder(a2 -a1 -M_PI, 2*M_PI);
-
-    //    if (a1>=a2) {
-    //        a2+=2*M_PI;
-    //    }
-    //    ret = a2-a1;
-
-    if (ret>=2*M_PI) {
-        ret=0.0;
-    }
-
-    return ret;
+double RS_Math::getAngleDifference(double a1, double a2, bool reversed) {
+    if(reversed)
+        return M_PI + remainder(a1 -a2 -M_PI, 2*M_PI);
+    else
+        return M_PI + remainder(a2 -a1 -M_PI, 2*M_PI);
 }
 
 
@@ -436,10 +430,16 @@ std::vector<double> RS_Math::quadraticSolver(const std::vector<double>& ce)
 {
     std::vector<double> ans(0,0.);
     if(ce.size() != 2) return ans;
-    double discriminant=0.25*ce[0]*ce[0]-ce[1];
-    if (discriminant >= 0.){
-        ans.push_back(-0.5*ce[0] + sqrt(discriminant));
-        ans.push_back(-ce[0] - ans[0]);
+    double b = 0.25*ce[0]*ce[0];
+    double discriminant=b-ce[1];
+    if (discriminant >= - RS_TOLERANCE*qMax(fabs(b), fabs(ce[1])) ){
+        b =  sqrt(fabs(discriminant));
+        double a=-0.5*ce[0];
+        if( b >= RS_TOLERANCE*fabs(a) ) {
+            ans.push_back(a + b);
+            ans.push_back(a - b);
+        }else
+            ans.push_back(a);
     }
     return ans;
 }
@@ -448,6 +448,7 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
 //cubic equation solver
 // x^3 + ce[0] x^2 + ce[1] x + ce[2] = 0
 {
+//    std::cout<<"x^3 + ("<<ce[0]<<")*x^2+("<<ce[1]<<")*x+("<<ce[2]<<")==0"<<std::endl;
     std::vector<double> ans(0,0.);
     if(ce.size() != 3) return ans;
     // depressed cubic, Tschirnhaus transformation, x= t - b/(3a)
@@ -471,6 +472,8 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
     if ( fabs(p)< 1.0e-75) {
         ans.push_back((q>0)?-pow(q,(1./3)):pow(-q,(1./3)));
         ans[0] -= shift;
+//        DEBUG_HEADER();
+//        std::cout<<"cubic: one root: "<<ans[0]<<std::endl;
         return ans;
     }
     //std::cout<<"discriminant="<<discriminant<<std::endl;
@@ -489,6 +492,9 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
         //std::cout<<"u="<<u<<"\tv="<<v<<std::endl;
         //std::cout<<"u^3="<<u*u*u<<"\tv^3="<<v*v*v<<std::endl;
         ans.push_back(u+v - shift);
+
+//        DEBUG_HEADER();
+//        std::cout<<"cubic: one root: "<<ans[0]<<std::endl;
         return ans;
     }
     std::complex<double> u(q,0),rt[3];
@@ -497,10 +503,11 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
     std::complex<double> w(-0.5,sqrt(3.)/2);
     rt[1]=u*w-p/(3.*u*w)-shift;
     rt[2]=u/w-p*w/(3.*u)-shift;
-    //	std::cout<<"Roots:\n";
-    //	std::cout<<rt[0]<<std::endl;
-    //	std::cout<<rt[1]<<std::endl;
-    //	std::cout<<rt[2]<<std::endl;
+//        DEBUG_HEADER();
+//        std::cout<<"Roots:\n";
+//        std::cout<<rt[0]<<std::endl;
+//        std::cout<<rt[1]<<std::endl;
+//        std::cout<<rt[2]<<std::endl;
     ans.push_back(rt[0].real());
     ans.push_back(rt[1].real());
     ans.push_back(rt[2].real());
@@ -530,14 +537,17 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
     double p= ce[1] - (3./8)*a2;
     double q= ce[2] + ce[0]*((1./8)*a2 - 0.5*ce[1]);
     double r= ce[3] - shift*ce[2] + (ce[1] - 3.*shift2)*shift2;
-    //    std::cout<<"quartic_solver:: p="<<p<<"\tq="<<q<<"\tr="<<r<<std::endl;
-    if (fabs(q) <= RS_TOLERANCE) {// Biquadratic equations
+//        std::cout<<"x^4+("<<p<<")*x^2+("<<q<<")*x+("<<r<<")==0"<<std::endl;
+    if (q*q <= 1.e-4*RS_TOLERANCE*fabs(p*r)) {// Biquadratic equations
         double discriminant= 0.25*p*p -r;
-        if (discriminant < 0.) {
+        if (discriminant < -1.e3*RS_TOLERANCE) {
+
+//            DEBUG_HEADER();
+//            std::cout<<"discriminant="<<discriminant<<"\tno root"<<std::endl;
             return ans;
         }
         double t2[2];
-        t2[0]=-0.5*p-sqrt(discriminant);
+        t2[0]=-0.5*p-sqrt(fabs(discriminant));
         t2[1]= -p - t2[0];
         //        std::cout<<"t2[0]="<<t2[0]<<std::endl;
         //        std::cout<<"t2[1]="<<t2[1]<<std::endl;
@@ -549,6 +559,10 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
             ans.push_back(sqrt(t2[0])-shift);
             ans.push_back(-sqrt(t2[0])-shift);
         }
+//        DEBUG_HEADER();
+//        for(int i=0;i<ans.size();i++){
+//            std::cout<<"root x: "<<ans[i]<<std::endl;
+//        }
         return ans;
     }
     if ( fabs(r)< 1.0e-75 ) {
@@ -619,6 +633,7 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
 * ce[4] x^4 + ce[3] x^3 + ce[2] x^2 + ce[1] x + ce[0] = 0
 @ce, a vector of size 5 contains the coefficient in order
 @return, a vector contains real roots
+*ToDo, need a robust algorithm to locate zero terms, better handling of tolerances
 **/
 std::vector<double> RS_Math::quarticSolverFull(const std::vector<double>& ce)
 {
@@ -628,10 +643,10 @@ std::vector<double> RS_Math::quarticSolverFull(const std::vector<double>& ce)
     if(ce.size()!=5) return roots;
     std::vector<double> ce2(4,0.);
 
-    if ( fabs(ce[4]) < 1.0e-75) { // this should not happen
-        if ( fabs(ce[3]) < 1.0e-75) { // this should not happen
-            if ( fabs(ce[2]) < 1.0e-75) { // this should not happen
-                if( fabs(ce[1]) > 1.0e-75) {
+    if ( fabs(ce[4]) < 1.0e-14) { // this should not happen
+        if ( fabs(ce[3]) < 1.0e-14) { // this should not happen
+            if ( fabs(ce[2]) < 1.0e-14) { // this should not happen
+                if( fabs(ce[1]) > 1.0e-14) {
                     roots.push_back(-ce[0]/ce[1]);
                 } else { // can not determine y. this means overlapped, but overlap should have been detected before, therefore return empty set
                     return roots;
@@ -713,10 +728,10 @@ bool RS_Math::linearSolver(const QVector<QVector<double> >& mt, QVector<double>&
     //    std::cout<<"dn="<<dn<<std::endl;
     //    data.center.set(-0.5*dn(1)/dn(0),-0.5*dn(3)/dn(2)); // center
     //    double d(1.+0.25*(dn(1)*dn(1)/dn(0)+dn(3)*dn(3)/dn(2)));
-    //    if(fabs(dn(0))<RS_TOLERANCE*RS_TOLERANCE
-    //            ||fabs(dn(2))<RS_TOLERANCE*RS_TOLERANCE
-    //            ||d/dn(0)<RS_TOLERANCE*RS_TOLERANCE
-    //            ||d/dn(2)<RS_TOLERANCE*RS_TOLERANCE
+    //    if(fabs(dn(0))<RS_TOLERANCE2
+    //            ||fabs(dn(2))<RS_TOLERANCE2
+    //            ||d/dn(0)<RS_TOLERANCE2
+    //            ||d/dn(2)<RS_TOLERANCE2
     //            ) {
     //        //ellipse not defined
     //        return false;
@@ -736,7 +751,7 @@ bool RS_Math::linearSolver(const QVector<QVector<double> >& mt, QVector<double>&
                 cmax=fabs(mt0[j][i]);
             }
         }
-        if(cmax<RS_TOLERANCE*RS_TOLERANCE) return false; //singular matrix
+        if(cmax<RS_TOLERANCE2) return false; //singular matrix
         if(imax != i) {//move the line with largest absolute value at column i to row i, to avoid division by zero
             std::swap(mt0[i],mt0[imax]);
             //            for(int j=i;j<=mSize;j++) {
@@ -838,6 +853,9 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
 {
     RS_VectorSolutions ret;
     if(m.size()!=2)  return ret;
+    if( m[0].size() ==3 || m[1].size()==3 ){
+        return simultaneousQuadraticSolverMixed(m);
+    }
     if(m[0].size()!=6 || m[1].size()!=6) return ret;
     /** eliminate x, quartic equation of y **/
     auto& a=m[0][0];
@@ -900,8 +918,11 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
     //y^0
     qy[0]=-d2*g*l + a*d*j*l - a2*l2
             - ( f2*g2 - d*f*g*j + a*f*j2 - 2.*a*f*g*l);
+//    DEBUG_HEADER();
+//    std::cout<<qy[4]<<"*y^4 +("<<qy[3]<<")*y^3+("<<qy[2]<<")*y^2+("<<qy[1]<<")*y+("<<qy[0]<<")==0"<<std::endl;
     //quarticSolver
     auto&& roots=quarticSolverFull(qy);
+//    std::cout<<"roots.size()= "<<roots.size()<<std::endl;
 
     if (roots.size()==0 ) { // no intersection found
         return ret;
@@ -909,7 +930,8 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
     std::vector<double> ce(0,0.);
 
     for(size_t i0=0;i0<roots.size();i0++){
-        //        std::cout<<"y="<<roots[i0]<<std::endl;
+//    DEBUG_HEADER();
+//                std::cout<<"y="<<roots[i0]<<std::endl;
         /*
           Collect[Eliminate[{ a*x^2 + b*x*y+c*y^2+d*x+e*y+f==0,g*x^2+h*x*y+i*y^2+j*x+k*y+l==0},x],y]
           */
@@ -917,10 +939,15 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
         ce[0]=a;
         ce[1]=b*roots[i0]+d;
         ce[2]=c*roots[i0]*roots[i0]+e*roots[i0]+f;
+//    DEBUG_HEADER();
+//                std::cout<<"("<<ce[0]<<")*x^2 + ("<<ce[1]<<")*x + ("<<ce[2]<<") == 0"<<std::endl;
         if(fabs(ce[0])<1e-75 && fabs(ce[1])<1e-75) {
             ce[0]=g;
             ce[1]=h*roots[i0]+j;
             ce[2]=i*roots[i0]*roots[i0]+k*roots[i0]+f;
+//            DEBUG_HEADER();
+//            std::cout<<"("<<ce[0]<<")*x^2 + ("<<ce[1]<<")*x + ("<<ce[2]<<") == 0"<<std::endl;
+
         }
         if(fabs(ce[0])<1e-75 && fabs(ce[1])<1e-75) continue;
 
@@ -928,9 +955,12 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
             std::vector<double> ce2(2,0.);
             ce2[0]=ce[1]/ce[0];
             ce2[1]=ce[2]/ce[0];
-            //            std::cout<<"x^2 +("<<ce2[0]<<")*x+("<<ce2[1]<<")==0"<<std::endl;
+//                DEBUG_HEADER();
+//                        std::cout<<"x^2 +("<<ce2[0]<<")*x+("<<ce2[1]<<")==0"<<std::endl;
             auto&& xRoots=quadraticSolver(ce2);
             for(size_t j0=0;j0<xRoots.size();j0++){
+//                DEBUG_HEADER();
+//                std::cout<<"x="<<xRoots[j0]<<std::endl;
                 RS_Vector vp(xRoots[j0],roots[i0]);
                 if(simultaneousQuadraticVerify(m,vp)) ret.push_back(vp);
             }
@@ -939,8 +969,67 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
         RS_Vector vp(-ce[2]/ce[1],roots[i0]);
         if(simultaneousQuadraticVerify(m,vp)) ret.push_back(vp);
     }
-    //    std::cout<<"ret="<<ret<<std::endl;
+//    DEBUG_HEADER();
+//        std::cout<<"ret="<<ret<<std::endl;
     return ret;
+}
+
+RS_VectorSolutions RS_Math::simultaneousQuadraticSolverMixed(const std::vector<std::vector<double> >& m)
+{
+    RS_VectorSolutions ret;
+    auto p0=& (m[0]);
+    auto p1=& (m[1]);
+    if(p1->size()==3){
+        std::swap(p0,p1);
+    }
+    if(p1->size()==3) {
+            //linear
+            QVector<double> sn(2,0.);
+            QVector<QVector<double> > ce;
+            ce << QVector<double>::fromStdVector(m[0]);
+            ce << QVector<double>::fromStdVector(m[1]);
+            ce[0][2]=-ce[0][2];
+            ce[1][2]=-ce[1][2];
+            if( RS_Math::linearSolver(ce,sn)) ret.push_back(RS_Vector(sn[0],sn[1]));
+            return ret;
+    }
+    const double& a=p0->at(0);
+    const double& b=p0->at(1);
+    const double& c=p0->at(2);
+    const double& d=p1->at(0);
+    const double& e=p1->at(1);
+    const double& f=p1->at(2);
+    const double& g=p1->at(3);
+    const double& h=p1->at(4);
+    const double& i=p1->at(5);
+    /**
+      y (2 b c d-a c e)-a c g+c^2 d = y^2 (a^2 (-f)+a b e-b^2 d)+y (a b g-a^2 h)+a^2 (-i)
+      */
+    std::vector<double> ce(3,0.);
+    const double&& a2=a*a;
+    const double&& b2=b*b;
+    const double&& c2=c*c;
+    ce[0]= -f*a2+a*b*e-b2*d;
+    ce[1]=a*b*g-a2*h- (2*b*c*d-a*c*e);
+    ce[2]=a*c*g-c2*d-a2*i;
+    std::vector<double> roots(0,0.);
+    if(fabs(ce[0])<1e-75){
+        if(fabs(ce[1])>1e-75){
+        roots.push_back( - ce[2]/ce[1]);
+        }
+    }else{
+        std::vector<double> ce2(2,0.);
+        ce2[0]=ce[1]/ce[0];
+        ce2[1]=ce[2]/ce[0];
+        roots=quadraticSolver(ce2);
+    }
+    if(roots.size()==0)  return RS_VectorSolutions();
+    for(size_t i=0;i<roots.size();i++){
+        ret.push_back(RS_Vector(-(b*roots.at(i)+c)/a,roots.at(i)));
+    }
+
+    return ret;
+
 }
 
 /** verify a solution for simultaneousQuadratic
@@ -967,9 +1056,27 @@ bool RS_Math::simultaneousQuadraticVerify(const std::vector<std::vector<double> 
     auto& j=m[1][3];
     auto& k=m[1][4];
     auto& l=m[1][5];
-    //    std::cout<<"verifying: fabs(a*x2 + b*x*y+c*y2+d*x+e*y+f)="<<fabs(a*x2 + b*x*y+c*y2+d*x+e*y+f)<<std::endl;
-    //    std::cout<<"verifying: fabs(g*x2+h*x*y+i*y2+j*x+k*y+l)="<< fabs(g*x2+h*x*y+i*y2+j*x+k*y+l)<<std::endl;
-    return fabs(a*x2 + b*x*y+c*y2+d*x+e*y+f)<RS_TOLERANCE
-            &&  fabs(g*x2+h*x*y+i*y2+j*x+k*y+l)<RS_TOLERANCE;
+    /**
+      * tolerance test for bug#3606099
+      * verifying the equations to floating point tolerance by terms
+      */
+    double terms0[12]={ a*x2, b*x*y, c*y2, d*x, e*y, f, g*x2, h*x*y, i*y2, j*x, k*y, l};
+    double amax0=fabs(terms0[0]), amax1=fabs(terms0[6]);
+    double sum0=0., sum1=0.;
+    for(int i=0; i<6; i++) {
+        if(amax0<fabs(terms0[i])) amax0=fabs(terms0[i]);
+        sum0 += terms0[i];
+    }
+    for(int i=6; i<12; i++) {
+        if(amax1<fabs(terms0[i])) amax1=fabs(terms0[i]);
+        sum1 += terms0[i];
+    }
+
+//    DEBUG_HEADER();
+//    std::cout<<"verifying: x="<<x<<"\ty="<<y<<std::endl;
+//        std::cout<<"verifying: fabs(a*x2 + b*x*y+c*y2+d*x+e*y+f)/maxterm="<<fabs(sum0)/amax0<<" required to be smaller than "<<sqrt(6.)*sqrt(DBL_EPSILON)<<std::endl;
+//        std::cout<<"verifying: fabs(g*x2+h*x*y+i*y2+j*x+k*y+l)/maxterm="<< fabs(sum1)/amax1<<std::endl;
+    return fabs(sum0)/amax0<2.*sqrt(6.)*sqrt(DBL_EPSILON)
+            &&  fabs(sum1)/amax1<2.*sqrt(6.)*sqrt(DBL_EPSILON);
 }
 //EOF

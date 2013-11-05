@@ -35,6 +35,7 @@
 #include "rs_insert.h"
 #include "rs_block.h"
 #include "rs_polyline.h"
+#include "rs_mtext.h"
 #include "rs_text.h"
 #include "rs_layer.h"
 
@@ -121,7 +122,7 @@ bool RS_Modification::changeAttributes(RS_AttributesData& data) {
 
     for (RS_Entity* e=container->firstEntity(); e!=NULL;
             e=container->nextEntity()) {
-        //for (uint i=0; i<container->count(); ++i) {
+        //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
         if (e!=NULL && e->isSelected()) {
             RS_Entity* ec = e->clone();
@@ -206,7 +207,7 @@ void RS_Modification::copy(const RS_Vector& ref, const bool cut) {
     // copy entities / layers / blocks
     for (RS_Entity* e=container->firstEntity(); e!=NULL;
             e=container->nextEntity()) {
-        //for (uint i=0; i<container->count(); ++i) {
+        //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
 
         if (e!=NULL && e->isSelected()) {
@@ -256,28 +257,15 @@ void RS_Modification::copyEntity(RS_Entity* e, const RS_Vector& ref,
         RS_CLIPBOARD->addEntity(c);
 
         copyLayers(e);
-        copyBlocks(e);
+        //call copyBlocks only if entity are insert
+        if (e->rtti()==RS2::EntityInsert) {
+            copyBlocks(e);
+        }
 
         // set layer to the layer clone:
         RS_Layer* l = e->getLayer();
         if (l!=NULL) {
             c->setLayer(l->getName());
-        }
-
-        // make sure all sub entities point to layers of the clipboard
-        if (c->isContainer()) {
-            RS_EntityContainer* ec = (RS_EntityContainer*)c;
-
-            for (RS_Entity* e2 = ec->firstEntity(RS2::ResolveAll); e2!=NULL;
-                    e2 = ec->nextEntity(RS2::ResolveAll)) {
-
-                //RS_Entity* e2 = ec->entityAt(i);
-                RS_Layer* l2 = e2->getLayer();
-
-                if (l2!=NULL) {
-                    e2->setLayer(l2->getName());
-                }
-            }
         }
 
         if (cut) {
@@ -301,25 +289,22 @@ void RS_Modification::copyLayers(RS_Entity* e) {
         return;
     }
 
-    // add layer(s) of the entity if it's not an insert
-    //  (inserts are on layer '0'):
-    if (e->rtti()!=RS2::EntityInsert) {
-        RS_Layer* l = e->getLayer();
-        if (l!=NULL) {
-            if (!RS_CLIPBOARD->hasLayer(l->getName())) {
-                RS_CLIPBOARD->addLayer(l->clone());
-            }
+    // add layer(s) of the entity insert can also be into any layer:
+    RS_Layer* l = e->getLayer();
+    if (l!=NULL) {
+        if (!RS_CLIPBOARD->hasLayer(l->getName())) {
+            RS_CLIPBOARD->addLayer(l->clone());
         }
     }
 
     // special handling of inserts:
-    else {
+    if (e->rtti()==RS2::EntityInsert) {
         // insert: add layer(s) of subentities:
         RS_Block* b = ((RS_Insert*)e)->getBlockForInsert();
         if (b!=NULL) {
             for (RS_Entity* e2=b->firstEntity(); e2!=NULL;
                     e2=b->nextEntity()) {
-                //for (uint i=0; i<b->count(); ++i) {
+                //for (unsigned i=0; i<b->count(); ++i) {
                 //RS_Entity* e2 = b->entityAt(i);
                 copyLayers(e2);
             }
@@ -346,12 +331,13 @@ void RS_Modification::copyBlocks(RS_Entity* e) {
             if (!RS_CLIPBOARD->hasBlock(b->getName())) {
                 RS_CLIPBOARD->addBlock((RS_Block*)b->clone());
             }
-
+            //find insert into insert
             for (RS_Entity* e2=b->firstEntity(); e2!=NULL;
                     e2=b->nextEntity()) {
-                //for (uint i=0; i<b->count(); ++i) {
-                //RS_Entity* e2 = b->entityAt(i);
-                copyBlocks(e2);
+                //call copyBlocks only if entity are insert
+                if (e->rtti()==RS2::EntityInsert) {
+                    copyBlocks(e2);
+                }
             }
         }
     }
@@ -395,7 +381,7 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
     // insert layers:
     if (graphic!=NULL) {
         RS_Layer* layer = graphic->getActiveLayer();
-        for(uint i=0; i<source->countLayers(); ++i) {
+        for(unsigned i=0; i<source->countLayers(); ++i) {
             RS_Layer* l = source->layerAt(i);
             if (l!=NULL) {
                 if (graphic->findLayer(l->getName())==NULL) {
@@ -406,9 +392,11 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
         graphic->activateLayer(layer);
     }
 
-    // insert blocks:
+    //hash to store pairs af block name & newname even if it is the same
+    QHash<QString, QString>blocksDict;
+    // find block names and rename if it exist:
     if (graphic!=NULL) {
-        for(uint i=0; i<source->countBlocks(); ++i) {
+        for(unsigned i=0; i<source->countBlocks(); ++i) {
             RS_Block* b = source->blockAt(i);
             if (b!=NULL) {
                 QString newName = b->getName();
@@ -421,6 +409,7 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
                         newName = b->getName();
                     i++;
                 }
+                blocksDict[b->getName()] = newName;
                 if (b->getName() !=newName) {
                     RS_DIALOGFACTORY->commandMessage( QString(
                            QObject::tr("Block %1 already exist, renamed to: %2")).arg(b->getName()).arg(newName));
@@ -429,26 +418,32 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
             }
         }
 
-        for(uint i=0; i<source->countBlocks(); ++i) {
+        //add new blocks with new names
+        for(unsigned i=0; i<source->countBlocks(); ++i) {
             RS_Block* b = source->blockAt(i);
             if (b!=NULL) {
                     RS_Block* bc = (RS_Block*)b->clone();
                     //bc->scale(bc->getBasePoint(), RS_Vector(factor, factor));
                     // scale block but don't scale inserts in block
                     //  (they already scale with their block)
-                    for(uint i2=0; i2<bc->count(); ++i2) {
+                    for(unsigned i2=0; i2<bc->count(); ++i2) {
                         RS_Entity* e = bc->entityAt(i2);
-                        if (e!=NULL && e->rtti()!=RS2::EntityInsert) {
-                            e->scale(bc->getBasePoint(),
-                                     RS_Vector(factor, factor));
-                        } else {
-                            RS_Insert *in = (RS_Insert*)e;
-                            in->setName( in->getBlockForInsert()->getName() );
-                            RS_Vector ip = in->getInsertionPoint();
-                            ip.scale(bc->getBasePoint(),
-                                     RS_Vector(factor, factor));
-                            in->setInsertionPoint(ip);
-                            e->update();
+                        if (e!=NULL) {
+                            if (e->rtti()==RS2::EntityInsert) {
+                                RS_Insert *in = (RS_Insert*)e;
+                                QString bkName = in->getName();
+                                if (blocksDict.contains(bkName))
+                                    bkName = blocksDict.value(bkName);
+                                in->setName( bkName );
+                                RS_Vector ip = in->getInsertionPoint();
+                                ip.scale(bc->getBasePoint(),
+                                         RS_Vector(factor, factor));
+                                in->setInsertionPoint(ip);
+                                e->update();
+                            } else {
+                                e->scale(bc->getBasePoint(),
+                                         RS_Vector(factor, factor));
+                            }
                         }
                     }
                     //reparent after rename inserts
@@ -469,9 +464,7 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
             if (blkList!=NULL) {
                 blockName = blkList->newName(data.blockName);
 
-                RS_Block* blk =
-                    new RS_Block(graphic,
-                                 RS_BlockData(blockName,
+                RS_Block* blk =  new RS_Block(graphic, RS_BlockData(blockName,
                                               RS_Vector(0.0,0.0), false));
                 graphic->addBlock(blk);
 
@@ -480,6 +473,7 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
         }
     }
 
+    int noBlockIndex = 0;
     // insert entities:
     for (RS_Entity* e=((RS_EntityContainer*)source)->firstEntity();
             e!=NULL;
@@ -499,7 +493,23 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
             // don't adjust insert factor - block was already adjusted to unit
             if (e2->rtti()==RS2::EntityInsert) {
                 RS_Insert *in = (RS_Insert*)e2;
-                in->setName( in->getBlockForInsert()->getName() );
+                QString bkName = in->getName();
+                if (blocksDict.contains(bkName))
+                    bkName = blocksDict.value(bkName);
+                RS_Block *bk = source->findBlock(bkName);
+                //if block not found create a new empty block
+                if (bk == NULL) {
+                    QString noBlockName= "noname0";
+                    while ( graphic->findBlock(noBlockName)) {
+                        noBlockIndex++;
+                        noBlockName= QString("noname%1").arg(noBlockIndex);
+                    }
+                    bk = new RS_Block(graphic,
+                                      RS_BlockData(QString("noname%1").arg(noBlockIndex),
+                                      RS_Vector(0.0,0.0), false));
+                    graphic->addBlock(bk);
+                }
+                in->setName( bk->getName() );
                 RS_Vector ip = in->getInsertionPoint();
                 ip.scale(data.insertionPoint, RS_Vector(factor, factor));
                 in->setInsertionPoint(ip);
@@ -660,7 +670,7 @@ bool RS_Modification::splitPolyline(RS_Polyline& polyline,
     container->addEntity(pl2);
     //container->removeEntity(&polyline);
     polyline.changeUndoState();
-
+	Q_UNUSED( arc ); /* TNick: set but not used */
     return true;
 }
 
@@ -1432,7 +1442,7 @@ bool RS_Modification::move(RS_MoveData& data) {
             num<=data.number || (data.number==0 && num<=1);
             num++) {
         // too slow:
-        //for (uint i=0; i<container->count(); ++i) {
+        //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
         for (RS_Entity* e=container->firstEntity();
                 e!=NULL;
@@ -1494,7 +1504,7 @@ bool RS_Modification::offset(const RS_OffsetData& data) {
             num<=data.number || (data.number==0 && num<=1);
             num++) {
         // too slow:
-        //for (uint i=0; i<container->count(); ++i) {
+        //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
         for (RS_Entity* e=container->firstEntity();
                 e!=NULL;
@@ -1561,7 +1571,7 @@ bool RS_Modification::rotate(RS_RotateData& data) {
         for (RS_Entity* e=container->firstEntity();
                 e!=NULL;
                 e=container->nextEntity()) {
-            //for (uint i=0; i<container->count(); ++i) {
+            //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
             if (e!=NULL && e->isSelected()) {
@@ -1661,7 +1671,7 @@ bool RS_Modification::scale(RS_ScaleData& data) {
             //for (RS_Entity* e=container->firstEntity();
             //        e!=NULL;
             //        e=container->nextEntity()) {
-            //for (uint i=0; i<container->count(); ++i) {
+            //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
             if (e!=NULL ) {
                 RS_Entity* ec = e->clone();
@@ -1721,7 +1731,7 @@ bool RS_Modification::mirror(RS_MirrorData& data) {
         for (RS_Entity* e=container->firstEntity();
                 e!=NULL;
                 e=container->nextEntity()) {
-            //for (uint i=0; i<container->count(); ++i) {
+            //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
             if (e!=NULL && e->isSelected()) {
@@ -1782,7 +1792,7 @@ bool RS_Modification::rotate2(RS_Rotate2Data& data) {
         for (RS_Entity* e=container->firstEntity();
                 e!=NULL;
                 e=container->nextEntity()) {
-            //for (uint i=0; i<container->count(); ++i) {
+            //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
             if (e!=NULL && e->isSelected()) {
@@ -1846,7 +1856,7 @@ bool RS_Modification::moveRotate(RS_MoveRotateData& data) {
         for (RS_Entity* e=container->firstEntity();
                 e!=NULL;
                 e=container->nextEntity()) {
-            //for (uint i=0; i<container->count(); ++i) {
+            //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
             if (e!=NULL && e->isSelected()) {
@@ -1896,7 +1906,7 @@ void RS_Modification::deselectOriginals(bool remove
             e!=NULL;
             e=container->nextEntity()) {
 
-        //for (uint i=0; i<container->count(); ++i) {
+        //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
 
         if (e!=NULL) {
@@ -2024,6 +2034,17 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
                     //break;
                 }
             }
+        }
+    }
+//if intersection are in start or end point can't trim/extend in this point, remove from solution. sf.net #3537053
+    if (trimEntity->rtti()==RS2::EntityLine){
+        RS_Line *lin = (RS_Line *)trimEntity;
+        for (unsigned int i=0; i< sol.size(); i++) {
+            RS_Vector v = sol.at(i);
+            if (v == lin->getStartpoint())
+                sol.removeAt(i);
+            else if (v == lin->getEndpoint())
+                sol.removeAt(i);
         }
     }
 
@@ -2695,7 +2716,7 @@ bool RS_Modification::round(const RS_Vector& coord,
         entity2 = (RS_AtomicEntity*)baseContainer->entityAt(entity2->getParent()->findEntity(entity2));
 
         isPolyline = true;
-        isClosedPolyline = ((RS_Polyline*)entity1)->isClosed();
+        isClosedPolyline = ((RS_Polyline*)entity1->getParent())->isClosed();
     }
 
     // create 2 tmp parallels
@@ -2816,7 +2837,7 @@ bool RS_Modification::round(const RS_Vector& coord,
             insertAfter1 = (idx1<idx2);
         }
         else {
-            insertAfter1 = ((idx1<idx2 && idx1!=0) ||
+            insertAfter1 = ((idx1<idx2 && idx1!=0) ||(idx1==0 && idx2==1) ||
                             (idx2==0 && idx1==(int)baseContainer->count()-1));
         }
 
@@ -2898,7 +2919,7 @@ bool RS_Modification::explode() {
     for (RS_Entity* e=container->firstEntity();
             e!=NULL;
             e=container->nextEntity()) {
-        //for (uint i=0; i<container->count(); ++i) {
+        //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
 
         if (e!=NULL && e->isSelected()) {
@@ -2909,13 +2930,14 @@ bool RS_Modification::explode() {
                 //ec->setSelected(false);
 
                 // iterate and explode container:
-                //for (uint i2=0; i2<ec->count(); ++i2) {
+                //for (unsigned i2=0; i2<ec->count(); ++i2) {
                 //    RS_Entity* e2 = ec->entityAt(i2);
                 RS2::ResolveLevel rl;
                 bool resolvePen;
                 bool resolveLayer;
 
                 switch (ec->rtti()) {
+                case RS2::EntityMText:
                 case RS2::EntityText:
                 case RS2::EntityHatch:
                 case RS2::EntityPolyline:
@@ -3005,12 +3027,15 @@ bool RS_Modification::explodeTextIntoLetters() {
     if (document!=NULL && handleUndo) {
         document->startUndoCycle();
     }
-
     for (RS_Entity* e=container->firstEntity();
             e!=NULL;
             e=container->nextEntity()) {
         if (e!=NULL && e->isSelected()) {
-            if (e->rtti()==RS2::EntityText) {
+            if (e->rtti()==RS2::EntityMText) {
+                // add letters of text:
+                RS_MText* text = (RS_MText*)e;
+                explodeTextIntoLetters(text, addList);
+            } else if (e->rtti()==RS2::EntityText) {
                 // add letters of text:
                 RS_Text* text = (RS_Text*)e;
                 explodeTextIntoLetters(text, addList);
@@ -3035,8 +3060,7 @@ bool RS_Modification::explodeTextIntoLetters() {
 }
 
 
-
-bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& addList) {
+bool RS_Modification::explodeTextIntoLetters(RS_MText* text, QList<RS_Entity*>& addList) {
 
     if (text==NULL) {
         return false;
@@ -3067,8 +3091,8 @@ bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& a
                 }
 
                 // super / sub texts:
-                if (e3->rtti()==RS2::EntityText) {
-                    explodeTextIntoLetters((RS_Text*)e3, addList);
+                if (e3->rtti()==RS2::EntityMText) {
+                    explodeTextIntoLetters((RS_MText*)e3, addList);
                 }
 
                 // normal letters:
@@ -3076,13 +3100,13 @@ bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& a
 
                     RS_Insert* letter = (RS_Insert*)e3;
 
-                    RS_Text* tl = new RS_Text(
+                    RS_MText* tl = new RS_MText(
                         container,
-                        RS_TextData(letter->getInsertionPoint(),
+                        RS_MTextData(letter->getInsertionPoint(),
                                     text->getHeight(),
                                     100.0,
-                                    RS2::VAlignBottom, RS2::HAlignLeft,
-                                    RS2::LeftToRight, RS2::Exact,
+                                    RS_MTextData::VABottom, RS_MTextData::HALeft,
+                                    RS_MTextData::LeftToRight, RS_MTextData::Exact,
                                     1.0,
                                     letter->getName(),
                                     text->getStyle(),
@@ -3102,6 +3126,48 @@ bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& a
     return true;
 }
 
+bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& addList) {
+
+    if (text==NULL) {
+        return false;
+    }
+
+    if(text->isLocked() || ! text->isVisible()) return false;
+
+    // iterate though letters:
+    for (RS_Entity* e2 = text->firstEntity(); e2!=NULL;
+            e2 = text->nextEntity()) {
+
+        if (e2==NULL) {
+            break;
+        }
+
+        if (e2->rtti()==RS2::EntityInsert) {
+
+            RS_Insert* letter = (RS_Insert*)e2;
+
+            RS_Text* tl = new RS_Text(
+                        container,
+                        RS_TextData(letter->getInsertionPoint(),
+                                    letter->getInsertionPoint(),
+                                    text->getHeight(),
+                                    text->getWidthRel(), RS_TextData::VABaseline,
+                                    RS_TextData::HALeft, RS_TextData::None, /*text->getTextGeneration(),*/
+                                    letter->getName(),
+                                    text->getStyle(),
+                                    letter->getAngle(),
+                                    RS2::Update));
+
+            tl->setLayer(text->getLayer());
+            tl->setPen(text->getPen());
+
+            addList.append(tl);
+            tl->update();
+        }
+    }
+
+    return true;
+}
 
 
 /**

@@ -29,7 +29,6 @@
 #include <qapplication.h>
 #include <QTextCodec>
 #include <QTranslator>
-#include <QDesktopServices>
 #include <QFileInfo>
 #include "rs_settings.h"
 #include "rs_system.h"
@@ -37,6 +36,12 @@
 
 #if QT_VERSION < 0x040400
 #include "emu_qt44.h"
+#endif
+
+#if QT_VERSION >= 0x050000
+#include <QStandardPaths>
+#else
+#include <QDesktopServices>
 #endif
 
 RS_System* RS_System::uniqueInstance = NULL;
@@ -109,7 +114,7 @@ void RS_System::initLanguageList() {
 }
 
 void RS_System::addLocale(RS_Locale *locale) {
-    allKnownLocales->append(locale);
+    allKnownLocales.push_back(QSharedPointer<RS_Locale>(locale));
 }
 
 #define LNG(canonical, direction, name) \
@@ -121,13 +126,9 @@ void RS_System::addLocale(RS_Locale *locale) {
 
 void RS_System::initAllLanguagesList() {
 
-    if (allKnownLocales==NULL) {
-        allKnownLocales=new QList<RS_Locale* >();
-    }
-
     // RVT uk_AU renamed to uk so that we don't have to change the pootle server
     //
-    allKnownLocales->clear();
+    allKnownLocales.clear();
     RS_Locale *locale;
     LNG("ab"   ,RS2::locLeftToRight, "Abkhazian")
     LNG("aa"   ,RS2::locLeftToRight, "Afar")
@@ -370,19 +371,21 @@ void RS_System::initAllLanguagesList() {
  *fixme, need to support command language
  */
 void RS_System::loadTranslation(const QString& lang, const QString& /*langCmd*/) {
-//unused    static RS_Translator* tQt = NULL;
+    static QTranslator* tQt = NULL;
     static QTranslator* tLibreCAD = NULL;
-//make translation filenames case insensitive, #276
-    QString langFileLower;
-    QString langFileUpper;
-    int i0=lang.indexOf('_');
-    if(i0>=2 && lang.size() - i0 >= 2 ){
+    static QTranslator* tPlugIns = NULL;
+
+    //make translation filenames case insensitive, #276
+    QString langLower("");
+    QString langUpper("");
+    int i0 = lang.indexOf('_');
+    if( i0 >= 2 && lang.size() - i0 >= 2 ){
         //contains region code
-        langFileLower=lang.left(i0)+'_'+lang.mid(i0+1).toLower();
-        langFileUpper=lang.left(i0)+'_'+lang.mid(i0+1).toUpper();
+        langLower = lang.left(i0) + '_' + lang.mid(i0+1).toLower();
+        langUpper = lang.left(i0) + '_' + lang.mid(i0+1).toUpper();
     }else{
-        langFileLower=lang;
-        langFileUpper.clear();
+        langLower = lang;
+        langUpper.clear();
     }
     // search in various directories for translations
     QStringList lst = getDirectoryList("qm");
@@ -391,27 +394,67 @@ void RS_System::loadTranslation(const QString& lang, const QString& /*langCmd*/)
     lst += (RS_SETTINGS->readEntry("/Translations", "")).split(";", QString::SkipEmptyParts);
     RS_SETTINGS->endGroup();
 
+    if( tLibreCAD != NULL) {
+        qApp->removeTranslator(tLibreCAD);
+        delete tLibreCAD;
+    }
+    if( tPlugIns != NULL) {
+        qApp->removeTranslator(tPlugIns);
+        delete tPlugIns;
+    }
+    if( tQt != NULL) {
+        qApp->removeTranslator(tQt);
+        delete tQt;
+    }
+    QString langFileLower = "librecad_" + langLower + ".qm",
+            langFileUpper = "librecad_" + langUpper + ".qm",
+            langPlugInsLower = "plugins_" + langLower + ".qm",
+            langPlugInsUpper = "plugins_" + langUpper + ".qm",
+            langQtLower = "qt_" + langLower + ".qm",
+            langQtUpper = "qt_" + langUpper + ".qm";
+    QTranslator* t = new QTranslator(0);
     for (QStringList::Iterator it = lst.begin();
          it!=lst.end();
          ++it) {
 
-        QString langFile = "librecad_" + langFileLower + ".qm";
-
-        QTranslator* t = new QTranslator(0);
-        if ( t->load(langFile, *it)==false) {
-            langFile = "librecad_" + langFileUpper + ".qm";
-            if (langFileUpper.size()<5 || t->load(langFile, *it)==false) {
-                //both lower and upper filenames not found, doing nothing
-                continue;
+        // load LibreCAD translations
+        if( NULL == tLibreCAD) {
+            if(	t->load(langFileLower, *it)==true
+                    || (  ! langUpper.isEmpty()
+                          &&	t->load(langFileUpper, *it)==true)) {
+                tLibreCAD = t;
+                qApp->installTranslator(tLibreCAD);
+                t = new QTranslator(0);
             }
         }
-        if (tLibreCAD!=NULL) {
-            qApp->removeTranslator(tLibreCAD);
-            delete tLibreCAD;
+
+        // load PlugIns translations
+        if( NULL == tPlugIns) {
+            if(	t->load(langPlugInsLower, *it)==true
+                    || (  ! langUpper.isEmpty()
+                          &&	t->load(langPlugInsUpper, *it)==true)) {
+                tPlugIns = t;
+                qApp->installTranslator(tPlugIns);
+                t = new QTranslator(0);
+            }
         }
-        tLibreCAD=t;
-        qApp->installTranslator(tLibreCAD);
-       break;
+
+        // load Qt standard dialog translations
+        if( NULL == tQt) {
+            if( t->load(langQtLower, *it)==true
+                    || (  ! langUpper.isEmpty()
+                          &&	t->load(langQtUpper, *it)==true)) {
+                tQt = t;
+                qApp->installTranslator(tQt);
+                t = new QTranslator(0);
+            }
+        }
+        if( NULL != tLibreCAD && NULL != tPlugIns && NULL != tQt) {
+            break;
+        }
+    }
+    if( NULL != t) {
+        delete t;
     }
 }
 
@@ -453,7 +496,12 @@ bool RS_System::createPaths(const QString& directory) {
  * @return Application data directory.
  */
 QString RS_System::getAppDataDir() {
-    QString appData = QDesktopServices::storageLocation(QDesktopServices::DataLocation) ;
+    QString appData = 
+#if QT_VERSION >= 0x050000
+        QStandardPaths::writableLocation(QStandardPaths::DataLocation);
+#else
+        QDesktopServices::storageLocation(QDesktopServices::DataLocation) ;
+#endif 
     QDir dir(appData);
     if (!dir.exists()) {
         if (!dir.mkpath(appData))
@@ -522,13 +570,24 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
         dirList.append(emu_qt44_storageLocationDocuments() + "/" + 
                        appDirName + "/" + 
                        subDirectory);
-#else
+#else // QT_VERSION > 0x040400 or _MSC_VER not defined (!) 
+
 #ifdef Q_OS_MAC
+#if QT_VERSION >= 0x050000
+         dirList.append(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/" + appDirName + "/" + subDirectory);
+#else
         dirList.append(QDesktopServices::storageLocation(QDesktopServices::DocumentsLocation) + "/" + appDirName + "/" + subDirectory);
 #endif
+#endif // Q_OS_MAC
+		
 #ifdef Q_OS_WIN32
+#if QT_VERSION >= 0x050000
+        dirList.append(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation) + "/" + appDirName + "/" + subDirectory);
+#else
         dirList.append(QDesktopServices::storageLocation(QDesktopServices::DocumentsLocation) + "/" + appDirName + "/" + subDirectory);
 #endif
+#endif // Q_OS_WIN32
+		
     // Unix home directory, it's old style but some people might have stuff there.
     dirList.append(getHomeDir() + "/." + appDirName + "/" + subDirectory);
 #endif // QT_VERSION < 0x040400 && defined(_MSC_VER)

@@ -259,7 +259,8 @@ RS_Vector RS_Spline::getNearestCenter(const RS_Vector& /*coord*/,
 
 
 RS_Vector RS_Spline::getNearestMiddle(const RS_Vector& /*coord*/,
-                                      double* dist)const {
+                                      double* dist,
+                                      int /*middlePoints*/)const {
     if (dist!=NULL) {
         *dist = RS_MAXDOUBLE;
     }
@@ -617,10 +618,10 @@ void RS_Spline::rbspline(int npts, int k, int p1,
 
 
 void RS_Spline::knotu(int num, int order, int knotVector[]) {
-    int nplusc,nplus2,i;
+    int nplusc,/*nplus2,*/i;
 
     nplusc = num + order;
-    nplus2 = num + 2;
+//    nplus2 = num + 2;
 
     knotVector[1] = 0;
     for (i = 2; i <= nplusc; i++) {

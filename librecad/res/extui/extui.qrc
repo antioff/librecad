@@ -11,6 +11,18 @@
         <file>align_tc.png</file>
         <file>align_tl.png</file>
         <file>align_tr.png</file>
+        <file>aligntext_bc.png</file>
+        <file>aligntext_bl.png</file>
+        <file>aligntext_br.png</file>
+        <file>aligntext_lc.png</file>
+        <file>aligntext_ll.png</file>
+        <file>aligntext_lr.png</file>
+        <file>aligntext_mc.png</file>
+        <file>aligntext_ml.png</file>
+        <file>aligntext_mr.png</file>
+        <file>aligntext_tc.png</file>
+        <file>aligntext_tl.png</file>
+        <file>aligntext_tr.png</file>
         <file>arcs3p.png</file>
         <file>arcscraa.png</file>
         <file>arcspara.png</file>
@@ -108,6 +120,10 @@
         <file>modifyexplodetext.png</file>
         <file>modifymirror.png</file>
         <file>modifymove.png</file>
+        <file>order_bottom.png</file>
+        <file>order_top.png</file>
+        <file>order_raise.png</file>
+        <file>order_lower.png</file>
         <file>modifymoverotate.png</file>
         <file>modifyrotate.png</file>
         <file>modifyrotate2.png</file>
@@ -168,5 +184,7 @@
         <file>circleinscribe.png</file>
         <file>circletan2.png</file>
         <file>circletan3.png</file>
+        <file>circletan1_2p.png</file>
+        <file>circletan2_1p.png</file>
     </qresource>
 </RCC>

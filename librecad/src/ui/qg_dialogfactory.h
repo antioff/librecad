@@ -58,6 +58,7 @@ class QG_PrintPreviewOptions;
 class QG_CommandWidget;
 class QG_MainWindowInterface;
 class RS_Document;
+class QG_LineAngleOptions;
 
 #define QG_DIALOGFACTORY (RS_DialogFactory::instance()->getFactoryObject()->isAdapter()==false ? ((QG_DialogFactory*)RS_DialogFactory::instance()->getFactoryObject()) : NULL)
 
@@ -207,6 +208,9 @@ protected:
     virtual void requestSplineOptions(RS_ActionInterface* action,
                                       bool on, bool update);
 
+    virtual void requestMTextOptions(RS_ActionInterface* action,
+                                   bool on, bool update);
+
     virtual void requestTextOptions(RS_ActionInterface* action,
                                    bool on, bool update);
 
@@ -253,6 +257,7 @@ public:
 
     virtual bool requestModifyEntityDialog(RS_Entity* entity);
     virtual void requestModifyOffsetOptions(double& dist, bool on);
+    virtual bool requestMTextDialog(RS_MText* text);
     virtual bool requestTextDialog(RS_Text* text);
     virtual bool requestHatchDialog(RS_Hatch* hatch);
     virtual void requestOptionsGeneralDialog();
@@ -302,6 +307,7 @@ private:
     QG_SnapDistOptions* snapDistOptions;
     QG_ModifyOffsetOptions* modifyOffsetOptions;
     QG_PrintPreviewOptions* printPreviewOptions;
+    QG_LineAngleOptions* m_pLineAngleOptions;
 };
 
 #endif

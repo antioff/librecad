@@ -17,7 +17,7 @@
 
 //! Calculate arbitary axis
 /*!
-*   Calculate arbitary axis for aplly extrusions
+*   Calculate arbitary axis for apply extrusions
 *  @author Rallaz
 */
 void DRW_Entity::calculateAxis(DRW_Coord extPoint){
@@ -55,24 +55,22 @@ void DRW_Entity::extrudePoint(DRW_Coord extPoint, DRW_Coord *point){
 void DRW_Entity::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 5:
-        handle = reader->getString();
+        handle = reader->getHandleString();
         break;
     case 330:
-        handleBlock = reader->getString();
+        handleBlock = reader->getHandleString();
         break;
     case 8:
-        layer = reader->getString();
+        layer = reader->getUtf8String();
         break;
     case 6:
-        lineType = reader->getString();
+        lineType = reader->getUtf8String();
         break;
     case 62:
         color = reader->getInt32();
         break;
     case 370:
-//        lWeight = (DRW::LWEIGHT)reader->getInt32();
-//RLZ: TODO as integer or enum??
-        lWeight = reader->getInt32();
+        lWeight = DRW_LW_Conv::dxfInt2lineWidth(reader->getInt32());
         break;
     case 48:
         ltypeScale = reader->getDouble();
@@ -162,10 +160,10 @@ void DRW_Circle::parseCode(int code, dxfReader *reader){
 void DRW_Arc::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 50:
-        staangle = reader->getDouble();
+        staangle = reader->getDouble()/ ARAD;
         break;
     case 51:
-        endangle = reader->getDouble();
+        endangle = reader->getDouble()/ ARAD;
         break;
     default:
         DRW_Circle::parseCode(code, reader);
@@ -188,6 +186,79 @@ void DRW_Ellipse::parseCode(int code, dxfReader *reader){
         DRW_Line::parseCode(code, reader);
         break;
     }
+}
+
+void DRW_Ellipse::applyExtrusion(){
+    if (haveExtrusion) {
+        calculateAxis(extPoint);
+        extrudePoint(extPoint, &secPoint);
+        double intialparam = staparam;
+        if (extPoint.z < 0.){
+            staparam = M_PIx2 - endparam;
+            endparam = M_PIx2 - intialparam;
+        }
+    }
+}
+
+//if ratio > 1 minor axis are greather than major axis, correct it
+void DRW_Ellipse::correctAxis(){
+    bool complete = false;
+    if (staparam == endparam) {
+        staparam = 0.0;
+        endparam = M_PIx2; //2*M_PI;
+        complete = true;
+    }
+    if (ratio > 1){
+        if ( fabs(endparam - staparam - M_PIx2) < 1.0e-10)
+            complete = true;
+        double incX = secPoint.x;
+        secPoint.x = -(secPoint.y * ratio);
+        secPoint.y = incX*ratio;
+        ratio = 1/ratio;
+        if (!complete){
+            if (staparam < M_PI_2)
+                staparam += M_PI *2;
+            if (endparam < M_PI_2)
+                endparam += M_PI *2;
+            endparam -= M_PI_2;
+            staparam -= M_PI_2;
+        }
+    }
+}
+
+//parts are the number of vertex to split polyline, default 128
+void DRW_Ellipse::toPolyline(DRW_Polyline *pol, int parts){
+    double radMajor, radMinor, cosRot, sinRot, incAngle, curAngle;
+    double cosCurr, sinCurr;
+    radMajor = sqrt(secPoint.x*secPoint.x + secPoint.y*secPoint.y);
+    radMinor = radMajor*ratio;
+    //calculate sin & cos of included angle
+    incAngle = atan2(secPoint.y, secPoint.x);
+    cosRot = cos(incAngle);
+    sinRot = sin(incAngle);
+    incAngle = M_PIx2 / parts;
+    curAngle = staparam;
+    int i = curAngle/incAngle;
+    do {
+        if (curAngle > endparam) {
+            curAngle = endparam;
+            i = parts+2;
+        }
+        cosCurr = cos(curAngle);
+        sinCurr = sin(curAngle);
+        double x = basePoint.x + (cosCurr*cosRot*radMajor) - (sinCurr*sinRot*radMinor);
+        double y = basePoint.y + (cosCurr*sinRot*radMajor) + (sinCurr*cosRot*radMinor);
+        pol->addVertex( DRW_Vertex(x, y, 0.0, 0.0));
+        curAngle = (++i)*incAngle;
+    } while (i<parts);
+    if ( fabs(endparam - staparam - M_PIx2) < 1.0e-10){
+        pol->flags = 1;
+    }
+    pol->layer = this->layer;
+    pol->lineType = this->lineType;
+    pol->color = this->color;
+    pol->lWeight = this->lWeight;
+    pol->extPoint = this->extPoint;
 }
 
 void DRW_Trace::applyExtrusion(){
@@ -233,7 +304,7 @@ void DRW_Solid::parseCode(int code, dxfReader *reader){
 void DRW_3Dface::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 70:
-        invisibleflag = reader->getDouble();
+        invisibleflag = reader->getInt32();
         break;
     default:
         DRW_Trace::parseCode(code, reader);
@@ -244,7 +315,7 @@ void DRW_3Dface::parseCode(int code, dxfReader *reader){
 void DRW_Block::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 2:
-        name = reader->getString();
+        name = reader->getUtf8String();
         break;
     case 70:
         flags = reader->getInt32();
@@ -258,7 +329,7 @@ void DRW_Block::parseCode(int code, dxfReader *reader){
 void DRW_Insert::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 2:
-        name = reader->getString();
+        name = reader->getUtf8String();
         break;
     case 41:
         xscale = reader->getDouble();
@@ -329,6 +400,9 @@ void DRW_LWPolyline::parseCode(int code, dxfReader *reader){
     case 38:
         elevation = reader->getDouble();
         break;
+    case 39:
+        thickness = reader->getDouble();
+        break;
     case 43:
         width = reader->getDouble();
         break;
@@ -373,16 +447,16 @@ void DRW_Text::parseCode(int code, dxfReader *reader){
         textgen = reader->getInt32();
         break;
     case 72:
-        alignH = (DRW::HAlign)reader->getInt32();
+        alignH = (HAlign)reader->getInt32();
         break;
     case 73:
-        alignV = (DRW::VAlign)reader->getInt32();
+        alignV = (VAlign)reader->getInt32();
         break;
     case 1:
-        text = reader->getString();
+        text = reader->getUtf8String();
         break;
     case 7:
-        style = reader->getString();
+        style = reader->getUtf8String();
         break;
     default:
         DRW_Line::parseCode(code, reader);
@@ -394,6 +468,7 @@ void DRW_MText::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 1:
         text += reader->getString();
+        text = reader->toUtf8String(text);
         break;
     case 11:
         haveXAxis = true;
@@ -413,16 +488,7 @@ void DRW_MText::parseCode(int code, dxfReader *reader){
 
 void DRW_MText::updateAngle(){
     if (haveXAxis) {
-        if (fabs(secPoint.x)<1.0e-12) {
-            if (secPoint.y>0.0) {
-                angle = 90.0;
-            } else {
-                angle = 270.0;
-            }
-        } else {
-            angle = atan(secPoint.y/secPoint.x)*180/M_PI;
-        }
-
+            angle = atan2(secPoint.y, secPoint.x)*180/M_PI;
     }
 }
 
@@ -499,7 +565,7 @@ void DRW_Vertex::parseCode(int code, dxfReader *reader){
 void DRW_Hatch::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 2:
-        name = reader->getString();
+        name = reader->getUtf8String();
         break;
     case 70:
         solid = reader->getInt32();
@@ -550,12 +616,12 @@ void DRW_Hatch::parseCode(int code, dxfReader *reader){
         if (plvert) plvert ->bulge = reader->getDouble();
         break;
     case 50:
-        if (arc) arc->staangle = reader->getDouble();
-        else if (ellipse) ellipse->staparam = reader->getDouble();
+        if (arc) arc->staangle = reader->getDouble()/ARAD;
+        else if (ellipse) ellipse->staparam = reader->getDouble()/ARAD;
         break;
     case 51:
-        if (arc) arc->endangle = reader->getDouble();
-        else if (ellipse) ellipse->endparam = reader->getDouble();
+        if (arc) arc->endangle = reader->getDouble()/ARAD;
+        else if (ellipse) ellipse->endparam = reader->getDouble()/ARAD;
         break;
     case 52:
         angle = reader->getDouble();
@@ -731,16 +797,16 @@ void DRW_Image::parseCode(int code, dxfReader *reader){
     }
 }
 
-void DRW_DimensionData::parseCode(int code, dxfReader *reader){
+void DRW_Dimension::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 1:
-        text = reader->getString();
+        text = reader->getUtf8String();
         break;
     case 2:
         name = reader->getString();
         break;
     case 3:
-        style = reader->getString();
+        style = reader->getUtf8String();
         break;
     case 70:
         type = reader->getInt32();
@@ -750,6 +816,24 @@ void DRW_DimensionData::parseCode(int code, dxfReader *reader){
         break;
     case 72:
         linesty = reader->getInt32();
+        break;
+    case 10:
+        defPoint.x = reader->getDouble();
+        break;
+    case 20:
+        defPoint.y = reader->getDouble();
+        break;
+    case 30:
+        defPoint.z = reader->getDouble();
+        break;
+    case 11:
+        textPoint.x = reader->getDouble();
+        break;
+    case 21:
+        textPoint.y = reader->getDouble();
+        break;
+    case 31:
+        textPoint.z = reader->getDouble();
         break;
     case 12:
         clonePoint.x = reader->getDouble();
@@ -815,7 +899,7 @@ void DRW_DimensionData::parseCode(int code, dxfReader *reader){
         hdir = reader->getDouble();
         break;*/
     default:
-        DRW_Line::parseCode(code, reader);
+        DRW_Entity::parseCode(code, reader);
         break;
     }
 }
@@ -823,7 +907,7 @@ void DRW_DimensionData::parseCode(int code, dxfReader *reader){
 void DRW_Leader::parseCode(int code, dxfReader *reader){
     switch (code) {
     case 3:
-        style = reader->getString();
+        style = reader->getUtf8String();
         break;
     case 71:
         arrow = reader->getInt32();
@@ -906,6 +990,32 @@ void DRW_Leader::parseCode(int code, dxfReader *reader){
         break;
     default:
         DRW_Entity::parseCode(code, reader);
+        break;
+    }
+}
+
+void DRW_Viewport::parseCode(int code, dxfReader *reader){
+    switch (code) {
+    case 40:
+        pswidth = reader->getDouble();
+        break;
+    case 41:
+        psheight = reader->getDouble();
+        break;
+    case 68:
+        vpstatus = reader->getInt32();
+        break;
+    case 69:
+        vpID = reader->getInt32();
+        break;
+    case 12: {
+        centerPX = reader->getDouble();
+        break; }
+    case 22:
+        centerPY = reader->getDouble();
+        break;
+    default:
+        DRW_Point::parseCode(code, reader);
         break;
     }
 }

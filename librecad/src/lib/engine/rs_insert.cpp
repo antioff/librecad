@@ -29,6 +29,7 @@
 
 #include "rs_block.h"
 #include "rs_graphic.h"
+#include "rs_layer.h"
 
 /**
  * @param parent The graphic this block belongs to.
@@ -114,9 +115,32 @@ void RS_Insert::update() {
 
 //                                RS_DEBUG->print("RS_Insert::update: cloning entity");
 
-                RS_Entity* ne = e->clone();
+                RS_Entity* ne;
+                if ( (data.scaleFactor.x - data.scaleFactor.y)>1.0e-6) {
+                    if (e->rtti()== RS2::EntityArc) {
+                        RS_Arc* a= (RS_Arc*)e;
+                        ne = new RS_Ellipse(this, RS_EllipseData(a->getCenter(),
+                                                        RS_Vector(a->getRadius(), 0), 1, a->getAngle1(),
+                                                        a->getAngle2(), a->isReversed() ));
+                        ne->setLayer(e->getLayer());
+                        ne->setPen(e->getPen(false));
+                    } else if (e->rtti()== RS2::EntityCircle) {
+                        RS_Circle* a= (RS_Circle*)e;
+                        ne = new RS_Ellipse(this, RS_EllipseData(a->getCenter(),
+                                                        RS_Vector(a->getRadius(), 0),
+                                                        1, 0.0,2.0*M_PI, false));
+                        ne->setLayer(e->getLayer());
+                        ne->setPen(e->getPen(false));
+                    } else
+                        ne = e->clone();
+                } else
+                    ne = e->clone();
                 ne->initId();
-                                ne->setUpdateEnabled(false);
+                ne->setUpdateEnabled(false);
+                // if entity layer are 0 set to insert layer to allow "1 layer control" bug ID #3602152
+                RS_Layer *l= ne->getLayer();//special fontchar block don't have
+                if (l != NULL && ne->getLayer()->getName() == "0")
+                    ne->setLayer(this->getLayer());
                 ne->setParent(this);
                 ne->setVisible(getFlag(RS2::FlagVisible));
 
@@ -124,15 +148,15 @@ void RS_Insert::update() {
 
                 // Move:
 //                                RS_DEBUG->print("RS_Insert::update: move 1");
-                                if (fabs(data.scaleFactor.x)>1.0e-6 &&
-                                    fabs(data.scaleFactor.y)>1.0e-6) {
-                        ne->move(data.insertionPoint +
+                if (fabs(data.scaleFactor.x)>1.0e-6 &&
+                        fabs(data.scaleFactor.y)>1.0e-6) {
+                    ne->move(data.insertionPoint +
                              RS_Vector(data.spacing.x/data.scaleFactor.x*c,
-                                           data.spacing.y/data.scaleFactor.y*r));
-                                }
-                                else {
-                        ne->move(data.insertionPoint);
-                                }
+                                       data.spacing.y/data.scaleFactor.y*r));
+                }
+                else {
+                    ne->move(data.insertionPoint);
+                }
                 // Move because of block base point:
 //                                RS_DEBUG->print("RS_Insert::update: move 2");
                 ne->move(blk->getBasePoint()*-1);
@@ -320,9 +344,9 @@ void RS_Insert::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
         RS_Vector vec;
         vec.setPolar(1.0, data.angle);
         vec.mirror(RS_Vector(0.0,0.0), axisPoint2-axisPoint1);
-        data.angle = vec.angle();
+        data.angle = RS_Math::correctAngle(vec.angle()-M_PI);
 
-        data.scaleFactor.y*=-1;
+        data.scaleFactor.x*=-1;
 
     update();
 }

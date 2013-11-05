@@ -24,8 +24,7 @@
 **
 **********************************************************************/
 
-#include <qfile.h>
-#include <qfileinfo.h>
+#include <QDir>
 
 #include "rs_graphic.h"
 
@@ -51,7 +50,8 @@ blockList(true),paperScaleFixed(false)
     setUnit(RS_Units::stringToUnit(RS_SETTINGS->readEntry("/Unit", "None")));
     RS_SETTINGS->endGroup();
     RS_SETTINGS->beginGroup("/Appearance");
-    addVariable("$ISOMETRICGRID",static_cast<int>(RS_SETTINGS->readNumEntry("/IsometricGrid", 0)),70);
+    //$ISOMETRICGRID == $SNAPSTYLE
+    addVariable("$SNAPSTYLE",static_cast<int>(RS_SETTINGS->readNumEntry("/IsometricGrid", 0)),70);
    crosshairType=static_cast<RS2::CrosshairType>(RS_SETTINGS->readNumEntry("/CrosshairType",0));
     RS_SETTINGS->endGroup();
     RS2::Unit unit = getUnit();
@@ -74,7 +74,12 @@ blockList(true),paperScaleFixed(false)
         addVariable("$DIMTXT",
                     RS_Units::convert(2.5, RS2::Millimeter, unit), 40);
     }
-        setModified(false);
+    addVariable("$DIMTIH", 0, 70);
+    //initialize printer vars bug #3602444
+    setPaperScale(getPaperScale());
+    setPaperInsertionBase(getPaperInsertionBase());
+
+    setModified(false);
 }
 
 
@@ -305,7 +310,7 @@ bool RS_Graphic::save(bool isAutoSave)
                         actualName = new QString(autosaveFilename);
 
                         if (formatType == RS2::FormatUnknown)
-                                actualType = RS2::FormatDXF;
+                                actualType = RS2::FormatDXFRW;
                 }
                 //	- This is not an AutoSave operation.  This is a manual
                 //	  save operation.  So, ...
@@ -409,7 +414,11 @@ bool RS_Graphic::save(bool isAutoSave)
  *	Author(s):		..., Claude Sylvain
  *	Created:			?
  *	Last modified:	13 July 2011
- *	Parameters:
+ *	Parameters:         QString: name to save
+ *                      RS2::FormatType: format to save
+ *                      bool:
+ *                          false: do not save if not needed
+ *                          true: force to save (when called for save as...
  *
  *	Returns:			bool:
  *							false:	Operation failed.
@@ -418,7 +427,7 @@ bool RS_Graphic::save(bool isAutoSave)
  * Notes:			Backup the drawing file (if necessary).
  */
 
-bool RS_Graphic::saveAs(const QString &filename, RS2::FormatType type)
+bool RS_Graphic::saveAs(const QString &filename, RS2::FormatType type, bool force)
 {
         bool	ret	= false;		/*	Set to "failed" by default. */
 
@@ -449,7 +458,7 @@ bool RS_Graphic::saveAs(const QString &filename, RS2::FormatType type)
                  *	  drawing file name, make LibreCAD think that drawing file
                  *	  has been modified, to make sure the drawing file saved.
                  *	*/
-                if (!fn_is_same)
+                if (!fn_is_same || force)
                         setModified(true);
 
                 ret	= save();		//	Save file.
@@ -494,9 +503,37 @@ bool RS_Graphic::saveAs(const QString &filename, RS2::FormatType type)
 }
 
 
+/**
+ * Loads the given file into this graphic.
+ */
+bool RS_Graphic::loadTemplate(const QString &filename, RS2::FormatType type) {
+    RS_DEBUG->print("RS_Graphic::loadTemplate(%s)", filename.toLatin1().data());
+
+    bool ret = false;
+
+    // Construct new autosave filename by prepending # to the filename part,
+    // using system temporary dir.
+    this->autosaveFilename = QDir::tempPath () + "/#" + "Unnamed.dxf";
+
+    // clean all:
+    newDoc();
+
+    // import template file:
+    ret = RS_FileIO::instance()->fileImport(*this, filename, type);
+
+    setModified(false);
+    layerList.setModified(false);
+    blockList.setModified(false);
+    QFileInfo finfo;
+    modifiedTime = finfo.lastModified();
+
+    RS_DEBUG->print("RS_Graphic::loadTemplate(%s): OK", filename.toLatin1().data());
+
+    return ret;
+}
 
 /**
- * Loads the given fils into this graphic.
+ * Loads the given file into this graphic.
  */
 bool RS_Graphic::open(const QString &filename, RS2::FormatType type) {
     RS_DEBUG->print("RS_Graphic::open(%s)", filename.toLatin1().data());
@@ -549,10 +586,11 @@ void RS_Graphic::setGridOn(bool on) {
 }
 
 /**
- * @return true if the grid is switched on (visible).
+ * @return true if the isometric grid is switched on (visible).
  */
 bool RS_Graphic::isIsometricGrid() {
-        int on = getVariableInt("$ISOMETRICGRID", 0);
+    //$ISOMETRICGRID == $SNAPSTYLE
+        int on = getVariableInt("$SNAPSTYLE", 0);
         return on!=0;
 }
 
@@ -562,7 +600,8 @@ bool RS_Graphic::isIsometricGrid() {
  * Enables / disables isometric grid.
  */
 void RS_Graphic::setIsometricGrid(bool on) {
-        addVariable("$ISOMETRICGRID", (int)on, 70);
+    //$ISOMETRICGRID == $SNAPSTYLE
+        addVariable("$SNAPSTYLE", (int)on, 70);
 }
 
 void RS_Graphic::setCrosshairType(RS2::CrosshairType chType){
@@ -709,8 +748,19 @@ void RS_Graphic::setPaperInsertionBase(const RS_Vector& p) {
  * @return Paper size in graphic units.
  */
 RS_Vector RS_Graphic::getPaperSize() {
-    RS_Vector def = RS_Units::convert(RS_Vector(210.0,297.0),
-                                      RS2::Millimeter, getUnit());
+    RS_SETTINGS->beginGroup("/Print");
+    bool okX,okY;
+    double sX = RS_SETTINGS->readEntry("/PaperSizeX", "0.0").toDouble(&okX);
+    double sY = RS_SETTINGS->readEntry("/PaperSizeY", "0.0").toDouble(&okY);
+    RS_SETTINGS->endGroup();
+    RS_Vector def ;
+    if(okX&&okY && sX>RS_TOLERANCE && sY>RS_TOLERANCE) {
+        def=RS_Units::convert(RS_Vector(sX,sY),
+                              RS2::Millimeter, getUnit());
+    }else{
+        def= RS_Units::convert(RS_Vector(210.0,297.0),
+                               RS2::Millimeter, getUnit());
+    }
 
     RS_Vector v1 = getVariableVector("$PLIMMIN", RS_Vector(0.0,0.0));
     RS_Vector v2 = getVariableVector("$PLIMMAX", def);
@@ -725,6 +775,14 @@ RS_Vector RS_Graphic::getPaperSize() {
 void RS_Graphic::setPaperSize(const RS_Vector& s) {
     addVariable("$PLIMMIN", RS_Vector(0.0,0.0), 10);
     addVariable("$PLIMMAX", s, 10);
+    //set default paper size
+    RS_Vector def = RS_Units::convert(s,
+                                     getUnit(), RS2::Millimeter);
+    RS_SETTINGS->beginGroup("/Print");
+    RS_SETTINGS->writeEntry("/PaperSizeX", def.x);
+    RS_SETTINGS->writeEntry("/PaperSizeY", def.y);
+    RS_SETTINGS->endGroup();
+
 }
 
 
@@ -774,9 +832,9 @@ double RS_Graphic::getPaperScale() {
     double ret;
 
     ret = getVariableDouble("$PSVPSCALE", 1.0);
-    if (ret<1.0e-6) {
-        ret = 1.0;
-    }
+//    if (ret<1.0e-6) {
+//        ret = 1.0;
+//    }
 
     return ret;
 }
@@ -799,8 +857,19 @@ void RS_Graphic::centerToPage() {
     RS_Vector size = getPaperSize();
 
     double scale = getPaperScale();
+    auto&& s=getSize();
+    auto&& sMin=getMin();
+    /** avoid zero size, bug#3573158 */
+    if(fabs(s.x)<RS_TOLERANCE) {
+        s.x=10.;
+        sMin.x=-5.;
+    }
+    if(fabs(s.y)<RS_TOLERANCE) {
+        s.y=10.;
+        sMin.y=-5.;
+    }
 
-    RS_Vector pinsbase = (size-getSize()*scale)/2.0 - getMin()*scale;
+    RS_Vector pinsbase = (size-s*scale)/2.0 - sMin*scale;
 
     setPaperInsertionBase(pinsbase);
 }
@@ -810,31 +879,43 @@ void RS_Graphic::centerToPage() {
 /**
  * Fits drawing on page. Affects DXF variable $PINSBASE.
  */
-void RS_Graphic::fitToPage() {
-        double border = RS_Units::convert(25.0, RS2::Millimeter, getUnit());
-        RS_Vector ps = getPaperSize() - RS_Vector(border, border);
-        RS_Vector s = getSize();
-        double fx = RS_MAXDOUBLE;
-        double fy = RS_MAXDOUBLE;
-        double fxy;
-        //double factor = 1.0;
+bool RS_Graphic::fitToPage() {
+    bool ret(true);
+    double border = RS_Units::convert(25.0, RS2::Millimeter, getUnit());
+    RS_Vector ps = getPaperSize();
+    if(ps.x>border && ps.y>border) ps -= RS_Vector(border, border);
+    RS_Vector s = getSize();
+    /** avoid zero size, bug#3573158 */
+    if(fabs(s.x)<RS_TOLERANCE) s.x=10.;
+    if(fabs(s.y)<RS_TOLERANCE) s.y=10.;
+    double fx = RS_MAXDOUBLE;
+    double fy = RS_MAXDOUBLE;
+    double fxy;
+    //ps = RS_Units::convert(ps, getUnit(), RS2::Millimeter);
 
-        //ps = RS_Units::convert(ps, getUnit(), RS2::Millimeter);
+    // tin-pot 2011-12-30: TODO: can s.x < 0.0 (==> fx < 0.0) happen?
+    if (fabs(s.x) > 1.0e-10) {
+        fx = ps.x / s.x;
+        ret=false;
+    }
+    if (fabs(s.y) > 1.0e-10) {
+        fy = ps.y / s.y;
+        ret=false;
+    }
 
-        // tin-pot 2011-12-30: TODO: can s.x < 0.0 (==> fx < 0.0) happen? 
-        if (fabs(s.x) > 1.0e-6) {
-                fx = ps.x / s.x;
-        }
-        if (fabs(s.y) > 1.0e-6) {
-                fy = ps.y / s.y;
-        }
-
-        fxy = std::min(fx, fy);
-        if (fxy >= RS_MAXDOUBLE) {
-            fxy = 1.0; // Scale for empty drawing.
-        }
-        setPaperScale(fxy);
-        centerToPage();
+    fxy = std::min(fx, fy);
+    if (fxy >= RS_MAXDOUBLE || fxy <= 1.0e-10) {
+        setPaperSize(
+                    RS_Units::convert(RS_Vector(210.,297.)
+                                      , RS2::Millimeter
+                                      , getUnit()
+                                      )
+                    );
+        ret=fitToPage();
+    }
+    setPaperScale(fxy);
+    centerToPage();
+    return ret;
 }
 
 void RS_Graphic::addEntity(RS_Entity* entity)

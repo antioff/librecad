@@ -36,6 +36,7 @@
 
 class QG_ActionHandler;
 class QTableView;
+class QLineEdit;
 
 /**
  * Implementation of a model to use in QG_LayerWidget
@@ -81,7 +82,7 @@ class QG_LayerWidget: public QWidget, public RS_LayerListListener {
 
 public:
     QG_LayerWidget(QG_ActionHandler* ah, QWidget* parent,
-                   const char* name=0, Qt::WFlags f = 0);
+                   const char* name=0, Qt::WindowFlags f = 0);
     ~QG_LayerWidget();
 
     void setLayerList(RS_LayerList* layerList, bool showByBlock);
@@ -106,12 +107,23 @@ public:
     virtual void layerToggled(RS_Layer*) {
         update();
     }
+    virtual void layerToggledLock(RS_Layer*) {
+        update();
+    }
+    virtual void layerToggledPrint(RS_Layer*) {
+        update();
+    }
+
+    QLineEdit* getMatchLayerName() {
+        return matchLayerName;
+    }
 
 signals:
     void escape();
 
 public slots:
     void slotActivated(QModelIndex layerIdx);
+    void slotUpdateLayerList();
 
 protected:
     void contextMenuEvent(QContextMenuEvent *e);
@@ -120,9 +132,10 @@ protected:
 private:
     RS_LayerList* layerList;
     bool showByBlock;
+    QLineEdit* matchLayerName;
     QTableView* layerView;
     QG_LayerModel *layerModel;
-    RS_Layer* lastLayer;
+    RS_Layer* lastLayer;   
     QG_ActionHandler* actionHandler;
 };
 

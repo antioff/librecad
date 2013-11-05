@@ -25,6 +25,7 @@
 **********************************************************************/
 
 
+#include <QtGui>
 #include "rs_line.h"
 
 #include "rs_debug.h"
@@ -33,6 +34,9 @@
 #include "rs_graphic.h"
 #include "rs_linetypepattern.h"
 #include "rs_information.h"
+#include "lc_quadratic.h"
+#include "rs_painterqt.h"
+
 
 #ifdef EMU_C99
 #include "emu_c99.h"
@@ -120,13 +124,13 @@ RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
     RS_Vector direction = data.endpoint-data.startpoint;
     RS_Vector vpc=coord-data.startpoint;
     double a=direction.squared();
-    if( a < RS_TOLERANCE*RS_TOLERANCE) {
+    if( a < RS_TOLERANCE2) {
         //line too short
         vpc=getMiddlePoint();
     }else{
         //find projection on line
         vpc = data.startpoint + direction*RS_Vector::dotP(vpc,direction)/a;
-        if( onEntity &&
+        if( !isHelpLayer() && onEntity &&
                 ! vpc.isInWindowOrdered(minV,maxV) ){
 //                !( vpc.x>= minV.x && vpc.x <= maxV.x && vpc.y>= minV.y && vpc.y<=maxV.y) ) {
             //projection point not within range, find the nearest endpoint
@@ -314,6 +318,27 @@ double RS_Line::getDistanceToPoint(const RS_Vector& coord,
 //    return dist;
 }
 
+/** return the equation of the entity
+for quadratic,
+
+return a vector contains:
+m0 x^2 + m1 xy + m2 y^2 + m3 x + m4 y + m5 =0
+
+for linear:
+m0 x + m1 y + m2 =0
+**/
+LC_Quadratic RS_Line::getQuadratic() const
+{
+    std::vector<double> ce(3,0.);
+    auto&& dvp=data.endpoint - data.startpoint;
+    RS_Vector normal(-dvp.y,dvp.x);
+    ce[0]=normal.x;
+    ce[1]=normal.y;
+    ce[2]=- normal.dotP(data.endpoint);
+    return LC_Quadratic(ce);
+}
+
+
 RS_Vector  RS_Line::getTangentDirection(const RS_Vector& /*point*/)const{
         return getEndpoint() - getStartpoint();
 }
@@ -337,7 +362,26 @@ RS_Vector RS_Line::prepareTrim(const RS_Vector& trimCoord,
 //prepare trimming for multiple intersections
     if ( ! trimSol.hasValid()) return(RS_Vector(false));
     if ( trimSol.getNumber() == 1 ) return(trimSol.get(0));
-    return trimSol.getClosest(trimCoord,NULL,0);
+    auto&& vp0=trimSol.getClosest(trimCoord,NULL,0);
+
+    double dr2=trimCoord.squaredTo(vp0);
+    //the trim point found is closer to mouse location (trimCoord) than both end points, return this trim point
+    if(dr2 < trimCoord.squaredTo(getStartpoint()) && dr2 < trimCoord.squaredTo(getEndpoint())) return vp0;
+    //the closer endpoint to trimCoord
+    RS_Vector vp1=(trimCoord.squaredTo(getStartpoint()) <= trimCoord.squaredTo(getEndpoint()))?getStartpoint():getEndpoint();
+
+    //searching for intersection in the direction of the closer end point
+    auto&& dvp1=vp1 - trimCoord;
+    RS_VectorSolutions sol1;
+    for(size_t i=0; i<trimSol.size(); i++){
+        auto&& dvp2=trimSol.at(i) - trimCoord;
+        if( RS_Vector::dotP(dvp1, dvp2) > RS_TOLERANCE) sol1.push_back(trimSol.at(i));
+    }
+    //if found intersection in direction, return the closest to trimCoord from it
+    if(sol1.size()) return sol1.getClosest(trimCoord,NULL,0);
+
+    //no intersection by direction, return previously found closest intersection
+    return vp0;
 }
 
 RS2::Ending RS_Line::getTrimPoint(const RS_Vector& trimCoord,
@@ -392,6 +436,12 @@ bool RS_Line::offset(const RS_Vector& coord, const double& distance) {
     return true;
 }
 
+bool RS_Line::isTangent(const RS_CircleData&  circleData){
+    double d;
+    getNearestPointOnEntity(circleData.center,false,&d);
+    if(fabs(d-circleData.radius)<RS_TOLERANCE) return true;
+    return false;
+}
 
 RS_Vector RS_Line::getNormalVector() const
 {
@@ -539,15 +589,38 @@ void RS_Line::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
 }
 
 
-
-
 void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOffset) {
     if (painter==NULL || view==NULL) {
         return;
     }
-    RS_Vector pStart(view->toGui(getStartpoint()));
-    RS_Vector pEnd(view->toGui(getEndpoint()));
 
+    //only draw the visible portion of line
+    QVector<RS_Vector> endPoints(0);
+        RS_Vector vpMin(view->toGraph(0,view->getHeight()));
+        RS_Vector vpMax(view->toGraph(view->getWidth(),0));
+         QPolygonF visualBox(QRectF(vpMin.x,vpMin.y,vpMax.x-vpMin.x, vpMax.y-vpMin.y));
+    if( getStartpoint().isInWindowOrdered(vpMin, vpMax) ) endPoints<<getStartpoint();
+    if( getEndpoint().isInWindowOrdered(vpMin, vpMax) ) endPoints<<getEndpoint();
+    if(endPoints.size()<2){
+
+         QVector<RS_Vector> vertex;
+         for(unsigned short i=0;i<4;i++){
+             const QPointF& vp(visualBox.at(i));
+             vertex<<RS_Vector(vp.x(),vp.y());
+         }
+         for(unsigned short i=0;i<4;i++){
+             RS_Line line(NULL,RS_LineData(vertex.at(i),vertex.at((i+1)%4)));
+             auto&& vpIts=RS_Information::getIntersection(static_cast<RS_Entity*>(this), &line, true);
+             if( vpIts.size()==0) continue;
+             endPoints<<vpIts.get(0);
+         }
+    }
+    if(endPoints.size()<2) return;
+    if( (endPoints[0] - getStartpoint()).squared() >
+            (endPoints[1] - getStartpoint()).squared() ) std::swap(endPoints[0],endPoints[1]);
+
+    RS_Vector pStart(view->toGui(endPoints.at(0)));
+    RS_Vector pEnd(view->toGui(endPoints.at(1)));
     //    std::cout<<"draw line: "<<pStart<<" to "<<pEnd<<std::endl;
     RS_Vector direction=pEnd-pStart;
     if(isHelpLayer(true) && direction.squared() > RS_TOLERANCE){
@@ -631,10 +704,13 @@ void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOff
     RS_Vector* dp=new RS_Vector[pat->num > 0?pat->num:0];
     double* ds=new double[pat->num > 0?pat->num:0];
     if (pat->num >0 ){
+        double dpmm=static_cast<RS_PainterQt*>(painter)->getDpmm();
         for (i=0; i<pat->num; ++i) {
             //        ds[j]=pat->pattern[i] * styleFactor;
             //fixme, styleFactor support needed
-            ds[i]=pat->pattern[i] ;
+
+            ds[i]=dpmm*pat->pattern[i];
+            if( fabs(ds[i]) < 1. ) ds[i] = (ds[i]>=0.)?1.:-1.;
             dp[i] = direction*fabs(ds[i]);
         }
     }else {

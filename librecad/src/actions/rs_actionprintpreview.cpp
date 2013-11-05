@@ -27,6 +27,7 @@
 #include "rs_actionprintpreview.h"
 
 #include <QAction>
+#include <QDebug>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_graphic.h"
@@ -196,40 +197,36 @@ void RS_ActionPrintPreview::center() {
 
 void RS_ActionPrintPreview::fit() {
     if (graphic!=NULL) {
-        double f0=graphic->getPaperScale();
-        graphic->fitToPage();
-        if(fabs(f0-graphic->getPaperScale())>RS_TOLERANCE){
-            //only zoomPage when scale changed
-            graphicView->zoomPage();
+    if(fabs(graphic->getPaperSize().x)<10.||
+            fabs(graphic->getPaperSize().y)<10.)
+        printWarning("Warning:: Paper size less than 10mm."
+                     " Paper is too small for fitting to page\n"
+                     "Please set paper size by Menu: Edit->Current Drawing Preferences->Paper");
+//        double f0=graphic->getPaperScale();
+        if( graphic->fitToPage()==false && RS_DIALOGFACTORY!=NULL){
+            RS_DIALOGFACTORY->commandMessage(
+                        tr("RS_ActionPrintPreview::fit(): Invalid paper size")
+                        );
         }
+//        if(fabs(f0-graphic->getPaperScale())>RS_TOLERANCE){
+            //only zoomPage when scale changed
+//        }
+        graphic->centerToPage();
+        graphicView->zoomPage();
         graphicView->redraw();
     }
 }
 
-bool RS_ActionPrintPreview::setScale(double f) {
-    bool ret=false;
+bool RS_ActionPrintPreview::setScale(double f, bool autoZoom) {
     if (graphic!=NULL) {
-        double oldFactor= graphic->getPaperScale();
-        if( fabs(f -oldFactor) < RS_TOLERANCE ) return false;
+        if( fabs(f - graphic->getPaperScale()) < RS_TOLERANCE ) return false;
         graphic->setPaperScale(f);
-        graphicView->zoomPage();
-        RS_Vector vp= graphicView->toGui(graphic->getPaperSize()/graphic->getPaperScale());
-        if(std::max(fabs(vp.x),fabs(vp.y))>1e6){
-            //scale too large, bug#3450333
-            graphic->setPaperScale(oldFactor);
-            graphicView->zoomPage();
-            if(RS_DIALOGFACTORY != NULL ){
-                RS_DIALOGFACTORY->commandMessage(tr("Scale ratio too large. Keep the old scale"));
-            }
-        }else{
-            ret=true;
-        }
         graphic->centerToPage();
-        //        std::cout<<"RS_ActionPrintPreview::setScale("<<f<<"): papersize in Gui="<<vp<<std::endl;
-
+        if(autoZoom) graphicView->zoomPage();
         graphicView->redraw();
+        return true;
     }
-    return ret;
+    return false;
 }
 
 

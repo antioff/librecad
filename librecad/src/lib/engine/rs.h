@@ -28,7 +28,12 @@
 #define RS_H
 
 #include <qnamespace.h>
-#include <qprinter.h>
+#include <qglobal.h>
+#if QT_VERSION >= 0x050000
+# include <QtPrintSupport/QPrinter>
+#else
+# include <qprinter.h>
+#endif 
 
 #define RS_TEST
 
@@ -105,11 +110,14 @@ public:
     enum FormatType {
         FormatUnknown,       /**< Unknown / unsupported format. */
         FormatDXF1,          /**< QCad 1 compatibility DXF format. */
-        FormatDXF,           /**< DXF format. 2000. */
-#ifdef USE_DXFRW
-        FormatDXFRW,           /**< DXF format. new library. */
+        FormatDXFRW,           /**< DXF format. v2007. */
+        FormatDXFRW2004,           /**< DXF format. v2004. */
+        FormatDXFRW2000,           /**< DXF format. v2000. */
+        FormatDXFRW14,           /**< DXF format. v14. */
+        FormatDXFRW12,           /**< DXF format. v12. */
+#ifdef DWGSUPPORT
+        FormatDWG,           /**< DWG format. */
 #endif
-        FormatDXF12,         /**< DXF format. R12. */
         FormatLFF,           /**< LibreCAD Font File format. */
         FormatCXF,           /**< CAM Expert Font format. */
         FormatJWW,           /**< JWW Format type */
@@ -133,9 +141,11 @@ public:
         EntityArc,          /**< Arc */
         EntityCircle,       /**< Circle */
         EntityEllipse,      /**< Ellipse */
+        EntityHyperbola,      /**< Hyperbola */
         EntitySolid,        /**< Solid */
         EntityConstructionLine, /**< Construction line */
-        EntityText,         /**< Text */
+        EntityMText,         /**< Multi-line Text */
+        EntityText,         /**< Single-line Text */
         EntityDimAligned,   /**< Aligned Dimension */
         EntityDimLinear,    /**< Linear Dimension */
         EntityDimRadial,    /**< Radial Dimension */
@@ -169,6 +179,7 @@ public:
         ActionDefault,
 
         ActionFileNew,
+        ActionFileNewTemplate,
         ActionFileOpen,
         ActionFileSave,
         ActionFileSaveAs,
@@ -188,6 +199,11 @@ public:
         ActionEditCopy,
         ActionEditCopyNoSelect,
         ActionEditPaste,
+        ActionOrderNoSelect,
+        ActionOrderBottom,
+        ActionOrderLower,
+        ActionOrderRaise,
+        ActionOrderTop,
 
         ActionViewStatusBar,
         ActionViewLayerList,
@@ -236,6 +252,8 @@ public:
         ActionDrawCircleCR,
         ActionDrawCircleParallel,
         ActionDrawCircleInscribe,
+        ActionDrawCircleTan2_1P,
+        ActionDrawCircleTan1_2P,
         ActionDrawCircleTan2,
         ActionDrawCircleTan3,
 
@@ -266,18 +284,19 @@ public:
         ActionDrawLineTangent1,
         ActionDrawLineTangent2,
         ActionDrawLineVertical,
+        ActionDrawMText,
         ActionDrawPoint,
         ActionDrawSpline,
         ActionDrawPolyline,
         ActionDrawText,
 
-                ActionPolylineAdd,
-                ActionPolylineAppend,
-                ActionPolylineDel,
-                ActionPolylineDelBetween,
-                ActionPolylineTrim,
-                ActionPolylineEquidistant,
-                ActionPolylineSegment,
+        ActionPolylineAdd,
+        ActionPolylineAppend,
+        ActionPolylineDel,
+        ActionPolylineDelBetween,
+        ActionPolylineTrim,
+        ActionPolylineEquidistant,
+        ActionPolylineSegment,
 
         ActionDimAligned,
         ActionDimLinear,
@@ -524,10 +543,18 @@ public:
     enum ResolveLevel {
         /** Groups are not resolved */
         ResolveNone,
-                /**
-                 * Resolve all but not Inserts.
-                 */
-                ResolveAllButInserts,
+        /**
+        * Resolve all but not Inserts.
+        */
+        ResolveAllButInserts,
+        /**
+         * Resolve all but not Text or MText.
+         */
+        ResolveAllButTexts,
+        /**
+         * Resolve no text or images, added as a quick fix for bug#422
+         */
+        ResolveAllButTextImage,
         /**
          * all Entity Containers are resolved
          * (including Texts, Polylines, ...)
@@ -545,37 +572,37 @@ public:
     /**
      * Vertical alignments.
      */
-    enum VAlign {
-        VAlignTop,      /**< Top. */
-        VAlignMiddle,   /**< Middle */
-        VAlignBottom    /**< Bottom */
-    };
+//    enum VAlign {
+//        VAlignTop,      /**< Top. */
+//        VAlignMiddle,   /**< Middle */
+//        VAlignBottom    /**< Bottom */
+//    };
 
     /**
      * Horizontal alignments.
      */
-    enum HAlign {
-        HAlignLeft,     /**< Left */
-        HAlignCenter,   /**< Centered */
-        HAlignRight     /**< Right */
-    };
+//    enum HAlign {
+//        HAlignLeft,     /**< Left */
+//        HAlignCenter,   /**< Centered */
+//        HAlignRight     /**< Right */
+//    };
 
     /**
      * Text drawing direction.
      */
-    enum TextDrawingDirection {
-        LeftToRight,     /**< Left to right */
-        TopToBottom,     /**< Top to bottom */
-        ByStyle          /**< Inherited from associated text style */
-    };
+//    enum TextDrawingDirection {
+//        LeftToRight,     /**< Left to right */
+//        TopToBottom,     /**< Top to bottom */
+//        ByStyle          /**< Inherited from associated text style */
+//    };
 
     /**
      * Line spacing style for texts.
      */
-    enum TextLineSpacingStyle {
-        AtLeast,        /**< Taller characters will override */
-        Exact           /**< Taller characters will not override */
-    };
+//    enum TextLineSpacingStyle {
+//        AtLeast,        /**< Taller characters will override */
+//        Exact           /**< Taller characters will not override */
+//    };
 
     /**
      * Leader path type.
@@ -629,9 +656,9 @@ public:
      */
     enum SnapRestriction {
         RestrictNothing,        /**< No restriction to snap mode */
-        RestrictOrthogonal,     /**< Restrict to 90,180,270,0 degrees */
         RestrictHorizontal,     /**< Restrict to 0,180 degrees */
-        RestrictVertical        /**< Restrict to 90,270 degrees */
+        RestrictVertical,       /**< Restrict to 90,270 degrees */
+        RestrictOrthogonal      /**< Restrict to 90,180,270,0 degrees */
     };
 
     /**

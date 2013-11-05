@@ -28,10 +28,8 @@
 
 #include <qmessagebox.h>
 #include <qfiledialog.h>
-//#include <q3filedialog.h>
-//Added by qt3to4:
-//#include <Q3StrList>
 #include <QImageReader>
+#include <QString>
 
 #include "rs_patternlist.h"
 #include "rs_settings.h"
@@ -59,11 +57,13 @@
 #include "qg_dlgdimlinear.h"
 #include "qg_dlgellipse.h"
 #include "qg_dlghatch.h"
+#include "qg_dlgimage.h"
 #include "qg_dlginsert.h"
 #include "qg_dlgline.h"
 #include "qg_dlgmirror.h"
 #include "qg_dlgmove.h"
 #include "qg_dlgmoverotate.h"
+#include "qg_dlgmtext.h"
 #include "qg_dlgoptionsdrawing.h"
 #include "qg_dlgoptionsgeneral.h"
 #include "qg_dlgpoint.h"
@@ -88,6 +88,7 @@
 #include "qg_modifyoffsetoptions.h"
 #include "qg_mousewidget.h"
 #include "qg_moverotateoptions.h"
+#include "qg_mtextoptions.h"
 #include "qg_printpreviewoptions.h"
 #include "qg_roundoptions.h"
 #include "qg_selectionwidget.h"
@@ -100,6 +101,8 @@
 #include "qg_polylineequidistantoptions.h"
 #include "qg_layerwidget.h"
 #include "qg_mainwindowinterface.h"
+#include "rs_actionprintpreview.h"
+#include <QDebug>
 
 #if QT_VERSION < 0x040400
 #include "emu_qt44.h"
@@ -114,7 +117,9 @@
  * @param ow Pointer to widget that can host option widgets.
  */
 QG_DialogFactory::QG_DialogFactory(QWidget* parent, QToolBar* ow)
-        : RS_DialogFactoryInterface() {
+        : RS_DialogFactoryInterface()
+        ,m_pLineAngleOptions(NULL)
+{
         RS_DEBUG->print("QG_DialogFactory::QG_DialogFactory");
 
     this->parent = parent;
@@ -191,20 +196,27 @@ RS_Layer* QG_DialogFactory::requestNewLayerDialog(RS_LayerList* layerList) {
 
     RS_Layer* layer = NULL;
 
-    QString layer_name = "noname";
+    QString layer_name = "", newLayerName = "";
     int i = 2;
 
     if (layerList!=NULL) {
-        while (layerList->find(layer_name) > 0)
-            layer_name.sprintf("noname%d", i++);
+        layer_name = QString(layerList->getActive()->getName());
+        if (layer_name.isEmpty() || !layer_name.compare("0", Qt::CaseInsensitive) ) {
+            layer_name = "noname";
+        }
+        newLayerName = QString(layer_name);
+        while(layerList->find(newLayerName) != NULL) {
+            newLayerName = QString("%1%2").arg(layer_name).arg(i++);
+        }
     }
 
     // Layer for parameter livery
-    layer = new RS_Layer(layer_name);
+    layer = new RS_Layer(newLayerName);
 
     QG_LayerDialog dlg(parent, "Layer Dialog");
     dlg.setLayer(layer);
     dlg.setLayerList(layerList);
+    dlg.getQLineEdit()->selectAll();
     if (dlg.exec()) {
         dlg.updateLayer();
     } else {
@@ -307,7 +319,7 @@ RS_Layer* QG_DialogFactory::requestEditLayerDialog(RS_LayerList* layerList) {
         QG_LayerDialog dlg(parent, QMessageBox::tr("Layer Dialog"));
         dlg.setLayer(layer);
         dlg.setLayerList(layerList);
-        dlg.setEditLayer(TRUE);
+        dlg.setEditLayer(true);
         if (dlg.exec()) {
             dlg.updateLayer();
         } else {
@@ -423,7 +435,7 @@ RS_Block* QG_DialogFactory::requestBlockRemovalDialog(RS_BlockList* blockList) {
                                      QMessageBox::tr("Block \"%1\" and all "
                                                      "its entities will be removed.")
                                      .arg(block->getName()),
-                                     QMessageBox::Ok,
+                                     QMessageBox::Ok | QMessageBox::Cancel,
                                      QMessageBox::Cancel);
         if (remove==QMessageBox::Ok) {}
         else {
@@ -462,7 +474,11 @@ QString QG_DialogFactory::requestFileSaveAsDialog() {
 
     filters.append("Drawing Exchange (*.dxf)");
     filters.append("Font (*.cxf)");
-    fileDlg.setFilters(filters);
+#if QT_VERSION < 0x040400
+    emu_qt44_QFileDialog_setNameFilters(fileDlg, filters);
+#else
+    fileDlg.setNameFilters(filters);
+#endif
     fileDlg.setMode(QFileDialog::AnyFile);
     fileDlg.setCaption(tr("Save Drawing As"));
     fileDlg.setDir(defDir);
@@ -559,9 +575,18 @@ QString QG_DialogFactory::requestImageOpenDialog() {
     QString all = "";
     //filters = QStringList::fromStrList(formats);
 
+    bool haveJpeg= false;
     foreach (QByteArray format, QImageReader::supportedImageFormats()) {
-                filters.append(QString("%1 (*.%1) ").arg(QString(format)));
-                all += QString(" *.%1").arg(QString(format));
+        if (format.toUpper() == "JPG" || format.toUpper() == "JPEG" ){
+            if (!haveJpeg) {
+                haveJpeg = true;
+                filters.append("jpeg (*.jpeg *.jpg) ");
+                all += " *.jpeg *.jpg";
+            }
+        } else {
+            filters.append(QString("%1 (*.%1) ").arg(QString(format)));
+            all += QString(" *.%1").arg(QString(format));
+        }
                 /* RVT_PORT
                  QString ext = (*it);
         QString st;
@@ -616,7 +641,11 @@ QString QG_DialogFactory::requestImageOpenDialog() {
     if (!cancel) {
         RS_SETTINGS->beginGroup("/Paths");
         RS_SETTINGS->writeEntry("/OpenImage", QFileInfo(fn).absolutePath());
-        RS_SETTINGS->writeEntry("/ImageFilter", fileDlg.selectedFilter());
+#if QT_VERSION < 0x040400
+        RS_SETTINGS->writeEntry("/ImageFilter", emu_qt44_QFileDialog_selectedNameFilter(fileDlg));
+#else
+        RS_SETTINGS->writeEntry("/ImageFilter", fileDlg.selectedNameFilter());
+#endif
         RS_SETTINGS->endGroup();
     }
 
@@ -651,6 +680,8 @@ void QG_DialogFactory::requestOptions(RS_ActionInterface* action,
         break;
 
     case RS2::ActionDrawLineAngle:
+    case RS2::ActionDrawLineHorizontal:
+    case RS2::ActionDrawLineVertical:
         requestLineAngleOptions(action, on, update);
         break;
 
@@ -666,6 +697,7 @@ void QG_DialogFactory::requestOptions(RS_ActionInterface* action,
         requestLineBisectorOptions(action, on, update);
         break;
 
+    case RS2::ActionDrawLineOrthogonal:
     case RS2::ActionDrawLineRelAngle:
         requestLineRelAngleOptions(action, on, update);
         break;
@@ -698,6 +730,10 @@ void QG_DialogFactory::requestOptions(RS_ActionInterface* action,
         requestSplineOptions(action, on, update);
         break;
 
+    case RS2::ActionDrawMText:
+        requestMTextOptions(action, on, update);
+        break;
+
     case RS2::ActionDrawText:
         requestTextOptions(action, on, update);
         break;
@@ -715,6 +751,8 @@ void QG_DialogFactory::requestOptions(RS_ActionInterface* action,
         break;
 
     case RS2::ActionDimLinear:
+    case RS2::ActionDimLinearVer:
+    case RS2::ActionDimLinearHor:
         requestDimensionOptions(action, on, update);
         if (((RS_ActionDimLinear*)action)->hasFixedAngle()==false) {
             requestDimLinearOptions(action, on, update);
@@ -780,10 +818,10 @@ void QG_DialogFactory::requestPrintPreviewOptions(RS_ActionInterface* action,
     if (optionWidget!=NULL ) {
         if (printPreviewOptions==NULL) {
             printPreviewOptions = new QG_PrintPreviewOptions();
-
+            printPreviewOptions ->setAction(action, false);
             optionWidget->addWidget(printPreviewOptions);
         }
-        printPreviewOptions ->setAction(action, update);
+        if(update) printPreviewOptions ->setAction(action, update);
         printPreviewOptions->show();
     }
 
@@ -915,21 +953,20 @@ void QG_DialogFactory::requestLineParallelThroughOptions(
  * Shows a widget for options for the action: "line angle"
  */
 void QG_DialogFactory::requestLineAngleOptions(RS_ActionInterface* action,
-        bool on, bool update) {
-
-    static QG_LineAngleOptions* toolWidget = NULL;
+                                               bool on, bool update) {
 
     if (optionWidget!=NULL) {
-        if (toolWidget!=NULL) {
-            delete toolWidget;
-            toolWidget = NULL;
-        }
         if (on==true) {
-            toolWidget = new QG_LineAngleOptions();
-            optionWidget->addWidget(toolWidget);
-            toolWidget->setAction(action, update);
+            if(m_pLineAngleOptions==NULL)
+                m_pLineAngleOptions = new QG_LineAngleOptions();
+            optionWidget->addWidget(m_pLineAngleOptions);
+            m_pLineAngleOptions->setAction(action, update);
             //toolWidget->setData(&angle, &length, fixedAngle, update);
-                        toolWidget->show();
+            m_pLineAngleOptions->show();
+        }else{
+            if (m_pLineAngleOptions==NULL) return;
+            delete m_pLineAngleOptions;
+            m_pLineAngleOptions = NULL;
         }
     }
 }
@@ -1157,6 +1194,29 @@ void QG_DialogFactory::requestSplineOptions(RS_ActionInterface* action,
     }
 }
 
+
+
+/**
+ * Shows a widget for multi-line text options.
+ */
+void QG_DialogFactory::requestMTextOptions(RS_ActionInterface* action,
+        bool on, bool update) {
+
+    static QG_MTextOptions* toolWidget = NULL;
+
+    if (optionWidget!=NULL) {
+        if (toolWidget!=NULL) {
+            delete toolWidget;
+            toolWidget = NULL;
+        }
+        if (on==true) {
+            toolWidget = new QG_MTextOptions();
+            optionWidget->addWidget(toolWidget);
+            toolWidget->setAction(action, update);
+                        toolWidget->show();
+        }
+    }
+}
 
 
 /**
@@ -1709,7 +1769,7 @@ bool QG_DialogFactory::requestModifyEntityDialog(RS_Entity* entity) {
             if (dlg.exec()) {
                 dlg.updateDim();
                 ret = true;
-                ((RS_Dimension*)entity)->update(true);
+                ((RS_Dimension*)entity)->updateDim(true);
             }
         }
         break;
@@ -1720,7 +1780,18 @@ bool QG_DialogFactory::requestModifyEntityDialog(RS_Entity* entity) {
             if (dlg.exec()) {
                 dlg.updateDim();
                 ret = true;
-                ((RS_DimLinear*)entity)->update(true);
+                ((RS_DimLinear*)entity)->updateDim(true);
+            }
+        }
+        break;
+
+    case RS2::EntityMText: {
+            QG_DlgMText dlg(parent);
+            dlg.setText(*((RS_MText*)entity), false);
+            if (dlg.exec()) {
+                dlg.updateText();
+                ret = true;
+                ((RS_MText*)entity)->update();
             }
         }
         break;
@@ -1748,11 +1819,20 @@ bool QG_DialogFactory::requestModifyEntityDialog(RS_Entity* entity) {
         break;
 
     case RS2::EntityPolyline: {
-//RLZ TODO: implement a QG_DlgPolyline dialog
         QG_DlgPolyline dlg(parent);
         dlg.setPolyline(*((RS_Polyline*)entity));
         if (dlg.exec()) {
             dlg.updatePolyline();
+            ret = true;
+        }
+    }
+        break;
+
+    case RS2::EntityImage: {
+        QG_DlgImage dlg(parent);
+        dlg.setImage(*((RS_Image*)entity));
+        if (dlg.exec()) {
+            dlg.updateImage();
             ret = true;
         }
     }
@@ -1787,6 +1867,25 @@ bool QG_DialogFactory::requestDimAlignedDialog(RS_DimAligned* dim) {
 }
 */
 
+
+
+/**
+ * Shows a dialog to edit the attributes of the given multi-line text entity.
+ */
+bool QG_DialogFactory::requestMTextDialog(RS_MText* text) {
+    if (text==NULL) {
+        return false;
+    }
+
+    QG_DlgMText dlg(parent);
+    dlg.setText(*text, true);
+    if (dlg.exec()) {
+        dlg.updateText();
+        return true;
+    }
+
+    return false;
+}
 
 
 /**
@@ -1967,6 +2066,30 @@ QString QG_DialogFactory::extToFormat(const QString& ext) {
         return QObject::tr("X Bitmap Format");
     } else if (e=="xpm") {
         return QObject::tr("X Pixel Map");
+    } else if (e=="svg") {
+        return QObject::tr("Scalable Vector Graphics");
+    } else if (e=="bw") {
+        return QObject::tr("SGI Black & White");
+    } else if (e=="eps") {
+        return QObject::tr("Encapsulated PostScript");
+    } else if (e=="epsf") {
+        return QObject::tr("Encapsulated PostScript Format");
+    } else if (e=="epsi") {
+        return QObject::tr("Encapsulated PostScript Interchange");
+    } else if (e=="ico") {
+        return QObject::tr("Windows Icon");
+    } else if (e=="jp2") {
+        return QObject::tr("JPEG 2000");
+    } else if (e=="pcx") {
+        return QObject::tr("ZSoft Paintbrush");
+    } else if (e=="pic") {
+        return QObject::tr("PC Paint");
+    } else if (e=="rgb" || e=="rgba" || e=="sgi") {
+        return QObject::tr("SGI-Bilddatei");
+    } else if (e=="tga") {
+        return QObject::tr("Targa Image File");
+    } else if (e=="tif" || e=="tiff") {
+        return QObject::tr("Tagged Image File Format");
     }
     else {
         return ext.toUpper();

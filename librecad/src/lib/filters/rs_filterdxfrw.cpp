@@ -38,11 +38,17 @@
 #include "rs_leader.h"
 #include "rs_spline.h"
 #include "rs_system.h"
+#include "rs_graphicview.h"
+#include "rs_grid.h"
+#include "rs_dialogfactory.h"
 
 #include <QStringList>
 
 #include <qtextcodec.h>
 
+#ifdef DWGSUPPORT
+#include "libdwgr.h"
+#endif
 
 /**
  * Default constructor.
@@ -55,6 +61,18 @@ RS_FilterDXFRW::RS_FilterDXFRW()
 
     currentContainer = NULL;
     graphic = NULL;
+// Init hash to change the QCAD "normal" style to the more correct ISO-3059
+// or draftsight symbol (AR*.shx) to sy*.lff
+    fontList["normal"] = "iso";
+    fontList["normallatin1"] = "iso";
+    fontList["normallatin2"] = "iso";
+    fontList["arastro"] = "syastro";
+    fontList["armap"] = "symap";
+    fontList["math"] = "symath";
+    fontList["armeteo"] = "symeteo";
+    fontList["armusic"] = "symusic";
+
+
     RS_DEBUG->print("RS_FilterDXFRW::RS_FilterDXFRW(): OK");
 }
 
@@ -75,13 +93,18 @@ RS_FilterDXFRW::~RS_FilterDXFRW() {
  * will be created or the graphics from which the entities are
  * taken to be stored in a file.
  */
-bool RS_FilterDXFRW::fileImport(RS_Graphic& g, const QString& file, RS2::FormatType /*type*/) {
+bool RS_FilterDXFRW::fileImport(RS_Graphic& g, const QString& file, RS2::FormatType type) {
     RS_DEBUG->print("RS_FilterDXFRW::fileImport");
 
     RS_DEBUG->print("DXFRW Filter: importing file '%s'...", (const char*)QFile::encodeName(file));
+#ifndef DWGSUPPORT
+    Q_UNUSED(type)
+#endif
 
     graphic = &g;
     currentContainer = graphic;
+    dummyContainer = new RS_EntityContainer(NULL, true);
+
     this->file = file;
     // add some variables that need to be there for DXF drawings:
     graphic->addVariable("$DIMSTYLE", "Standard", 2);
@@ -89,43 +112,46 @@ bool RS_FilterDXFRW::fileImport(RS_Graphic& g, const QString& file, RS2::FormatT
     codePage = "ANSI_1252";
     textStyle = "Standard";
 
-    dxf = new dxfRW(QFile::encodeName(file));
+#ifdef DWGSUPPORT
+    if (type == RS2::FormatDWG) {
+        dwgR dwgr(QFile::encodeName(file));
+        RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading DWG file");
+        bool success = dwgr.read(this, true);
+        RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading DWG file: OK");
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("Opened dwg file version %1.").arg(printDwgVersion(dwgr.getVersion())));
+        int  lastError = dwgr.getError();
+        if (success==false) {
+            printDwgError(lastError);
+            RS_DEBUG->print(RS_Debug::D_WARNING,
+                            "Cannot open DWG file '%s'.", (const char*)QFile::encodeName(file));
+            return false;
+        }
+    } else {
+#endif
+        dxfRW dxfR(QFile::encodeName(file));
 
-    RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading file");
-    bool success = dxf->read(this, true);
-    RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading file: OK");
-    //graphic->setAutoUpdateBorders(true);
+        RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading file");
+        bool success = dxfR.read(this, true);
+        RS_DEBUG->print("RS_FilterDXFRW::fileImport: reading file: OK");
+        //graphic->setAutoUpdateBorders(true);
 
-    if (success==false) {
-        RS_DEBUG->print(RS_Debug::D_WARNING,
-                        "Cannot open DXF file '%s'.", (const char*)QFile::encodeName(file));
-        return false;
+        if (success==false) {
+            RS_DEBUG->print(RS_Debug::D_WARNING,
+                            "Cannot open DXF file '%s'.", (const char*)QFile::encodeName(file));
+            return false;
+        }
+#ifdef DWGSUPPORT
     }
+#endif
 
+    delete dummyContainer;
     RS_DEBUG->print("RS_FilterDXFRW::fileImport: updating inserts");
     graphic->updateInserts();
 
     RS_DEBUG->print("RS_FilterDXFRW::fileImport OK");
 
-    delete dxf;
     return true;
 }
-
-/*
- * get teh encoding of the DXF files,
- * Acad versions >= 2007 are UTF-8, others in ANSI_1252
- */
-QString RS_FilterDXFRW::getDXFEncoding() {
-
-    // >= ACAD2007
-    if (version >= 1021) {
-        return RS_System::getEncoding("UTF-8");
-    }
-
-    // < ACAD2007
-    return RS_System::getEncoding(codePage);
-}
-
 
 /**
  * Implementation of the method which handles layers.
@@ -136,7 +162,7 @@ void RS_FilterDXFRW::addLayer(const DRW_Layer &data) {
 
     RS_DEBUG->print("RS_FilterDXF::addLayer: creating layer");
 
-    QString name = toNativeString(data.name.c_str(),getDXFEncoding());
+    QString name = QString::fromUtf8(data.name.c_str());
     if (name != "0" && graphic->findLayer(name)!=NULL) {
         return;
     }
@@ -153,10 +179,36 @@ void RS_FilterDXFRW::addLayer(const DRW_Layer &data) {
     }
     //help layer doesn't appear in printing
     layer->setHelpLayer(! data.plotF);
+    if (layer->isHelpLayer())
+        RS_DEBUG->print(RS_Debug::D_WARNING, "RS_FilterDXF::addLayer: layer %s is help layer", layer->getName().toStdString().c_str());
 
     RS_DEBUG->print("RS_FilterDXF::addLayer: add layer to graphic");
     graphic->addLayer(layer);
     RS_DEBUG->print("RS_FilterDXF::addLayer: OK");
+}
+
+/**
+ * Implementation of the method which handles vports.
+ */
+void RS_FilterDXFRW::addVport(const DRW_Vport &data) {
+    QString name = QString::fromStdString(data.name);
+    if (name.toLower() == "*active") {
+        data.grid == 1? graphic->setGridOn(true):graphic->setGridOn(false);
+        graphic->setIsometricGrid(data.snapStyle);
+        graphic->setCrosshairType( (RS2::CrosshairType)data.snapIsopair);
+        RS_GraphicView *gv = graphic->getGraphicView();
+        if (gv != NULL) {
+            double width = data.height * data.ratio;
+            double factorX= gv->getWidth() / width;
+            double factorY= gv->getHeight() / data.height;
+            if (factorX > factorY)
+                factorX = factorY;
+            int ox = gv->getWidth() -data.center.x*2*factorX;
+            int oy = gv->getHeight() -data.center.y*2*factorX;
+            gv->setOffset(ox, oy);
+            gv->setFactor(factorX);
+        }
+    }
 }
 
 /**
@@ -171,25 +223,37 @@ void RS_FilterDXFRW::addBlock(const DRW_Block& data) {
     RS_DEBUG->print("  adding block: %s", data.name.c_str());
 /*TODO correct handle of model-space*/
 
-    QString name = QString::fromStdString (data.name);
+    QString name = QString::fromUtf8(data.name.c_str());
     QString mid = name.mid(1,11);
 // Prevent special blocks (paper_space, model_space) from being added:
     if (mid.toLower() != "paper_space" && mid.toLower() != "model_space") {
 
             RS_Vector bp(data.basePoint.x, data.basePoint.y);
             RS_Block* block =
-                new RS_Block(graphic,
-//                             RS_BlockData(QString::fromUtf8(data.name.c_str()), bp, false));
-                             RS_BlockData(toNativeString(data.name.c_str(),getDXFEncoding()), bp, false ));
+                new RS_Block(graphic, RS_BlockData(name, bp, false ));
             //block->setFlags(flags);
 
             if (graphic->addBlock(block)) {
                 currentContainer = block;
-            }
+                blockHash.insert(data.handleBlock, currentContainer);
+            } else
+                blockHash.insert(data.handleBlock, dummyContainer);
+    } else {
+        if (mid.toLower() == "model_space") {
+            blockHash.insert(data.handleBlock, graphic);
+        } else {
+            blockHash.insert(data.handleBlock, dummyContainer);
+        }
     }
 }
 
 
+void RS_FilterDXFRW::setBlock(const int handle){
+    if (blockHash.contains(handle)) {
+        currentContainer = blockHash.value(handle);
+    } else
+        currentContainer = graphic;
+}
 
 /**
  * Implementation of the method which closes blocks.
@@ -197,8 +261,11 @@ void RS_FilterDXFRW::addBlock(const DRW_Block& data) {
 void RS_FilterDXFRW::endBlock() {
     if (currentContainer->rtti() == RS2::EntityBlock) {
         RS_Block *bk = (RS_Block *)currentContainer;
-        if (bk->getName().startsWith("*D") )
-            graphic->removeBlock(bk);
+        //remove unnamed blocks *D only if version != R12
+        if (version!=1009) {
+            if (bk->getName().startsWith("*D") )
+                graphic->removeBlock(bk);
+        }
     }
     currentContainer = graphic;
 }
@@ -248,6 +315,62 @@ void RS_FilterDXFRW::addLine(const DRW_Line& data) {
 }
 
 
+/**
+ * Implementation of the method which handles ray entities.
+ */
+void RS_FilterDXFRW::addRay(const DRW_Ray& data) {
+    RS_DEBUG->print("RS_FilterDXF::addRay");
+
+    RS_Vector v1(data.basePoint.x, data.basePoint.y);
+    RS_Vector v2(data.basePoint.x+data.secPoint.x, data.basePoint.y+data.secPoint.y);
+
+    RS_DEBUG->print("RS_FilterDXF::addRay: create line");
+
+    if (currentContainer==NULL) {
+        RS_DEBUG->print("RS_FilterDXF::addRay: currentContainer is NULL");
+    }
+
+    RS_Line* entity = new RS_Line(currentContainer,
+                                  RS_LineData(v1, v2));
+    RS_DEBUG->print("RS_FilterDXF::addRay: set attributes");
+    setEntityAttributes(entity, &data);
+
+    RS_DEBUG->print("RS_FilterDXF::addRay: add entity");
+
+    currentContainer->addEntity(entity);
+
+    RS_DEBUG->print("RS_FilterDXF::addRay: OK");
+}
+
+
+/**
+ * Implementation of the method which handles line entities.
+ */
+void RS_FilterDXFRW::addXline(const DRW_Xline& data) {
+    RS_DEBUG->print("RS_FilterDXF::addXline");
+
+    RS_Vector v1(data.basePoint.x, data.basePoint.y);
+    RS_Vector v2(data.basePoint.x+data.secPoint.x, data.basePoint.y+data.secPoint.y);
+
+    RS_DEBUG->print("RS_FilterDXF::addXline: create line");
+
+    if (currentContainer==NULL) {
+        RS_DEBUG->print("RS_FilterDXF::addXline: currentContainer is NULL");
+    }
+
+    RS_Line* entity = new RS_Line(currentContainer,
+                                  RS_LineData(v1, v2));
+    RS_DEBUG->print("RS_FilterDXF::addXline: set attributes");
+    setEntityAttributes(entity, &data);
+
+    RS_DEBUG->print("RS_FilterDXF::addXline: add entity");
+
+    currentContainer->addEntity(entity);
+
+    RS_DEBUG->print("RS_FilterDXF::addXline: OK");
+}
+
+
 
 /**
  * Implementation of the method which handles circle entities.
@@ -275,8 +398,8 @@ void RS_FilterDXFRW::addArc(const DRW_Arc& data) {
     RS_DEBUG->print("RS_FilterDXF::addArc");
     RS_Vector v(data.basePoint.x, data.basePoint.y);
     RS_ArcData d(v, data.radious,
-                 data.staangle/ARAD,
-                 data.endangle/ARAD,
+                 data.staangle,
+                 data.endangle,
                  false);
     RS_Arc* entity = new RS_Arc(currentContainer, d);
     setEntityAttributes(entity, &data);
@@ -298,7 +421,7 @@ void RS_FilterDXFRW::addEllipse(const DRW_Ellipse& data) {
     RS_Vector v1(data.basePoint.x, data.basePoint.y);
     RS_Vector v2(data.secPoint.x, data.secPoint.y);
     double ang2 = data.endparam;
-    if ( (data.endparam- 6.28318530718) < 1.0e-10)
+    if ( fabs(ang2- 6.28318530718) < 1.0e-10 && fabs(data.staparam) < 1.0e-10 )
         ang2 = 0.0;
     RS_EllipseData ed(v1, v2, data.ratio, data.staparam,
                                     ang2, false);
@@ -345,11 +468,15 @@ void RS_FilterDXFRW::addLWPolyline(const DRW_LWPolyline& data) {
     RS_Polyline *polyline = new RS_Polyline(currentContainer, d);
     setEntityAttributes(polyline, &data);
 
+    QList< QPair<RS_Vector*, double> > verList;
     for (unsigned int i=0; i<data.vertlist.size(); i++) {
         DRW_Vertex2D *vert = data.vertlist.at(i);
-        RS_Vector v(vert->x, vert->y);
-        polyline->addVertex(v, vert->bulge);
+        RS_Vector *v = new RS_Vector(vert->x, vert->y);
+        verList.append(qMakePair(v, vert->bulge));
     }
+    polyline->appendVertexs(verList);
+    while (!verList.isEmpty())
+         delete verList.takeFirst().first;
 
     currentContainer->addEntity(polyline);
 }
@@ -371,11 +498,16 @@ void RS_FilterDXFRW::addPolyline(const DRW_Polyline& data) {
                       data.flags&0x1);
     RS_Polyline *polyline = new RS_Polyline(currentContainer, d);
     setEntityAttributes(polyline, &data);
+
+    QList< QPair<RS_Vector*, double> > verList;
     for (unsigned int i=0; i<data.vertlist.size(); i++) {
         DRW_Vertex *vert = data.vertlist.at(i);
-        RS_Vector v(vert->basePoint.x, vert->basePoint.y);
-        polyline->addVertex(v, vert->bulge);
+        RS_Vector *v = new RS_Vector(vert->basePoint.x, vert->basePoint.y);
+        verList.append(qMakePair(v, vert->bulge));
     }
+    polyline->appendVertexs(verList);
+    while (!verList.isEmpty())
+         delete verList.takeFirst().first;
 
     currentContainer->addEntity(polyline);
 }
@@ -422,7 +554,7 @@ void RS_FilterDXFRW::addInsert(const DRW_Insert& data) {
 
     //cout << "Insert: " << name << " " << ip << " " << cols << "/" << rows << endl;
 
-    RS_InsertData d(toNativeString(data.name.c_str(),getDXFEncoding()),
+    RS_InsertData d( QString::fromUtf8(data.name.c_str()),
                     ip, sc, data.angle/ARAD,
                     data.colcount, data.rowcount,
                     sp, NULL, RS2::NoUpdate);
@@ -442,46 +574,44 @@ void RS_FilterDXFRW::addInsert(const DRW_Insert& data) {
 void RS_FilterDXFRW::addMText(const DRW_MText& data) {
     RS_DEBUG->print("RS_FilterDXF::addMText: %s", data.text.c_str());
 
-    RS_Vector ip(data.basePoint.x, data.basePoint.y);
-    RS2::VAlign valign;
-    RS2::HAlign halign;
-    RS2::TextDrawingDirection dir;
-    RS2::TextLineSpacingStyle lss;
-    QString sty = toNativeString(data.style.c_str(),getDXFEncoding());
+    RS_MTextData::VAlign valign;
+    RS_MTextData::HAlign halign;
+    RS_MTextData::MTextDrawingDirection dir;
+    RS_MTextData::MTextLineSpacingStyle lss;
+    QString sty = QString::fromUtf8(data.style.c_str());
     sty=sty.toLower();
 
     if (data.textgen<=3) {
-        valign=RS2::VAlignTop;
+        valign=RS_MTextData::VATop;
     } else if (data.textgen<=6) {
-        valign=RS2::VAlignMiddle;
+        valign=RS_MTextData::VAMiddle;
     } else {
-        valign=RS2::VAlignBottom;
+        valign=RS_MTextData::VABottom;
     }
 
     if (data.textgen%3==1) {
-        halign=RS2::HAlignLeft;
+        halign=RS_MTextData::HALeft;
     } else if (data.textgen%3==2) {
-        halign=RS2::HAlignCenter;
+        halign=RS_MTextData::HACenter;
     } else {
-        halign=RS2::HAlignRight;
+        halign=RS_MTextData::HARight;
     }
 
     if (data.alignH==1) {
-        dir = RS2::LeftToRight;
+        dir = RS_MTextData::LeftToRight;
     } else if (data.alignH==3) {
-        dir = RS2::TopToBottom;
+        dir = RS_MTextData::TopToBottom;
     } else {
-        dir = RS2::ByStyle;
+        dir = RS_MTextData::ByStyle;
     }
 
     if (data.alignV==1) {
-        lss = RS2::AtLeast;
+        lss = RS_MTextData::AtLeast;
     } else {
-        lss = RS2::Exact;
+        lss = RS_MTextData::Exact;
     }
 
-    QString mtext = data.text.c_str();
-    mtext = toNativeString(data.text.c_str(),getDXFEncoding());
+    QString mtext = toNativeString(QString::fromUtf8(data.text.c_str()));
     // use default style for the drawing:
     if (sty.isEmpty()) {
         // japanese, cyrillic:
@@ -491,35 +621,51 @@ void RS_FilterDXFRW::addMText(const DRW_MText& data) {
             sty = textStyle;
         }
     } else {
-        // Change the QCAD "normal" style to the more correct ISO-3059
-        if  (sty=="normal" || sty=="normallatin1" || sty=="normallatin2") {
-            sty="iso";
-        }
+        sty = fontList.value(sty, sty);
     }
-
 
     RS_DEBUG->print("Text as unicode:");
     RS_DEBUG->printUnicode(mtext);
+    double interlin = data.interlin;
+    double angle = data.angle*M_PI/180.;
+    RS_Vector ip = RS_Vector(data.basePoint.x, data.basePoint.y);
 
-    double interlin = 1.0;
-    if (data.eType == DRW::MTEXT) {
-        DRW_MText *ppp = (DRW_MText*)&data;
-        interlin = ppp->interlin;
+//Correct bad alignment of older dxflib or libdxfrw < 0.5.4
+    if (oldMText) {
+        interlin = data.interlin*0.96;
+        if (valign == RS_MTextData::VABottom) {
+            QStringList tl = mtext.split('\n', QString::SkipEmptyParts);
+            if (!tl.isEmpty()) {
+                QString txt = tl.at(tl.size()-1);
+#ifdef  RS_VECTOR2D
+                RS_TextData d(RS_Vector(0.,0.), RS_Vector(0.,0.),
+#else
+                RS_TextData d(RS_Vector(0.,0.,0.), RS_Vector(0.,0.,0.),
+#endif
+
+                              data.height, 1, RS_TextData::VABaseline, RS_TextData::HALeft,
+                              RS_TextData::None, txt, sty, 0,
+                              RS2::Update);
+                RS_Text* entity = new RS_Text(NULL, d);
+                double textTail = entity->getMin().y;
+                delete entity;
+                RS_Vector ot = RS_Vector(0.0,textTail).rotate(angle);
+                ip.move(ot);
+            }
+        }
     }
 
-    RS_TextData d(ip, data.height, data.widthscale,
+    RS_MTextData d(ip, data.height, data.widthscale,
                   valign, halign,
                   dir, lss,
                   interlin,
-                  mtext, sty, data.angle*M_PI/180,
+                  mtext, sty, angle,
                   RS2::NoUpdate);
-    RS_Text* entity = new RS_Text(currentContainer, d);
+    RS_MText* entity = new RS_MText(currentContainer, d);
 
     setEntityAttributes(entity, &data);
     entity->update();
     currentContainer->addEntity(entity);
-
-//    mtext = "";
 }
 
 
@@ -530,104 +676,56 @@ void RS_FilterDXFRW::addMText(const DRW_MText& data) {
  */
 void RS_FilterDXFRW::addText(const DRW_Text& data) {
     RS_DEBUG->print("RS_FilterDXFRW::addText");
-    int attachmentPoint;
-    RS_Vector refPoint;
+    RS_Vector refPoint = RS_Vector(data.basePoint.x, data.basePoint.y);;
+    RS_Vector secPoint = RS_Vector(data.secPoint.x, data.secPoint.y);;
     double angle = data.angle;
-    DRW_MText text;
-    // TODO: check, maybe implement a separate TEXT instead of using MTEXT
 
-    // baseline has 5 vertical alignment modes:
-    if (data.alignV !=0 || data.alignH!=0) {
-        switch (data.alignH) {
-        default:
-        case 0: // left aligned
-            attachmentPoint = 1;
+    if (data.alignV !=0 || data.alignH !=0 ||data.alignH ==DRW_Text::HMiddle){
+        if (data.alignH !=DRW_Text::HAligned && data.alignH !=DRW_Text::HFit){
+            secPoint = RS_Vector(data.basePoint.x, data.basePoint.y);
             refPoint = RS_Vector(data.secPoint.x, data.secPoint.y);
-            break;
-        case 1: // centered
-            attachmentPoint = 2;
-            refPoint = RS_Vector(data.secPoint.x, data.secPoint.y);
-            break;
-        case 2: // right aligned
-            attachmentPoint = 3;
-            refPoint = RS_Vector(data.secPoint.x, data.secPoint.y);
-            break;
-        case 3: // aligned (TODO)
-            attachmentPoint = 2;
-            refPoint = RS_Vector((data.basePoint.x+data.secPoint.x)/2.0,
-                                 (data.basePoint.y+data.secPoint.y)/2.0);
-            angle =
-                RS_Vector(data.basePoint.x, data.basePoint.y).angleTo(
-                    RS_Vector(data.secPoint.x, data.secPoint.y));
-            break;
-        case 4: // Middle (TODO)
-            attachmentPoint = 2;
-            refPoint = RS_Vector(data.secPoint.x, data.secPoint.y);
-            break;
-        case 5: // fit (TODO)
-            attachmentPoint = 2;
-            refPoint = RS_Vector((data.basePoint.x+data.secPoint.x)/2.0,
-                                 (data.basePoint.y+data.secPoint.y)/2.0);
-            angle =
-                RS_Vector(data.basePoint.x, data.basePoint.y).angleTo(
-                    RS_Vector(data.secPoint.x, data.secPoint.y))*180/M_PI;
-            break;
         }
-
-        switch (data.alignV) {
-        default:
-        case 0: // baseline
-        case 1: // bottom
-            attachmentPoint += 6;
-            break;
-
-        case 2: // middle
-            attachmentPoint += 3;
-            break;
-
-        case 3: // top
-            break;
-        }
-    } else {
-        //attachmentPoint = (data.hJustification+1)+(3-data.vJustification)*3;
-        attachmentPoint = 7;
-        refPoint = RS_Vector(data.basePoint.x, data.basePoint.y);
     }
 
-//    int drawingDirection = 5;
-//    double width = 100.0;
+    RS_TextData::VAlign valign = (RS_TextData::VAlign)data.alignV;
+    RS_TextData::HAlign halign = (RS_TextData::HAlign)data.alignH;
+    RS_TextData::TextGeneration dir;
+    QString sty = QString::fromUtf8(data.style.c_str());
+    sty=sty.toLower();
 
-    text.basePoint.x = refPoint.x;
-    text.basePoint.y = refPoint.y;
-    text.widthscale = 100.0;
-    text.height = data.height;
-    text.textgen = attachmentPoint;
-    text.alignH = (DRW::HAlign)5;
-    text.interlin = 1.0;
-    text.text = data.text;
-    text.style = data.style;
-    text.angle = angle;
-    text.color = data.color;
-    text.layer = data.layer;
-    text.lineType = data.lineType;
-//    text.by = attachmentPoint.y;
-//    mtext = "";
-/*    addMText(DL_MTextData(
-                 refPoint.x,
-                 refPoint.y,
-#ifdef  RS_VECTOR2D
-                 0.,
-#else
-                 refPoint.z,
-#endif
-                 data.height, width,
-                 attachmentPoint,
-                 drawingDirection,
-                 RS2::Exact,
-                 1.0,
-                 data.text.c_str(), data.style,
-                 angle), data);*/
-    addMText(text);
+    if (data.textgen==2) {
+        dir = RS_TextData::Backward;
+    } else if (data.textgen==4) {
+        dir = RS_TextData::UpsideDown;
+    } else {
+        dir = RS_TextData::None;
+    }
+
+    QString mtext = toNativeString(QString::fromUtf8(data.text.c_str()));
+    // use default style for the drawing:
+    if (sty.isEmpty()) {
+        // japanese, cyrillic:
+        if (codePage=="ANSI_932" || codePage=="ANSI_1251") {
+            sty = "Unicode";
+        } else {
+            sty = textStyle;
+        }
+    } else {
+        sty = fontList.value(sty, sty);
+    }
+
+    RS_DEBUG->print("Text as unicode:");
+    RS_DEBUG->printUnicode(mtext);
+
+    RS_TextData d(refPoint, secPoint, data.height, data.widthscale,
+                  valign, halign, dir,
+                  mtext, sty, angle*M_PI/180,
+                  RS2::NoUpdate);
+    RS_Text* entity = new RS_Text(currentContainer, d);
+
+    setEntityAttributes(entity, &data);
+    entity->update();
+    currentContainer->addEntity(entity);
 }
 
 
@@ -638,13 +736,13 @@ void RS_FilterDXFRW::addText(const DRW_Text& data) {
  */
 RS_DimensionData RS_FilterDXFRW::convDimensionData(const  DRW_Dimension* data) {
 
-    DRW_Coord crd = data->getBasePoint();
+    DRW_Coord crd = data->getDefPoint();
     RS_Vector defP(crd.x, crd.y);
     crd = data->getTextPoint();
     RS_Vector midP(crd.x, crd.y);
-    RS2::VAlign valign;
-    RS2::HAlign halign;
-    RS2::TextLineSpacingStyle lss;
+    RS_MTextData::VAlign valign;
+    RS_MTextData::HAlign halign;
+    RS_MTextData::MTextLineSpacingStyle lss;
     QString sty = QString::fromUtf8(data->getStyle().c_str());
 
     QString t; //= data.text;
@@ -657,28 +755,28 @@ RS_DimensionData RS_FilterDXFRW::convDimensionData(const  DRW_Dimension* data) {
     }
 
     if (data->getAlign()<=3) {
-        valign=RS2::VAlignTop;
+        valign=RS_MTextData::VATop;
     } else if (data->getAlign()<=6) {
-        valign=RS2::VAlignMiddle;
+        valign=RS_MTextData::VAMiddle;
     } else {
-        valign=RS2::VAlignBottom;
+        valign=RS_MTextData::VABottom;
     }
 
     if (data->getAlign()%3==1) {
-        halign=RS2::HAlignLeft;
+        halign=RS_MTextData::HALeft;
     } else if (data->getAlign()%3==2) {
-        halign=RS2::HAlignCenter;
+        halign=RS_MTextData::HACenter;
     } else {
-        halign=RS2::HAlignRight;
+        halign=RS_MTextData::HARight;
     }
 
     if (data->getTextLineStyle()==1) {
-        lss = RS2::AtLeast;
+        lss = RS_MTextData::AtLeast;
     } else {
-        lss = RS2::Exact;
+        lss = RS_MTextData::Exact;
     }
 
-    t = toNativeString(data->getText().c_str(), getDXFEncoding());
+    t = toNativeString(QString::fromUtf8( data->getText().c_str() ));
 
     if (sty.isEmpty()) {
         sty = dimStyle;
@@ -823,9 +921,9 @@ void RS_FilterDXFRW::addDimAngular3P(const DRW_DimAngular3p* data) {
     RS_DimensionData dimensionData = convDimensionData(data);
     RS_Vector dp1(data->getFirstLine().x, data->getFirstLine().y);
     RS_Vector dp2(data->getSecondLine().x, data->getSecondLine().y);
-    RS_Vector dp3(data->getVertex().x, data->getVertex().y);
+    RS_Vector dp3(data->getVertexPoint().x, data->getVertexPoint().y);
     RS_Vector dp4 = dimensionData.definitionPoint;
-    dimensionData.definitionPoint = RS_Vector(data->getVertex().x, data->getVertex().y);
+    dimensionData.definitionPoint = RS_Vector(data->getVertexPoint().x, data->getVertexPoint().y);
 
     RS_DimAngularData d(dp1, dp2, dp3, dp4);
 
@@ -853,13 +951,15 @@ void RS_FilterDXFRW::addLeader(const DRW_Leader *data) {
     RS_Leader* leader = new RS_Leader(currentContainer, d);
     setEntityAttributes(leader, data);
 
-    currentContainer->addEntity(leader);
-
     for (unsigned int i=0; i<data->vertexlist.size(); i++) {
         DRW_Coord *vert = data->vertexlist.at(i);
         RS_Vector v(vert->x, vert->y);
         leader->addVertex(v);
     }
+
+    leader->update();
+    currentContainer->addEntity(leader);
+
 }
 
 
@@ -874,9 +974,9 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
 
     hatch = new RS_Hatch(currentContainer,
                          RS_HatchData(data->solid, data->scale, data->angle,
-                                      QString(QString::fromUtf8(data->name.c_str()))));
+                                      QString::fromUtf8(data->name.c_str())));
     setEntityAttributes(hatch, data);
-    currentContainer->addEntity(hatch);
+    currentContainer->appendEntity(hatch);
 
     for (unsigned int i=0; i < data->looplist.size(); i++) {
         DRW_HatchLoop *loop = data->looplist.at(i);
@@ -905,6 +1005,7 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
 
         } else {
             for (unsigned int j=0; j<loop->objlist.size(); j++) {
+                e = NULL;
                 DRW_Entity *ent = loop->objlist.at(j);
                 switch (ent->eType) {
                 case DRW::LINE: {
@@ -916,7 +1017,7 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
                 }
                 case DRW::ARC: {
                     DRW_Arc *e2 = (DRW_Arc *)ent;
-                    if (e2->isccw && e2->staangle<1.0e-6 && e2->endangle>360-1.0e-6) {
+                    if (e2->isccw && e2->staangle<1.0e-6 && e2->endangle>RS_Math::deg2rad(360)-1.0e-6) {
                         e = new RS_Circle(hatchLoop,
                                           RS_CircleData(RS_Vector(e2->basePoint.x, e2->basePoint.y),
                                                         e2->radious));
@@ -925,17 +1026,47 @@ void RS_FilterDXFRW::addHatch(const DRW_Hatch *data) {
                         if (e2->isccw) {
                             e = new RS_Arc(hatchLoop,
                                         RS_ArcData(RS_Vector(e2->basePoint.x, e2->basePoint.y), e2->radious,
-                                                   RS_Math::correctAngle(RS_Math::deg2rad(e2->staangle)),
-                                                   RS_Math::correctAngle(RS_Math::deg2rad(e2->endangle)),
+                                                   RS_Math::correctAngle(e2->staangle),
+                                                   RS_Math::correctAngle(e2->endangle),
                                                    false));
                         } else {
                             e = new RS_Arc(hatchLoop,
                                         RS_ArcData(RS_Vector(e2->basePoint.x, e2->basePoint.y), e2->radious,
-                                                   RS_Math::correctAngle(2*M_PI-RS_Math::deg2rad(e2->staangle)),
-                                                   RS_Math::correctAngle(2*M_PI-RS_Math::deg2rad(e2->endangle)),
+                                                   RS_Math::correctAngle(2*M_PI-e2->staangle),
+                                                   RS_Math::correctAngle(2*M_PI-e2->endangle),
                                                    true));
                         }
                     }
+                    break;
+                }
+                case DRW::ELLIPSE: {
+                    DRW_Ellipse *e2 = (DRW_Ellipse *)ent;
+                    double ang1 = e2->staparam;
+                    double ang2 = e2->endparam;
+                    if ( fabs(ang2 - 6.28318530718) < 1.0e-10 && fabs(ang1) < 1.0e-10 )
+                        ang2 = 0.0;
+                    else { //convert angle to parameter
+                        ang1 = atan(tan(ang1)/e2->ratio);
+                        ang2 = atan(tan(ang2)/e2->ratio);
+                        if (ang1 < 0){//quadrant 2 & 4
+                            ang1 +=M_PI;
+                            if (e2->staparam > M_PI) //quadrant 4
+                                ang1 +=M_PI;
+                        } else if (e2->staparam > M_PI){//3 quadrant
+                            ang1 +=M_PI;
+                        }
+                        if (ang2 < 0){//quadrant 2 & 4
+                            ang2 +=M_PI;
+                            if (e2->endparam > M_PI) //quadrant 4
+                                ang2 +=M_PI;
+                        } else if (e2->endparam > M_PI){//3 quadrant
+                            ang2 +=M_PI;
+                        }
+                    }
+                    e = new RS_Ellipse(hatchLoop,
+                                       RS_EllipseData(RS_Vector(e2->basePoint.x, e2->basePoint.y),
+                                                      RS_Vector(e2->secPoint.x, e2->secPoint.y),
+                                                      e2->ratio, ang1, ang2, !e2->isccw));
                     break;
                 }
                 default:
@@ -979,7 +1110,7 @@ void RS_FilterDXFRW::addImage(const DRW_Image *data) {
                          data->contrast, data->fade));
 
     setEntityAttributes(image, data);
-    currentContainer->addEntity(image);
+    currentContainer->appendEntity(image);
 }
 
 
@@ -1031,7 +1162,7 @@ void RS_FilterDXFRW::linkImage(const DRW_ImageDef *data) {
     }
 
     // update images in blocks:
-    for (uint i=0; i<graphic->countBlocks(); ++i) {
+    for (unsigned i=0; i<graphic->countBlocks(); ++i) {
         RS_Block* b = graphic->blockAt(i);
         for (RS_Entity* e=b->firstEntity(RS2::ResolveNone);
                 e!=NULL; e=b->nextEntity(RS2::ResolveNone)) {
@@ -1073,7 +1204,7 @@ void RS_FilterDXFRW::addHeader(const DRW_Header* data){
 #endif
             break;
         case DRW_Variant::STRING:
-            container->addVariable(key, QString::fromStdString(*var->content.s), var->code);
+            container->addVariable(key, QString::fromUtf8(var->content.s->c_str()), var->code);
             break;
         case DRW_Variant::INTEGER:
             container->addVariable(key, var->content.i, var->code);
@@ -1094,7 +1225,26 @@ void RS_FilterDXFRW::addHeader(const DRW_Header* data){
     acadver.replace(QRegExp("[a-zA-Z]"), "");
     bool ok;
     version=acadver.toInt(&ok);
-    if (!ok) { version = 1015;}
+    if (!ok) { version = 1021;}
+
+    //detect if dxf lib are a old dxflib or libdxfrw<0.5.4 (used to correct mtext alignment)
+    oldMText = false;
+    QStringList comm = QString::fromStdString(data->getComments()).split('\n',QString::SkipEmptyParts);
+    for (int i = 0; i < comm.size(); ++i) {
+        QStringList comstr = comm.at(i).split(' ',QString::SkipEmptyParts);
+        if (!comstr.isEmpty() && comstr.at(0) == "dxflib") {
+            oldMText = true;
+            break;
+        } else if (comstr.size()>1 && comstr.at(0) == "dxfrw"){
+            QStringList libversionstr = comstr.at(1).split('.',QString::SkipEmptyParts);
+            if (libversionstr.size()<3) break;
+            int libRelease = (libversionstr.at(1)+ libversionstr.at(2)).toInt();
+            if (libversionstr.at(0)=="0" && libRelease < 54){
+                oldMText = true;
+                break;
+            }
+        }
+    }
 }
 
 
@@ -1117,7 +1267,7 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic& g, const QString& file, RS2::FormatT
 
     QString path = QFileInfo(file).absolutePath();
     if (QFileInfo(path).isWritable()==false) {
-        RS_DEBUG->print("RS_FilterDXFDW::fileExport: can't write file: "
+        RS_DEBUG->print("RS_FilterDXFRW::fileExport: can't write file: "
                         "no permission");
         return false;
     }
@@ -1125,64 +1275,42 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic& g, const QString& file, RS2::FormatT
 #endif
 
     // set version for DXF filter:
+    exactColor = false;
     DRW::Version exportVersion;
-    if (type==RS2::FormatDXF12) {
+    if (type==RS2::FormatDXFRW12) {
         exportVersion = DRW::AC1009;
-    } else {
+        version = 1009;
+    } else if (type==RS2::FormatDXFRW14) {
+        exportVersion = DRW::AC1014;
+        version = 1014;
+    } else if (type==RS2::FormatDXFRW2000) {
         exportVersion = DRW::AC1015;
+        version = 1015;
+    } else if (type==RS2::FormatDXFRW2004) {
+        exportVersion = DRW::AC1018;
+        version = 1018;
+        exactColor = true;
+    } else {
+        exportVersion = DRW::AC1021;
+        version = 1021;
+        exactColor = true;
     }
 
-    //DL_WriterA* dw = dxf.out(file, VER_R12);
-    dxf = new dxfRW(QFile::encodeName(file));
-    bool success = dxf->write(this, exportVersion, false); //ascii
+    dxfW = new dxfRW(QFile::encodeName(file));
+    bool success = dxfW->write(this, exportVersion, false); //ascii
 //    bool success = dxf->write(this, exportVersion, true); //binary
+    delete dxfW;
 
     if (!success) {
         RS_DEBUG->print("RS_FilterDXFDW::fileExport: can't write file");
         return false;
     }
 /*RLZ pte*/
-    // Header
-/*    RS_DEBUG->print("writing headers...");
-    dxf.writeHeader(*dw);
-
-    // Variables
-    RS_DEBUG->print("writing variables...");
-    writeVariables(*dw);
-
-    // Section TABLES
-    RS_DEBUG->print("writing tables...");
+/*    RS_DEBUG->print("writing tables...");
     dw->sectionTables();
-
     // VPORT:
     dxf.writeVPort(*dw);
-
-    // Line types:
-    RS_DEBUG->print("writing line types...");
-    int numLT = (int)RS2::BorderLineX2-(int)RS2::LineByBlock;
-    if (type==RS2::FormatDXF12) {
-        numLT-=2;
-    }
-    dw->tableLineTypes(numLT);
-    for (int t=(int)RS2::LineByBlock; t<=(int)RS2::BorderLineX2; ++t) {
-        if ((RS2::LineType)t!=RS2::NoPen) {
-            writeLineType(*dw, (RS2::LineType)t);
-        }
-    }
     dw->tableEnd();
-
-    // Layers:
-    RS_DEBUG->print("writing layers...");
-    dw->tableLayers(graphic->countLayers());
-    for (uint i=0; i<graphic->countLayers(); ++i) {
-        RS_Layer* l = graphic->layerAt(i);
-        writeLayer(*dw, l);
-    }
-    dw->tableEnd();
-
-    // STYLE:
-    RS_DEBUG->print("writing styles...");
-    dxf.writeStyle(*dw);
 
     // VIEW:
     RS_DEBUG->print("writing views...");
@@ -1197,277 +1325,124 @@ bool RS_FilterDXFRW::fileExport(RS_Graphic& g, const QString& file, RS2::FormatT
     dw->tableAppid(1);
     writeAppid(*dw, "ACAD");
     dw->tableEnd();
-
-    // DIMSTYLE:
-    RS_DEBUG->print("writing dim styles...");
-    dxf.writeDimStyle(*dw,
-                      graphic->getVariableDouble("$DIMASZ", 2.5),
-                      graphic->getVariableDouble("$DIMEXE", 1.25),
-                      graphic->getVariableDouble("$DIMEXO", 0.625),
-                      graphic->getVariableDouble("$DIMGAP", 0.625),
-                      graphic->getVariableDouble("$DIMTXT", 2.5));
-
-    // BLOCK_RECORD:
-    if (type==RS2::FormatDXF) {
-        RS_DEBUG->print("writing block records...");
-        dxf.writeBlockRecord(*dw);
-
-        for (uint i=0; i<graphic->countBlocks(); ++i) {
-            RS_Block* blk = graphic->blockAt(i);
-                        dxf.writeBlockRecord(*dw,
-                            std::string(blk->getName().toLocal8Bit()));
-        }
-        dw->tableEnd();
-    }
-
-    // end of tables:
-    RS_DEBUG->print("writing end of section TABLES...");
-    dw->sectionEnd();
-
-
-    // Section BLOCKS:
-    RS_DEBUG->print("writing blocks...");
-    dw->sectionBlocks();
-
-    if (type==RS2::FormatDXF) {
-        RS_Block b1(graphic, RS_BlockData("*Model_Space",
-                                          RS_Vector(0.0,0.0), false));
-        writeBlock(*dw, &b1);
-        RS_Block b2(graphic, RS_BlockData("*Paper_Space",
-                                          RS_Vector(0.0,0.0), false));
-        writeBlock(*dw, &b2);
-        RS_Block b3(graphic, RS_BlockData("*Paper_Space0",
-                                          RS_Vector(0.0,0.0), false));
-        writeBlock(*dw, &b3);
-    }
-
-    for (uint i=0; i<graphic->countBlocks(); ++i) {
-        RS_Block* blk = graphic->blockAt(i);
-
-        // Save block if it's not a model or paper space:
-        // Careful: other blocks with * / $ exist
-        //if (blk->getName().at(0)!='*' &&
-        //        blk->getName().at(0)!='$') {
-        writeBlock(*dw, blk);
-        //}
-    }
-    dw->sectionEnd();
-
-
-    // Section ENTITIES:
-    RS_DEBUG->print("writing section ENTITIES...");
-    dw->sectionEntities();
-    for (RS_Entity* e=graphic->firstEntity(RS2::ResolveNone);
-            e!=NULL;
-            e=graphic->nextEntity(RS2::ResolveNone)) {
-
-        writeEntity(*dw, e);
-    }
-    RS_DEBUG->print("writing end of section ENTITIES...");
-    dw->sectionEnd();
-
-    if (type==RS2::FormatDXF) {
-        RS_DEBUG->print("writing section OBJECTS...");
-        dxf.writeObjects(*dw);
-
-        // IMAGEDEF's from images in entities and images in blocks
-        QStringList written;
-        for (uint i=0; i<graphic->countBlocks(); ++i) {
-            RS_Block* block = graphic->blockAt(i);
-            for (RS_Entity* e=block->firstEntity(RS2::ResolveAll);
-                    e!=NULL;
-                    e=block->nextEntity(RS2::ResolveAll)) {
-
-                if (e->rtti()==RS2::EntityImage) {
-                    RS_Image* img = ((RS_Image*)e);
-                    if (written.contains(file)==0 && img->getHandle()!=0) {
-                        writeImageDef(*dw, img);
-                        written.append(img->getFile());
-                    }
-                }
-            }
-        }
-        for (RS_Entity* e=graphic->firstEntity(RS2::ResolveNone);
-                e!=NULL;
-                e=graphic->nextEntity(RS2::ResolveNone)) {
-
-            if (e->rtti()==RS2::EntityImage) {
-                RS_Image* img = ((RS_Image*)e);
-                if (written.contains(file)==0 && img->getHandle()!=0) {
-                    writeImageDef(*dw, img);
-                    written.append(img->getFile());
-                }
-            }
-        }
-        RS_DEBUG->print("writing end of section OBJECTS...");
-        dxf.writeObjectsEnd(*dw);
-    }
-
-    RS_DEBUG->print("writing EOF...");
-    dw->dxfEOF();
-
-
-    RS_DEBUG->print("close..");
-    dw->close();
-
-    delete dw;
-
-    // check if file was actually written (strange world of windoze xp):
-    if (QFileInfo(file).exists()==false) {
-        RS_DEBUG->print("RS_FilterDXF::fileExport: file could not be written");
-        return false;
-    }
 */
     return success;
 }
-
-/**
- * Writes all known variable settings to the DXF file.
- */
-/*void RS_FilterDXFRW::writeVariables(DL_WriterA& dw) {
-    QHash<QString, RS_Variable>vars = graphic->getVariableDict();
-    QHash<QString, RS_Variable>::iterator it = vars.begin();
-    while (it != vars.end()) {
-        // exclude variables that are not known to DXF 12:
-        if (!DL_Dxf::checkVariable(it.key().toLatin1(), dxf.getVersion())) {
-            continue;
-        }
-
-        if (it.key()!="$ACADVER" && it.key()!="$HANDSEED") {
-
-            dw.dxfString(9, it.key().toLatin1());
-            switch (it.value().getType()) {
-            case RS2::VariableVoid:
-                break;
-            case RS2::VariableInt:
-                dw.dxfInt(it.value().getCode(), it.value().getInt());
-                break;
-            case RS2::VariableDouble:
-                dw.dxfReal(it.value().getCode(), it.value().getDouble());
-                break;
-            case RS2::VariableString:
-                dw.dxfString(it.value().getCode(),
-                             it.value().getString().toLatin1());
-                break;
-            case RS2::VariableVector:
-                dw.dxfReal(it.value().getCode(),
-                           it.value().getVector().x);
-                dw.dxfReal(it.value().getCode()+10,
-                           it.value().getVector().y);
-                if ( isVariableTwoDimensional(it.key()) == false) {
-                    dw.dxfReal(it.value().getCode()+20,
-#ifdef  RS_VECTOR2D
-                               0.);
-#else
-                               it.value().getVector().z);
-#endif
-                }
-                break;
-            }
-        }
-        ++it;
-    }
-    dw.sectionEnd();
-}*/
-
-
-
-/**
- * Writes one layer to the DXF file.
- *
- * @todo Add support for unicode layer names
- */
-/*void RS_FilterDXFRW::writeLayer(DL_WriterA& dw, RS_Layer* l) {
-    if (l==NULL) {
-                RS_DEBUG->print(RS_Debug::D_WARNING,
-                        "RS_FilterDXF::writeLayer: layer is NULL");
-        return;
-    }
-
-    RS_DEBUG->print("RS_FilterDXF::writeLayer %s", l->getName().toLatin1().data());
-
-    dxf.writeLayer(
-        dw,
-        DL_LayerData(toDxfString(l->getName()).toStdString(),  //RLZ: verify layername whit locales
-                     l->isFrozen() + (l->isLocked()<<2)),
-        DL_Attributes(std::string(""),
-                      colorToNumber(l->getPen().getColor()),
-                      widthToNumber(l->getPen().getWidth()),
-                      (const char*)lineTypeToName(
-                          l->getPen().getLineType()).toLocal8Bit()));
-
-    RS_DEBUG->print("RS_FilterDXF::writeLayer end");
-}*/
-
-
-/**
- * Writes an application id to the DXF file.
- *
- * @param appid Application ID (e.g. "LibreCAD").
- */
-/*void RS_FilterDXFRW::writeAppid(DL_WriterA& dw, const char* appid) {
-//    dxf.writeAppid(dw, appid);
-}*/
-
-
 
 /**
  * Writes blocks (just the definition, not the entities in it).
  */
 void RS_FilterDXFRW::writeBlockRecords(){
     RS_Block *blk;
-    for (uint i = 0; i < graphic->countBlocks(); i++) {
+    for (unsigned i = 0; i < graphic->countBlocks(); i++) {
         blk = graphic->blockAt(i);
-        RS_DEBUG->print("writing block record: %s", (const char*)blk->getName().toLocal8Bit());
-        dxf->writeBlockRecord(blk->getName().toStdString());
+        if (!blk->isUndone()){
+            RS_DEBUG->print("writing block record: %s", (const char*)blk->getName().toLocal8Bit());
+            dxfW->writeBlockRecord(blk->getName().toUtf8().data());
+        }
     }
 }
 
 void RS_FilterDXFRW::writeBlocks() {
     RS_Block *blk;
-    for (uint i = 0; i < graphic->countBlocks(); i++) {
-        blk = graphic->blockAt(i);
-        RS_DEBUG->print("writing block: %s", (const char*)blk->getName().toLocal8Bit());
 
-        DRW_Block block;
-        block.name = blk->getName().toStdString();
-        block.basePoint.x = blk->getBasePoint().x;
-        block.basePoint.y = blk->getBasePoint().y;
+    if (version==1009) {
+        int dimNum = 0, hatchNum= 0;
+        QString prefix, sufix;
+        //check for existing *D?? or  *U??
+        for (unsigned i = 0; i < graphic->countBlocks(); i++) {
+            blk = graphic->blockAt(i);
+            prefix = blk->getName().left(2).toUpper();
+            sufix = blk->getName().mid(2);
+            if (prefix == "*D") {
+                if (sufix.toInt() > dimNum) dimNum = sufix.toInt();
+            } else if (prefix == "*U") {
+                if (sufix.toInt() > hatchNum) hatchNum = sufix.toInt();
+            }
+        }
+        for (RS_Entity *e = graphic->firstEntity(RS2::ResolveNone);
+             e != NULL; e = graphic->nextEntity(RS2::ResolveNone)) {
+            if ( !(e->getFlag(RS2::FlagUndone)) ) {
+                switch (e->rtti()) {
+                case RS2::EntityDimLinear:
+                case RS2::EntityDimAligned:
+                case RS2::EntityDimAngular:
+                case RS2::EntityDimRadial:
+                case RS2::EntityDimDiametric:
+                case RS2::EntityDimLeader:
+                    prefix = "*D" + QString::number(++dimNum);
+                    noNameBlock[e] = prefix;
+                    break;
+                case RS2::EntityHatch:
+                    if ( !((RS_Hatch*)e)->isSolid() ) {
+                        prefix = "*U" + QString::number(++hatchNum);
+                        noNameBlock[e] = prefix;
+                    }
+                    break;
+                default:
+                    break;
+                }
+            }
+        }
+        QHash<RS_Entity*, QString>::const_iterator it = noNameBlock.constBegin();
+        while (it != noNameBlock.constEnd()) {
+            DRW_Block block;
+            block.name = it.value().toStdString();
+            block.basePoint.x = 0.0;
+            block.basePoint.y = 0.0;
+    #ifndef  RS_VECTOR2D
+            block.basePoint.z = 0.0;
+    #endif
+            block.flags = 1;//flag for unnamed block
+            dxfW->writeBlock(&block);
+            RS_EntityContainer *ct = (RS_EntityContainer *)it.key();
+            for (RS_Entity* e=ct->firstEntity(RS2::ResolveNone);
+                    e!=NULL; e=ct->nextEntity(RS2::ResolveNone)) {
+                if ( !(e->getFlag(RS2::FlagUndone)) ) {
+                    writeEntity(e);
+                }
+            }
+            ++it;
+        }
+    } //end version R12
+
+    for (unsigned i = 0; i < graphic->countBlocks(); i++) {
+        blk = graphic->blockAt(i);
+        if (!blk->isUndone()) {
+            RS_DEBUG->print("writing block: %s", (const char*)blk->getName().toLocal8Bit());
+
+            DRW_Block block;
+            block.name = blk->getName().toUtf8().data();
+            block.basePoint.x = blk->getBasePoint().x;
+            block.basePoint.y = blk->getBasePoint().y;
 #ifndef  RS_VECTOR2D
-        block.basePoint.z = blk->getBasePoint().z;
+            block.basePoint.z = blk->getBasePoint().z;
 #endif
-        dxf->writeBlock(&block);
-        for (RS_Entity* e=blk->firstEntity(RS2::ResolveNone);
-                e!=NULL; e=blk->nextEntity(RS2::ResolveNone)) {
-            writeEntity(e);
+            dxfW->writeBlock(&block);
+            for (RS_Entity* e=blk->firstEntity(RS2::ResolveNone);
+                 e!=NULL; e=blk->nextEntity(RS2::ResolveNone)) {
+                if ( !(e->getFlag(RS2::FlagUndone)) ) {
+                    writeEntity(e);
+                }
+            }
         }
     }
-//    RS_Block blk;
-//    DRW_Block block;
-/*    dxf.writeBlock(dw,
-                   DL_BlockData((const char*)blk->getName().toLocal8Bit(), 0,
-                                blk->getBasePoint().x,
-                                blk->getBasePoint().y,
-#ifdef  RS_VECTOR2D
-                                0.));
-#else
-                                blk->getBasePoint().z));
-#endif*/
-/*    for (RS_Entity* e=blk->firstEntity(RS2::ResolveNone);
-            e!=NULL;
-            e=blk->nextEntity(RS2::ResolveNone)) {
-        writeEntity(dw, e);
-    }*/
-//    dxf.writeEndBlock(dw, (const char*)blk->getName().toLocal8Bit());
 }
 
 
 void RS_FilterDXFRW::writeHeader(DRW_Header& data){
     DRW_Variant *curr;
-/*TODO $ISOMETRICGRID and "GRID on/off" not handled because is part of
+/*TODO $ISOMETRICGRID == $SNAPSTYLE and "GRID on/off" not handled because is part of
  active vport to save is required read/write VPORT table */
     QHash<QString, RS_Variable>vars = graphic->getVariableDict();
     QHash<QString, RS_Variable>::iterator it = vars.begin();
+    if (!vars.contains ( "$DWGCODEPAGE" )) {
+//RLZ: TODO verify this
+        codePage = RS_SYSTEM->localeToISO(QLocale::system().name().toLocal8Bit());
+//        RS_Variable v( QString(RS_SYSTEM->localeToISO(QLocale::system().name().toLocal8Bit())),0 );
+        vars.insert(QString("$DWGCODEPAGE"), RS_Variable(codePage, 0) );
+    }
+
     while (it != vars.end()) {
         curr = new DRW_Variant();
 
@@ -1481,7 +1456,7 @@ void RS_FilterDXFRW::writeHeader(DRW_Header& data){
                 curr->code = it.value().getCode();
                 break;
             case RS2::VariableString:
-                curr->addString(it.value().getString().toStdString());
+                curr->addString(it.value().getString().toUtf8().data() );
                 curr->code = it.value().getCode();
                 break;
             case RS2::VariableVector:
@@ -1499,6 +1474,18 @@ void RS_FilterDXFRW::writeHeader(DRW_Header& data){
             data.vars[it.key().toStdString()] =curr;
             ++it;
     }
+    RS_Vector v = graphic->getMin();
+    curr = new DRW_Variant();
+    curr->addCoord(new DRW_Coord());
+    curr->setCoordX(v.x);
+    curr->setCoordY(v.y);
+    data.vars["$EXTMIN"] =curr;
+    v = graphic->getMax();
+    curr = new DRW_Variant();
+    curr->addCoord(new DRW_Coord());
+    curr->setCoordX(v.x);
+    curr->setCoordY(v.y);
+    data.vars["$EXTMAX"] =curr;
 }
 
 void RS_FilterDXFRW::writeLTypes(){
@@ -1506,11 +1493,11 @@ void RS_FilterDXFRW::writeLTypes(){
     // Standard linetypes for LibreCAD / AutoCAD
     ltype.name = "CONTINUOUS";
     ltype.desc = "Solid line";
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
     ltype.name = "ByLayer";
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
     ltype.name = "ByBlock";
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.name = "DOT";
     ltype.desc = "Dot . . . . . . . . . . . . . . . . . . . . . .";
@@ -1518,7 +1505,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.length = 6.35;
     ltype.path.push_back(0.0);
     ltype.path.push_back(-6.35);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DOT2";
@@ -1527,7 +1514,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.length = 3.175;
     ltype.path.push_back(0.0);
     ltype.path.push_back(-3.175);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DOTX2";
@@ -1536,7 +1523,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.length = 12.7;
     ltype.path.push_back(0.0);
     ltype.path.push_back(-12.7);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DASHED";
@@ -1545,7 +1532,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.length = 19.05;
     ltype.path.push_back(12.7);
     ltype.path.push_back(-6.35);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DASHED2";
@@ -1554,7 +1541,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.length = 9.525;
     ltype.path.push_back(6.35);
     ltype.path.push_back(-3.175);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DASHEDX2";
@@ -1563,7 +1550,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.length = 38.1;
     ltype.path.push_back(25.4);
     ltype.path.push_back(-12.7);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DASHDOT";
@@ -1574,7 +1561,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-6.35);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-6.35);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DASHDOT2";
@@ -1585,7 +1572,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-3.175);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-3.175);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DASHDOTX2";
@@ -1596,7 +1583,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-12.7);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-12.7);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DIVIDE";
@@ -1609,7 +1596,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-6.35);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-6.35);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DIVIDE2";
@@ -1622,7 +1609,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-3.175);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-3.175);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "DIVIDEX2";
@@ -1635,7 +1622,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-12.7);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-12.7);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "BORDER";
@@ -1648,7 +1635,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-6.35);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-6.35);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "BORDER2";
@@ -1661,7 +1648,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-3.175);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-3.175);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "BORDERX2";
@@ -1674,7 +1661,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-12.7);
     ltype.path.push_back(0.0);
     ltype.path.push_back(-12.7);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "CENTER";
@@ -1685,7 +1672,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-6.35);
     ltype.path.push_back(6.35);
     ltype.path.push_back(-6.35);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "CENTER2";
@@ -1696,7 +1683,7 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-3.175);
     ltype.path.push_back(3.175);
     ltype.path.push_back(-3.175);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 
     ltype.path.clear();
     ltype.name = "CENTERX2";
@@ -1707,30 +1694,138 @@ void RS_FilterDXFRW::writeLTypes(){
     ltype.path.push_back(-12.7);
     ltype.path.push_back(12.7);
     ltype.path.push_back(-12.7);
-    dxf->writeLineType(&ltype);
+    dxfW->writeLineType(&ltype);
 }
 
 void RS_FilterDXFRW::writeLayers(){
     DRW_Layer lay;
     RS_LayerList* ll = graphic->getLayerList();
+    int exact_rgb;
     for (unsigned int i = 0; i < ll->count(); i++) {
+        lay.reset();
         RS_Layer* l = ll->at(i);
         RS_Pen pen = l->getPen();
-        lay.name = l->getName().toStdString();
-        lay.color = colorToNumber(pen.getColor());
+        lay.name = l->getName().toUtf8().data();
+        lay.color = colorToNumber(pen.getColor(), &exact_rgb);
+        lay.color24 = exact_rgb;
         lay.lWeight = widthToNumber(pen.getWidth());
         lay.lineType = lineTypeToName(pen.getLineType()).toStdString();
+        lay.flags = l->isFrozen() ? 0x01 : 0x00;
+        if (l->isLocked()) lay.flags |=0x04;
         lay.plotF = ! l->isHelpLayer(); // a help layer should not appear in print
+        if (!lay.plotF)
+            RS_DEBUG->print(RS_Debug::D_WARNING, "RS_FilterDXF::writeLayers: layer %s saved as help layer", lay.name.c_str());
 //        lay.lineType = lineType.toStdString(); //.toLatin1().data();
-        dxf->writeLayer(&lay);
+        dxfW->writeLayer(&lay);
     }
 }
 
+void RS_FilterDXFRW::writeTextstyles(){
+    QHash<QString, QString> styles;
+    QString sty;
+    //Find fonts used by text entities in drawing
+    for (RS_Entity *e = graphic->firstEntity(RS2::ResolveNone);
+         e != NULL; e = graphic->nextEntity(RS2::ResolveNone)) {
+        if ( !(e->getFlag(RS2::FlagUndone)) ) {
+            switch (e->rtti()) {
+            case RS2::EntityMText:
+                sty = ((RS_MText*)e)->getStyle();
+                break;
+            case RS2::EntityText:
+                sty = ((RS_Text*)e)->getStyle();
+                break;
+            default:
+                sty.clear();
+                break;
+            }
+            if (!sty.isEmpty() && !styles.contains(sty))
+                styles.insert(sty, sty);
+        }
+    }
+    //Find fonts used by text entities in blocks
+    RS_Block *blk;
+    for (unsigned i = 0; i < graphic->countBlocks(); i++) {
+        blk = graphic->blockAt(i);
+        for (RS_Entity *e = blk->firstEntity(RS2::ResolveNone);
+             e != NULL; e = blk->nextEntity(RS2::ResolveNone)) {
+            if ( !(e->getFlag(RS2::FlagUndone)) ) {
+                switch (e->rtti()) {
+                case RS2::EntityMText:
+                    sty = ((RS_MText*)e)->getStyle();
+                    break;
+                case RS2::EntityText:
+                    sty = ((RS_Text*)e)->getStyle();
+                    break;
+                default:
+                    sty.clear();
+                    break;
+                }
+                if (!sty.isEmpty() && !styles.contains(sty))
+                    styles.insert(sty, sty);
+            }
+        }
+    }
+    DRW_Textstyle ts;
+    QHash<QString, QString>::const_iterator it = styles.constBegin();
+     while (it != styles.constEnd()) {
+         ts.name = (it.key()).toStdString();
+         ts.font = it.value().toStdString();
+//         ts.flags;
+         dxfW->writeTextstyle( &ts );
+         ++it;
+     }
+}
+
+void RS_FilterDXFRW::writeVports(){
+    DRW_Vport vp;
+    vp.name = "*Active";
+    graphic->isGridOn()? vp.grid = 1 : vp.grid = 0;
+    RS_Vector spacing = graphic->getVariableVector("$GRIDUNIT",
+                                                   RS_Vector(0.0,0.0));
+    vp.gridBehavior = 3;
+    vp.gridSpacing.x = spacing.x;
+    vp.gridSpacing.y = spacing.y;
+    vp.snapStyle = graphic->isIsometricGrid();
+    vp.snapIsopair = graphic->getCrosshairType();
+    if (vp.snapIsopair > 2)
+        vp.snapIsopair = 0;
+    if (fabs(spacing.x) < 1.0e-6) {
+        vp.gridBehavior = 7; //auto
+        vp.gridSpacing.x = 10;
+    }
+    if (fabs(spacing.y) < 1.0e-6) {
+        vp.gridBehavior = 7; //auto
+        vp.gridSpacing.y = 10;
+    }
+    RS_GraphicView *gv = graphic->getGraphicView();
+    if (gv != NULL) {
+        RS_Vector fac =gv->getFactor();
+        vp.height = gv->getHeight()/fac.y;
+        vp.ratio = (double)gv->getWidth() / (double)gv->getHeight();
+        vp.center.x = ( gv->getWidth() - gv->getOffsetX() )/ (fac.x * 2.0);
+        vp.center.y = ( gv->getHeight() - gv->getOffsetY() )/ (fac.y * 2.0);
+    }
+    dxfW->writeVport(&vp);
+}
+
+
+void RS_FilterDXFRW::writeDimstyles(){
+    DRW_Dimstyle dsty;
+    dsty.name = "Standard";
+    dsty.dimasz = graphic->getVariableDouble("$DIMASZ", 2.5);
+    dsty.dimexe = graphic->getVariableDouble("$DIMEXE", 1.25);
+    dsty.dimexo = graphic->getVariableDouble("$DIMEXO", 0.625);
+    dsty.dimgap = graphic->getVariableDouble("$DIMGAP", 0.625);
+    dsty.dimtxt = graphic->getVariableDouble("$DIMTXT", 2.5);
+    dxfW->writeDimstyle(&dsty);
+}
 
 void RS_FilterDXFRW::writeEntities(){
     for (RS_Entity *e = graphic->firstEntity(RS2::ResolveNone);
          e != NULL; e = graphic->nextEntity(RS2::ResolveNone)) {
-        writeEntity(e);
+        if ( !(e->getFlag(RS2::FlagUndone)) ) {
+            writeEntity(e);
+        }
     }
 }
 
@@ -1765,19 +1860,19 @@ void RS_FilterDXFRW::writeEntity(RS_Entity* e){
     case RS2::EntityInsert:
         writeInsert((RS_Insert*)e);
         break;
+    case RS2::EntityMText:
+        writeMText((RS_MText*)e);
+        break;
     case RS2::EntityText:
         writeText((RS_Text*)e);
         break;
-
-    case RS2::EntityDimAligned:
-            writeDimAligned( (RS_DimAligned*)e);
-            break;
-/*    case RS2::EntityDimAngular:
     case RS2::EntityDimLinear:
+    case RS2::EntityDimAligned:
+    case RS2::EntityDimAngular:
     case RS2::EntityDimRadial:
     case RS2::EntityDimDiametric:
-        writeDimension(dw, (RS_Dimension*)e, attrib);
-        break;*/
+        writeDimension((RS_Dimension*)e);
+        break;
     case RS2::EntityDimLeader:
         writeLeader((RS_Leader*)e);
         break;
@@ -1787,9 +1882,6 @@ void RS_FilterDXFRW::writeEntity(RS_Entity* e){
     case RS2::EntityImage:
         writeImage((RS_Image*)e);
         break;
-/*    case RS2::EntityContainer:
-        writeEntityContainer(dw, (RS_EntityContainer*)e, attrib);
-        break;*/
     default:
         break;
     }
@@ -1804,7 +1896,7 @@ void RS_FilterDXFRW::writePoint(RS_Point* p) {
     getEntityAttributes(&point, p);
     point.basePoint.x = p->getStartpoint().x;
     point.basePoint.y = p->getStartpoint().y;
-    dxf->writePoint(&point);
+    dxfW->writePoint(&point);
 }
 
 
@@ -1818,7 +1910,7 @@ void RS_FilterDXFRW::writeLine(RS_Line* l) {
     line.basePoint.y = l->getStartpoint().y;
     line.secPoint.x = l->getEndpoint().x;
     line.secPoint.y = l->getEndpoint().y;
-    dxf->writeLine(&line);
+    dxfW->writeLine(&line);
 }
 
 
@@ -1831,7 +1923,7 @@ void RS_FilterDXFRW::writeCircle(RS_Circle* c) {
     circle.basePoint.x = c->getCenter().x;
     circle.basePoint.y = c->getCenter().y;
     circle.radious = c->getRadius();
-    dxf->writeCircle(&circle);
+    dxfW->writeCircle(&circle);
 }
 
 
@@ -1845,13 +1937,13 @@ void RS_FilterDXFRW::writeArc(RS_Arc* a) {
     arc.basePoint.y = a->getCenter().y;
     arc.radious = a->getRadius();
     if (a->isReversed()) {
-        arc.staangle = a->getAngle2()*ARAD;
-        arc.endangle = a->getAngle1()*ARAD;
+        arc.staangle = a->getAngle2();
+        arc.endangle = a->getAngle1();
     } else {
-        arc.staangle = a->getAngle1()*ARAD;
-        arc.endangle = a->getAngle2()*ARAD;
+        arc.staangle = a->getAngle1();
+        arc.endangle = a->getAngle2();
     }
-    dxf->writeArc(&arc);
+    dxfW->writeArc(&arc);
 }
 
 
@@ -1859,6 +1951,11 @@ void RS_FilterDXFRW::writeArc(RS_Arc* a) {
  * Writes the given polyline entity to the file as lwpolyline.
  */
 void RS_FilterDXFRW::writeLWPolyline(RS_Polyline* l) {
+    // version 12 are old style polyline
+    if (version==1009) {
+        writePolyline(l);
+        return;
+    }
     DRW_LWPolyline pol;
     RS_Entity* currEntity = 0;
     RS_Entity* nextEntity = 0;
@@ -1896,78 +1993,50 @@ void RS_FilterDXFRW::writeLWPolyline(RS_Polyline* l) {
     }
     pol.vertexnum = pol.vertlist.size();
     getEntityAttributes(&pol, l);
-    dxf->writeLWPolyline(&pol);
-
+    dxfW->writeLWPolyline(&pol);
 }
 
 /**
- * Writes the given polyline entity to the file.
+ * Writes the given polyline entity to the file (old style).
  */
-void RS_FilterDXFRW::writePolyline(DL_WriterA& /*dw*/,
-                                 RS_Polyline* /*l*/,
-                                 const DRW_Entity& /*attrib*/) {
-
-/*        int count = l->count();
-        if (l->isClosed()==false) {
-                count++;
-        }
-
-        dxf.writePolyline(
-        dw,
-        DL_PolylineData(count,
-                        0, 0,
-                        l->isClosed()*0x1),
-        attrib);
-    bool first = true;
+void RS_FilterDXFRW::writePolyline(RS_Polyline* p) {
+    DRW_Polyline pol;
+    RS_Entity* currEntity = 0;
     RS_Entity* nextEntity = 0;
     RS_AtomicEntity* ae = NULL;
-        RS_Entity* lastEntity = l->lastEntity(RS2::ResolveNone);
-    for (RS_Entity* v=l->firstEntity(RS2::ResolveNone);
-            v!=NULL;
-            v=nextEntity) {
+    double bulge=0.0;
 
-        nextEntity = l->nextEntity(RS2::ResolveNone);
+    for (RS_Entity* e=p->firstEntity(RS2::ResolveNone);
+         e!=NULL; e=nextEntity) {
 
-        if (!v->isAtomic()) {
+        currEntity = e;
+        nextEntity = p->nextEntity(RS2::ResolveNone);
+
+        if (!e->isAtomic()) {
             continue;
         }
+        ae = (RS_AtomicEntity*)e;
 
-        ae = (RS_AtomicEntity*)v;
-        double bulge=0.0;
-
-                // Write vertex:
-        if (first) {
-            if (v->rtti()==RS2::EntityArc) {
-                bulge = ((RS_Arc*)v)->getBulge();
-            }
-            dxf.writeVertex(dw,
-                            DL_VertexData(ae->getStartpoint().x,
-                                          ae->getStartpoint().y,
-                                          0.0,
-                                                                                  bulge));
-            first = false;
-        }
-
-        //if (dxf.getVersion()==VER_R12) {
-            if (nextEntity!=NULL) {
-                if (nextEntity->rtti()==RS2::EntityArc) {
-                    bulge = ((RS_Arc*)nextEntity)->getBulge();
-                }
-                                else {
-                                        bulge = 0.0;
-                                }
-            }
-
-
-                if (l->isClosed()==false || v!=lastEntity) {
-                dxf.writeVertex(dw,
-                        DL_VertexData(ae->getEndpoint().x,
-                                      ae->getEndpoint().y,
-                                      0.0,
-                                      bulge));
-                }
+        // Write vertex:
+            if (e->rtti()==RS2::EntityArc) {
+                bulge = ((RS_Arc*)e)->getBulge();
+            } else
+                bulge = 0.0;
+            pol.addVertex( DRW_Vertex(ae->getStartpoint().x,
+                                      ae->getStartpoint().y, 0.0, bulge));
     }
-    dxf.writePolylineEnd(dw);*/
+    if (p->isClosed()) {
+        pol.flags = 1;
+    } else {
+        ae = (RS_AtomicEntity*)currEntity;
+        if (ae->rtti()==RS2::EntityArc) {
+            bulge = ((RS_Arc*)ae)->getBulge();
+        }
+        pol.addVertex( DRW_Vertex(ae->getEndpoint().x,
+                                  ae->getEndpoint().y, 0.0, bulge));
+    }
+    getEntityAttributes(&pol, p);
+    dxfW->writePolyline(&pol);
 }
 
 
@@ -1977,17 +2046,32 @@ void RS_FilterDXFRW::writePolyline(DL_WriterA& /*dw*/,
  */
 void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
 
-    // split spline into atomic entities for DXF R12:
-/*RLZ: TODO    if (dxf.getVersion()==VER_R12) {
-        writeAtomicEntities(dw, s, attrib, RS2::ResolveNone);
-        return;
-    }
-*/
     if (s->getNumberOfControlPoints() < s->getDegree()+1) {
         RS_DEBUG->print(RS_Debug::D_ERROR, "RS_FilterDXF::writeSpline: "
                         "Discarding spline: not enough control points given.");
         return;
     }
+
+    // version 12 do not support Spline write as polyline
+    if (version==1009) {
+        DRW_Polyline pol;
+        RS_Entity* e;
+        for (e=s->firstEntity(RS2::ResolveNone);
+             e!=NULL; e=s->nextEntity(RS2::ResolveNone)) {
+            pol.addVertex( DRW_Vertex(e->getStartpoint().x,
+                                      e->getStartpoint().y, 0.0, 0.0));
+        }
+        if (s->isClosed()) {
+            pol.flags = 1;
+        } else {
+            pol.addVertex( DRW_Vertex(s->getEndpoint().x,
+                                      s->getEndpoint().y, 0.0, 0.0));
+        }
+        getEntityAttributes(&pol, s);
+        dxfW->writePolyline(&pol);
+        return;
+    }
+
     DRW_Spline sp;
 
     if (s->isClosed())
@@ -2019,7 +2103,7 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
         controlpoint->y = cp.at(i).y;
      }
     getEntityAttributes(&sp, s);
-    dxf->writeSpline(&sp);
+    dxfW->writeSpline(&sp);
 
 }
 
@@ -2028,6 +2112,8 @@ void RS_FilterDXFRW::writeSpline(RS_Spline *s) {
  * Writes the given Ellipse entity to the file.
  */
 void RS_FilterDXFRW::writeEllipse(RS_Ellipse* s) {
+// version 12 do not support Ellipse but are
+// converted in polyline by library
     DRW_Ellipse el;
     getEntityAttributes(&el, s);
     el.basePoint.x = s->getCenter().x;
@@ -2042,9 +2128,12 @@ void RS_FilterDXFRW::writeEllipse(RS_Ellipse* s) {
         el.staparam = s->getAngle1();
         el.endparam = s->getAngle2();
     }
-    dxf->writeEllipse(&el);
+    dxfW->writeEllipse(&el);
 }
 
+/**
+ * Writes the given block insert entity to the file.
+ */
 void RS_FilterDXFRW::writeInsert(RS_Insert* i) {
     DRW_Insert in;
     getEntityAttributes(&in, i);
@@ -2053,22 +2142,25 @@ void RS_FilterDXFRW::writeInsert(RS_Insert* i) {
 #ifndef  RS_VECTOR2D
     in.basePoint.z = i->getInsertionPoint().z;
 #endif
-    in.name = i->getName().toStdString();
+    in.name = i->getName().toUtf8().data();
     in.xscale = i->getScale().x;
     in.yscale = i->getScale().y;
 #ifndef  RS_VECTOR2D
     in.zscale = i->getScale().z;
 #endif
-    in.angle = i->getAngle();
+    in.angle = RS_Math::rad2deg(i->getAngle());
     in.colcount = i->getCols();
     in.rowcount = i->getRows();
     in.colspace = i->getSpacing().x;
     in.rowspace =i->getSpacing().y;
-    dxf->writeInsert(&in);
+    dxfW->writeInsert(&in);
 }
 
 
-void RS_FilterDXFRW::writeText(RS_Text* t) {
+/**
+ * Writes the given mText entity to the file.
+ */
+void RS_FilterDXFRW::writeMText(RS_MText* t) {
     DRW_Text *text;
     DRW_Text txt1;
     DRW_MText txt2;
@@ -2082,187 +2174,236 @@ void RS_FilterDXFRW::writeText(RS_Text* t) {
     text->basePoint.x = t->getInsertionPoint().x;
     text->basePoint.y = t->getInsertionPoint().y;
     text->height = t->getHeight();
-    text->angle = t->getAngle();
+    text->angle = t->getAngle()*180/M_PI;
     text->style = t->getStyle().toStdString();
 
-    if (t->getHAlign()==RS2::HAlignLeft) {
-        text->alignH =DRW::HAlignLeft;
-    } else if (t->getHAlign()==RS2::HAlignCenter) {
-        text->alignH =DRW::HAlignCenter;
-    } else if (t->getHAlign()==RS2::HAlignRight) {
-        text->alignH = DRW::HRight;
-    }
-    if (t->getVAlign()==RS2::VAlignTop) {
-        text->alignV = DRW::VAlignTop;
-    } else if (t->getVAlign()==RS2::VAlignMiddle) {
-        text->alignV = DRW::VAlignMiddle;
-    } else if (t->getVAlign()==RS2::VAlignBottom) {
-        text->alignV = DRW::VAlignBottom;
-    }
-
     if (version==1009) {
+        if (t->getHAlign()==RS_MTextData::HALeft) {
+            text->alignH =DRW_Text::HLeft;
+        } else if (t->getHAlign()==RS_MTextData::HACenter) {
+            text->alignH =DRW_Text::HCenter;
+        } else if (t->getHAlign()==RS_MTextData::HARight) {
+            text->alignH = DRW_Text::HRight;
+        }
+        if (t->getVAlign()==RS_MTextData::VATop) {
+            text->alignV = DRW_Text::VTop;
+        } else if (t->getVAlign()==RS_MTextData::VAMiddle) {
+            text->alignV = DRW_Text::VMiddle;
+        } else if (t->getVAlign()==RS_MTextData::VABottom) {
+            text->alignV = DRW_Text::VBaseLine;
+        }
         QStringList txtList = t->getText().split('\n',QString::KeepEmptyParts);
-        double dist = t->getSize().y / txtList.size();
+        double dist = t->getLineSpacingFactor()*5*t->getHeight()/3;
         bool setSec = false;
-        if (text->alignH != DRW::HAlignLeft || text->alignV != DRW::VAlignBaseLine) {
+        if (text->alignH != DRW_Text::HLeft || text->alignV != DRW_Text::VBaseLine) {
             text->secPoint.x = t->getInsertionPoint().x;
             text->secPoint.y = t->getInsertionPoint().y;
             setSec = true;
         }
-        if (text->alignV == DRW::VAlignTop)
+        if (text->alignV == DRW_Text::VTop)
             dist = dist * -1;
         for (int i=0; i<txtList.size();++i){
             if (!txtList.at(i).isEmpty()) {
-                text->text = toDxfString(txtList.at(i)).toStdString();
-                if (setSec)
-                    text->secPoint.y += dist*i;
-                else
-                    text->basePoint.y += dist*i;
-                dxf->writeText(text);
-        }
+                text->text = toDxfString(txtList.at(i)).toUtf8().data();
+                RS_Vector inc = t->getInsertionPoint();
+                inc.setPolar(dist*i, t->getAngle()+M_PI_2);
+                if (setSec) {
+                    text->secPoint.x += inc.x;
+                    text->secPoint.y += inc.y;
+                } else {
+                    text->basePoint.x += inc.x;
+                    text->basePoint.y += inc.y;
+                }
+                dxfW->writeText(text);
+            }
         }
     } else {
-        text->text = toDxfString(t->getText()).toStdString();
-//        text->widthscale =t->getWidth();
-        text->widthscale =t->getSize().x;
+        if (t->getHAlign()==RS_MTextData::HALeft) {
+            text->textgen =1;
+        } else if (t->getHAlign()==RS_MTextData::HACenter) {
+            text->textgen =2;
+        } else if (t->getHAlign()==RS_MTextData::HARight) {
+            text->textgen = 3;
+        }
+        if (t->getVAlign()==RS_MTextData::VAMiddle) {
+            text->textgen += 3;
+        } else if (t->getVAlign()==RS_MTextData::VABottom) {
+            text->textgen += 6;
+        }
+        if (t->getDrawingDirection() == RS_MTextData::LeftToRight)
+            text->alignH = (DRW_Text::HAlign)1;
+        else if (t->getDrawingDirection() == RS_MTextData::TopToBottom)
+            text->alignH = (DRW_Text::HAlign)3;
+        else text->alignH = (DRW_Text::HAlign)5;
+		if (t->getLineSpacingStyle() == RS_MTextData::AtLeast)
+            text->alignV = (DRW_Text::VAlign)1;
+        else text->alignV = (DRW_Text::VAlign)2;
 
-        dxf->writeMText((DRW_MText*)text);
+        text->text = toDxfString(t->getText()).toUtf8().data();
+        //        text->widthscale =t->getWidth();
+        text->widthscale =t->getUsedTextWidth(); //getSize().x;
+		txt2.interlin = t->getLineSpacingFactor();
+
+        dxfW->writeMText((DRW_MText*)text);
     }
 }
 
+/**
+ * Writes the given Text entity to the file.
+ */
+void RS_FilterDXFRW::writeText(RS_Text* t){
+    DRW_Text text;
 
-void RS_FilterDXFRW::writeDimAligned(RS_DimAligned* d) {
-/*    DRW_DimAligned dim;
-    getEntityAttributes(&dim, d);
-    dim.basePoint.x = d->getExtensionPoint1().x;
-    dim.basePoint.y = d->getExtensionPoint1().y;
-    dim.secPoint.x = d->getExtensionPoint1().x;
-    dim.secPoint.y = d->getExtensionPoint1().y;
-    dxf->writeDimAligned(&dim);*/
+    getEntityAttributes(&text, t);
+    text.basePoint.x = t->getInsertionPoint().x;
+    text.basePoint.y = t->getInsertionPoint().y;
+    text.height = t->getHeight();
+    text.angle = t->getAngle()*180/M_PI;
+    text.style = t->getStyle().toStdString();
+    text.alignH =(DRW_Text::HAlign)t->getHAlign();
+    text.alignV =(DRW_Text::VAlign)t->getVAlign();
+
+    if (text.alignV != DRW_Text::VBaseLine || text.alignH != DRW_Text::HLeft) {
+//    if (text.alignV != DRW_Text::VBaseLine || text.alignH == DRW_Text::HMiddle) {
+//        if (text.alignH != DRW_Text::HLeft) {
+        if (text.alignH == DRW_Text::HAligned || text.alignH == DRW_Text::HFit) {
+            text.secPoint.x = t->getSecondPoint().x;
+            text.secPoint.y = t->getSecondPoint().y;
+        } else {
+            text.secPoint.x = t->getInsertionPoint().x;
+            text.secPoint.y = t->getInsertionPoint().y;
+        }
+    }
+
+/*    if (text.alignH == DRW_Text::HAligned || text.alignH == DRW_Text::HFit) {
+        text.secPoint.x = t->getSecondPoint().x;
+        text.secPoint.y = t->getSecondPoint().y;
+    }*/
+
+    if (!t->getText().isEmpty()) {
+        text.text = toDxfString(t->getText()).toUtf8().data();
+        dxfW->writeText(&text);
+    }
 }
-void RS_FilterDXFRW::writeDimension(DL_WriterA& /*dw*/, RS_Dimension* /*d*/,
-                                  const DRW_Entity& /*attrib*/) {
 
-    // split hatch into atomic entities:
-/*    if (dxf.getVersion()==VER_R12) {
-        writeAtomicEntities(dw, d, attrib, RS2::ResolveNone);
+/**
+ * Writes the given dimension entity to the file.
+ */
+void RS_FilterDXFRW::writeDimension(RS_Dimension* d) {
+
+    // version 12 are inserts of *D blocks
+    if (version==1009) {
+        if (noNameBlock.contains(d)) {
+            DRW_Insert in;
+            getEntityAttributes(&in, d);
+            in.basePoint.x = in.basePoint.y = 0.0;
+#ifndef  RS_VECTOR2D
+            in.basePoint.z = 0.0;
+#endif
+            in.name = noNameBlock.value(d).toUtf8().data();
+            in.xscale = in.yscale = 1.0;
+#ifndef  RS_VECTOR2D
+            in.zscale = 1.0;
+#endif
+            in.angle = 0.0;
+            in.colcount = in.rowcount = 1;
+            in.colspace = in.rowspace = 0.0;
+            dxfW->writeInsert(&in);
+        }
         return;
     }
 
-    int type;
+    DRW_Dimension* dim;
     int attachmentPoint=1;
-    if (d->getHAlign()==RS2::HAlignLeft) {
+    if (d->getHAlign()==RS_MTextData::HALeft) {
         attachmentPoint=1;
-    } else if (d->getHAlign()==RS2::HAlignCenter) {
+    } else if (d->getHAlign()==RS_MTextData::HACenter) {
         attachmentPoint=2;
-    } else if (d->getHAlign()==RS2::HAlignRight) {
+    } else if (d->getHAlign()==RS_MTextData::HARight) {
         attachmentPoint=3;
     }
-    if (d->getVAlign()==RS2::VAlignTop) {
+    if (d->getVAlign()==RS_MTextData::VATop) {
         attachmentPoint+=0;
-    } else if (d->getVAlign()==RS2::VAlignMiddle) {
+    } else if (d->getVAlign()==RS_MTextData::VAMiddle) {
         attachmentPoint+=3;
-    } else if (d->getVAlign()==RS2::VAlignBottom) {
+    } else if (d->getVAlign()==RS_MTextData::VABottom) {
         attachmentPoint+=6;
     }
 
     switch (d->rtti()) {
-    case RS2::EntityDimAligned:
-        type = 1;
-        break;
-    case RS2::EntityDimLinear:
-        type = 0;
-        break;
-    case RS2::EntityDimRadial:
-        type = 4;
-        break;
-    case RS2::EntityDimDiametric:
-        type = 3;
-        break;
-    default:
-        type = 0;
-        break;
-    }
-
-    DL_DimensionData dimData(d->getDefinitionPoint().x,
-                             d->getDefinitionPoint().y,
-                             0.0,
-                             d->getMiddleOfText().x,
-                             d->getMiddleOfText().y,
-                             0.0,
-                             type,
-                             attachmentPoint,
-                             d->getLineSpacingStyle(),
-                             d->getLineSpacingFactor(),
-                             (const char*)toDxfString(
-                                 d->getText()).toLocal8Bit(),
-                             (const char*)d->getStyle().toLocal8Bit(),
-                             d->getAngle());
-
-    if (d->rtti()==RS2::EntityDimAligned) {
+    case RS2::EntityDimAligned: {
         RS_DimAligned* da = (RS_DimAligned*)d;
-
-        DL_DimAlignedData dimAlignedData(da->getExtensionPoint1().x,
-                                         da->getExtensionPoint1().y,
-                                         0.0,
-                                         da->getExtensionPoint2().x,
-                                         da->getExtensionPoint2().y,
-                                         0.0);
-
-        dxf.writeDimAligned(dw, dimData, dimAlignedData, attrib);
-    } else if (d->rtti()==RS2::EntityDimLinear) {
-        RS_DimLinear* dl = (RS_DimLinear*)d;
-
-        DL_DimLinearData dimLinearData(dl->getExtensionPoint1().x,
-                                       dl->getExtensionPoint1().y,
-                                       0.0,
-                                       dl->getExtensionPoint2().x,
-                                       dl->getExtensionPoint2().y,
-                                       0.0,
-                                       dl->getAngle(),
-                                       dl->getOblique());
-
-        dxf.writeDimLinear(dw, dimData, dimLinearData, attrib);
-    } else if (d->rtti()==RS2::EntityDimRadial) {
-        RS_DimRadial* dr = (RS_DimRadial*)d;
-
-        DL_DimRadialData dimRadialData(dr->getDefinitionPoint().x,
-                                       dr->getDefinitionPoint().y,
-                                       0.0,
-                                       dr->getLeader());
-
-        dxf.writeDimRadial(dw, dimData, dimRadialData, attrib);
-    } else if (d->rtti()==RS2::EntityDimDiametric) {
+        DRW_DimAligned * dd = new DRW_DimAligned();
+        dim = dd ;
+        dim->type = 1 +32;
+        dd->setDef1Point(DRW_Coord (da->getExtensionPoint1().x, da->getExtensionPoint1().y, 0.0));
+        dd->setDef2Point(DRW_Coord (da->getExtensionPoint2().x, da->getExtensionPoint2().y, 0.0));
+        break; }
+    case RS2::EntityDimDiametric: {
         RS_DimDiametric* dr = (RS_DimDiametric*)d;
-
-        DL_DimDiametricData dimDiametricData(dr->getDefinitionPoint().x,
-                                             dr->getDefinitionPoint().y,
-                                             0.0,
-                                             dr->getLeader());
-
-        dxf.writeDimDiametric(dw, dimData, dimDiametricData, attrib);
-    } else if (d->rtti()==RS2::EntityDimAngular) {
+        DRW_DimDiametric * dd = new DRW_DimDiametric();
+        dim = dd ;
+        dim->type = 3+32;
+        dd->setDiameter1Point(DRW_Coord (dr->getDefinitionPoint().x, dr->getDefinitionPoint().y, 0.0));
+        dd->setLeaderLength(dr->getLeader());
+        break; }
+    case RS2::EntityDimRadial: {
+        RS_DimRadial* dr = (RS_DimRadial*)d;
+        DRW_DimRadial * dd = new DRW_DimRadial();
+        dim = dd ;
+        dim->type = 4+32;
+        dd->setDiameterPoint(DRW_Coord (dr->getDefinitionPoint().x, dr->getDefinitionPoint().y, 0.0));
+        dd->setLeaderLength(dr->getLeader());
+        break; }
+    case RS2::EntityDimAngular: {
         RS_DimAngular* da = (RS_DimAngular*)d;
+        if (da->getDefinitionPoint3() == da->getData().definitionPoint) {
+            DRW_DimAngular3p * dd = new DRW_DimAngular3p();
+            dim = dd ;
+            dim->type = 5+32;
+            dd->setFirstLine(DRW_Coord (da->getDefinitionPoint().x, da->getDefinitionPoint().y, 0.0)); //13
+            dd->setSecondLine(DRW_Coord (da->getDefinitionPoint().x, da->getDefinitionPoint().y, 0.0)); //14
+            dd->SetVertexPoint(DRW_Coord (da->getDefinitionPoint().x, da->getDefinitionPoint().y, 0.0)); //15
+            dd->setDimPoint(DRW_Coord (da->getDefinitionPoint().x, da->getDefinitionPoint().y, 0.0)); //10
+        } else {
+            DRW_DimAngular * dd = new DRW_DimAngular();
+            dim = dd ;
+            dim->type = 2+32;
+            dd->setFirstLine1(DRW_Coord (da->getDefinitionPoint1().x, da->getDefinitionPoint1().y, 0.0)); //13
+            dd->setFirstLine2(DRW_Coord (da->getDefinitionPoint2().x, da->getDefinitionPoint2().y, 0.0)); //14
+            dd->setSecondLine1(DRW_Coord (da->getDefinitionPoint3().x, da->getDefinitionPoint3().y, 0.0)); //15
+            dd->setDimPoint(DRW_Coord (da->getDefinitionPoint4().x, da->getDefinitionPoint4().y, 0.0)); //16
+        }
+        break; }
+    default: { //default to DimLinear
+        RS_DimLinear* dl = (RS_DimLinear*)d;
+        DRW_DimLinear * dd = new DRW_DimLinear();
+        dim = dd ;
+        dim->type = 0+32;
+        dd->setDef1Point(DRW_Coord (dl->getExtensionPoint1().x, dl->getExtensionPoint1().y, 0.0));
+        dd->setDef2Point(DRW_Coord (dl->getExtensionPoint2().x, dl->getExtensionPoint2().y, 0.0));
+        dd->setAngle( RS_Math::rad2deg(dl->getAngle()) );
+        dd->setOblique(dl->getOblique());
+        break; }
+    }
+    getEntityAttributes(dim, d);
+    dim->setDefPoint(DRW_Coord(d->getDefinitionPoint().x, d->getDefinitionPoint().y, 0));
+    dim->setTextPoint(DRW_Coord(d->getMiddleOfText().x, d->getMiddleOfText().y, 0));
+    dim->setStyle (d->getStyle().toUtf8().data());
+    dim->setAlign (attachmentPoint);
+    dim->setTextLineStyle(d->getLineSpacingStyle());
+    dim->setText (toDxfString(d->getText()).toUtf8().data());
+    dim->setTextLineFactor(d->getLineSpacingFactor());
+    //   void setName(const string s) {name = s;}
 
-        DL_DimAngularData dimAngularData(da->getDefinitionPoint1().x,
-                                         da->getDefinitionPoint1().y,
-                                         0.0,
-                                         da->getDefinitionPoint2().x,
-                                         da->getDefinitionPoint2().y,
-                                         0.0,
-                                         da->getDefinitionPoint3().x,
-                                         da->getDefinitionPoint3().y,
-                                         0.0,
-                                         da->getDefinitionPoint4().x,
-                                         da->getDefinitionPoint4().y,
-                                         0.0);
-
-        dxf.writeDimAngular(dw, dimData, dimAngularData, attrib);
-    }*/
-
+    dxfW->writeDimension(dim);
+    delete dim;
 }
 
 
+/**
+ * Writes the given leader entity to the file.
+ */
 void RS_FilterDXFRW::writeLeader(RS_Leader* l) {
     if (l->count()<=0)
         RS_DEBUG->print(RS_Debug::D_WARNING, "dropping leader with no vertices");
@@ -2289,17 +2430,35 @@ void RS_FilterDXFRW::writeLeader(RS_Leader* l) {
     if (li != NULL) {
         leader.vertexlist.push_back(new DRW_Coord(li->getEndpoint().x, li->getEndpoint().y, 0.0));
     }
-    dxf->writeLeader(&leader);
+    dxfW->writeLeader(&leader);
 }
 
 
+/**
+ * Writes the given hatch entity to the file.
+ */
 void RS_FilterDXFRW::writeHatch(RS_Hatch * h) {
-//In ver_r12 add as unnamed block (*u???)
-    // split hatch into atomic entities:
-/*    if (dxf.getVersion()==VER_R12) {
-        writeAtomicEntities(dw, h, attrib, RS2::ResolveAll);
+    // version 12 are inserts of *U blocks
+    if (version==1009) {
+        if (noNameBlock.contains(h)) {
+            DRW_Insert in;
+            getEntityAttributes(&in, h);
+            in.basePoint.x = in.basePoint.y = 0.0;
+#ifndef  RS_VECTOR2D
+            in.basePoint.z = 0.0;
+#endif
+            in.name = noNameBlock.value(h).toUtf8().data();
+            in.xscale = in.yscale = 1.0;
+#ifndef  RS_VECTOR2D
+            in.zscale = 1.0;
+#endif
+            in.angle = 0.0;
+            in.colcount = in.rowcount = 1;
+            in.colspace = in.rowspace = 0.0;
+            dxfW->writeInsert(&in);
+        }
         return;
-    }*/
+    }
 
     bool writeIt = true;
     if (h->countLoops()>0) {
@@ -2329,7 +2488,10 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch * h) {
     ha.solid = h->isSolid();
     ha.scale = h->getScale();
     ha.angle = h->getAngle();
-    ha.name = h->getPattern().toStdString();
+    if (ha.solid)
+        ha.name = "SOLID";
+    else
+        ha.name = h->getPattern().toUtf8().data();
     ha.loopsnum = h->countLoops();
 
     for (RS_Entity* l=h->firstEntity(RS2::ResolveNone);
@@ -2357,8 +2519,8 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch * h) {
                 } else if (ed->rtti()==RS2::EntityArc) {
                     RS_Arc* ar = (RS_Arc*)ed;
                     DRW_Arc *arc = new DRW_Arc();
-                    arc->basePoint.x = ar->getStartpoint().x;
-                    arc->basePoint.y = ar->getStartpoint().y;
+                    arc->basePoint.x = ar->getCenter().x;
+                    arc->basePoint.y = ar->getCenter().y;
                     arc->radious = ar->getRadius();
                     if (!ar->isReversed()) {
                         arc->staangle = ar->getAngle1();
@@ -2373,25 +2535,42 @@ void RS_FilterDXFRW::writeHatch(RS_Hatch * h) {
                 } else if (ed->rtti()==RS2::EntityCircle) {
                     RS_Circle* ci = (RS_Circle*)ed;
                     DRW_Arc *arc= new DRW_Arc();
-                    arc->basePoint.x = ci->getStartpoint().x;
-                    arc->basePoint.y = ci->getStartpoint().y;
+                    arc->basePoint.x = ci->getCenter().x;
+                    arc->basePoint.y = ci->getCenter().y;
                     arc->radious = ci->getRadius();
                     arc->staangle = 0.0;
-                    arc->endangle = 2*M_PI;
+                    arc->endangle = 2*M_PI; //2*M_PI;
                     arc->isccw = true;
                     lData->objlist.push_back(arc);
+                } else if (ed->rtti()==RS2::EntityEllipse) {
+                    RS_Ellipse* el = (RS_Ellipse*)ed;
+                    DRW_Ellipse *ell= new DRW_Ellipse();
+                    ell->basePoint.x = el->getCenter().x;
+                    ell->basePoint.y = el->getCenter().y;
+                    ell->secPoint.x = el->getMajorP().x;
+                    ell->secPoint.y = el->getMajorP().y;
+                    ell->ratio = el->getRatio();
+                    double rot = el->getMajorP().angle();
+                    double startAng = el->getCenter().angleTo(el->getStartpoint()) - rot;
+                    double endAng = el->getCenter().angleTo(el->getEndpoint()) - rot;
+                    if (startAng < 0) startAng = M_PI*2 + startAng;
+                    if (endAng < 0) endAng = M_PI*2 + endAng;
+                    ell->staparam = startAng;
+                    ell->endparam = endAng;
+                    ell->isccw = !el->isReversed();
+                    lData->objlist.push_back(ell);
                 }
             }
             lData->update(); //change to DRW_HatchLoop
             ha.appendLoop(lData);
         }
     }
-    dxf->writeHatch(&ha);
+    dxfW->writeHatch(&ha);
 }
 
 
 /**
- * Writes the given Solid( entity to the file.
+ * Writes the given Solid entity to the file.
  */
 void RS_FilterDXFRW::writeSolid(RS_Solid* s) {
     RS_SolidData data;
@@ -2415,7 +2594,7 @@ void RS_FilterDXFRW::writeSolid(RS_Solid* s) {
         solid.fourPoint.x = corner.x;
         solid.fourPoint.y = corner.y;
     }
-    dxf->writeSolid(&solid);
+    dxfW->writeSolid(&solid);
 }
 
 
@@ -2435,7 +2614,7 @@ void RS_FilterDXFRW::writeImage(RS_Image * i) {
     image.contrast = i->getContrast();
     image.fade = i->getFade();
 
-    DRW_ImageDef *imgDef = dxf->writeImage(&image, i->getFile().toStdString());
+    DRW_ImageDef *imgDef = dxfW->writeImage(&image, i->getFile().toUtf8().data());
     if (imgDef != NULL) {
         imgDef->loaded = 1;
         imgDef->u = i->getData().size.x;
@@ -2448,9 +2627,9 @@ void RS_FilterDXFRW::writeImage(RS_Image * i) {
 
 
 
-void RS_FilterDXFRW::writeEntityContainer(DL_WriterA& /*dw*/, RS_EntityContainer* /*con*/,
-                                        const DRW_Entity& /*attrib*/) {
-/*    QString blkName;
+/*void RS_FilterDXFRW::writeEntityContainer(DL_WriterA& dw, RS_EntityContainer* con,
+                                        const DRW_Entity& attrib) {
+    QString blkName;
     blkName = "__CE";
 
     // Creating an unique ID from the element ID
@@ -2490,25 +2669,24 @@ void RS_FilterDXFRW::writeEntityContainer(DL_WriterA& /*dw*/, RS_EntityContainer
     }
     writeBlock(dw, blk);
     //delete e1;
-*/
-}
+}*/
 
 
 
 /**
  * Writes the atomic entities of the given cotnainer to the file.
  */
-void RS_FilterDXFRW::writeAtomicEntities(DL_WriterA& /*dw*/, RS_EntityContainer* c,
-                                       const DRW_Entity& /*attrib*/,
+/*void RS_FilterDXFRW::writeAtomicEntities(DL_WriterA& dw, RS_EntityContainer* c,
+                                       const DRW_Entity& attrib,
                                        RS2::ResolveLevel level) {
 
     for (RS_Entity* e=c->firstEntity(level);
             e!=NULL;
             e=c->nextEntity(level)) {
 
-//RLZ        writeEntity(dw, e, attrib);
+        writeEntity(dw, e, attrib);
     }
-}
+}*/
 
 
 /**
@@ -2522,7 +2700,7 @@ void RS_FilterDXFRW::setEntityAttributes(RS_Entity* entity,
     RS_Pen pen;
     pen.setColor(Qt::black);
     pen.setLineType(RS2::SolidLine);
-    QString layName = toNativeString(attrib->layer.c_str(),getDXFEncoding());
+    QString layName = toNativeString(QString::fromUtf8(attrib->layer.c_str()));
 
     // Layer: add layer in case it doesn't exist:
     if (graphic->findLayer(layName)==NULL) {
@@ -2533,10 +2711,15 @@ void RS_FilterDXFRW::setEntityAttributes(RS_Entity* entity,
     entity->setLayer(layName);
 
     // Color:
+    if (attrib->color24 >= 0)
+        pen.setColor(RS_Color(attrib->color24 >> 16,
+                              attrib->color24 >> 16 & 0xFF,
+                              attrib->color24 & 0xFF));
+    else
     pen.setColor(numberToColor(attrib->color));
 
     // Linetype:
-    pen.setLineType(nameToLineType(attrib->lineType.c_str()));
+    pen.setLineType(nameToLineType( QString::fromUtf8(attrib->lineType.c_str()) ));
 
     // Width:
     pen.setWidth(numberToWidth(attrib->lWeight));
@@ -2565,19 +2748,21 @@ void RS_FilterDXFRW::getEntityAttributes(DRW_Entity* ent, const RS_Entity* entit
     RS_Pen pen = entity->getPen(false);
 
     // Color:
-    int color = colorToNumber(pen.getColor());
+    int exact_rgb;
+    int color = colorToNumber(pen.getColor(), &exact_rgb);
     //printf("Color is: %s -> %d\n", pen.getColor().name().toLatin1().data(), color);
 
     // Linetype:
     QString lineType = lineTypeToName(pen.getLineType());
 
     // Width:
-    int width = widthToNumber(pen.getWidth());
+    DRW_LW_Conv::lineWidth width = widthToNumber(pen.getWidth());
 
-    ent->layer = layerName.toStdString();
+    ent->layer = toDxfString(layerName).toUtf8().data();
     ent->color = color;
+    ent->color24 = exact_rgb;
     ent->lWeight = width;
-    ent->lineType = lineType.toLatin1().data();
+    ent->lineType = lineType.toUtf8().data();
 }
 
 
@@ -2587,9 +2772,16 @@ void RS_FilterDXFRW::getEntityAttributes(DRW_Entity* ent, const RS_Entity* entit
  */
 RS_Pen RS_FilterDXFRW::attributesToPen(const DRW_Layer* att) const {
 
-    RS_Pen pen(numberToColor(att->color),
-               numberToWidth(att->lWeight),
-               nameToLineType(att->lineType.c_str()) );
+    RS_Color col;
+    if (att->color24 >= 0)
+        col = RS_Color(att->color24 >> 16,
+                              att->color24 >> 16 & 0xFF,
+                              att->color24 & 0xFF);
+    else
+        col = numberToColor(att->color);
+
+    RS_Pen pen(col, numberToWidth(att->lWeight),
+               nameToLineType(QString::fromUtf8(att->lineType.c_str())) );
     return pen;
 }
 
@@ -2600,78 +2792,22 @@ RS_Pen RS_FilterDXFRW::attributesToPen(const DRW_Layer* att) const {
  * Please refer to the dxflib documentation for details.
  *
  * @param num Color number.
- * @param comp Compatibility with older QCad versions (1.5.3 and older)
  */
-RS_Color RS_FilterDXFRW::numberToColor(int num, bool comp) {
-    // Compatibility with QCad 1.5.3 and older:
-    if (comp) {
-        switch(num) {
-        case 0:
-            return Qt::black;
-            break;
-        case 1:
-            return Qt::darkBlue;
-            break;
-        case 2:
-            return Qt::darkGreen;
-            break;
-        case 3:
-            return Qt::darkCyan;
-            break;
-        case 4:
-            return Qt::darkRed;
-            break;
-        case 5:
-            return Qt::darkMagenta;
-            break;
-        case 6:
-            return Qt::darkYellow;
-            break;
-        case 7:
-            return Qt::lightGray;
-            break;
-        case 8:
-            return Qt::darkGray;
-            break;
-        case 9:
-            return Qt::blue;
-            break;
-        case 10:
-            return Qt::green;
-            break;
-        case 11:
-            return Qt::cyan;
-            break;
-        case 12:
-            return Qt::red;
-            break;
-        case 13:
-            return Qt::magenta;
-            break;
-        case 14:
-            return Qt::yellow;
-            break;
-        case 15:
-            return Qt::black;
-            break;
-        default:
-            break;
-        }
-    } else {
+RS_Color RS_FilterDXFRW::numberToColor(int num) {
         if (num==0) {
             return RS_Color(RS2::FlagByBlock);
         } else if (num==256) {
             return RS_Color(RS2::FlagByLayer);
         } else if (num<=255 && num>=0) {
-            return RS_Color((int)(DRW::dxfColors[num][0]*255),
-                            (int)(DRW::dxfColors[num][1]*255),
-                            (int)(DRW::dxfColors[num][2]*255));
+            return RS_Color(DRW::dxfColors[num][0],
+                            DRW::dxfColors[num][1],
+                            DRW::dxfColors[num][2]);
         } else {
             RS_DEBUG->print(RS_Debug::D_WARNING,
                                 "RS_FilterDXF::numberToColor: Invalid color number given.");
             return RS_Color(RS2::FlagByLayer);
         }
-    }
+
     return RS_Color();
 }
 
@@ -2681,10 +2817,11 @@ RS_Color RS_FilterDXFRW::numberToColor(int num, bool comp) {
  * Converts a color into a color number in the DXF palette.
  * The color that fits best is chosen.
  */
-int RS_FilterDXFRW::colorToNumber(const RS_Color& col) {
+int RS_FilterDXFRW::colorToNumber(const RS_Color& col, int *rgb) {
 
     //printf("Searching color for %s\n", col.name().toLatin1().data());
 
+    *rgb = -1;
     // Special color BYBLOCK:
     if (col.getFlag(RS2::FlagByBlock)) {
         return 0;
@@ -2708,9 +2845,9 @@ int RS_FilterDXFRW::colorToNumber(const RS_Color& col) {
 
         // Run through the whole table and compare
         for (int i=1; i<=255; i++) {
-            int d = abs(col.red()-(int)(DRW::dxfColors[i][0]*255))
-                    + abs(col.green()-(int)(DRW::dxfColors[i][1]*255))
-                    + abs(col.blue()-(int)(DRW::dxfColors[i][2]*255));
+            int d = abs(col.red()-DRW::dxfColors[i][0])
+                    + abs(col.green()-DRW::dxfColors[i][1])
+                    + abs(col.blue()-DRW::dxfColors[i][2]);
 
             if (d<diff) {
                 /*
@@ -2727,6 +2864,10 @@ int RS_FilterDXFRW::colorToNumber(const RS_Color& col) {
             }
         }
         //printf("  Found: %d, diff: %d\n", num, diff);
+        if(diff != 0) {
+            *rgb = 0;
+            *rgb = col.red()<<16 | col.green()<<8 | col.blue();
+        }
         return num;
     }
 }
@@ -2960,97 +3101,190 @@ QString RS_FilterDXFRW::lineTypeToName(RS2::LineType lineType) {
 
 
 /**
- * Converts a line width number (e.g. 1) into a RS2::LineWidth.
+ * Converts a DRW_LW_Conv::lineWidth into a RS2::LineWidth.
  */
-RS2::LineWidth RS_FilterDXFRW::numberToWidth(int num) {
-    switch (num) {
-    case -1:
+RS2::LineWidth RS_FilterDXFRW::numberToWidth(DRW_LW_Conv::lineWidth lw) {
+    switch (lw) {
+    case DRW_LW_Conv::widthByLayer:
         return RS2::WidthByLayer;
         break;
-    case -2:
+    case DRW_LW_Conv::widthByBlock:
         return RS2::WidthByBlock;
         break;
-    case -3:
+    case DRW_LW_Conv::widthDefault:
         return RS2::WidthDefault;
         break;
+    case DRW_LW_Conv::width00:
+        return RS2::Width00;
+        break;
+    case DRW_LW_Conv::width01:
+        return RS2::Width01;
+        break;
+    case DRW_LW_Conv::width02:
+        return RS2::Width02;
+        break;
+    case DRW_LW_Conv::width03:
+        return RS2::Width03;
+        break;
+    case DRW_LW_Conv::width04:
+        return RS2::Width04;
+        break;
+    case DRW_LW_Conv::width05:
+        return RS2::Width05;
+        break;
+    case DRW_LW_Conv::width06:
+        return RS2::Width06;
+        break;
+    case DRW_LW_Conv::width07:
+        return RS2::Width07;
+        break;
+    case DRW_LW_Conv::width08:
+        return RS2::Width08;
+        break;
+    case DRW_LW_Conv::width09:
+        return RS2::Width09;
+        break;
+    case DRW_LW_Conv::width10:
+        return RS2::Width10;
+        break;
+    case DRW_LW_Conv::width11:
+        return RS2::Width11;
+        break;
+    case DRW_LW_Conv::width12:
+        return RS2::Width12;
+        break;
+    case DRW_LW_Conv::width13:
+        return RS2::Width13;
+        break;
+    case DRW_LW_Conv::width14:
+        return RS2::Width14;
+        break;
+    case DRW_LW_Conv::width15:
+        return RS2::Width15;
+        break;
+    case DRW_LW_Conv::width16:
+        return RS2::Width16;
+        break;
+    case DRW_LW_Conv::width17:
+        return RS2::Width17;
+        break;
+    case DRW_LW_Conv::width18:
+        return RS2::Width18;
+        break;
+    case DRW_LW_Conv::width19:
+        return RS2::Width19;
+        break;
+    case DRW_LW_Conv::width20:
+        return RS2::Width20;
+        break;
+    case DRW_LW_Conv::width21:
+        return RS2::Width21;
+        break;
+    case DRW_LW_Conv::width22:
+        return RS2::Width22;
+        break;
+    case DRW_LW_Conv::width23:
+        return RS2::Width23;
+        break;
     default:
-        if (num<3) {
-            return RS2::Width00;
-        } else if (num<7) {
-            return RS2::Width01;
-        } else if (num<11) {
-            return RS2::Width02;
-        } else if (num<14) {
-            return RS2::Width03;
-        } else if (num<16) {
-            return RS2::Width04;
-        } else if (num<19) {
-            return RS2::Width05;
-        } else if (num<22) {
-            return RS2::Width06;
-        } else if (num<27) {
-            return RS2::Width07;
-        } else if (num<32) {
-            return RS2::Width08;
-        } else if (num<37) {
-            return RS2::Width09;
-        } else if (num<45) {
-            return RS2::Width10;
-        } else if (num<52) {
-            return RS2::Width11;
-        } else if (num<57) {
-            return RS2::Width12;
-        } else if (num<65) {
-            return RS2::Width13;
-        } else if (num<75) {
-            return RS2::Width14;
-        } else if (num<85) {
-            return RS2::Width15;
-        } else if (num<95) {
-            return RS2::Width16;
-        } else if (num<103) {
-            return RS2::Width17;
-        } else if (num<112) {
-            return RS2::Width18;
-        } else if (num<130) {
-            return RS2::Width19;
-        } else if (num<149) {
-            return RS2::Width20;
-        } else if (num<180) {
-            return RS2::Width21;
-        } else if (num<205) {
-            return RS2::Width22;
-        } else {
-            return RS2::Width23;
-        }
         break;
     }
-    return (RS2::LineWidth)num;
+    return RS2::WidthDefault;
 }
 
 
 
 /**
- * Converts a RS2::LineWidth into an int width.
+ * Converts a RS2::LineWidth into an DRW_LW_Conv::lineWidth.
  */
-int RS_FilterDXFRW::widthToNumber(RS2::LineWidth width) {
+DRW_LW_Conv::lineWidth RS_FilterDXFRW::widthToNumber(RS2::LineWidth width) {
     switch (width) {
     case RS2::WidthByLayer:
-        return -1;
+        return DRW_LW_Conv::widthByLayer;
         break;
     case RS2::WidthByBlock:
-        return -2;
+        return DRW_LW_Conv::widthByBlock;
         break;
     case RS2::WidthDefault:
-        return -3;
+        return DRW_LW_Conv::widthDefault;
+        break;
+    case RS2::Width00:
+        return DRW_LW_Conv::width00;
+        break;
+    case RS2::Width01:
+        return DRW_LW_Conv::width01;
+        break;
+    case RS2::Width02:
+        return DRW_LW_Conv::width02;
+        break;
+    case RS2::Width03:
+        return DRW_LW_Conv::width03;
+        break;
+    case RS2::Width04:
+        return DRW_LW_Conv::width04;
+        break;
+    case RS2::Width05:
+        return DRW_LW_Conv::width05;
+        break;
+    case RS2::Width06:
+        return DRW_LW_Conv::width06;
+        break;
+    case RS2::Width07:
+        return DRW_LW_Conv::width07;
+        break;
+    case RS2::Width08:
+        return DRW_LW_Conv::width08;
+        break;
+    case RS2::Width09:
+        return DRW_LW_Conv::width09;
+        break;
+    case RS2::Width10:
+        return DRW_LW_Conv::width10;
+        break;
+    case RS2::Width11:
+        return DRW_LW_Conv::width11;
+        break;
+    case RS2::Width12:
+        return DRW_LW_Conv::width12;
+        break;
+    case RS2::Width13:
+        return DRW_LW_Conv::width13;
+        break;
+    case RS2::Width14:
+        return DRW_LW_Conv::width14;
+        break;
+    case RS2::Width15:
+        return DRW_LW_Conv::width15;
+        break;
+    case RS2::Width16:
+        return DRW_LW_Conv::width16;
+        break;
+    case RS2::Width17:
+        return DRW_LW_Conv::width17;
+        break;
+    case RS2::Width18:
+        return DRW_LW_Conv::width18;
+        break;
+    case RS2::Width19:
+        return DRW_LW_Conv::width19;
+        break;
+    case RS2::Width20:
+        return DRW_LW_Conv::width20;
+        break;
+    case RS2::Width21:
+        return DRW_LW_Conv::width21;
+        break;
+    case RS2::Width22:
+        return DRW_LW_Conv::width22;
+        break;
+    case RS2::Width23:
+        return DRW_LW_Conv::width23;
         break;
     default:
-        return (int)width;
         break;
     }
-    return (int)width;
+    return DRW_LW_Conv::widthDefault;
 }
-
 
 
 /**
@@ -3066,7 +3300,7 @@ QString RS_FilterDXFRW::toDxfString(const QString& str) {
     int j=0;
     for (int i=0; i<str.length(); ++i) {
         int c = str.at(i).unicode();
-        if (c>127 || c<11){
+        if (c>175 || c<11){
             res.append(str.mid(j,i-j));
             j=i;
 
@@ -3075,23 +3309,20 @@ QString RS_FilterDXFRW::toDxfString(const QString& str) {
                 res+="\\P";
                 break;
                 // diameter:
-            case 0x2205:
-                res+="%%c";
+            case 0x2205://RLZ: Empty_set, diameter is 0x2300 need to add in all fonts
+            case 0x2300:
+                res+="%%C";
                 break;
                 // degree:
             case 0x00B0:
-                res+="%%d";
+                res+="%%D";
                 break;
                 // plus/minus
             case 0x00B1:
-                res+="%%p";
+                res+="%%P";
                 break;
             default:
-                if (c>127) {
-                    QString hex = QString("%1").arg(c, 4, 16);
-                    hex = hex.replace(' ', '0');
-                    res+=QString("\\U+%1").arg(hex);
-                }
+                j--;
                 break;
             }
             j++;
@@ -3107,79 +3338,48 @@ QString RS_FilterDXFRW::toDxfString(const QString& str) {
 /**
  * Converts a DXF encoded string into a native Unicode string.
  */
-QString RS_FilterDXFRW::toNativeString(const char* data, const QString& encoding) {
-    QString res = QString(data);
+QString RS_FilterDXFRW::toNativeString(const QString& data) {
+    QString res;
 
-    /*	- If the given string doesn't contain any unicode characters, we pass
-     *	  the string through a textcoder.
-     *	--------------------------------------------------------------------- */
-    if (!res.contains("\\U+")) {
-        QTextCodec *codec = QTextCodec::codecForName(encoding.toAscii());
-        if (codec)
-            res = codec->toUnicode(data);
+    // Ignore font tags:
+    int j = 0;
+    for (int i=0; i<data.length(); ++i) {
+        if (data.at(i).unicode() == 0x7B){ //is '{' ?
+            if (data.at(i+1).unicode() == 0x5c && data.at(i+2).unicode() == 0x66){ //is "\f" ?
+                //found font tag, append parsed part
+                res.append(data.mid(j,i-j));
+                //skip to ';'
+                for (int k=i+3; k<data.length(); ++k) {
+                    if (data.at(k).unicode() == 0x3B) {
+                        i = j = ++k;
+                        break;
+                    }
+                }
+                //add to '}'
+                for (int k=i; k<data.length(); ++k) {
+                    if (data.at(k).unicode() == 0x7D) {
+                        res.append(data.mid(i,k-i));
+                        i = j = ++k;
+                        break;
+                    }
+                }
+
+            }
+        }
     }
+    res.append(data.mid(j));
 
     // Line feed:
     res = res.replace(QRegExp("\\\\P"), "\n");
     // Space:
     res = res.replace(QRegExp("\\\\~"), " ");
     // diameter:
-    res = res.replace(QRegExp("%%c"), QChar(0x2205));
+    res = res.replace(QRegExp("%%[cC]"), QChar(0x2300));//RLZ: Empty_set is 0x2205, diameter is 0x2300 need to add in all fonts
     // degree:
-    res = res.replace(QRegExp("%%d"), QChar(0x00B0));
+    res = res.replace(QRegExp("%%[dD]"), QChar(0x00B0));
     // plus/minus
-    res = res.replace(QRegExp("%%p"), QChar(0x00B1));
+    res = res.replace(QRegExp("%%[pP]"), QChar(0x00B1));
 
-    // Unicode characters:
-    QString cap = "";
-    int uCode = 0;
-    bool ok = false;
-    do {
-        QRegExp regexp("\\\\U\\+[0-9A-Fa-f]{4,4}");
-        regexp.indexIn(res);
-        cap = regexp.cap();
-        if (!cap.isNull()) {
-            uCode = cap.right(4).toInt(&ok, 16);
-            // workaround for Qt 3.0.x:
-            res.replace(QRegExp("\\\\U\\+" + cap.right(4)), QChar(uCode));
-            // for Qt 3.1:
-            //res.replace(cap, QChar(uCode));
-        }
-    }
-    while (!cap.isNull());
-
-    // ASCII code:
-    cap = "";
-    uCode = 0;
-    ok = false;
-    do {
-        QRegExp regexp("%%[0-9]{3,3}");
-        regexp.indexIn(res);
-        cap = regexp.cap();
-        if (!cap.isNull()) {
-            uCode = cap.right(3).toInt(&ok, 10);
-            // workaround for Qt 3.0.x:
-            res.replace(QRegExp("%%" + cap.right(3)), QChar(uCode));
-            // for Qt 3.1:
-            //res.replace(cap, QChar(uCode));
-        }
-    }
-    while (!cap.isNull());
-
-    // Ignore font tags:
-    res = res.replace(QRegExp("\\\\f[0-9A-Za-z| ]{0,};"), "");
-
-    // Ignore {}
-    res = res.replace("\\{", "#curly#");
-    res = res.replace("{", "");
-    res = res.replace("#curly#", "{");
-
-    res = res.replace("\\}", "#curly#");
-    res = res.replace("}", "");
-    res = res.replace("#curly#", "}");
-
-    RS_DEBUG->print("RS_FilterDXF::toNativeString:");
-    RS_DEBUG->printUnicode(res);
     return res;
 }
 
@@ -3419,6 +3619,75 @@ bool RS_FilterDXFRW::isVariableTwoDimensional(const QString& var) {
         return false;
     }
 }
+
+#ifdef DWGSUPPORT
+QString RS_FilterDXFRW::printDwgVersion(int v){
+    switch (v) {
+    case DRW::AC1006:
+        return "10";
+        break;
+    case DRW::AC1009:
+        return "dwg version 11 or 12";
+    case DRW::AC1012:
+        return "dwg version 13";
+    case DRW::AC1014:
+        return "dwg version 14";
+    case DRW::AC1015:
+        return "dwg version 2000";
+    case DRW::AC1018:
+        return "dwg version 2004";
+    case DRW::AC1021:
+        return "dwg version 2007";
+    case DRW::AC1024:
+        return "dwg version 2010";
+    default:
+        return "unknown";
+    }
+}
+
+void RS_FilterDXFRW::printDwgError(int le){
+    switch (le) {
+    case DRW::BAD_UNKNOWN:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("unknown error opening dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_UNKNOWN");
+        break;
+    case DRW::BAD_OPEN:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("can't open this dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_OPEN");
+        break;
+    case DRW::BAD_VERSION:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("unsupported dwg version"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_VERSION");
+        break;
+    case DRW::BAD_READ_FILE_HEADER:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("error reading file header in dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_READ_FILE_HEADER");
+        break;
+    case DRW::BAD_READ_HEADER:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("error reading header vars in dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_READ_HEADER");
+        break;
+    case DRW::BAD_READ_CLASSES:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("error reading classes in dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_READ_CLASSES");
+        break;
+    case DRW::BAD_READ_OFFSETS:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("error reading offsets in dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_READ_OFFSETS");
+        break;
+    case DRW::BAD_READ_TABLES:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("error reading tables in dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_READ_TABLES");
+        break;
+    case DRW::BAD_READ_ENTITIES:
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("error reading entities in dwg file"));
+        RS_DEBUG->print("RS_FilterDXFRW::printDwgError: DRW::BAD_READ_ENTITIES");
+        break;
+    default:
+        break;
+    }
+}
+#endif
 
 // EOF
 

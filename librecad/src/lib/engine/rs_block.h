@@ -132,12 +132,16 @@ public:
     /**
      * Reimplementation from RS_Document. Does nothing.
      */
-    virtual bool saveAs(const QString& filename, RS2::FormatType type);
+    virtual bool saveAs(const QString& filename, RS2::FormatType type, bool force = false);
 
     /**
      * Reimplementation from RS_Document. Does nothing.
      */
     virtual bool open(const QString& , RS2::FormatType) {
+        // do nothing
+        return false;
+    }
+    virtual bool loadTemplate(const QString& , RS2::FormatType) {
         // do nothing
         return false;
     }

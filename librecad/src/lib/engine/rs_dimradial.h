@@ -38,7 +38,10 @@ public:
     /**
      * Default constructor. Leaves the data object uninitialized.
      */
-    RS_DimRadialData() {}
+	RS_DimRadialData():
+		definitionPoint(false),
+		leader(0.0)
+	{}
 
     /**
      * Constructor with initialisation.
@@ -107,7 +110,7 @@ public:
 
     virtual QString getMeasuredLabel();
 
-    virtual void update(bool autoText=false);
+    virtual void updateDim(bool autoText=false);
 
     RS_Vector getDefinitionPoint() {
         return edata.definitionPoint;

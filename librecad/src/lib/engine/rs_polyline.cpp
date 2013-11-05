@@ -136,6 +136,39 @@ RS_Entity* RS_Polyline::addVertex(const RS_Vector& v, double bulge, bool prepend
 }
 
 
+/**
+ * Appends a vertex list from the endpoint of the last segment
+ * sets the startpoint to the first point if not exist.
+ *
+ * The very first vertex added with this method is the startpoint if not exists.
+ *
+ * @param vl list of vertexs coordinate to be added
+ * @param Pair are RS_Vector of coord and the bulge of the arc or 0 for a line segment (see DXF documentation)
+ *
+ * @return None
+ */
+void RS_Polyline::appendVertexs(const QList< QPair<RS_Vector*, double> > vl) {
+    RS_Entity* entity=NULL;
+    //static double nextBulge = 0.0;
+    if (vl.isEmpty()) return;
+    int idx = 0;
+    // very first vertex:
+    if (!data.startpoint.valid) {
+        data.startpoint = data.endpoint = *(vl.at(idx).first);
+        nextBulge = vl.at(idx++).second;
+    }
+
+    // consequent vertices:
+    for (; idx< vl.size();idx++){
+        entity = createVertex(*(vl.at(idx).first), nextBulge, false);
+        data.endpoint = entity->getEndpoint();
+        RS_EntityContainer::addEntity(entity);
+        nextBulge = vl.at(idx).second;
+    }
+
+    endPolyline();
+}
+
 
 /**
  * Creates a vertex from the endpoint of the last element or
@@ -428,7 +461,7 @@ bool RS_Polyline::offset(const RS_Vector& coord, const double& distance){
     //        RS_Vector direction(en->getTangentDirection(vp));
     //        RS_Vector vp1(-direction.y,direction.x);//normal direction
     //        double a2(vp1.squared());
-    //        if(a2<RS_TOLERANCE*RS_TOLERANCE) return false;
+    //        if(a2<RS_TOLERANCE2) return false;
     //        vp1 *= distance/sqrt(a2);
     //        move(vp1);
     //        return true;
@@ -443,8 +476,8 @@ bool RS_Polyline::offset(const RS_Vector& coord, const double& distance){
     //fixme, this is too ugly
     for(i=indexNearest-1;i>=0;i--){
         RS_VectorSolutions sol0=RS_Information::getIntersection(pnew->entityAt(previousIndex),entityAt(i),true);
-        RS_VectorSolutions sol1;
-        double dmax(1.e6*RS_TOLERANCE*RS_TOLERANCE);
+//        RS_VectorSolutions sol1;
+        double dmax(RS_TOLERANCE15);
         RS_Vector trimP(false);
         for(int j=0;j<sol0.getNumber();j++){
 
@@ -469,8 +502,8 @@ bool RS_Polyline::offset(const RS_Vector& coord, const double& distance){
     previousIndex=indexNearest;
     for(i=indexNearest+1;i<length;i++){
         RS_VectorSolutions sol0=RS_Information::getIntersection(pnew->entityAt(previousIndex),entityAt(i),true);
-        RS_VectorSolutions sol1;
-        double dmax(1.e3*RS_TOLERANCE);
+//        RS_VectorSolutions sol1;
+        double dmax(RS_TOLERANCE15);
         RS_Vector trimP(false);
         for(int j=0;j<sol0.getNumber();j++){
             double d0( (sol0.get(j) - pnew->entityAt(previousIndex)->getEndpoint()).squared());//potential bug, need to trim better
@@ -496,10 +529,10 @@ bool RS_Polyline::offset(const RS_Vector& coord, const double& distance){
         RS_VectorSolutions sol0=RS_Information::getIntersection(pnew->entityAt(i),pnew->entityAt(i+1),true);
         if(sol0.getNumber()==0) {
             sol0=RS_Information::getIntersection(pnew->entityAt(i),pnew->entityAt(i+1));
-            RS_Vector vp0(pnew->entityAt(i)->getEndpoint());
-            RS_Vector vp1(pnew->entityAt(i+1)->getStartpoint());
-            double a0(intersections.at(i).angleTo(vp0));
-            double a1(intersections.at(i).angleTo(vp1));
+//            RS_Vector vp0(pnew->entityAt(i)->getEndpoint());
+//            RS_Vector vp1(pnew->entityAt(i+1)->getStartpoint());
+//            double a0(intersections.at(i).angleTo(vp0));
+//            double a1(intersections.at(i).angleTo(vp1));
             RS_VectorSolutions sol1;
             for(int j=0;j<sol0.getNumber();j++){
                 if(RS_Math::isAngleBetween(intersections.at(i).angleTo(sol0.get(j)),

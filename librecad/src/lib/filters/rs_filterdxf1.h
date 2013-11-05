@@ -46,11 +46,11 @@ public:
     RS_FilterDXF1();
     ~RS_FilterDXF1() {}
 
-	virtual bool canImport(const QString &fileName, RS2::FormatType t) const {
+    virtual bool canImport(const QString& /*fileName*/, RS2::FormatType t) const {
 		return (t==RS2::FormatDXF1);
 	}
 	
-	virtual bool canExport(const QString &fileName, RS2::FormatType t) const {
+    virtual bool canExport(const QString& /*fileName*/, RS2::FormatType /*t*/) const {
 		return false;
     }
 
@@ -83,7 +83,7 @@ public:
     void    setBuf(char* _buf) {
         fBuf=_buf;
     }
-    void    setFSize(uint _s) {
+    void    setFSize(unsigned _s) {
         fSize=_s;
     }
     void    copyBufFrom(const char* _buf);
@@ -105,6 +105,8 @@ public:
     bool     mtCompFloat(double _v1, double _v2, double _tol=1.0e-6);
 
     static RS_FilterInterface* createFilter(){return new RS_FilterDXF1();}
+    static RS2::LineWidth numberToWidth(int num);
+    static int widthToNumber(RS2::LineWidth width);
 
 protected:
     /** Pointer to the graphic we currently operate on. */
@@ -112,7 +114,7 @@ protected:
     FILE*   fPointer;         // File pointer
     char*   fBuf;             // Filebuffer
     int     fBufP;            // Filebuffer-Pointer (walks through 'fBuf')
-    uint    fSize;            // Filesize
+    unsigned    fSize;            // Filesize
     bool    dosFile;          // File is in DOS-format
     int       numElements;
     QString name;

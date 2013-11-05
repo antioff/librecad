@@ -29,7 +29,7 @@
 #define RS_VECTOR_H
 
 #include <iostream>
-#include <QList>
+#include <QVector>
 #include "rs.h"
 
 /**
@@ -107,6 +107,9 @@ public:
 #endif
     static double dotP(const RS_Vector& v1, const RS_Vector& v2);
 
+    /** switch x,y for all vectors */
+    RS_Vector flipXY(void) const;
+
     friend std::ostream& operator << (std::ostream&, const RS_Vector& v);
 
 #ifdef RS_TEST
@@ -146,16 +149,30 @@ public:
     ~RS_VectorSolutions();
 
     void alloc(int num);
-    void clean();
-    RS_Vector get(int i) const;
+    void clean()
+    {
+        clear();
+    }
+    void clear();
+    RS_Vector get(int i) const
+    {
+        return at(i);
+    }
+    RS_Vector at(int i) const;
+    RS_Vector operator [] (const int i) const
+    {
+        return at(i);
+    }
     int getNumber() const;
     size_t size() const
     {
         return vector.size();
     }
+    void resize(size_t n);
     bool hasValid() const;
     void set(int i, const RS_Vector& v);
     void push_back(const RS_Vector& v);
+    void removeAt(const int i);
     RS_VectorSolutions appendTo(const RS_VectorSolutions& v);
     void setTangent(bool t);
     bool isTangent() const;
@@ -163,7 +180,7 @@ public:
                          double* dist=NULL, int* index=NULL) const;
     double getClosestDistance(const RS_Vector& coord,
                               int counts = -1); //default to search all
-    QList<RS_Vector> getList() const;
+    QVector<RS_Vector> getVector() const;
     void rotate(const double& ang);
     void rotate(const RS_Vector& angleVector);
     void rotate(const RS_Vector& center, const double& ang);
@@ -172,13 +189,16 @@ public:
     void scale(const RS_Vector& center, const RS_Vector& factor);
     void scale(const RS_Vector& factor);
 
+    /** switch x,y for all vectors */
+    RS_VectorSolutions flipXY(void) const;
+
     RS_VectorSolutions operator = (const RS_VectorSolutions& s);
 
     friend std::ostream& operator << (std::ostream& os,
                                       const RS_VectorSolutions& s);
 
 private:
-    QList<RS_Vector> vector;
+    QVector<RS_Vector> vector;
     bool tangent;
 };
 

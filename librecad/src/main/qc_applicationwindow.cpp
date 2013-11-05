@@ -43,11 +43,21 @@
 #include "qc_applicationwindow.h"
 // RVT_PORT added
 #include <QImageWriter>
+#if QT_VERSION >= 0x040300
+#include <QtSvg>
+#endif
 
 #include <fstream>
 
-#include <QPrinter>
-#include <QPrintDialog>
+
+#if QT_VERSION >= 0x050000
+# include <QtPrintSupport/QPrinter>
+# include <QtPrintSupport/QPrintDialog>
+#else
+# include <QPrinter>
+# include <QPrintDialog>
+#endif 
+
 #include <QFileDialog>
 #include <QMessageBox>
 #include <QTimer>
@@ -61,6 +71,7 @@
 #include "rs_hatch.h"
 #include "rs_image.h"
 #include "rs_insert.h"
+#include "rs_mtext.h"
 #include "rs_text.h"
 #include "rs_settings.h"
 #include "rs_staticgraphicview.h"
@@ -194,7 +205,7 @@ QC_ApplicationWindow::QC_ApplicationWindow()
     RS_SETTINGS->endGroup();
 
     // Disable menu and toolbar items
-    emit windowsChanged(FALSE);
+    emit windowsChanged(false);
 
     RS_COMMANDS->updateAlias();
     //plugin load
@@ -257,6 +268,7 @@ void QC_ApplicationWindow::loadPlugins() {
                         QAction *actpl = new QAction(loc.menuEntryActionName, plugin);
                         actpl->setData(loc.menuEntryActionName);
                         connect(actpl, SIGNAL(triggered()), this, SLOT(execPlug()));
+                        connect(this, SIGNAL(windowsChanged(bool)), actpl, SLOT(setEnabled(bool)));
                         QMenu *atMenu = findMenu("/"+loc.menuEntryPoint, menuBar()->children(), "");
                         if (atMenu) {
                             atMenu->addAction(actpl);
@@ -615,11 +627,13 @@ void QC_ApplicationWindow::initActions(void)
     menu = menuBar()->addMenu(tr("&File"));
     menu->setObjectName("File");
     tb = fileToolBar;
-    tb->setWindowTitle("File");
+    tb->setWindowTitle(tr("File"));
 
     action = actionFactory.createAction(RS2::ActionFileNew, this);
     menu->addAction(action);
     tb->addAction(action);
+    action = actionFactory.createAction(RS2::ActionFileNewTemplate, this);
+    menu->addAction(action);
     action = actionFactory.createAction(RS2::ActionFileOpen, this);
     menu->addAction(action);
     tb->addAction(action);
@@ -675,7 +689,7 @@ void QC_ApplicationWindow::initActions(void)
     menu = menuBar()->addMenu(tr("&Edit"));
     menu->setObjectName("Edit");
     tb = editToolBar;
-    tb->setWindowTitle("Edit");
+    tb->setWindowTitle(tr("Edit"));
 
     action = actionFactory.createAction(RS2::ActionEditKillAllActions, actionHandler);
     tb->addAction(action);
@@ -710,6 +724,21 @@ void QC_ApplicationWindow::initActions(void)
     connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
 
     menu->addSeparator();
+    // Draw order:
+    subMenu= menu->addMenu(tr("Draw &Order"));
+    subMenu->setObjectName("Order");
+    action = actionFactory.createAction(RS2::ActionOrderBottom, actionHandler);
+    subMenu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
+    action = actionFactory.createAction(RS2::ActionOrderLower, actionHandler);
+    subMenu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
+    action = actionFactory.createAction(RS2::ActionOrderRaise, actionHandler);
+    subMenu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
+    action = actionFactory.createAction(RS2::ActionOrderTop, actionHandler);
+    subMenu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
 
     action = actionFactory.createAction(RS2::ActionOptionsGeneral, this);
     menu->addAction(action);
@@ -731,7 +760,7 @@ void QC_ApplicationWindow::initActions(void)
     menu = menuBar()->addMenu(tr("&View"));
     menu->setObjectName("View");
     tb = zoomToolBar;
-    tb->setWindowTitle("View");
+    tb->setWindowTitle(tr("View"));
 
     action = actionFactory.createAction(RS2::ActionViewGrid, this);
     menu->addAction(action);
@@ -1007,10 +1036,15 @@ void QC_ApplicationWindow::initActions(void)
     action = actionFactory.createAction(RS2::ActionDrawCircleTan2, actionHandler);
     subMenu->addAction(action);
     connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
+    action = actionFactory.createAction(RS2::ActionDrawCircleTan2_1P, actionHandler);
+    subMenu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
     action = actionFactory.createAction(RS2::ActionDrawCircleTan3, actionHandler);
     subMenu->addAction(action);
     connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-
+    action = actionFactory.createAction(RS2::ActionDrawCircleTan1_2P, actionHandler);
+    subMenu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
     // Ellipses:
     subMenu= menu->addMenu(tr("&Ellipse"));
     subMenu->setObjectName("Ellipse");
@@ -1087,10 +1121,16 @@ void QC_ApplicationWindow::initActions(void)
     connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
 
     // Text:
+    action = actionFactory.createAction(RS2::ActionDrawMText,
+                                        actionHandler);
+    menu->addAction(action);
+    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
+
     action = actionFactory.createAction(RS2::ActionDrawText,
                                         actionHandler);
     menu->addAction(action);
     connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
+
     // Hatch:
     action = actionFactory.createAction(RS2::ActionDrawHatch,
                                         actionHandler);
@@ -1223,66 +1263,13 @@ void QC_ApplicationWindow::initActions(void)
     //
     menu = menuBar()->addMenu(tr("&Snap"));
     menu->setObjectName("Snap");
-    action = actionFactory.createAction(RS2::ActionSnapFree, actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action->setChecked(true);
-    action = actionFactory.createAction(RS2::ActionSnapGrid, actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionSnapEndpoint,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionSnapOnEntity,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionSnapCenter, actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionSnapMiddle, actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionSnapDist, actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionSnapIntersection,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-//    action = actionFactory.createAction(RS2::ActionSnapIntersectionManual,
-//                                        actionHandler);
-//    menu->addAction(action);
-//    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-//    menu->addSeparator();
-    action = actionFactory.createAction(RS2::ActionRestrictNothing,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action->setChecked(true);
-    action = actionFactory.createAction(RS2::ActionRestrictOrthogonal,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionRestrictHorizontal,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionRestrictVertical,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    menu->addSeparator();
-    action = actionFactory.createAction(RS2::ActionSetRelativeZero,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-    action = actionFactory.createAction(RS2::ActionLockRelativeZero,
-                                        actionHandler);
-    menu->addAction(action);
-    connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
-
+    if(snapToolBar!=NULL) {
+        auto&& actions = snapToolBar->getActions();
+        foreach(QAction* a, actions){
+            menu->addAction(a);
+            connect(this, SIGNAL(windowsChanged(bool)), a, SLOT(setEnabled(bool)));
+        }
+    }
     // Info actions:
     //
     menu = menuBar()->addMenu(tr("&Info"));
@@ -1386,9 +1373,8 @@ void QC_ApplicationWindow::initActions(void)
     connect(this, SIGNAL(windowsChanged(bool)), action, SLOT(setEnabled(bool)));
 
 
-        addToolBar(Qt::TopToolBarArea, penToolBar);
-        QMainWindow::addToolBarBreak(Qt::TopToolBarArea);
-
+    QMainWindow::addToolBarBreak(Qt::TopToolBarArea);
+    addToolBar(Qt::TopToolBarArea, penToolBar);
 
     addToolBar(Qt::TopToolBarArea, optionWidget);
 
@@ -1458,6 +1444,9 @@ void QC_ApplicationWindow::initActions(void)
 
 /* RVT_PORT    testInsertText = new QAction("Insert Text",
                                  "Insert Text", 0, this); */
+    testInsertMText = new QAction("Insert MText", this);
+    connect(testInsertMText, SIGNAL(triggered()),
+            this, SLOT(slotTestInsertMText()));
     testInsertText = new QAction("Insert Text", this);
     connect(testInsertText, SIGNAL(triggered()),
             this, SLOT(slotTestInsertText()));
@@ -1600,7 +1589,7 @@ void QC_ApplicationWindow::initToolBar() {
     RS_DEBUG->print("QC_ApplicationWindow::initToolBar()");
 
 
-        QSizePolicy toolBarPolicy(QSizePolicy::MinimumExpanding, QSizePolicy::Expanding);
+        QSizePolicy toolBarPolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 
         fileToolBar = new QToolBar( "File Operations", this);
         fileToolBar->setSizePolicy(toolBarPolicy);
@@ -1614,7 +1603,7 @@ void QC_ApplicationWindow::initToolBar() {
         zoomToolBar->setSizePolicy(toolBarPolicy);
         zoomToolBar->setObjectName ( "ZoomTB" );
 
-        penToolBar = new QG_PenToolBar("Pen Selection", this);
+        penToolBar = new QG_PenToolBar(tr("Pen Selection"), this);
         penToolBar->setSizePolicy(toolBarPolicy);
         penToolBar->setObjectName ( "PenTB" );
 
@@ -1622,7 +1611,7 @@ void QC_ApplicationWindow::initToolBar() {
             this, SLOT(slotPenChanged(RS_Pen)));
 
     //Add snap toolbar
-    snapToolBar = new QG_SnapToolBar("Snap Selection",actionHandler, this);
+    snapToolBar = new QG_SnapToolBar(tr("Snap Selection"),actionHandler, this);
     snapToolBar->setSizePolicy(toolBarPolicy);
     snapToolBar->setObjectName ( "SnapTB" );
 
@@ -1632,8 +1621,8 @@ void QC_ApplicationWindow::initToolBar() {
     this->addToolBar(snapToolBar);
 
 
-    optionWidget = new QToolBar("Tool Options", this);
-        QSizePolicy optionWidgetBarPolicy(QSizePolicy::MinimumExpanding, QSizePolicy::MinimumExpanding);
+    optionWidget = new QToolBar(tr("Tool Options"), this);
+        QSizePolicy optionWidgetBarPolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
 //        optionWidget->setMinimumSize(440,30);
         optionWidget->setSizePolicy(optionWidgetBarPolicy);
         optionWidget->setObjectName ( "ToolTB" );
@@ -1643,7 +1632,7 @@ void QC_ApplicationWindow::initToolBar() {
     //addDockWindow(optionWidget, DockTop, true);
 
     // CAD toolbar left:
-    QToolBar* t = new QToolBar("CAD Tools", this);
+    QToolBar* t = new QToolBar(tr("CAD Tools"), this);
 
     t->setMinimumSize(66,400);
         QSizePolicy policy(QSizePolicy::Fixed, QSizePolicy::MinimumExpanding);
@@ -2228,7 +2217,7 @@ void QC_ApplicationWindow::slotWindowsMenuActivated(bool /*id*/) {
         if (w->widget())
         {
 
-            qobject_cast<QC_MDIWindow*>(w->widget())->zoomAuto();
+            qobject_cast<QC_MDIWindow*>(w->widget())->slotZoomAuto();
             for(int i=0;i<mdiAreaCAD->subWindowList().size();i++){
                 QMdiSubWindow* m=mdiAreaCAD->subWindowList().at(i);
                 if( m != w){
@@ -2253,7 +2242,7 @@ void QC_ApplicationWindow::slotZoomAuto() {
     QList<QMdiSubWindow *> windows = mdiAreaCAD->subWindowList();
     for(int i=0;i<windows.size();i++){
         QMdiSubWindow *window = windows.at(i);
-        qobject_cast<QC_MDIWindow*>(window->widget())->zoomAuto();
+        qobject_cast<QC_MDIWindow*>(window->widget())->slotZoomAuto();
     }
 }
 
@@ -2315,7 +2304,7 @@ void QC_ApplicationWindow::slotCascade() {
 //            }
             window->setGeometry(geo.x(),geo.y(),width,height);
 //            qobject_cast<QC_MDIWindow*>(window)->zoomAuto();
-            qobject_cast<QC_MDIWindow*>(window->widget())->zoomAuto();
+            qobject_cast<QC_MDIWindow*>(window->widget())->slotZoomAuto();
         }
         mdiAreaCAD->setActiveSubWindow(active);
 //        windows.at(active)->activateWindow();
@@ -2352,7 +2341,7 @@ void QC_ApplicationWindow::slotTileHorizontal() {
         int actHeight = qMax(heightForEach, preferredHeight);
 
         window->setGeometry(0, y, mdiAreaCAD->width(), actHeight);
-         qobject_cast<QC_MDIWindow*>(window->widget())->zoomAuto();
+         qobject_cast<QC_MDIWindow*>(window->widget())->slotZoomAuto();
         y+=actHeight;
     }
     mdiAreaCAD->activeSubWindow()->raise();
@@ -2385,7 +2374,7 @@ void QC_ApplicationWindow::slotTileVertical() {
         int actWidth = qMax(widthForEach, preferredWidth);
 
         window->setGeometry(x, 0, actWidth, mdiAreaCAD->height());
-         qobject_cast<QC_MDIWindow*>(window->widget())->zoomAuto();
+         qobject_cast<QC_MDIWindow*>(window->widget())->slotZoomAuto();
         x+=actWidth;
     }
     mdiAreaCAD->activeSubWindow()->raise();
@@ -2408,7 +2397,7 @@ void QC_ApplicationWindow::slotToggleTab() {
                 m->raise();
             }
             m->showMaximized();
-            qobject_cast<QC_MDIWindow*>(m->widget())->zoomAuto();
+            qobject_cast<QC_MDIWindow*>(m->widget())->slotZoomAuto();
         }
 
     }else{
@@ -2548,7 +2537,7 @@ QC_MDIWindow* QC_ApplicationWindow::slotFileNew(RS_Document* doc) {
 //        w->setFocus();
 //    } else {
         w->show();
-        w->zoomAuto();
+        w->slotZoomAuto();
 //        subWindow->showNormal();
         //show new open maximized
         subWindow->showMaximized();
@@ -2563,6 +2552,146 @@ QC_MDIWindow* QC_ApplicationWindow::slotFileNew(RS_Document* doc) {
     return w;
 }
 
+/**
+ * Helper function for Menu file -> New & New....
+ */
+bool QC_ApplicationWindow::slotFileNewHelper(QString fileName, QC_MDIWindow* w) {
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewHelper()");
+    bool ret = false;
+    RS2::FormatType type = RS2::FormatDXFRW;
+
+    QApplication::setOverrideCursor( QCursor(Qt::WaitCursor) );
+
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewHelper: creating new doc window");
+    /*QC_MDIWindow* */ w = slotFileNew();
+    qApp->processEvents(QEventLoop::AllEvents, 1000);
+
+    // link the layer widget to the new document:
+    layerWidget->setLayerList(w->getDocument()->getLayerList(), false);
+    // link the block widget to the new document:
+    blockWidget->setBlockList(w->getDocument()->getBlockList());
+    // link coordinate widget to graphic
+    coordinateWidget->setGraphic(w->getGraphic());
+
+    qApp->processEvents(QEventLoop::AllEvents, 1000);
+
+    // loads the template file in the new view:
+    if (!fileName.isEmpty()) {
+        ret = w->slotFileNewTemplate(fileName, type);
+    } else
+        //new without template is OK;
+        ret = true;
+
+    if (!ret) {
+        // error loading template
+        QApplication::restoreOverrideCursor();
+        return ret;
+    }
+
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewHelper: load Template: OK");
+
+    layerWidget->slotUpdateLayerList();
+
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewHelper: update coordinate widget");
+    // update coordinate widget format:
+    RS_DIALOGFACTORY->updateCoordinateWidget(RS_Vector(0.0,0.0),
+                                             RS_Vector(0.0,0.0), true);
+
+    // show output of filter (if any):
+    commandWidget->processStderr();
+    if (!fileName.isEmpty()) {
+        QString message=tr("New document from template: ")+fileName;
+        commandWidget->appendHistory(message);
+        statusBar()->showMessage(message, 2000);
+    }
+    if (w->getGraphic()!=NULL) {
+        emit(gridChanged(w->getGraphic()->isGridOn()));
+    }
+
+    QApplication::restoreOverrideCursor();
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewHelper() OK");
+    return ret;
+}
+
+/**
+ * Menu file -> New (using a predefined Template).
+ */
+void QC_ApplicationWindow::slotFileNewNew() {
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewNew()");
+
+//    RS2::FormatType type = RS2::FormatDXFRW;
+    //tried to load template file indicated in RS_Settings
+    RS_SETTINGS->beginGroup("/Paths");
+    QString fileName = RS_SETTINGS->readEntry("/Template");
+    RS_SETTINGS->endGroup();
+/*    QFileInfo finfo(fileName);
+    if (!fileName.isEmpty() && finfo.isReadable()) {
+        slotFileNewTemplate(fileName, RS2::FormatDXFRW);
+        return;
+    }*/
+
+    if (slotFileNewHelper(fileName)==false) {
+        // error opening template
+        RS_DEBUG->print("QC_ApplicationWindow::slotFileNewNew: load Template failed");
+    } else
+        RS_DEBUG->print("QC_ApplicationWindow::slotFileNewNew() OK");
+}
+
+/**
+ * Menu file -> New with Template.
+ */
+void QC_ApplicationWindow::slotFileNewTemplate() {
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewTemplate()");
+
+    RS2::FormatType type = RS2::FormatDXFRW;
+    QG_FileDialog dlg(this);
+    QString fileName = dlg.getOpenFile(&type);
+
+    if (fileName.isEmpty()) {
+           statusBar()->showMessage(tr("Select Template aborted"), 2000);
+           return;
+       }
+
+    RS_DEBUG->print("QC_ApplicationWindow::slotFileNewTemplate: creating new doc window");
+    // Create new document window:
+    QMdiSubWindow* old=activedMdiSubWindow;
+    QRect geo;
+    bool maximized=false;
+    if(old !=NULL) {//save old geometry
+        geo=activedMdiSubWindow->geometry();
+        maximized=activedMdiSubWindow->isMaximized();
+    }
+    QC_MDIWindow* w =NULL;
+    if (slotFileNewHelper(fileName, w)==false) {
+        // error
+        QString msg=tr("Cannot open the file\n%1\nPlease "
+                       "check the permissions.").arg(fileName);
+        commandWidget->appendHistory(msg);
+        QMessageBox::information(this, QMessageBox::tr("Warning"),
+                                 msg,QMessageBox::Ok);
+        //file opening failed, clean up QC_MDIWindow and QMdiSubWindow
+        if (w) {
+            w->setForceClosing(true);
+            mdiAreaCAD->removeSubWindow(mdiAreaCAD->currentSubWindow());
+            w->closeMDI(true,false); //force closing, without asking user for confirmation
+        }
+        QMdiSubWindow* active=mdiAreaCAD->currentSubWindow();
+        activedMdiSubWindow=NULL; //to allow reactivate the previous active
+        if( active != NULL ){//restore old geometry
+            mdiAreaCAD->setActiveSubWindow(active);
+            active->raise();
+            active->setFocus();
+            if(old==NULL || maximized){
+                active->showMaximized();
+            }else{
+                active->setGeometry(geo);
+            }
+            //            qobject_cast<QC_MDIWindow*>(active->widget())->zoomAuto();
+        }
+        RS_DEBUG->print("QC_ApplicationWindow::slotFileNewTemplate: load Template failed");
+    } else
+        RS_DEBUG->print("QC_ApplicationWindow::slotFileNewTemplate() OK");
+}
 
 
 /**
@@ -2724,7 +2853,7 @@ void QC_ApplicationWindow::
                    }else{
                        active->setGeometry(geo);
                    }
-                   qobject_cast<QC_MDIWindow*>(active->widget())->zoomAuto();
+                   qobject_cast<QC_MDIWindow*>(active->widget())->slotZoomAuto();
                }
                return;
         }
@@ -2736,6 +2865,11 @@ void QC_ApplicationWindow::
         // update recent files menu:
         recentFiles->add(fileName);
         openedFiles.append(fileName);
+        layerWidget->slotUpdateLayerList();
+        if (w->getGraphic()!=NULL) {
+            emit(gridChanged(w->getGraphic()->isGridOn()));
+        }
+
         RS_DEBUG->print("QC_ApplicationWindow::slotFileOpen: update recent file menu: 2");
         updateRecentFilesMenu();
 
@@ -2864,10 +2998,9 @@ void QC_ApplicationWindow::slotFileSaveAs() {
 void QC_ApplicationWindow::slotFileAutoSave() {
     RS_DEBUG->print("QC_ApplicationWindow::slotFileAutoSave()");
 
-    statusBar()->showMessage(tr("Auto-saving drawing..."));
+    statusBar()->showMessage(tr("Auto-saving drawing..."), 2000);
 
     QC_MDIWindow* w = getMDIWindow();
-    QString name;
     if (w!=NULL) {
         bool cancelled;
         if (w->slotFileSave(cancelled, true)) {
@@ -2883,6 +3016,7 @@ void QC_ApplicationWindow::slotFileAutoSave() {
                                         "Auto-save disabled.")
                                      .arg(w->getDocument()->getAutoSaveFilename()),
                                      QMessageBox::Ok);
+            statusBar()->showMessage(tr("Auto-saving failed"), 2000);
         }
     }
 }
@@ -2902,34 +3036,51 @@ void QC_ApplicationWindow::slotFileExport() {
     if (w!=NULL) {
 
         // read default settings:
-        RS_SETTINGS->beginGroup("/Paths");
+        RS_SETTINGS->beginGroup("/Export");
         QString defDir = RS_SETTINGS->readEntry("/ExportImage", RS_SYSTEM->getHomeDir());
         QString defFilter = RS_SETTINGS->readEntry("/ExportImageFilter",
-                                                     QString("%1 (*.%2)").arg(QG_DialogFactory::extToFormat("png")).arg("png"));
+                                                     QString("%1 (%2)(*.%2)").arg(QG_DialogFactory::extToFormat("png")).arg("png"));
         RS_SETTINGS->endGroup();
 
         bool cancel = false;
 
         QStringList filters;
-        foreach (QString format, QImageWriter::supportedImageFormats()) {
-            format.toLower();
+        QList<QByteArray> supportedImageFormats = QImageWriter::supportedImageFormats();
+    #if QT_VERSION >= 0x040300
+        supportedImageFormats.append("svg"); // add svg
+    #endif
+        foreach (QString format, supportedImageFormats) {
+            format = format.toLower();
             QString st;
             if (format=="jpeg" || format=="tiff") {
                 // Don't add the aliases
             } else {
-                st = QString("%1 (*.%2)")
+                st = QString("%1 (%2)(*.%2)")
                      .arg(QG_DialogFactory::extToFormat(format))
                      .arg(format);
             }
             if (st.length()>0)
                 filters.append(st);
         }
+        // revise list of filters
+        filters.removeDuplicates();
+        filters.sort();
 
-        QFileDialog fileDlg(this);
-        fileDlg.setFilters(filters);
+        // set dialog options: filters, mode, accept, directory, filename
+        QFileDialog fileDlg(this, tr("Export as"));
+#if QT_VERSION < 0x040400
+        emu_qt44_QFileDialog_setNameFilters(fileDlg, filters);
+#else
+        fileDlg.setNameFilters(filters);
+#endif
         fileDlg.setFileMode(QFileDialog::AnyFile);
-        fileDlg.selectFilter(defFilter);
+        fileDlg.selectNameFilter(defFilter);
         fileDlg.setAcceptMode(QFileDialog::AcceptSave);
+        fileDlg.setDirectory(defDir);
+        fn = QFileInfo(w->getDocument()->getFilename()).baseName();
+        if(fn==NULL)
+            fn = "unnamed";
+        fileDlg.selectFile(fn);
 
         if (fileDlg.exec()==QDialog::Accepted) {
             QStringList files = fileDlg.selectedFiles();
@@ -2942,14 +3093,23 @@ void QC_ApplicationWindow::slotFileExport() {
 
         // store new default settings:
         if (!cancel) {
-            RS_SETTINGS->beginGroup("/Paths");
+            RS_SETTINGS->beginGroup("/Export");
             RS_SETTINGS->writeEntry("/ExportImage", QFileInfo(fn).absolutePath());
+#if QT_VERSION < 0x040400
             RS_SETTINGS->writeEntry("/ExportImageFilter",
-                                    fileDlg.selectedFilter());
+                                    emu_qt44_QFileDialog_selectedNameFilter(fileDlg) );
+#else
+            RS_SETTINGS->writeEntry("/ExportImageFilter",
+                                    fileDlg.selectedNameFilter());
+#endif
             RS_SETTINGS->endGroup();
 
             // find out extension:
-            QString filter = fileDlg.selectedFilter();
+#if QT_VERSION < 0x040400
+            QString filter = emu_qt44_QFileDialog_selectedNameFilter(fileDlg);
+#else
+            QString filter = fileDlg.selectedNameFilter();
+#endif
             QString format = "";
             int i = filter.indexOf("(*.");
             if (i!=-1) {
@@ -2966,9 +3126,10 @@ void QC_ApplicationWindow::slotFileExport() {
             // show options dialog:
             QG_ImageOptionsDialog dlg(this);
             dlg.setGraphicSize(w->getGraphic()->getSize());
+            //dlg.setGraphicSize(w->getGraphic()->calculateBorders());
             if (dlg.exec()) {
-                bool ret = slotFileExport(fn, format, dlg.getSize(),
-                                          dlg.isBackgroundBlack());
+                bool ret = slotFileExport(fn, format, dlg.getSize(), dlg.getBorders(),
+                            dlg.isBackgroundBlack(), dlg.isBlackWhite());
                 if (ret) {
                     QString message = tr("Exported: %1").arg(fn);
                     statusBar()->showMessage(message, 2000);
@@ -2983,7 +3144,7 @@ void QC_ApplicationWindow::slotFileExport() {
 
 
 /**
- * Exports the drawing as a bitmap.
+ * Exports the drawing as a bitmap or another picture format.
  *
  * @param name File name.
  * @param format File format (e.g. "png")
@@ -2992,7 +3153,7 @@ void QC_ApplicationWindow::slotFileExport() {
  * @param bw true: black/white export, false: color
  */
 bool QC_ApplicationWindow::slotFileExport(const QString& name,
-        const QString& format, QSize size, bool black, bool bw) {
+        const QString& format, QSize size, QSize borders, bool black, bool bw) {
 
     QC_MDIWindow* w = getMDIWindow();
     if (w==NULL) {
@@ -3014,7 +3175,28 @@ bool QC_ApplicationWindow::slotFileExport(const QString& name,
     QApplication::setOverrideCursor( QCursor(Qt::WaitCursor) );
 
     bool ret = false;
-    QPixmap* buffer = new QPixmap(size);
+    // set vars for normal pictures and vectors (svg)
+    QPixmap* picture = new QPixmap(size);
+#if QT_VERSION >= 0x040300
+    QSvgGenerator* vector = new QSvgGenerator();
+#endif
+    // set buffer var
+    QPaintDevice* buffer;
+
+#if QT_VERSION >= 0x040300
+    if(format.toLower() != "svg") {
+        buffer = picture;
+    } else {
+        vector->setSize(size);
+        vector->setViewBox(QRectF(QPointF(0,0),size));
+        vector->setFileName(name);
+        buffer = vector;
+    }
+#else
+    buffer = picture;
+#endif
+
+    // set painter with buffer
     RS_PainterQt painter(buffer);
 
     // black background:
@@ -3035,7 +3217,7 @@ bool QC_ApplicationWindow::slotFileExport(const QString& name,
 
     painter.eraseRect(0,0, size.width(), size.height());
 
-    RS_StaticGraphicView gv(size.width(), size.height(), &painter);
+    RS_StaticGraphicView gv(size.width(), size.height(), &painter, borders);
     if (black) {
         gv.setBackground(RS_Color(0,0,0));
     } else {
@@ -3048,22 +3230,33 @@ bool QC_ApplicationWindow::slotFileExport(const QString& name,
         gv.drawEntity(&painter, e);
     }
 
-    // RVT_PORT QImageIO iio;
-    QImageWriter iio;
-    QImage img = buffer->toImage();
-    // RVT_PORT iio.setImage(img);
-    iio.setFileName(name);
-    iio.setFormat(format.toAscii());
-    // RVT_PORT if (iio.write()) {
+    // end the picture output
+#if QT_VERSION >= 0x040300
+    if(format.toLower() != "svg") {
+#endif
+        // RVT_PORT QImageIO iio;
+        QImageWriter iio;
+        QImage img = picture->toImage();
+        // RVT_PORT iio.setImage(img);
+        iio.setFileName(name);
+        iio.setFormat(format.toLatin1());
+        // RVT_PORT if (iio.write()) {
         if (iio.write(img)) {
-        ret = true;
+            ret = true;
+        }
+        QString error=iio.errorString();
+#if QT_VERSION >= 0x040300
     }
-    QString error=iio.errorString();
+#endif
     QApplication::restoreOverrideCursor();
 
     // GraphicView deletes painter
     painter.end();
-    delete buffer;
+    // delete vars
+    delete picture;
+#if QT_VERSION >= 0x040300
+    delete vector;
+#endif
 
     if (ret) {
         statusBar()->showMessage(tr("Export complete"), 2000);
@@ -3120,6 +3313,9 @@ void QC_ApplicationWindow::slotFileClosing() {
     layerWidget->setLayerList(NULL, false);
     blockWidget->setBlockList(NULL);
     coordinateWidget->setGraphic(NULL);
+    QC_MDIWindow* w = getMDIWindow();
+    if(w!=NULL)
+        openedFiles.removeAll(w->getDocument()->getFilename());
 }
 
 
@@ -3323,7 +3519,7 @@ void QC_ApplicationWindow::slotFilePrintPreview(bool on) {
 
                 w->setWindowTitle(tr("Print preview for %1").arg(parent->windowTitle()));
                 w->setWindowIcon(QIcon(":/main/document.png"));
-                w->zoomAuto();
+                w->slotZoomAuto();
                 w->getGraphicView()->setPrintPreview(true);
                 w->getGraphicView()->setBackground(RS_Color(255,255,255));
                 w->getGraphicView()->setDefaultAction(
@@ -3627,12 +3823,25 @@ void QC_ApplicationWindow::slotHelpAbout() {
 
     QMessageBox box(this);
     box.setWindowTitle(tr("About..."));
+    /**
+     * Compiler macro list in Qt source tree
+     * Src/qtbase/src/corelib/global/qcompilerdetection.h
+     */
+
     box.setText(       QString("<p><font size=\"2\">") +
                        "<h2>"+ XSTR(QC_APPNAME)+ "</h2>" +
                        tr("Version: %1").arg(XSTR(QC_VERSION)) + "<br>" +
 #ifdef QC_SCMREVISION
                        tr("SCM Revision: %1").arg(XSTR(QC_SCMREVISION)) + "<br>" +
 #endif
+#if defined(Q_CC_CLANG)
+                       tr("Compiler: Clang %1.%2.%3").arg(__clang_major__).arg(__clang_minor__).arg(__clang_patchlevel__) + "<br>" +
+#elif defined(Q_CC_GNU)
+                       tr("Compiler: GNU GCC %1.%2.%3").arg(__GNUC__).arg(__GNUC_MINOR__).arg(__GNUC_PATCHLEVEL__) + "<br>" +
+#elif defined(Q_CC_MSVC)
+                       tr("Compiler: Microsoft Visual C++<br>") +
+#endif
+                       tr("Qt Version: %1").arg(qVersion()) + "<br>" +
                        tr("Compiled on: %1").arg(__DATE__) + "<br>" +
                        "Portions (c) 2011 by R. van Twisk" + "<br>" +
                        tr("Program Icons Supplied by") +"<br>&nbsp;&nbsp;&nbsp;Pablo: LibreCAD Argentine<br/>" +
@@ -3770,7 +3979,7 @@ void QC_ApplicationWindow::slotTestDumpEntities(RS_EntityContainer* d) {
                 lay = e->getLayer()->getName();
             }
             dumpFile
-            << "<td>Layer: " << lay.toAscii().data() << "</td>"
+            << "<td>Layer: " << lay.toLatin1().data() << "</td>"
             << "<td>Width: " << (int)e->getPen(false).getWidth() << "</td>"
             << "<td>Parent: " << e->getParent()->getId() << "</td>"
             << "</tr></table>";
@@ -3908,10 +4117,10 @@ void QC_ApplicationWindow::slotTestDumpEntities(RS_EntityContainer* d) {
                     << d->getExtensionPoint2()
                     << "</td>"
                     << "<td>Text: "
-                    << d->getText().toAscii().data()
+                    << d->getText().toLatin1().data()
                     << "</td>"
                     << "<td>Label: "
-                    << d->getLabel().toAscii().data()
+                    << d->getLabel().toLatin1().data()
                     << "</td>"
                     << "</tr></table>";
                 }
@@ -3927,6 +4136,24 @@ void QC_ApplicationWindow::slotTestDumpEntities(RS_EntityContainer* d) {
                     << "<tr>"
                     << "<td>Insertion point:"
                     << i->getInsertionPoint()
+                    << "</td>"
+                    << "</tr></table>";
+                }
+                break;
+
+            case RS2::EntityMText: {
+                    RS_MText* t = (RS_MText*)e;
+                    dumpFile
+                    << "<table><tr><td>"
+                    << "<b>Text:</b>"
+                    << "</td></tr>";
+                    dumpFile
+                    << "<tr>"
+                    << "<td>Text:"
+                    << t->getText().toLatin1().data()
+                    << "</td>"
+                    << "<td>Height:"
+                    << t->getHeight()
                     << "</td>"
                     << "</tr></table>";
                 }
@@ -4398,8 +4625,47 @@ void QC_ApplicationWindow::slotTestInsertEllipse() {
 /**
  * Testing function.
  */
+void QC_ApplicationWindow::slotTestInsertMText() {
+    RS_DEBUG->print("QC_ApplicationWindow::slotTestInsertMText()");
+
+
+    RS_Document* d = getDocument();
+    if (d!=NULL) {
+        RS_Graphic* graphic = (RS_Graphic*)d;
+        if (graphic==NULL) {
+            return;
+        }
+
+        RS_MText* text;
+        RS_MTextData textData;
+
+        textData = RS_MTextData(RS_Vector(10.0,10.0),
+                               10.0, 100.0,
+                               RS_MTextData::VATop,
+                               RS_MTextData::HALeft,
+                               RS_MTextData::LeftToRight,
+                               RS_MTextData::Exact,
+                               1.0,
+                               "LibreCAD",
+                               "iso",
+                               0.0);
+        text = new RS_MText(graphic, textData);
+
+        text->setLayerToActive();
+        text->setPen(RS_Pen(RS_Color(255, 0, 0),
+                            RS2::Width01,
+                            RS2::SolidLine));
+        graphic->addEntity(text);
+    }
+}
+
+
+
+/**
+ * Testing function.
+ */
 void QC_ApplicationWindow::slotTestInsertText() {
-    RS_DEBUG->print("QC_ApplicationWindow::slotTestInsertText()");
+    RS_DEBUG->print("QC_ApplicationWindow::slotTestInsertMText()");
 
 
     RS_Document* d = getDocument();
@@ -4412,15 +4678,13 @@ void QC_ApplicationWindow::slotTestInsertText() {
         RS_Text* text;
         RS_TextData textData;
 
-        textData = RS_TextData(RS_Vector(10.0,10.0),
-                               10.0, 100.0,
-                               RS2::VAlignTop,
-                               RS2::HAlignLeft,
-                               RS2::LeftToRight,
-                               RS2::Exact,
-                               1.0,
-                               "Andrew",
-                               "normal",
+        textData = RS_TextData(RS_Vector(10.0,10.0),RS_Vector(10.0,10.0),
+                               10.0, 1.0,
+                               RS_TextData::VABaseline,
+                               RS_TextData::HALeft,
+                               RS_TextData::None,
+                               "LibreCAD",
+                               "iso",
                                0.0);
         text = new RS_Text(graphic, textData);
 

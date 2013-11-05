@@ -69,6 +69,7 @@ void QG_LayerDialog::setLayer(RS_Layer* l) {
 	layerName = layer->getName();
     leName->setText(layerName);
     wPen->setPen(layer->getPen(), false, false, tr("Default Pen"));
+    cbHelpLayer->setChecked(l->isHelpLayer());
 
     if (layer->getName()=="0") {
         leName->setEnabled(false);
@@ -83,7 +84,7 @@ void QG_LayerDialog::updateLayer() {
 
 void QG_LayerDialog::validate() {
 	if (layerList != NULL && 
-                (editLayer == FALSE || layerName != leName->text())) {
+                (editLayer == false || layerName != leName->text())) {
                 RS_Layer* l = layerList->find(leName->text());
 		if (l != NULL) {
 			QMessageBox::information(parentWidget(),
@@ -111,9 +112,15 @@ void QG_LayerDialog::init(){
 	layer = NULL;
 	layerList = NULL;
 	layerName = "";
-	editLayer = FALSE;
+	editLayer = false;
 }
 
 void QG_LayerDialog::setEditLayer( bool el ){
 	editLayer = el;
+}
+
+
+//! @return a reference to the QLineEdit object.
+QLineEdit* QG_LayerDialog::getQLineEdit () {
+        return leName;
 }

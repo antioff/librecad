@@ -107,6 +107,17 @@ void QG_CadToolBarCircles::drawCircle3P() {
     }
 }
 
+void QG_CadToolBarCircles::drawCircle1_2P() {
+    if (cadToolBar!=NULL && actionHandler!=NULL) {
+        actionHandler->slotDrawCircleTan1_2P();
+    }
+}
+
+void QG_CadToolBarCircles::drawCircle2_1P() {
+    if (cadToolBar!=NULL && actionHandler!=NULL) {
+        actionHandler->slotDrawCircleTan2_1P();
+    }
+}
 void QG_CadToolBarCircles::drawCircleParallel() {
     if (cadToolBar!=NULL && actionHandler!=NULL) {
         actionHandler->slotDrawCircleParallel();
@@ -168,6 +179,14 @@ void QG_CadToolBarCircles::restoreAction()
         actionHandler->slotDrawCircleTan3();
         return;
     }
+    if(bCircleTan2_1P->isChecked()){
+        actionHandler->slotDrawCircleTan2_1P();
+        return;
+    }
+    if(bCircleTan1_2P->isChecked()){
+        actionHandler->slotDrawCircleTan1_2P();
+        return;
+    }
     //clear all action
     bHidden->setChecked(true);
     RS_ActionInterface* currentAction =actionHandler->getCurrentAction();
@@ -209,6 +228,12 @@ void QG_CadToolBarCircles::showCadToolBar(RS2::ActionType actionType){
         return;
     case RS2::ActionDrawCircleTan3:
         bCircleTan3->setChecked(true);
+        return;
+    case RS2::ActionDrawCircleTan1_2P:
+        bCircleTan1_2P->setChecked(true);
+        return;
+    case RS2::ActionDrawCircleTan2_1P:
+        bCircleTan2_1P->setChecked(true);
         return;
     default:
         bHidden->setChecked(true);

@@ -28,11 +28,10 @@
 #include "rs_dimangular.h"
 
 #include "rs_constructionline.h"
-#include "rs_filterdxf.h"
 #include "rs_graphic.h"
 #include "rs_information.h"
 #include "rs_solid.h"
-#include "rs_text.h"
+#include "rs_mtext.h"
 
 
 /**
@@ -63,7 +62,7 @@ QString RS_DimAngular::getMeasuredLabel() {
         int dimadec = getGraphicVariableInt("$DIMADEC", 0);
 
         ret = RS_Units::formatAngle(getAngle(),
-                RS_FilterDXF::numberToAngleFormat(dimaunit),
+                RS_Units::numberToAngleFormat(dimaunit),
                 dimadec);
 
     /*
@@ -107,7 +106,7 @@ double RS_DimAngular::getAngle() {
 /**
  * @return Center of the measured dimension.
  */
-RS_Vector RS_DimAngular::getCenter() {
+RS_Vector RS_DimAngular::getCenter() const {
     RS_ConstructionLine l1(NULL, RS_ConstructionLineData(edata.definitionPoint1,
                            edata.definitionPoint2));
     RS_ConstructionLine l2(NULL, RS_ConstructionLineData(edata.definitionPoint3,
@@ -233,24 +232,28 @@ return true;
  *
  * @param autoText Automatically reposition the text label
  */
-void RS_DimAngular::update(bool /*autoText*/) {
+void RS_DimAngular::updateDim(bool /*autoText*/) {
 
     RS_DEBUG->print("RS_DimAngular::update");
 
     clear();
 
-        if (isUndone()) {
-                return;
-        }
+    if (isUndone()) {
+        return;
+    }
 
+    // general scale (DIMSCALE)
+    double dimscale = getGeneralScale();
     // distance from entities (DIMEXO)
-    double dimexo = getExtensionLineOffset();
+    double dimexo = getExtensionLineOffset()*dimscale;
     // extension line extension (DIMEXE)
-    double dimexe = getExtensionLineExtension();
+    double dimexe = getExtensionLineExtension()*dimscale;
     // text height (DIMTXT)
-    double dimtxt = getTextHeight();
+    double dimtxt = getTextHeight()*dimscale;
     // text distance to line (DIMGAP)
-    double dimgap = getDimensionLineGap();
+    double dimgap = getDimensionLineGap()*dimscale;
+    // arrow size:
+    double arrowSize = getArrowSize()*dimscale;
 
     // find out center:
     RS_Vector center = getCenter();
@@ -308,13 +311,13 @@ void RS_DimAngular::update(bool /*autoText*/) {
     double distance = arc->getLength();
 
     // do we have to put the arrows outside of the arc?
-    bool outsideArrows = (distance<getArrowSize()*2);
+    bool outsideArrows = (distance<arrowSize*2);
 
     // arrow angles:
     double arrowAngle1, arrowAngle2;
     double arrowAng;
         if (rad>1.0e-6) {
-                arrowAng = getArrowSize() / rad;
+                arrowAng = arrowSize / rad;
         }
         else {
                 arrowAng = 0.0;
@@ -350,7 +353,7 @@ void RS_DimAngular::update(bool /*autoText*/) {
     arrow = new RS_Solid(this, sd);
     arrow->shapeArrow(arc->getStartpoint(),
                       arrowAngle1,
-                      getArrowSize());
+                      arrowSize);
     arrow->setPen(RS_Pen(RS2::FlagInvalid));
     arrow->setLayer(NULL);
     addEntity(arrow);
@@ -359,14 +362,14 @@ void RS_DimAngular::update(bool /*autoText*/) {
     arrow = new RS_Solid(this, sd);
     arrow->shapeArrow(arc->getEndpoint(),
                       arrowAngle2,
-                      getArrowSize());
+                      arrowSize);
     arrow->setPen(RS_Pen(RS2::FlagInvalid));
     arrow->setLayer(NULL);
     addEntity(arrow);
 
 
     // text label:
-    RS_TextData textData;
+    RS_MTextData textData;
     RS_Vector textPos = arc->getMiddlePoint();
 
     RS_Vector distV;
@@ -390,18 +393,18 @@ void RS_DimAngular::update(bool /*autoText*/) {
     // move text away from dimension line:
     textPos+=distV;
 
-    textData = RS_TextData(textPos,
+    textData = RS_MTextData(textPos,
                            dimtxt, 30.0,
-                           RS2::VAlignBottom,
-                           RS2::HAlignCenter,
-                           RS2::LeftToRight,
-                           RS2::Exact,
+                           RS_MTextData::VABottom,
+                           RS_MTextData::HACenter,
+                           RS_MTextData::LeftToRight,
+                           RS_MTextData::Exact,
                            1.0,
                            getLabel(),
                            "standard",
                            textAngle);
 
-    RS_Text* text = new RS_Text(this, textData);
+    RS_MText* text = new RS_MText(this, textData);
 
     // move text to the side:
     text->setPen(RS_Pen(RS2::FlagInvalid));

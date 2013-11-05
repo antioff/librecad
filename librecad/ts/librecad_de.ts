@@ -35,33 +35,33 @@
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt auswählen:</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
 </context>
 <context>
     <name>QC_ActionGetPoint</name>
     <message>
         <source>Specify a point</source>
-        <translation type="unfinished"></translation>
+        <translation>Einen Punkt auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
 </context>
 <context>
     <name>QC_ActionGetSelect</name>
     <message>
         <source>Select objects:</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekte auswählen:</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
 </context>
 <context>
@@ -80,7 +80,7 @@
     </message>
     <message>
         <source>Focus on &amp;Command Line</source>
-        <translation>Fokus auf &amp;Eingabezeile</translation>
+        <translation>&amp;Fokus auf Befehlszeile</translation>
     </message>
     <message>
         <source>&amp;View</source>
@@ -88,7 +88,7 @@
     </message>
     <message>
         <source>&amp;Select</source>
-        <translation>&amp;Selektion</translation>
+        <translation>Aus&amp;wahl</translation>
     </message>
     <message>
         <source>&amp;Point</source>
@@ -116,15 +116,15 @@
     </message>
     <message>
         <source>&amp;Dimension</source>
-        <translation>Be&amp;massung</translation>
+        <translation>Be&amp;maßung</translation>
     </message>
     <message>
         <source>&amp;Modify</source>
-        <translation>M&amp;odifizieren</translation>
+        <translation>Ä&amp;ndern</translation>
     </message>
     <message>
         <source>&amp;Snap</source>
-        <translation>&amp;Fang</translation>
+        <translation>&amp;Fangen</translation>
     </message>
     <message>
         <source>&amp;Info</source>
@@ -132,11 +132,11 @@
     </message>
     <message>
         <source>&amp;Layer</source>
-        <translation>&amp;Layer</translation>
+        <translation>&amp;Ebenen</translation>
     </message>
     <message>
         <source>&amp;Block</source>
-        <translation>Blo&amp;ck</translation>
+        <translation>B&amp;lock</translation>
     </message>
     <message>
         <source>&amp;Options</source>
@@ -169,7 +169,7 @@
     </message>
     <message>
         <source>De&amp;bugging</source>
-        <translation>Debu&amp;gging</translation>
+        <translation>Deb&amp;ugging</translation>
     </message>
     <message>
         <source>Ready.</source>
@@ -181,15 +181,15 @@
     </message>
     <message>
         <source>&amp;Tile</source>
-        <translation>&amp;Teilen</translation>
+        <translation>&amp;Anordnen</translation>
     </message>
     <message>
         <source>Tile &amp;Horizontally</source>
-        <translation>&amp;Horizontal teilen</translation>
+        <translation>&amp;horizontal anordnen</translation>
     </message>
     <message>
         <source>Creating new file...</source>
-        <translation>Neue Datei erstellen...</translation>
+        <translation>Erstelle neue Datei...</translation>
     </message>
     <message>
         <source>unnamed document %1</source>
@@ -197,11 +197,11 @@
     </message>
     <message>
         <source>Opening recent file...</source>
-        <translation>Kürzlich geladene Datei laden...</translation>
+        <translation>Kürzlich benutzte Dateien...</translation>
     </message>
     <message>
         <source>Loaded document: </source>
-        <translation>Geladenes Dokument:</translation>
+        <translation>Geladenes Dokument: </translation>
     </message>
     <message>
         <source>Opening aborted</source>
@@ -221,7 +221,7 @@
     </message>
     <message>
         <source>Exiting application...</source>
-        <translation>Applikation beenden...</translation>
+        <translation>Anwendung beenden...</translation>
     </message>
     <message>
         <source>About...</source>
@@ -239,11 +239,11 @@ Datum:</translation>
     </message>
     <message>
         <source>File</source>
-        <translation type="obsolete">Datei</translation>
+        <translation>Datei</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="obsolete">Editieren</translation>
+        <translation>Editieren</translation>
     </message>
     <message>
         <source>Vie&amp;ws</source>
@@ -255,7 +255,7 @@ Datum:</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="obsolete">Ansicht</translation>
+        <translation>Ansicht</translation>
     </message>
     <message>
         <source>Pen</source>
@@ -263,15 +263,15 @@ Datum:</translation>
     </message>
     <message>
         <source>Tool Options</source>
-        <translation type="obsolete">Tool Optionen</translation>
+        <translation>Tool Optionen</translation>
     </message>
     <message>
         <source>Layer List</source>
-        <translation>Layer Liste</translation>
+        <translation>Ebenenliste</translation>
     </message>
     <message>
         <source>Block List</source>
-        <translation>Block Liste</translation>
+        <translation>Blockliste</translation>
     </message>
     <message>
         <source>Console</source>
@@ -305,11 +305,11 @@ Datum: %1</translation>
     </message>
     <message>
         <source>Saved drawing: %1</source>
-        <translation>Gespeicherte Zeichung: %1</translation>
+        <translation>Gespeicherte Zeichnung: %1</translation>
     </message>
     <message>
         <source>Saving drawing under new filename...</source>
-        <translation>Speichere Zeichnung unter neuem Dateinamen...</translation>
+        <translation>Speichere Zeichnung unter neuem Namen...</translation>
     </message>
     <message>
         <source>Exporting drawing...</source>
@@ -349,7 +349,7 @@ Datum: %1</translation>
 Please check the permissions.</source>
         <translation>Kann Datei
 %1
-nicht  öffnen. Bitte prüfen Sie die Berechtigung.</translation>
+nicht  öffnen, bitte Berechtigungen prüfen.</translation>
     </message>
     <message>
         <source>Cannot save the file
@@ -357,11 +357,11 @@ nicht  öffnen. Bitte prüfen Sie die Berechtigung.</translation>
 Please check the permissions.</source>
         <translation>Kann Datei
 %1
-nicht speichern. Bitte prüfen Sie die Berechtigung.</translation>
+nicht speichern, bitte Berechtigung prüfen.</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished">Hilfe</translation>
+        <translation>Hilfe</translation>
     </message>
     <message>
         <source>Launch the online manual</source>
@@ -453,89 +453,140 @@ Sie können Ihre Arbeit jetzt speichern.</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Bild einfügen</translation>
     </message>
     <message>
         <source>Auto-saving drawing...</source>
-        <translation type="unfinished"></translation>
+        <translation>automatisches Speichern der Zeichnung...</translation>
     </message>
     <message>
         <source>Auto-saved drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnung automatisch gespeichert</translation>
     </message>
     <message>
         <source>Cannot auto-save the file
 %1
 Please check the permissions.
 Auto-save disabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Konnte die Datei
+%1
+nicht automatisch speichern. Bitte Zugriffsrechte prüfen.
+Automatisches speichern wurde deaktiviert.</translation>
     </message>
     <message>
         <source>Bugger, I couldn&apos;t find the helpfiles on the filesystem.</source>
-        <translation type="unfinished"></translation>
+        <translation>Fehler, Hilfedateien konnten nicht gefunden werden.</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Importieren</translation>
     </message>
     <message>
         <source>&amp;Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Werkzeugleisten</translation>
     </message>
     <message>
         <source>Compiled on: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Erstellt am: %1</translation>
     </message>
     <message>
         <source>Program Icons Supplied by</source>
-        <translation type="unfinished"></translation>
+        <translation>Programmsymbole zur Verfügung gestellt von</translation>
     </message>
     <message>
         <source>Splash and Logo supplied by</source>
-        <translation type="unfinished"></translation>
+        <translation>Startbild und Logo zur Verfügung gestellt von</translation>
     </message>
     <message>
         <source>Main Website : </source>
-        <translation type="unfinished"></translation>
+        <translation>Offizielle Internetseite: </translation>
     </message>
     <message>
         <source>Version: %1</source>
-        <translation type="unfinished">Version: %1</translation>
+        <translation>Version: %1</translation>
     </message>
     <message>
         <source>SCM Revision: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Quelltextversion: %1</translation>
     </message>
     <message>
         <source>&amp;%1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;%1 %2</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
-        <translation type="unfinished"></translation>
+        <translation>Warnung - Datei ist bereits geöffnet: </translation>
     </message>
     <message>
         <source>Cannot save the file </source>
-        <translation type="unfinished"></translation>
+        <translation>Datei kann nicht gespeichert werden </translation>
     </message>
     <message>
         <source> , please check the filename and permissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>, bitte Dateinamen und Zugriffsrechte prüfen. </translation>
     </message>
     <message>
         <source>Please consider donating to LibreCAD to help maintain the source code and website.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bitte unterstützen Sie LibreCAD mit einer Spende und helfen Sie damit den Quellcode und die Internetseite weiter zu pflegen.</translation>
     </message>
     <message>
         <source>Su&amp;b-Window mode</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Mehrfach-Fenster-Modus</translation>
     </message>
     <message>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vertikal</translation>
     </message>
     <message>
         <source>Ta&amp;b mode</source>
+        <translation>Ta&amp;b-Modus</translation>
+    </message>
+    <message>
+        <source>Draw &amp;Order</source>
+        <translation>&amp;Anordnen</translation>
+    </message>
+    <message>
+        <source>New document from template: </source>
+        <translation>Neues Dokument von Vorlage: </translation>
+    </message>
+    <message>
+        <source>Select Template aborted</source>
+        <translation>Vorlagenauswahl abgebrochen</translation>
+    </message>
+    <message>
+        <source>Auto-saving failed</source>
+        <translation>Automatisches Speichern fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Pen Selection</source>
+        <translation>Auswahl Stift</translation>
+    </message>
+    <message>
+        <source>Snap Selection</source>
+        <translation>Auswahl Fangen</translation>
+    </message>
+    <message>
+        <source>CAD Tools</source>
+        <translation>CAD Werkzeuge</translation>
+    </message>
+    <message>
+        <source>Export as</source>
+        <translation>Exportieren als</translation>
+    </message>
+    <message>
+        <source>Compiler: Clang %1.%2.%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compiler: GNU GCC %1.%2.%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Qt Version: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -554,15 +605,15 @@ Auto-save disabled.</source>
 %1?</source>
         <translation>Wollen Sie die Datei
 %1
-wirklich schliessen?</translation>
+wirklich schließen?</translation>
     </message>
     <message>
         <source>Do you really want to close the drawing?</source>
-        <translation>Wollen Sie die Zeichnung wirklich schliessen?</translation>
+        <translation>Wollen Sie die Zeichnung wirklich schließen?</translation>
     </message>
     <message>
         <source>Closing Drawing</source>
-        <translation>Zeichnung schliessen</translation>
+        <translation>Zeichnung schließen</translation>
     </message>
 </context>
 <context>
@@ -617,7 +668,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Close</source>
-        <translation type="unfinished">Sc&amp;hliessen</translation>
+        <translation>S&amp;chließen</translation>
     </message>
     <message>
         <source>&amp;Print</source>
@@ -641,7 +692,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Statusbar</source>
-        <translation type="unfinished">&amp;Statuszeile</translation>
+        <translation>&amp;Statuszeile</translation>
     </message>
     <message>
         <source>Enables/disables the statusbar</source>
@@ -1533,7 +1584,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Free</source>
-        <translation type="unfinished">&amp;Frei</translation>
+        <translation type="obsolete">&amp;Frei</translation>
     </message>
     <message>
         <source>Free positioning</source>
@@ -1545,7 +1596,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Grid</source>
-        <translation type="unfinished">&amp;Raster</translation>
+        <translation>&amp;Raster</translation>
     </message>
     <message>
         <source>Grid positioning</source>
@@ -1581,7 +1632,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Center</source>
-        <translation type="unfinished">&amp;Zentrum</translation>
+        <translation type="obsolete">&amp;Zentrum</translation>
     </message>
     <message>
         <source>Snap to centers</source>
@@ -1593,7 +1644,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Middle</source>
-        <translation type="unfinished">&amp;Mittelpunkt</translation>
+        <translation type="obsolete">&amp;Mittelpunkt</translation>
     </message>
     <message>
         <source>Snap to middle points</source>
@@ -1605,7 +1656,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Distance from Endpoint</source>
-        <translation type="unfinished">&amp;Distanz zum Endpunkt</translation>
+        <translation type="obsolete">&amp;Distanz zum Endpunkt</translation>
     </message>
     <message>
         <source>Snap to points with a given distance to an endpoint</source>
@@ -1617,7 +1668,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Intersection</source>
-        <translation type="unfinished">&amp;Schnittpunkt</translation>
+        <translation type="obsolete">&amp;Schnittpunkt</translation>
     </message>
     <message>
         <source>Snap to intersection points</source>
@@ -1641,7 +1692,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Restrict &amp;Nothing</source>
-        <translation type="unfinished">&amp;Keine Einschränkung</translation>
+        <translation type="obsolete">&amp;Keine Einschränkung</translation>
     </message>
     <message>
         <source>No snap restriction</source>
@@ -1653,7 +1704,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Restrict &amp;Orthogonally</source>
-        <translation type="unfinished">&amp;Orthogonal einschränken</translation>
+        <translation type="obsolete">&amp;Orthogonal einschränken</translation>
     </message>
     <message>
         <source>Restrict snapping orthogonally</source>
@@ -1665,7 +1716,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Restrict &amp;Horizontally</source>
-        <translation type="unfinished">&amp;Horizontal einschränken</translation>
+        <translation type="obsolete">&amp;Horizontal einschränken</translation>
     </message>
     <message>
         <source>Restrict snapping horizontally</source>
@@ -1677,7 +1728,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Restrict &amp;Vertically</source>
-        <translation>&amp;Vertikal einschränken</translation>
+        <translation type="obsolete">&amp;Vertikal einschränken</translation>
     </message>
     <message>
         <source>Restrict snapping vertically</source>
@@ -2085,7 +2136,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;Application Preferences</source>
-        <translation type="unfinished">&amp;Applikations Einstellungen</translation>
+        <translation>Anwendungs&amp;einstellungen</translation>
     </message>
     <message>
         <source>Current &amp;Drawing Preferences</source>
@@ -2181,7 +2232,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Run Script..</source>
-        <translation>Skript starten..</translation>
+        <translation>Skript ausführen..</translation>
     </message>
     <message>
         <source>&amp;Run Script..</source>
@@ -2225,26 +2276,18 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>CTRL-G</source>
-        <translation type="unfinished"></translation>
+        <translation>Strg+G</translation>
     </message>
     <message>
         <source>&amp;Selection pointer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&amp;Endpoint</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&amp;OnEntity</source>
-        <translation type="unfinished"></translation>
+        <translation>Maus&amp;zeiger</translation>
     </message>
 </context>
 <context>
     <name>QG_ArcOptions</name>
     <message>
         <source>Arc Options</source>
-        <translation>Bogen Optionen</translation>
+        <translation>Bogenoptionen</translation>
     </message>
     <message>
         <source>Clockwise</source>
@@ -2256,7 +2299,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Gegenuhrzeigersinn</translation>
     </message>
 </context>
 <context>
@@ -2271,28 +2314,28 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Radius of the tangential arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius des tangentialen Bogen</translation>
     </message>
     <message>
         <source>Total subtending angle of the tangential arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelpunkswinkel des tangentialen Kreisbogen</translation>
     </message>
     <message>
         <source>Radius</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Radius</translation>
     </message>
     <message>
         <source>Angle</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished">Winkel</translation>
+        <translation>Winkel</translation>
     </message>
 </context>
 <context>
     <name>QG_BevelOptions</name>
     <message>
         <source>Bevel Options</source>
-        <translation>Abschrägen Optionen</translation>
+        <translation>Optionen Abschrägen</translation>
     </message>
     <message>
         <source>Trim</source>
@@ -2327,7 +2370,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Renaming Block</source>
@@ -2339,15 +2382,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
 </context>
 <context>
@@ -2358,7 +2393,7 @@ wirklich schliessen?</translation>
     </message>
     <message>
         <source>Add a block</source>
-        <translation>Block hinzufügen</translation>
+        <translation type="obsolete">Block hinzufügen</translation>
     </message>
     <message>
         <source>Remove the active block</source>
@@ -2380,7 +2415,7 @@ Fenster editieren</translation>
     </message>
     <message>
         <source>Block Menu</source>
-        <translation>Block Menu</translation>
+        <translation>Block Menü</translation>
     </message>
     <message>
         <source>&amp;Defreeze all Blocks</source>
@@ -2400,7 +2435,7 @@ Fenster editieren</translation>
     </message>
     <message>
         <source>&amp;Edit Block</source>
-        <translation>Block &amp;editieren</translation>
+        <translation>Block &amp;bearbeiten</translation>
     </message>
     <message>
         <source>&amp;Toggle Visibility</source>
@@ -2420,7 +2455,7 @@ Fenster editieren</translation>
     </message>
     <message>
         <source>&amp;Rename Block</source>
-        <translation>Block um&amp;benennen</translation>
+        <translation>Block &amp;umbenennen</translation>
     </message>
     <message>
         <source>&amp;Insert Block</source>
@@ -2430,19 +2465,31 @@ Fenster editieren</translation>
         <source>&amp;Create New Block</source>
         <translation>&amp;Neuen Block erstellen</translation>
     </message>
+    <message>
+        <source>Create Block</source>
+        <translation>Block erstellen</translation>
+    </message>
+    <message>
+        <source>Add an empty block</source>
+        <translation>Leeren Block hinzufügen</translation>
+    </message>
+    <message>
+        <source>save the active block to a file</source>
+        <translation>aktiven Block in einer Datei speichern</translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBar</name>
     <message>
         <source>CAD Tools</source>
-        <translation>CAD Tools</translation>
+        <translation>CAD Werkzeuge</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarArcs</name>
     <message>
         <source>Arcs</source>
-        <translation>Kreisbogen</translation>
+        <translation>Kreisbögen</translation>
     </message>
     <message>
         <source>Arc with three points</source>
@@ -2454,7 +2501,7 @@ Fenster editieren</translation>
     </message>
     <message>
         <source>Arc with Center, Point, Angles</source>
-        <translation>Kreisbogen mit Zentrum, Kreispunkt, Winkeln</translation>
+        <translation>Kreisbogen mit Mittelpunkt, Punkt, Winkeln</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2466,7 +2513,7 @@ Fenster editieren</translation>
     </message>
     <message>
         <source>Arc tangential to base entity with radius</source>
-        <translation>Bogen tangential zu Basiselement mit Radius</translation>
+        <translation>Bogen tangential zu Basisobjekt mit Radius</translation>
     </message>
 </context>
 <context>
@@ -2485,11 +2532,11 @@ Fenster editieren</translation>
     </message>
     <message>
         <source>Circle with center and radius</source>
-        <translation>Kreis mit Zentrum und Radius</translation>
+        <translation>Kreis mit Mittelpunkt und Radius</translation>
     </message>
     <message>
         <source>Circle with center and point</source>
-        <translation>Kreis mit Zentrum und Kreispunkt</translation>
+        <translation>Kreis mit Mittelpunkt und Punkt</translation>
     </message>
     <message>
         <source>Circle with three points</source>
@@ -2509,14 +2556,54 @@ Fenster editieren</translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Circle inscribed in a triangle, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to 3 lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichne Kreis in einem Dreieck, d.h. tangential zu den drei Seiten</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Zeichne Kreis tangential zu zwei Kreisen, mit gegebenem Radius</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of three circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="obsolete">Zeichen Kreis tangential zu drei Kreisen</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of a circle, passing two given points&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Zeichne Kreis tangential zu einem Kreis, der durch zwei gegebene Punkte verläuft</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, passing a given point&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Zeichne Kreis tangential zu zwei Kreisen, der durch einen gegebenen Punkt verläuft</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Zeichne Kreis tangential zu drei Linien/Bögen/Kreisen</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarDim</name>
     <message>
         <source>Dimensions</source>
-        <translation>Bemassungen</translation>
+        <translation>Bemaßungen</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2532,31 +2619,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Vertical Dimension</source>
-        <translation>Vertikale Bemassung</translation>
+        <translation>Vertikale Bemaßung</translation>
     </message>
     <message>
         <source>Horizontal Dimension</source>
-        <translation>Horizontale Bemassung</translation>
+        <translation>Horizontale Bemaßung</translation>
     </message>
     <message>
         <source>Linear Dimension</source>
-        <translation>Lineare Bemassung</translation>
+        <translation>Lineare Bemaßung</translation>
     </message>
     <message>
         <source>Aligned Dimension</source>
-        <translation>Ausgerichtete Bemassung</translation>
+        <translation>Ausgerichtete Bemaßung</translation>
     </message>
     <message>
         <source>Angular Dimension</source>
-        <translation>Winkel Bemassung</translation>
+        <translation>Winkel Bemaßung</translation>
     </message>
     <message>
         <source>Leader</source>
-        <translation>Führung</translation>
+        <translation>Führungslinie</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation type="unfinished">Konzentrisch</translation>
+        <translation>Konzentrisch</translation>
     </message>
 </context>
 <context>
@@ -2567,11 +2654,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Ellipse arc with center, two points and angles</source>
-        <translation>Ellipsenbogen mit Zentrum, zwei Punkten und Winkeln</translation>
+        <translation>Ellipsenbogen mit Mittelpunkt, zwei Punkten und Winkeln</translation>
     </message>
     <message>
         <source>Ellipse with Center and two points</source>
-        <translation>Ellipse mit Zentrum und zwei Punkten</translation>
+        <translation>Ellipse mit Mittelpunkt und zwei Punkten</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2579,11 +2666,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Draw Ellipse by foci and a point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichne Ellipse mit Brennpunkten und einem Punkt auf der Ellipse</translation>
     </message>
     <message>
         <source>Draw Ellipse with axes in x-/y-directions by four points on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichne Ellipse mit Achse in X-/Y Richtung und vier Punkten auf der Ellipse</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2591,15 +2678,15 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Ellipse inscribed in a quadrilateral, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to four lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichne Ellipse innerhalb eines Vierecks, d.h. tangential zu den vier Seiten</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation type="unfinished">Konzentrisch</translation>
+        <translation>Konzentrisch</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichne Ellipse mit Mittelpunkt und drei Punkten auf der Ellipse</translation>
     </message>
 </context>
 <context>
@@ -2626,30 +2713,30 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Total length of selected entities</source>
-        <translation>Totale Länge der ausgewählen Elemente</translation>
+        <translation>Gesamtlänge der ausgewählten Objekte</translation>
     </message>
     <message>
         <source>Area of polygon</source>
-        <translation>Fläche eines Polygons</translation>
+        <translation>Fläche des Polygon</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation type="unfinished">Konzentrisch</translation>
+        <translation>Konzentrisch</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarLines</name>
     <message>
         <source>Lines</source>
-        <translation>Linen</translation>
+        <translation>Linien</translation>
     </message>
     <message>
         <source>Freehand lines</source>
-        <translation>Freihand Linien</translation>
+        <translation>Freihandlinien</translation>
     </message>
     <message>
         <source>Orthogonal lines</source>
-        <translation>Orthogonale Linien</translation>
+        <translation>Rechtwinklige Linien</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2673,7 +2760,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Lines with relative angles</source>
-        <translation>Linie mit relativem Winkel</translation>
+        <translation>Linien mit relativem Winkel</translation>
     </message>
     <message>
         <source>Line with given angle</source>
@@ -2693,11 +2780,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Polygons with Center and Corner</source>
-        <translation>Polygone mit Zentrum und Ecke</translation>
+        <translation>Polygone mit Mittelpunkt und Eckpunkt</translation>
     </message>
     <message>
         <source>Polygons with two Corners</source>
-        <translation>Polygone mit zwei Ecken</translation>
+        <translation>Polygone mit zwei Eckpunkten</translation>
     </message>
     <message>
         <source>Parallels with distance</source>
@@ -2709,7 +2796,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Tangents to a circle, orthogonal to a line</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangenten zum Kreis, rechtwinklig zu einer Linie</translation>
     </message>
 </context>
 <context>
@@ -2788,66 +2875,66 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Lines&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Linien&quot; anzeigen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Arcs&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Kreisbögen&quot; anzeigen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Circles&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Kreise&quot; anzeigen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Ellipses&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Ellipsen&quot; anzeigen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Polylines&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Polylinien&quot; anzeigen</translation>
     </message>
     <message>
         <source>Draw Splines</source>
-        <translation type="unfinished"></translation>
+        <translation>Splines zeichnen</translation>
     </message>
     <message>
         <source>Draw Points</source>
-        <translation type="unfinished">Punkte zeichnen</translation>
-    </message>
-    <message>
-        <source>Insert Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkte zeichnen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Dimensions&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Bemaßung&quot; anzeigen</translation>
     </message>
     <message>
         <source>Create Hatch</source>
-        <translation type="unfinished"></translation>
+        <translation>Schraffur erstellen</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Bild Einfügen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Modify&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Ändern&quot; anzeigen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Info&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Info&quot; anzeigen</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Select&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>Werkzeugleiste &quot;Auswählen&quot; anzeigen</translation>
+    </message>
+    <message>
+        <source>Insert Multi-line Text</source>
+        <translation>mehrzeiligen Text einfügen</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarModify</name>
     <message>
         <source>Modify</source>
-        <translation>Modifizieren</translation>
+        <translation>Ändern</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2855,7 +2942,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Rotate</source>
-        <translation>Rotieren</translation>
+        <translation>Drehen</translation>
     </message>
     <message>
         <source>Scale</source>
@@ -2867,11 +2954,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Move and Rotate</source>
-        <translation>Verschieben und Rotieren</translation>
+        <translation>Verschieben und Drehen</translation>
     </message>
     <message>
         <source>Explode</source>
-        <translation>Aufbrechen</translation>
+        <translation>Auftrennen</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -2891,7 +2978,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Runden</translation>
+        <translation>Abrunden</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -2899,15 +2986,15 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim by amount</source>
-        <translation>Um einen gegebenen Betrag trimmen</translation>
+        <translation>Trimmen nach Maß</translation>
     </message>
     <message>
         <source>Trim / Extend two</source>
-        <translation>Zwei Objekte trimmen</translation>
+        <translation>Zwei Objekte trimmen / verlängern</translation>
     </message>
     <message>
         <source>Trim / Extend</source>
-        <translation>Objekte trimmen</translation>
+        <translation>Trimmen / Verlängern</translation>
     </message>
     <message>
         <source>Rotate around two centers</source>
@@ -2915,11 +3002,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Edit Entity Attributes</source>
-        <translation>Objekt Attribute editieren</translation>
+        <translation>Objekt Attribute ändern</translation>
     </message>
     <message>
         <source>Edit Entity Geometry</source>
-        <translation>Objekt Geometrie editieren</translation>
+        <translation>Objektgeometrie ändern</translation>
     </message>
     <message>
         <source>Mirror</source>
@@ -2935,19 +3022,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Edit Text</source>
-        <translation>Text editieren</translation>
+        <translation>Text ändern</translation>
     </message>
     <message>
         <source>Move / Copy</source>
-        <translation type="unfinished">Verschieben / Kopieren</translation>
+        <translation>Verschieben / Kopieren</translation>
     </message>
     <message>
         <source>Rotate Two</source>
-        <translation type="unfinished">Rotieren Zwei</translation>
+        <translation>Rotieren zweifach</translation>
     </message>
     <message>
         <source>Offset (Experimental Feature, work in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>Versatz (experimentell, in Bearbeitung)</translation>
     </message>
 </context>
 <context>
@@ -3001,26 +3088,26 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Polyline equidistant</source>
-        <translation type="unfinished"></translation>
+        <translation>Polylinie abstandsgleich</translation>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Erstelle Polylinie aus vorhandenen Segmenten</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation type="unfinished">Konzentrisch</translation>
+        <translation>Konzentrisch</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarSelect</name>
     <message>
         <source>Select</source>
-        <translation>Selektieren</translation>
+        <translation>Auswählen</translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation>Alles selektieren</translation>
+        <translation>Alles Auswählen</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -3028,43 +3115,43 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Select intersected entities</source>
-        <translation>Geschnittene Objekte selektieren</translation>
+        <translation>Sich schneidende Objekte auswählen</translation>
     </message>
     <message>
         <source>Deselect intersected entities</source>
-        <translation>Geschnittene Objekte deselektieren</translation>
+        <translation>Sich schneidende Objekte abwählen</translation>
     </message>
     <message>
         <source>Deselect all</source>
-        <translation>Deselektiert alle Objekte</translation>
+        <translation>Nichts auswählen</translation>
     </message>
     <message>
         <source>Invert Selection</source>
-        <translation>Selektion invertieren</translation>
+        <translation>Auswahl umkehren</translation>
     </message>
     <message>
         <source>Select layer</source>
-        <translation>Layer (de-)selektieren</translation>
+        <translation>Ebene anwählen</translation>
     </message>
     <message>
         <source>(De-)Select contour</source>
-        <translation>Kontur (de-)selektieren</translation>
+        <translation>Kontur (an-)abwählen</translation>
     </message>
     <message>
         <source>(De-)Select entity</source>
-        <translation>Objekte (de-)selektieren</translation>
+        <translation>Objekte (an-)abwählen</translation>
     </message>
     <message>
         <source>Deselect Window</source>
-        <translation>Bereich deselektieren</translation>
+        <translation>Bereich abwählen</translation>
     </message>
     <message>
         <source>Select Window</source>
-        <translation>Bereich selektieren</translation>
+        <translation>Bereich auswählen</translation>
     </message>
     <message>
         <source>Continue action</source>
-        <translation>Mit Tool fortfahren</translation>
+        <translation>Vorgang fortsetzen</translation>
     </message>
 </context>
 <context>
@@ -3150,7 +3237,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Spline</source>
-        <translation>Spline Kurve</translation>
+        <translation>Spline</translation>
     </message>
 </context>
 <context>
@@ -3165,14 +3252,33 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
+    <name>QG_CircleTan2Options</name>
+    <message>
+        <source>Circle Tangential2 Options</source>
+        <translation>Optionen tangentialer Kreis</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Radius des zu zeichnenden tangentialen Kreis</translation>
+    </message>
+    <message>
+        <source>Radius:</source>
+        <translation>Radius:</translation>
+    </message>
+    <message>
+        <source>Radius of tangential circle</source>
+        <translation>Radius des tangentialen Kreis</translation>
+    </message>
+</context>
+<context>
     <name>QG_ColorBox</name>
     <message>
         <source>By Layer</source>
-        <translation>Nach Layer</translation>
+        <translation>wie Ebene</translation>
     </message>
     <message>
         <source>By Block</source>
-        <translation>Nach Block</translation>
+        <translation>wie Block</translation>
     </message>
     <message>
         <source>Red</source>
@@ -3220,50 +3326,61 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Dark Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelrot</translation>
     </message>
     <message>
         <source>Dark Yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelgelb</translation>
     </message>
     <message>
         <source>Dark Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelgrün</translation>
     </message>
     <message>
         <source>Dark Cyan</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelcyan</translation>
     </message>
     <message>
         <source>Dark Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelblau</translation>
     </message>
     <message>
         <source>Dark Magenta</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelviolett</translation>
     </message>
     <message>
         <source>Dark Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Dunkelgrau</translation>
+    </message>
+</context>
+<context>
+    <name>QG_CommandEdit</name>
+    <message>
+        <source>clear</source>
+        <translation>löschen</translation>
     </message>
 </context>
 <context>
     <name>QG_CommandWidget</name>
     <message>
         <source>Command Line</source>
-        <translation>Eingabezeile</translation>
+        <translation>Befehlszeile</translation>
     </message>
     <message>
         <source>Command:</source>
-        <translation>Eingabe:</translation>
+        <translation>Befehl:</translation>
     </message>
     <message>
         <source>Unknown command: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unbekannter Befehl: %1</translation>
     </message>
     <message>
         <source>Command history and output</source>
-        <translation type="unfinished"></translation>
+        <translation>Befehlsverlauf und Ausgabe</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Löschen</translation>
     </message>
 </context>
 <context>
@@ -3320,7 +3437,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -3363,7 +3480,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>÷ (Division)</source>
-        <translation>÷ (Division)</translation>
+        <translation>÷ (Geteilt)</translation>
     </message>
 </context>
 <context>
@@ -3374,7 +3491,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -3410,19 +3527,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
 </context>
 <context>
@@ -3433,7 +3542,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>OK</source>
@@ -3441,19 +3550,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
 </context>
 <context>
@@ -3464,7 +3565,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -3488,19 +3589,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
 </context>
 <context>
@@ -3511,7 +3604,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -3523,19 +3616,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt+O</translation>
+        <translation type="obsolete">Alt+O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -3546,23 +3639,23 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation>Alt+O</translation>
+        <translation type="obsolete">Alt+O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation>Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
     <message>
         <source>Dimension</source>
@@ -3577,7 +3670,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -3621,19 +3714,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
 </context>
 <context>
@@ -3668,19 +3753,82 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
         <translation type="obsolete">&amp;Abbrechen</translation>
     </message>
     <message>
+        <source>Cancel</source>
+        <translation type="obsolete">Abbrechen</translation>
+    </message>
+</context>
+<context>
+    <name>QG_DlgImage</name>
+    <message>
+        <source>Image</source>
+        <translation>Bild</translation>
+    </message>
+    <message>
+        <source>Layer:</source>
+        <translation>Ebene:</translation>
+    </message>
+    <message>
+        <source>Geometry</source>
+        <translation>Bildgeometrie</translation>
+    </message>
+    <message>
+        <source>Width:</source>
+        <translation>Breite:</translation>
+    </message>
+    <message>
+        <source>Height:</source>
+        <translation>Höhe:</translation>
+    </message>
+    <message>
+        <source>insert (x):</source>
+        <translation>Position (x):</translation>
+    </message>
+    <message>
+        <source>Scale:</source>
+        <translation>Faktor:</translation>
+    </message>
+    <message>
+        <source>Size (px):</source>
+        <translation>Größe (px):</translation>
+    </message>
+    <message>
+        <source>path:</source>
+        <translation>Pfad:</translation>
+    </message>
+    <message>
+        <source>insert (y):</source>
+        <translation>Position (y):</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Winkel:</translation>
+    </message>
+    <message>
+        <source>&amp;OK</source>
+        <translation type="obsolete">&amp;OK</translation>
+    </message>
+    <message>
         <source>Alt+O</source>
-        <translation></translation>
+        <translation type="obsolete">Alt+O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
+    </message>
+    <message>
+        <source>Esc</source>
+        <translation type="obsolete">Esc</translation>
+    </message>
+    <message>
+        <source>DPI</source>
+        <translation>DPI</translation>
     </message>
 </context>
 <context>
@@ -3719,22 +3867,18 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>OK</source>
-        <translation>OK</translation>
-    </message>
-    <message>
-        <source>Enter</source>
-        <translation></translation>
+        <translation type="obsolete">OK</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgInsert</name>
     <message>
         <source>Insert</source>
-        <translation>Einfügung</translation>
+        <translation>Eingefügtes Objekt</translation>
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -3750,7 +3894,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Scale:</source>
-        <translation>Faktor:</translation>
+        <translation type="obsolete">Faktor:</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -3778,15 +3922,19 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
-        <source>Esc</source>
-        <translation></translation>
+        <source>Scale X:</source>
+        <translation>Faktox X:</translation>
+    </message>
+    <message>
+        <source>Scale Y:</source>
+        <translation>Faktor Y:</translation>
     </message>
 </context>
 <context>
@@ -3797,7 +3945,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -3825,15 +3973,618 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
+    </message>
+</context>
+<context>
+    <name>QG_DlgMText</name>
+    <message>
+        <source>MText</source>
+        <translation>Text mehrzeilig</translation>
     </message>
     <message>
-        <source>Esc</source>
-        <translation></translation>
+        <source>Layer:</source>
+        <translation>Ebene:</translation>
+    </message>
+    <message>
+        <source>Font</source>
+        <translation>Schriftart</translation>
+    </message>
+    <message>
+        <source>&amp;Height:</source>
+        <translation>&amp;Höhe:</translation>
+    </message>
+    <message>
+        <source>Line &amp;spacing:</source>
+        <translation>Zeilen&amp;abstand:</translation>
+    </message>
+    <message>
+        <source>&amp;Default line spacing</source>
+        <translation>&amp;Standard Zeilenabstand</translation>
+    </message>
+    <message>
+        <source>Alt+D</source>
+        <translation>Alt+S</translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation>Ausrichtung</translation>
+    </message>
+    <message>
+        <source>Top Right</source>
+        <translation>Oben rechts</translation>
+    </message>
+    <message>
+        <source>Top Left</source>
+        <translation>Oben links</translation>
+    </message>
+    <message>
+        <source>Middle Left</source>
+        <translation>Mitte links</translation>
+    </message>
+    <message>
+        <source>Middle Center</source>
+        <translation>Mitte zentriert</translation>
+    </message>
+    <message>
+        <source>Middle Right</source>
+        <translation>Mitte rechts</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>Unten links</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>Unten rechts</translation>
+    </message>
+    <message>
+        <source>Bottom Center</source>
+        <translation>Unten zentriert</translation>
+    </message>
+    <message>
+        <source>Top Center</source>
+        <translation>Oben zentriert</translation>
+    </message>
+    <message>
+        <source>Angle</source>
+        <translation>Winkel</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>Text:</translation>
+    </message>
+    <message>
+        <source>Clear Text</source>
+        <translation>Text löschen</translation>
+    </message>
+    <message>
+        <source>Load Text From File</source>
+        <translation>Text aus Datei laden</translation>
+    </message>
+    <message>
+        <source>Save Text To File</source>
+        <translation>Text in Datei speichern</translation>
+    </message>
+    <message>
+        <source>Cut</source>
+        <translation>Ausschneiden</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopieren</translation>
+    </message>
+    <message>
+        <source>Paste</source>
+        <translation>Einfügen</translation>
+    </message>
+    <message>
+        <source>Insert Symbol</source>
+        <translation>Symbol einfügen</translation>
+    </message>
+    <message utf8="true">
+        <source>Diameter (ø)</source>
+        <translation>Durchmesser (ø)</translation>
+    </message>
+    <message utf8="true">
+        <source>Degree (°)</source>
+        <translation>Grad (°)</translation>
+    </message>
+    <message utf8="true">
+        <source>Plus / Minus (±)</source>
+        <translation>Plus / Minus (±)</translation>
+    </message>
+    <message>
+        <source>At (@)</source>
+        <translation>At (@)</translation>
+    </message>
+    <message>
+        <source>Hash (#)</source>
+        <translation>Raute (#)</translation>
+    </message>
+    <message>
+        <source>Dollar ($)</source>
+        <translation>Dollar ($)</translation>
+    </message>
+    <message utf8="true">
+        <source>Copyright (©)</source>
+        <translation>Copyright (©)</translation>
+    </message>
+    <message utf8="true">
+        <source>Registered (®)</source>
+        <translation>Registriert (®)</translation>
+    </message>
+    <message utf8="true">
+        <source>Paragraph (§)</source>
+        <translation>Paragraph (§)</translation>
+    </message>
+    <message utf8="true">
+        <source>Pi (π)</source>
+        <translation>Pi (π)</translation>
+    </message>
+    <message utf8="true">
+        <source>Pound (£)</source>
+        <translation>Pfund (£)</translation>
+    </message>
+    <message utf8="true">
+        <source>Yen (¥)</source>
+        <translation>Yen (¥)</translation>
+    </message>
+    <message utf8="true">
+        <source>Times (×)</source>
+        <translation>Mal (×)</translation>
+    </message>
+    <message utf8="true">
+        <source>Division (÷)</source>
+        <translation>Geteilt (÷)</translation>
+    </message>
+    <message>
+        <source>Insert Unicode</source>
+        <translation>Unicode einfügen</translation>
+    </message>
+    <message>
+        <source>Page:</source>
+        <translation>Seite:</translation>
+    </message>
+    <message>
+        <source>Char:</source>
+        <translation>Zeichen:</translation>
+    </message>
+    <message>
+        <source>[0000-007F] Basic Latin</source>
+        <translation>[0000-007F] Basis-Lateinisch</translation>
+    </message>
+    <message>
+        <source>[0080-00FF] Latin-1 Supplementary</source>
+        <translation>[0080-00FF] Lateinisch-1, Ergänzung</translation>
+    </message>
+    <message>
+        <source>[0100-017F] Latin Extended-A</source>
+        <translation>[0100-017F] Lateinisch, erweitert-A</translation>
+    </message>
+    <message>
+        <source>[0180-024F] Latin Extended-B</source>
+        <translation>[0180-024F] Lateinisch, erweitert-B</translation>
+    </message>
+    <message>
+        <source>[0250-02AF] IPA Extensions</source>
+        <translation>[0250-02AF] IPA-Erweiterungen</translation>
+    </message>
+    <message>
+        <source>[02B0-02FF] Spacing Modifier Letters</source>
+        <translation>[02B0-02FF] Abstand modifizierende Zeichen</translation>
+    </message>
+    <message>
+        <source>[0300-036F] Combining Diacritical Marks</source>
+        <translation>[0300-036F] Kombinierende diakritische Zeichen</translation>
+    </message>
+    <message>
+        <source>[0370-03FF] Greek and Coptic</source>
+        <translation>[0370-03FF] Griechisch und Koptisch</translation>
+    </message>
+    <message>
+        <source>[0400-04FF] Cyrillic</source>
+        <translation>[0400-04FF] Kyrillisch</translation>
+    </message>
+    <message>
+        <source>[0500-052F] Cyrillic Supplementary</source>
+        <translation>[0500-052F] Kyrillisch, Ergänzung</translation>
+    </message>
+    <message>
+        <source>[0530-058F] Armenian</source>
+        <translation>[0530-058F] Armenisch</translation>
+    </message>
+    <message>
+        <source>[0590-05FF] Hebrew</source>
+        <translation>[0590-05FF] Hebräisch</translation>
+    </message>
+    <message>
+        <source>[0600-06FF] Arabic</source>
+        <translation>[0600-06FF] Arabisch</translation>
+    </message>
+    <message>
+        <source>[0700-074F] Syriac</source>
+        <translation>[0700-074F] Syrisch</translation>
+    </message>
+    <message>
+        <source>[0780-07BF] Thaana</source>
+        <translation>[0780-07BF] Thaana</translation>
+    </message>
+    <message>
+        <source>[0900-097F] Devanagari</source>
+        <translation>[0900-097F] Devanagari</translation>
+    </message>
+    <message>
+        <source>[0980-09FF] Bengali</source>
+        <translation>[0980-09FF] Bengalisch</translation>
+    </message>
+    <message>
+        <source>[0A00-0A7F] Gurmukhi</source>
+        <translation>[0A00-0A7F] Gurmukhi</translation>
+    </message>
+    <message>
+        <source>[0A80-0AFF] Gujarati</source>
+        <translation>[0A80-0AFF] Gujarati</translation>
+    </message>
+    <message>
+        <source>[0B00-0B7F] Oriya</source>
+        <translation>[0B00-0B7F] Oriya</translation>
+    </message>
+    <message>
+        <source>[0B80-0BFF] Tamil</source>
+        <translation>[0B80-0BFF] Tamilisch</translation>
+    </message>
+    <message>
+        <source>[0C00-0C7F] Telugu</source>
+        <translation>[0C00-0C7F] Telugu</translation>
+    </message>
+    <message>
+        <source>[0C80-0CFF] Kannada</source>
+        <translation>[0C80-0CFF] Kannada</translation>
+    </message>
+    <message>
+        <source>[0D00-0D7F] Malayalam</source>
+        <translation>[0D00-0D7F] Malayalam</translation>
+    </message>
+    <message>
+        <source>[0D80-0DFF] Sinhala</source>
+        <translation>[0D80-0DFF] Singhalesisch</translation>
+    </message>
+    <message>
+        <source>[0E00-0E7F] Thai</source>
+        <translation>[0E00-0E7F] Thailändisch</translation>
+    </message>
+    <message>
+        <source>[0E80-0EFF] Lao</source>
+        <translation>[0E80-0EFF] Laotisch</translation>
+    </message>
+    <message>
+        <source>[0F00-0FFF] Tibetan</source>
+        <translation>[0F00-0FFF] Tibetisch</translation>
+    </message>
+    <message>
+        <source>[1000-109F] Myanmar</source>
+        <translation>[1000-109F] Birmanisch</translation>
+    </message>
+    <message>
+        <source>[10A0-10FF] Georgian</source>
+        <translation>[10A0-10FF] Georgisch</translation>
+    </message>
+    <message>
+        <source>[1100-11FF] Hangul Jamo</source>
+        <translation>[1100-11FF] Hangeul-Jamo</translation>
+    </message>
+    <message>
+        <source>[1200-137F] Ethiopic</source>
+        <translation>[1200-137F] Äthiopisch</translation>
+    </message>
+    <message>
+        <source>[13A0-13FF] Cherokee</source>
+        <translation>[13A0-13FF] Cherokee</translation>
+    </message>
+    <message>
+        <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
+        <translation>[1400-167F] Vereinh. Silbenzeichen kanad. Ureinwohner</translation>
+    </message>
+    <message>
+        <source>[1680-169F] Ogham</source>
+        <translation>[1680-169F] Ogam</translation>
+    </message>
+    <message>
+        <source>[16A0-16FF] Runic</source>
+        <translation>[16A0-16FF] Runen</translation>
+    </message>
+    <message>
+        <source>[1700-171F] Tagalog</source>
+        <translation>[1700-171F] Tagalog</translation>
+    </message>
+    <message>
+        <source>[1720-173F] Hanunoo</source>
+        <translation>[1720-173F] Hanunóo</translation>
+    </message>
+    <message>
+        <source>[1740-175F] Buhid</source>
+        <translation>[1740-175F] Buid</translation>
+    </message>
+    <message>
+        <source>[1760-177F] Tagbanwa</source>
+        <translation>[1760-177F] Tagbanuwa</translation>
+    </message>
+    <message>
+        <source>[1780-17FF] Khmer</source>
+        <translation>[1780-17FF] Khmer</translation>
+    </message>
+    <message>
+        <source>[1800-18AF] Mongolian</source>
+        <translation>[1800-18AF] Mongolisch</translation>
+    </message>
+    <message>
+        <source>[1E00-1EFF] Latin Extended Additional</source>
+        <translation>[1E00-1EFF] Lateinisch, weiterer Zusatz</translation>
+    </message>
+    <message>
+        <source>[1F00-1FFF] Greek Extended</source>
+        <translation>[1F00-1FFF] Griechisch, Zusatz</translation>
+    </message>
+    <message>
+        <source>[2000-206F] General Punctuation</source>
+        <translation>[2000-206F] Allgemeine Interpunktion</translation>
+    </message>
+    <message>
+        <source>[2070-209F] Superscripts and Subscripts</source>
+        <translation>[2070-209F] Hoch- und tiefgestellte Zeichen</translation>
+    </message>
+    <message>
+        <source>[20A0-20CF] Currency Symbols</source>
+        <translation>[20A0-20CF] Währungszeichen</translation>
+    </message>
+    <message>
+        <source>[20D0-20FF] Combining Marks for Symbols</source>
+        <translation>[20D0-20FF] Komb. diakr. Zeichen für Symbole</translation>
+    </message>
+    <message>
+        <source>[2100-214F] Letterlike Symbols</source>
+        <translation>[2100-214F] Buchstabenähnliche Symbole</translation>
+    </message>
+    <message>
+        <source>[2150-218F] Number Forms</source>
+        <translation>[2150-218F] Zahlzeichen</translation>
+    </message>
+    <message>
+        <source>[2190-21FF] Arrows</source>
+        <translation>[2190-21FF] Pfeile</translation>
+    </message>
+    <message>
+        <source>[2200-22FF] Mathematical Operators</source>
+        <translation>[2200-22FF] Mathematische Operatoren</translation>
+    </message>
+    <message>
+        <source>[2300-23FF] Miscellaneous Technical</source>
+        <translation>[2300-23FF] Verschiedene technische Zeichen</translation>
+    </message>
+    <message>
+        <source>[2400-243F] Control Pictures</source>
+        <translation>[2400-243F] Symbole für Steuerzeichen</translation>
+    </message>
+    <message>
+        <source>[2440-245F] Optical Character Recognition</source>
+        <translation>[2440-245F] Optische Zeichenerkennung</translation>
+    </message>
+    <message>
+        <source>[2460-24FF] Enclosed Alphanumerics</source>
+        <translation>[2460-24FF] Umschlossene alphanum. Zeichen</translation>
+    </message>
+    <message>
+        <source>[2500-257F] Box Drawing</source>
+        <translation>[2500-257F] Rahmenzeichnung</translation>
+    </message>
+    <message>
+        <source>[2580-259F] Block Elements</source>
+        <translation>[2580-259F] Blockelemente</translation>
+    </message>
+    <message>
+        <source>[25A0-25FF] Geometric Shapes</source>
+        <translation>[25A0-25FF] Geometrische Formen</translation>
+    </message>
+    <message>
+        <source>[2600-26FF] Miscellaneous Symbols</source>
+        <translation>[2600-26FF] Verschiedene Symbole</translation>
+    </message>
+    <message>
+        <source>[2700-27BF] Dingbats</source>
+        <translation>[2700-27BF] Dingbats</translation>
+    </message>
+    <message>
+        <source>[27C0-27EF] Miscellaneous Mathematical Symbols-A</source>
+        <translation>[27C0-27EF] Verschiedene mathematische Symbole-A</translation>
+    </message>
+    <message>
+        <source>[27F0-27FF] Supplemental Arrows-A</source>
+        <translation>[27F0-27FF] Zusätzliche Pfeile-A</translation>
+    </message>
+    <message>
+        <source>[2800-28FF] Braille Patterns</source>
+        <translation>[2800-28FF] Braille-Zeichen</translation>
+    </message>
+    <message>
+        <source>[2900-297F] Supplemental Arrows-B</source>
+        <translation>[2900-297F] Zusätzliche Pfeile-B</translation>
+    </message>
+    <message>
+        <source>[2980-29FF] Miscellaneous Mathematical Symbols-B</source>
+        <translation>[2980-29FF] Verschiedene mathematische Symbole-B</translation>
+    </message>
+    <message>
+        <source>[2A00-2AFF] Supplemental Mathematical Operators</source>
+        <translation>[2A00-2AFF] Zusätzliche Mathematische Operatoren</translation>
+    </message>
+    <message>
+        <source>[2E80-2EFF] CJK Radicals Supplement</source>
+        <translation>[2E80-2EFF] CJK-Radikale, Ergänzung</translation>
+    </message>
+    <message>
+        <source>[2F00-2FDF] Kangxi Radicals</source>
+        <translation>[2F00-2FDF] Kangxi-Radikale</translation>
+    </message>
+    <message>
+        <source>[2FF0-2FFF] Ideographic Description Characters</source>
+        <translation>[2FF0-2FFF] Ideographische Beschreibungszeichen</translation>
+    </message>
+    <message>
+        <source>[3000-303F] CJK Symbols and Punctuation</source>
+        <translation>[3000-303F] CJK-Symbole und -Interpunktion</translation>
+    </message>
+    <message>
+        <source>[3040-309F] Hiragana</source>
+        <translation>[3040-309F] Hiragana</translation>
+    </message>
+    <message>
+        <source>[30A0-30FF] Katakana</source>
+        <translation>[30A0-30FF] Katakana</translation>
+    </message>
+    <message>
+        <source>[3100-312F] Bopomofo</source>
+        <translation>[3100-312F] Bopomofo</translation>
+    </message>
+    <message>
+        <source>[3130-318F] Hangul Compatibility Jamo</source>
+        <translation>[3130-318F] Hangeul-Jamo, Kompatibilität</translation>
+    </message>
+    <message>
+        <source>[3190-319F] Kanbun</source>
+        <translation>[3190-319F] Kanbun</translation>
+    </message>
+    <message>
+        <source>[31A0-31BF] Bopomofo Extended</source>
+        <translation>[31A0-31BF] Bopomofo, erweitert</translation>
+    </message>
+    <message>
+        <source>[3200-32FF] Enclosed CJK Letters and Months</source>
+        <translation>[3200-32FF] Umschlossene CJK-Zeichen und -Monate</translation>
+    </message>
+    <message>
+        <source>[3300-33FF] CJK Compatibility</source>
+        <translation>[3300-33FF] CJK-Kompatibilität</translation>
+    </message>
+    <message>
+        <source>[3400-4DBF] CJK Unified Ideographs Extension A</source>
+        <translation>[3400-4DBF] Vereinheitlichte CJK-Ideogramme, Erweiterung A</translation>
+    </message>
+    <message>
+        <source>[4E00-9FAF] CJK Unified Ideographs</source>
+        <translation>[4E00-9FAF] Vereinheitlichte CJK-Ideogramme</translation>
+    </message>
+    <message>
+        <source>[A000-A48F] Yi Syllables</source>
+        <translation>[A000-A48F] Yi-Silbenzeichen</translation>
+    </message>
+    <message>
+        <source>[A490-A4CF] Yi Radicals</source>
+        <translation>[A490-A4CF] Yi-Radikale</translation>
+    </message>
+    <message>
+        <source>[AC00-D7AF] Hangul Syllables</source>
+        <translation>[AC00-D7AF] Hangeul-Silbenzeichen</translation>
+    </message>
+    <message>
+        <source>[D800-DBFF] High Surrogates</source>
+        <translation>[D800-DBFF] High Surrogates</translation>
+    </message>
+    <message>
+        <source>[DC00-DFFF] Low Surrogate Area</source>
+        <translation>[DC00-DFFF] Low Surrogates</translation>
+    </message>
+    <message>
+        <source>[E000-F8FF] Private Use Area</source>
+        <translation>[E000-F8FF] private Nutzung</translation>
+    </message>
+    <message>
+        <source>[F900-FAFF] CJK Compatibility Ideographs</source>
+        <translation>[F900-FAFF] CJK-Ideogramme, Kompatibilität</translation>
+    </message>
+    <message>
+        <source>[FB00-FB4F] Alphabetic Presentation Forms</source>
+        <translation>[FB00-FB4F] Alphabetische Präsentationsformen</translation>
+    </message>
+    <message>
+        <source>[FB50-FDFF] Arabic Presentation Forms-A</source>
+        <translation>[FB50-FDFF] Arabische Präsentationsformen-A</translation>
+    </message>
+    <message>
+        <source>[FE00-FE0F] Variation Selectors</source>
+        <translation>[FE00-FE0F] Variantenselektoren</translation>
+    </message>
+    <message>
+        <source>[FE20-FE2F] Combining Half Marks</source>
+        <translation>[FE20-FE2F] Kombinierende halbe diakritische Zeichen</translation>
+    </message>
+    <message>
+        <source>[FE30-FE4F] CJK Compatibility Forms</source>
+        <translation>[FE30-FE4F] CJK-Kompatibilitätsformen</translation>
+    </message>
+    <message>
+        <source>[FE50-FE6F] Small Form Variants</source>
+        <translation>[FE50-FE6F] Kleine Formvarianten</translation>
+    </message>
+    <message>
+        <source>[FE70-FEFF] Arabic Presentation Forms-B</source>
+        <translation>[FE70-FEFF] Arabische Präsentationsformen-B</translation>
+    </message>
+    <message>
+        <source>[FF00-FFEF] Halfwidth and Fullwidth Forms</source>
+        <translation>[FF00-FFEF] Halbbreite und vollbreite Formen</translation>
+    </message>
+    <message>
+        <source>[FFF0-FFFF] Specials</source>
+        <translation>[FFF0-FFFF] Spezielles</translation>
+    </message>
+    <message>
+        <source>[10300-1032F] Old Italic</source>
+        <translation>[10300-1032F] Altitalisch</translation>
+    </message>
+    <message>
+        <source>[10330-1034F] Gothic</source>
+        <translation>[10330-1034F] Gotisch</translation>
+    </message>
+    <message>
+        <source>[10400-1044F] Deseret</source>
+        <translation>[10400-1044F] Mormonenalphabet</translation>
+    </message>
+    <message>
+        <source>[1D000-1D0FF] Byzantine Musical Symbols</source>
+        <translation>[1D000-1D0FF] Byzantinische Notenschriftzeichen</translation>
+    </message>
+    <message>
+        <source>[1D100-1D1FF] Musical Symbols</source>
+        <translation>[1D100-1D1FF] Notenschriftzeichen</translation>
+    </message>
+    <message>
+        <source>[1D400-1D7FF] Mathematical Alphanumeric Symbols</source>
+        <translation>[1D400-1D7FF] Mathematische alphanum. Symbole</translation>
+    </message>
+    <message>
+        <source>[20000-2A6DF] CJK Unified Ideographs Extension B</source>
+        <translation>[20000-2A6DF] Vereinheitlichte CJK-Ideogramme, Erweiterung B</translation>
+    </message>
+    <message>
+        <source>[2F800-2FA1F] CJK Compatibility Ideographs Supplement</source>
+        <translation>[2F800-2FA1F] CJK-Ideogramme, Kompatibilität, Ergänzung</translation>
+    </message>
+    <message>
+        <source>[E0000-E007F] Tags</source>
+        <translation>[E0000-E007F] Tags</translation>
+    </message>
+    <message>
+        <source>[F0000-FFFFD] Supplementary Private Use Area-A</source>
+        <translation>[F0000-FFFFD] private Nutzung, Ergänzung-A</translation>
+    </message>
+    <message>
+        <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
+        <translation>[100000-10FFFD] private Nutzung, Ergänzung-B</translation>
     </message>
 </context>
 <context>
@@ -3868,7 +4619,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -3884,19 +4635,15 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Use current &amp;layer</source>
-        <translation>Aktuellen &amp;Layer verwenden</translation>
+        <translation>Aktuelle &amp;Ebene verwenden</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -3935,7 +4682,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -3955,38 +4702,30 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Use current &amp;layer</source>
-        <translation>Aktuellen &amp;Layer verwenden</translation>
+        <translation>Aktuelle &amp;Ebene verwenden</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
     <message>
         <source>Move/Copy Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Optionen Verschieben/Kopieren</translation>
     </message>
     <message>
         <source>Number of copies. Maximum 100</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl Kopien. Maximal 100</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgMoveRotate</name>
     <message>
         <source>Move/Rotate Options</source>
-        <translation>Optionen für Verschieben / Rotieren</translation>
+        <translation>Optionen für Verschieben/Rotieren</translation>
     </message>
     <message>
         <source>OK</source>
@@ -3994,7 +4733,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Angle (a):</source>
@@ -4026,11 +4765,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Angle (a):</source>
@@ -4042,7 +4777,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Use current &amp;layer</source>
-        <translation>Aktuellen &amp;Layer verwenden</translation>
+        <translation>Aktuelle &amp;Ebene verwenden</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -4058,11 +4793,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
     <message>
         <source>Ctrl+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Strg+S</translation>
     </message>
 </context>
 <context>
@@ -4153,7 +4888,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
@@ -4185,7 +4920,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>units</source>
-        <translation>einheiten</translation>
+        <translation>Einheiten</translation>
     </message>
     <message>
         <source>1</source>
@@ -4221,11 +4956,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Extension line extension:</source>
-        <translation>Verlängerung der Bemassungslinie:</translation>
+        <translation>Verlängerung der Bemaßungslinie:</translation>
     </message>
     <message>
         <source>Arrow size:</source>
-        <translation>Pfeil Grösse:</translation>
+        <translation>Pfeil Größe:</translation>
     </message>
     <message>
         <source>Extension line gap:</source>
@@ -4233,11 +4968,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Extension line offset:</source>
-        <translation>Bemasungslinien Offset:</translation>
+        <translation>Offset der Bemaßungslinie:</translation>
     </message>
     <message>
         <source>Dimension line gap:</source>
-        <translation>Bemassungslinien Abstand:</translation>
+        <translation>Abstand Bemaßungslinien:</translation>
     </message>
     <message>
         <source>Drawing Preferences</source>
@@ -4257,11 +4992,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Paper &amp;Height:</source>
-        <translation>Papier &amp;Höhe:</translation>
+        <translation>Papier&amp;höhe:</translation>
     </message>
     <message>
         <source>Paper &amp;Width:</source>
-        <translation>Papier &amp;Breite:</translation>
+        <translation>Papier&amp;breite:</translation>
     </message>
     <message>
         <source>&amp;Units</source>
@@ -4289,19 +5024,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;Dimensions</source>
-        <translation>&amp;Bemassungen</translation>
+        <translation>&amp;Bemaßungen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Grid Settings</source>
@@ -4369,59 +5096,99 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Crosshair</source>
-        <translation type="unfinished"></translation>
+        <translation>Fadenkreuz</translation>
     </message>
     <message>
         <source>Left crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Fadenkreuz links mit isometrischem Raster</translation>
     </message>
     <message>
         <source>Left</source>
-        <translation type="unfinished">Links</translation>
+        <translation>Links</translation>
     </message>
     <message>
         <source>Top crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Fadenkreuz oben mit isometrischem Raster</translation>
     </message>
     <message>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Oben</translation>
     </message>
     <message>
         <source>Right crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Fadenkreuz rechts mit isometrischem Raster</translation>
     </message>
     <message>
         <source>Right</source>
-        <translation type="unfinished">Rechts</translation>
+        <translation>Rechts</translation>
     </message>
     <message>
         <source>Use orthogonal grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Verwende rechtwinkliges Raster</translation>
     </message>
     <message>
         <source>Orthogonal Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Rechtwinkliges Raster</translation>
     </message>
     <message>
         <source>Use isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Verwende isometrisches Raster</translation>
     </message>
     <message>
         <source>Isometric Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Isometrisches Raster</translation>
     </message>
     <message>
         <source>Tick size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Größe arch. Linienenden:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Größe architektonischer Linienenden. Die Größe 0 deaktiviert die architektonische Bemaßung. Es werden keine Bemaßungspfeile gezeichnet, wenn die Größe ungleich 0 ist. </translation>
     </message>
     <message>
         <source>0</source>
-        <translation type="unfinished">0</translation>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Alignment:</source>
+        <translation>Ausrichtung:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Textausrichtung.</translation>
+    </message>
+    <message>
+        <source>Dimension Aligned</source>
+        <translation>Ausrichtung Bemaßung</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Horizontal</translation>
+    </message>
+    <message>
+        <source>General Scale:</source>
+        <translation>Allgemeiner Maßstab:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplikationsfaktor für alle Bemaßungswerte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>0.5</source>
+        <translation>0.5</translation>
+    </message>
+    <message>
+        <source>1.0</source>
+        <translation>1.0</translation>
+    </message>
+    <message>
+        <source>2.0</source>
+        <translation>2.0</translation>
+    </message>
+    <message>
+        <source>5.0</source>
+        <translation>5.0</translation>
     </message>
 </context>
 <context>
@@ -4460,7 +5227,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
@@ -4492,19 +5259,19 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>0</source>
-        <translation></translation>
+        <translation>0</translation>
     </message>
     <message>
         <source>50</source>
-        <translation></translation>
+        <translation>50</translation>
     </message>
     <message>
         <source>100</source>
-        <translation></translation>
+        <translation>100</translation>
     </message>
     <message>
         <source>200</source>
-        <translation></translation>
+        <translation>200</translation>
     </message>
     <message>
         <source>Please restart QCad to apply all changes.</source>
@@ -4512,7 +5279,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Application Preferences</source>
-        <translation>Applikations Einstellungen</translation>
+        <translation>Anwendungseinstellungen</translation>
     </message>
     <message>
         <source>Defaults</source>
@@ -4544,7 +5311,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Number of p&amp;review entities:</source>
-        <translation>Anzahl Objekte für &amp;Vorschau:</translation>
+        <translation>Anzahl &amp;Vorschauobjekte:</translation>
     </message>
     <message>
         <source>&amp;Paths</source>
@@ -4559,16 +5326,8 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
         <translation>&amp;Einheit:</translation>
     </message>
     <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Colors</source>
@@ -4588,7 +5347,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>#404040</source>
-        <translation></translation>
+        <translation>#404040</translation>
     </message>
     <message>
         <source>Fontsize</source>
@@ -4604,27 +5363,27 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>6</source>
-        <translation></translation>
+        <translation>6</translation>
     </message>
     <message>
         <source>7</source>
-        <translation></translation>
+        <translation>7</translation>
     </message>
     <message>
         <source>8</source>
-        <translation></translation>
+        <translation>8</translation>
     </message>
     <message>
         <source>9</source>
-        <translation></translation>
+        <translation>9</translation>
     </message>
     <message>
         <source>10</source>
-        <translation></translation>
+        <translation>10</translation>
     </message>
     <message>
         <source>11</source>
-        <translation></translation>
+        <translation>11</translation>
     </message>
     <message>
         <source>12</source>
@@ -4636,11 +5395,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>#000000</source>
-        <translation></translation>
+        <translation>#000000</translation>
     </message>
     <message>
         <source>#808080</source>
-        <translation></translation>
+        <translation>#808080</translation>
     </message>
     <message>
         <source>A&amp;utomatically scale grid</source>
@@ -4648,11 +5407,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>S&amp;elected Color:</source>
-        <translation>S&amp;elektierte Objekte:</translation>
+        <translation>Ausge&amp;wählte Objekte:</translation>
     </message>
     <message>
         <source>#739373</source>
-        <translation></translation>
+        <translation>#739373</translation>
     </message>
     <message>
         <source>&amp;Highlighted Color:</source>
@@ -4664,23 +5423,23 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>4</source>
-        <translation></translation>
+        <translation>4</translation>
     </message>
     <message>
         <source>15</source>
-        <translation></translation>
+        <translation>15</translation>
     </message>
     <message>
         <source>20</source>
-        <translation></translation>
+        <translation>20</translation>
     </message>
     <message>
         <source>Please restart the application to apply all changes.</source>
-        <translation>Bitte starten Sie die Applikation neu um alle Änderungen zu übernehmen.</translation>
+        <translation>Bitte starten Sie die Anwendung neu um alle Änderungen zu übernehmen.</translation>
     </message>
     <message>
         <source>Alt+S</source>
-        <translation></translation>
+        <translation>Alt+S</translation>
     </message>
     <message>
         <source>Alt+U</source>
@@ -4692,47 +5451,51 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Program Defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Standardeinstellungen</translation>
     </message>
     <message>
         <source>Auto save time:</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisches Speichern:</translation>
     </message>
     <message>
         <source>#FFFFFF</source>
-        <translation type="unfinished"></translation>
+        <translation>#FFFFFF</translation>
     </message>
     <message>
         <source>#C0C0C0</source>
-        <translation type="unfinished"></translation>
+        <translation>#C0C0C0</translation>
     </message>
     <message>
         <source>#A54747</source>
-        <translation type="unfinished"></translation>
+        <translation>#A54747</translation>
     </message>
     <message>
         <source>400</source>
-        <translation type="unfinished">400</translation>
+        <translation>400</translation>
     </message>
     <message>
         <source>800</source>
-        <translation type="unfinished">800</translation>
+        <translation>800</translation>
     </message>
     <message>
         <source>Drawing unit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Maßeinheit.</translation>
     </message>
     <message>
         <source>Time between automatic saving of the document in minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeitintervall für automatischen speichern in Minuten.</translation>
     </message>
     <message>
         <source>When set, LibreCAD will automatically generate a backup of your current drawing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wenn aktiviert, erstellt LibreCAD automatisch eine Sicherung der aktuellen Zeichnung.</translation>
     </message>
     <message>
         <source>Auto backup</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisches Sichern</translation>
+    </message>
+    <message>
+        <source>Template:</source>
+        <translation>Vorlage:</translation>
     </message>
 </context>
 <context>
@@ -4762,7 +5525,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -4782,50 +5545,46 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgPolyline</name>
     <message>
         <source>Polyline</source>
-        <translation type="unfinished">Polylinie</translation>
+        <translation>Polylinie</translation>
     </message>
     <message>
         <source>Layer:</source>
-        <translation type="unfinished">Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished">Geometrie</translation>
+        <translation>Geometrie</translation>
     </message>
     <message>
         <source>Closed</source>
-        <translation type="unfinished">Geschlossen</translation>
+        <translation>Geschlossen</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation type="unfinished">&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>Alt+O</source>
-        <translation type="unfinished">Alt+O</translation>
+        <translation type="obsolete">Alt+O</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Esc</source>
-        <translation type="unfinished">Esc</translation>
+        <translation type="obsolete">Esc</translation>
     </message>
 </context>
 <context>
@@ -4872,15 +5631,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>&amp;Abbrechen</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;Abbrechen</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -4904,11 +5659,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Use current &amp;layer</source>
-        <translation>Aktuellen &amp;Layer verwenden</translation>
+        <translation>Aktuelle &amp;Ebene verwenden</translation>
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -4923,7 +5678,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Number of copies</source>
@@ -4959,7 +5714,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -4987,11 +5742,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Use current &amp;layer</source>
-        <translation>Aktuellen &amp;Layer verwenden</translation>
+        <translation>Aktuelle &amp;Ebene verwenden</translation>
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -5038,15 +5793,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>&amp;Abbrechen</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;Abbrechen</translation>
     </message>
     <message>
         <source>&amp;Factor (f):</source>
@@ -5058,7 +5809,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Use current &amp;layer</source>
-        <translation>Aktuellen &amp;Layer verwenden</translation>
+        <translation>Aktuelle &amp;Ebene verwenden</translation>
     </message>
     <message>
         <source>&amp;Delete Original</source>
@@ -5074,27 +5825,27 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
     <message>
         <source>Scale by the same factor at both x- and y- directions</source>
-        <translation type="unfinished"></translation>
+        <translation>Skaliere x- und y-Richtungen mit dem selben Faktor</translation>
     </message>
     <message>
         <source>Isotropic Scaling</source>
-        <translation type="unfinished"></translation>
+        <translation>Isotropisch Skalieren</translation>
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>1.0</source>
-        <translation type="unfinished">1.0</translation>
+        <translation>1.0</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y</translation>
     </message>
 </context>
 <context>
@@ -5105,7 +5856,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Layer:</source>
-        <translation>Layer:</translation>
+        <translation>Ebene:</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -5184,7 +5935,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Font</source>
-        <translation>Schrift</translation>
+        <translation type="obsolete">Schrift</translation>
     </message>
     <message>
         <source>Height:</source>
@@ -5208,7 +5959,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Top Left</source>
-        <translation>Open links</translation>
+        <translation>Oben links</translation>
     </message>
     <message>
         <source>Middle Left</source>
@@ -5240,11 +5991,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Angle</source>
-        <translation>Winkel</translation>
+        <translation type="obsolete">Winkel</translation>
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
@@ -5324,435 +6075,435 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>[0000-007F] Basic Latin</source>
-        <translation></translation>
+        <translation>[0000-007F] Basis-Lateinisch</translation>
     </message>
     <message>
         <source>[0080-00FF] Latin-1 Supplementary</source>
-        <translation></translation>
+        <translation>[0080-00FF] Lateinisch-1, Ergänzung</translation>
     </message>
     <message>
         <source>[0100-017F] Latin Extended-A</source>
-        <translation></translation>
+        <translation>[0100-017F] Lateinisch, erweitert-A</translation>
     </message>
     <message>
         <source>[0180-024F] Latin Extended-B</source>
-        <translation></translation>
+        <translation>[0180-024F] Lateinisch, erweitert-B</translation>
     </message>
     <message>
         <source>[0250-02AF] IPA Extensions</source>
-        <translation></translation>
+        <translation>[0250-02AF] IPA-Erweiterungen</translation>
     </message>
     <message>
         <source>[02B0-02FF] Spacing Modifier Letters</source>
-        <translation></translation>
+        <translation>[02B0-02FF] Spacing Modifier Letters</translation>
     </message>
     <message>
         <source>[0300-036F] Combining Diacritical Marks</source>
-        <translation></translation>
+        <translation>[0300-036F] Kombinierende diakritische Zeichen</translation>
     </message>
     <message>
         <source>[0370-03FF] Greek and Coptic</source>
-        <translation></translation>
+        <translation>[0370-03FF] Griechisch und Koptisch</translation>
     </message>
     <message>
         <source>[0400-04FF] Cyrillic</source>
-        <translation></translation>
+        <translation>[0400-04FF] Kyrillisch</translation>
     </message>
     <message>
         <source>[0500-052F] Cyrillic Supplementary</source>
-        <translation></translation>
+        <translation>[0500-052F] Kyrillisch, Ergänzung</translation>
     </message>
     <message>
         <source>[0530-058F] Armenian</source>
-        <translation></translation>
+        <translation>[0530-058F] Armenisch</translation>
     </message>
     <message>
         <source>[0590-05FF] Hebrew</source>
-        <translation></translation>
+        <translation>[0590-05FF] Hebräisch</translation>
     </message>
     <message>
         <source>[0600-06FF] Arabic</source>
-        <translation></translation>
+        <translation>[0600-06FF] Arabisch</translation>
     </message>
     <message>
         <source>[0700-074F] Syriac</source>
-        <translation></translation>
+        <translation>[0700-074F] Syrisch</translation>
     </message>
     <message>
         <source>[0780-07BF] Thaana</source>
-        <translation></translation>
+        <translation>[0780-07BF] Thaana</translation>
     </message>
     <message>
         <source>[0900-097F] Devanagari</source>
-        <translation></translation>
+        <translation>[0900-097F] Devanagari</translation>
     </message>
     <message>
         <source>[0980-09FF] Bengali</source>
-        <translation></translation>
+        <translation>[0980-09FF] Bengalisch</translation>
     </message>
     <message>
         <source>[0A00-0A7F] Gurmukhi</source>
-        <translation></translation>
+        <translation>[0A00-0A7F] Gurmukhi</translation>
     </message>
     <message>
         <source>[0A80-0AFF] Gujarati</source>
-        <translation></translation>
+        <translation>[0A80-0AFF] Gujarati</translation>
     </message>
     <message>
         <source>[0B00-0B7F] Oriya</source>
-        <translation></translation>
+        <translation>[0B00-0B7F] Oriya</translation>
     </message>
     <message>
         <source>[0B80-0BFF] Tamil</source>
-        <translation></translation>
+        <translation>[0B80-0BFF] Tamilisch</translation>
     </message>
     <message>
         <source>[0C00-0C7F] Telugu</source>
-        <translation></translation>
+        <translation>[0C00-0C7F] Telugu</translation>
     </message>
     <message>
         <source>[0C80-0CFF] Kannada</source>
-        <translation></translation>
+        <translation>[0C80-0CFF] Kannada</translation>
     </message>
     <message>
         <source>[0D00-0D7F] Malayalam</source>
-        <translation></translation>
+        <translation>[0D00-0D7F] Malayalam</translation>
     </message>
     <message>
         <source>[0D80-0DFF] Sinhala</source>
-        <translation></translation>
+        <translation>[0D80-0DFF] Singhalesisch</translation>
     </message>
     <message>
         <source>[0E00-0E7F] Thai</source>
-        <translation></translation>
+        <translation>[0E00-0E7F] Thailändisch</translation>
     </message>
     <message>
         <source>[0E80-0EFF] Lao</source>
-        <translation></translation>
+        <translation>[0E80-0EFF] Laotisch</translation>
     </message>
     <message>
         <source>[0F00-0FFF] Tibetan</source>
-        <translation></translation>
+        <translation>[0F00-0FFF] Tibetisch</translation>
     </message>
     <message>
         <source>[1000-109F] Myanmar</source>
-        <translation></translation>
+        <translation>[1000-109F] Birmanisch</translation>
     </message>
     <message>
         <source>[10A0-10FF] Georgian</source>
-        <translation></translation>
+        <translation>[10A0-10FF] Georgisch</translation>
     </message>
     <message>
         <source>[1100-11FF] Hangul Jamo</source>
-        <translation></translation>
+        <translation>[1100-11FF] Hangeul-Jamo</translation>
     </message>
     <message>
         <source>[1200-137F] Ethiopic</source>
-        <translation></translation>
+        <translation>[1200-137F] Äthiopisch</translation>
     </message>
     <message>
         <source>[13A0-13FF] Cherokee</source>
-        <translation></translation>
+        <translation>[13A0-13FF] Cherokee</translation>
     </message>
     <message>
         <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
-        <translation></translation>
+        <translation>[1400-167F] Vereinh. Silbenzeichen kanad. Ureinwohner</translation>
     </message>
     <message>
         <source>[1680-169F] Ogham</source>
-        <translation></translation>
+        <translation>[1680-169F] Ogam</translation>
     </message>
     <message>
         <source>[16A0-16FF] Runic</source>
-        <translation></translation>
+        <translation>[16A0-16FF] Runen</translation>
     </message>
     <message>
         <source>[1700-171F] Tagalog</source>
-        <translation></translation>
+        <translation>[1700-171F] Tagalog</translation>
     </message>
     <message>
         <source>[1720-173F] Hanunoo</source>
-        <translation></translation>
+        <translation>[1720-173F] Hanunóo</translation>
     </message>
     <message>
         <source>[1740-175F] Buhid</source>
-        <translation></translation>
+        <translation>[1740-175F] Buid</translation>
     </message>
     <message>
         <source>[1760-177F] Tagbanwa</source>
-        <translation></translation>
+        <translation>[1760-177F] Tagbanuwa</translation>
     </message>
     <message>
         <source>[1780-17FF] Khmer</source>
-        <translation></translation>
+        <translation>[1780-17FF] Khmer</translation>
     </message>
     <message>
         <source>[1800-18AF] Mongolian</source>
-        <translation></translation>
+        <translation>[1800-18AF] Mongolisch</translation>
     </message>
     <message>
         <source>[1E00-1EFF] Latin Extended Additional</source>
-        <translation></translation>
+        <translation>[1E00-1EFF] Lateinisch, weiterer Zusatz</translation>
     </message>
     <message>
         <source>[1F00-1FFF] Greek Extended</source>
-        <translation></translation>
+        <translation>[1F00-1FFF] Griechisch, Zusatz</translation>
     </message>
     <message>
         <source>[2000-206F] General Punctuation</source>
-        <translation></translation>
+        <translation>[2000-206F] Allgemeine Interpunktion</translation>
     </message>
     <message>
         <source>[2070-209F] Superscripts and Subscripts</source>
-        <translation></translation>
+        <translation>[2070-209F] Hoch- und tiefgestellte Zeichen</translation>
     </message>
     <message>
         <source>[20A0-20CF] Currency Symbols</source>
-        <translation></translation>
+        <translation>[20A0-20CF] Währungszeichen</translation>
     </message>
     <message>
         <source>[20D0-20FF] Combining Marks for Symbols</source>
-        <translation></translation>
+        <translation>[20D0-20FF] Komb. diakr. Zeichen für Symbole</translation>
     </message>
     <message>
         <source>[2100-214F] Letterlike Symbols</source>
-        <translation></translation>
+        <translation>[2100-214F] Buchstabenähnliche Symbole</translation>
     </message>
     <message>
         <source>[2150-218F] Number Forms</source>
-        <translation></translation>
+        <translation>[2150-218F] Zahlzeichen</translation>
     </message>
     <message>
         <source>[2190-21FF] Arrows</source>
-        <translation></translation>
+        <translation>[2190-21FF] Pfeile</translation>
     </message>
     <message>
         <source>[2200-22FF] Mathematical Operators</source>
-        <translation></translation>
+        <translation>[2200-22FF] Mathematische Operatoren</translation>
     </message>
     <message>
         <source>[2300-23FF] Miscellaneous Technical</source>
-        <translation></translation>
+        <translation>[2300-23FF] Verschiedene technische Zeichen</translation>
     </message>
     <message>
         <source>[2400-243F] Control Pictures</source>
-        <translation></translation>
+        <translation>[2400-243F] Symbole für Steuerzeichen</translation>
     </message>
     <message>
         <source>[2440-245F] Optical Character Recognition</source>
-        <translation></translation>
+        <translation>[2440-245F] Optische Zeichenerkennung</translation>
     </message>
     <message>
         <source>[2460-24FF] Enclosed Alphanumerics</source>
-        <translation></translation>
+        <translation>[2460-24FF] Umschlossene alphanum. Zeichen</translation>
     </message>
     <message>
         <source>[2500-257F] Box Drawing</source>
-        <translation></translation>
+        <translation>[2500-257F] Rahmenzeichnung</translation>
     </message>
     <message>
         <source>[2580-259F] Block Elements</source>
-        <translation></translation>
+        <translation>[2580-259F] Blockelemente</translation>
     </message>
     <message>
         <source>[25A0-25FF] Geometric Shapes</source>
-        <translation></translation>
+        <translation>[25A0-25FF] Geometrische Formen</translation>
     </message>
     <message>
         <source>[2600-26FF] Miscellaneous Symbols</source>
-        <translation></translation>
+        <translation>[2600-26FF] Verschiedene Symbole</translation>
     </message>
     <message>
         <source>[2700-27BF] Dingbats</source>
-        <translation></translation>
+        <translation>[2700-27BF] Dingbats</translation>
     </message>
     <message>
         <source>[27C0-27EF] Miscellaneous Mathematical Symbols-A</source>
-        <translation></translation>
+        <translation>[27C0-27EF] Verschiedene mathematische Symbole-A</translation>
     </message>
     <message>
         <source>[27F0-27FF] Supplemental Arrows-A</source>
-        <translation></translation>
+        <translation>[27F0-27FF] Zusätzliche Pfeile-A</translation>
     </message>
     <message>
         <source>[2800-28FF] Braille Patterns</source>
-        <translation></translation>
+        <translation>[2800-28FF] Braille-Zeichen</translation>
     </message>
     <message>
         <source>[2900-297F] Supplemental Arrows-B</source>
-        <translation></translation>
+        <translation>[2900-297F] Zusätzliche Pfeile-B</translation>
     </message>
     <message>
         <source>[2980-29FF] Miscellaneous Mathematical Symbols-B</source>
-        <translation></translation>
+        <translation>[2980-29FF] Verschiedene mathematische Symbole-B</translation>
     </message>
     <message>
         <source>[2A00-2AFF] Supplemental Mathematical Operators</source>
-        <translation></translation>
+        <translation>[2A00-2AFF] Zusätzliche Mathematische Operatoren</translation>
     </message>
     <message>
         <source>[2E80-2EFF] CJK Radicals Supplement</source>
-        <translation></translation>
+        <translation>[2E80-2EFF] CJK-Radikale, Ergänzung</translation>
     </message>
     <message>
         <source>[2F00-2FDF] Kangxi Radicals</source>
-        <translation></translation>
+        <translation>[2F00-2FDF] Kangxi-Radikale</translation>
     </message>
     <message>
         <source>[2FF0-2FFF] Ideographic Description Characters</source>
-        <translation></translation>
+        <translation>[2FF0-2FFF] Ideographische Beschreibungszeichen</translation>
     </message>
     <message>
         <source>[3000-303F] CJK Symbols and Punctuation</source>
-        <translation></translation>
+        <translation>[3000-303F] CJK-Symbole und -Interpunktion</translation>
     </message>
     <message>
         <source>[3040-309F] Hiragana</source>
-        <translation></translation>
+        <translation>[3040-309F] Hiragana</translation>
     </message>
     <message>
         <source>[30A0-30FF] Katakana</source>
-        <translation></translation>
+        <translation>[30A0-30FF] Katakana</translation>
     </message>
     <message>
         <source>[3100-312F] Bopomofo</source>
-        <translation></translation>
+        <translation>[3100-312F] Bopomofo</translation>
     </message>
     <message>
         <source>[3130-318F] Hangul Compatibility Jamo</source>
-        <translation></translation>
+        <translation>[3130-318F] Hangeul-Jamo, Kompatibilität</translation>
     </message>
     <message>
         <source>[3190-319F] Kanbun</source>
-        <translation></translation>
+        <translation>[3190-319F] Kanbun</translation>
     </message>
     <message>
         <source>[31A0-31BF] Bopomofo Extended</source>
-        <translation></translation>
+        <translation>[31A0-31BF] Bopomofo, erweitert</translation>
     </message>
     <message>
         <source>[3200-32FF] Enclosed CJK Letters and Months</source>
-        <translation></translation>
+        <translation>[3200-32FF] Umschlossene CJK-Zeichen und -Monate</translation>
     </message>
     <message>
         <source>[3300-33FF] CJK Compatibility</source>
-        <translation></translation>
+        <translation>[3300-33FF] CJK-Kompatibilität</translation>
     </message>
     <message>
         <source>[3400-4DBF] CJK Unified Ideographs Extension A</source>
-        <translation></translation>
+        <translation>[3400-4DBF] Vereinheitlichte CJK-Ideogramme, Erweiterung A</translation>
     </message>
     <message>
         <source>[4E00-9FAF] CJK Unified Ideographs</source>
-        <translation></translation>
+        <translation>[4E00-9FAF] Vereinheitlichte CJK-Ideogramme</translation>
     </message>
     <message>
         <source>[A000-A48F] Yi Syllables</source>
-        <translation></translation>
+        <translation>[A000-A48F] Yi-Silbenzeichen</translation>
     </message>
     <message>
         <source>[A490-A4CF] Yi Radicals</source>
-        <translation></translation>
+        <translation>[A490-A4CF] Yi-Radikale</translation>
     </message>
     <message>
         <source>[AC00-D7AF] Hangul Syllables</source>
-        <translation></translation>
+        <translation>[AC00-D7AF] Hangeul-Silbenzeichen</translation>
     </message>
     <message>
         <source>[D800-DBFF] High Surrogates</source>
-        <translation></translation>
+        <translation>[D800-DBFF] High Surrogates</translation>
     </message>
     <message>
         <source>[DC00-DFFF] Low Surrogate Area</source>
-        <translation></translation>
+        <translation>[DC00-DFFF] Low Surrogate Area</translation>
     </message>
     <message>
         <source>[E000-F8FF] Private Use Area</source>
-        <translation></translation>
+        <translation>[E000-F8FF] private Nutzung</translation>
     </message>
     <message>
         <source>[F900-FAFF] CJK Compatibility Ideographs</source>
-        <translation></translation>
+        <translation>[F900-FAFF] CJK-Ideogramme, Kompatibilität</translation>
     </message>
     <message>
         <source>[FB00-FB4F] Alphabetic Presentation Forms</source>
-        <translation></translation>
+        <translation>[FB00-FB4F] Alphabetische Präsentationsformen</translation>
     </message>
     <message>
         <source>[FB50-FDFF] Arabic Presentation Forms-A</source>
-        <translation></translation>
+        <translation>[FB50-FDFF] Arabische Präsentationsformen-A</translation>
     </message>
     <message>
         <source>[FE00-FE0F] Variation Selectors</source>
-        <translation></translation>
+        <translation>[FE00-FE0F] Variantenselektoren</translation>
     </message>
     <message>
         <source>[FE20-FE2F] Combining Half Marks</source>
-        <translation></translation>
+        <translation>[FE20-FE2F] Kombinierende halbe diakritische Zeichen</translation>
     </message>
     <message>
         <source>[FE30-FE4F] CJK Compatibility Forms</source>
-        <translation></translation>
+        <translation>[FE30-FE4F] CJK-Kompatibilitätsformen</translation>
     </message>
     <message>
         <source>[FE50-FE6F] Small Form Variants</source>
-        <translation></translation>
+        <translation>[FE50-FE6F] Kleine Formvarianten</translation>
     </message>
     <message>
         <source>[FE70-FEFF] Arabic Presentation Forms-B</source>
-        <translation></translation>
+        <translation>[FE70-FEFF] Arabische Präsentationsformen-B</translation>
     </message>
     <message>
         <source>[FF00-FFEF] Halfwidth and Fullwidth Forms</source>
-        <translation></translation>
+        <translation>[FF00-FFEF] Halbbreite und vollbreite Formen</translation>
     </message>
     <message>
         <source>[FFF0-FFFF] Specials</source>
-        <translation></translation>
+        <translation>[FFF0-FFFF] Spezielles</translation>
     </message>
     <message>
         <source>[10300-1032F] Old Italic</source>
-        <translation></translation>
+        <translation>[10300-1032F] Altitalisch</translation>
     </message>
     <message>
         <source>[10330-1034F] Gothic</source>
-        <translation></translation>
+        <translation>[10330-1034F] Gotisch</translation>
     </message>
     <message>
         <source>[10400-1044F] Deseret</source>
-        <translation></translation>
+        <translation>[10400-1044F] Mormonenalphabet</translation>
     </message>
     <message>
         <source>[1D000-1D0FF] Byzantine Musical Symbols</source>
-        <translation></translation>
+        <translation>[1D000-1D0FF] Byzantinische Notenschriftzeichen</translation>
     </message>
     <message>
         <source>[1D100-1D1FF] Musical Symbols</source>
-        <translation></translation>
+        <translation>[1D100-1D1FF] Notenschriftzeichen</translation>
     </message>
     <message>
         <source>[1D400-1D7FF] Mathematical Alphanumeric Symbols</source>
-        <translation></translation>
+        <translation>[1D400-1D7FF] Mathematische alphanum. Symbole</translation>
     </message>
     <message>
         <source>[20000-2A6DF] CJK Unified Ideographs Extension B</source>
-        <translation></translation>
+        <translation>[20000-2A6DF] Vereinheitlichte CJK-Ideogramme, Erweiterung B</translation>
     </message>
     <message>
         <source>[2F800-2FA1F] CJK Compatibility Ideographs Supplement</source>
-        <translation></translation>
+        <translation>[2F800-2FA1F] CJK-Ideogramme, Kompatibilität, Ergänzung</translation>
     </message>
     <message>
         <source>[E0000-E007F] Tags</source>
-        <translation></translation>
+        <translation>[E0000-E007F] Tags</translation>
     </message>
     <message>
         <source>[F0000-FFFFD] Supplementary Private Use Area-A</source>
-        <translation></translation>
+        <translation>[F0000-FFFFD] private Nutzung, Ergänzung-A</translation>
     </message>
     <message>
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
-        <translation></translation>
+        <translation>[100000-10FFFD] private Nutzung, Ergänzung-B</translation>
     </message>
     <message>
         <source>&amp;Height:</source>
@@ -5760,23 +6511,71 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Line &amp;spacing:</source>
-        <translation>Linien&amp;abstand:</translation>
+        <translation type="obsolete">Linien&amp;abstand:</translation>
     </message>
     <message>
         <source>&amp;Default line spacing</source>
-        <translation>&amp;Standard Linienabstand</translation>
+        <translation type="obsolete">&amp;Standard Linienabstand</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Alt+D</source>
-        <translation>Alt+D</translation>
+        <translation type="obsolete">Alt+D</translation>
+    </message>
+    <message>
+        <source>Layer:</source>
+        <translation>Ebene:</translation>
+    </message>
+    <message>
+        <source>Font settings</source>
+        <translation>Einstellungen Schriftart</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Winkel:</translation>
+    </message>
+    <message>
+        <source>Oblique:</source>
+        <translation>Schrägstellen:</translation>
+    </message>
+    <message>
+        <source>Width factor:</source>
+        <translation>Breitenfaktor:</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Schriftart:</translation>
+    </message>
+    <message>
+        <source>Baseline Left</source>
+        <translation>Grundlinie Links</translation>
+    </message>
+    <message>
+        <source>...</source>
+        <translation>...</translation>
+    </message>
+    <message>
+        <source>Baseline Right</source>
+        <translation>Grundlinie Rechts</translation>
+    </message>
+    <message>
+        <source>Baseline Center</source>
+        <translation>Grundlinie Mitte</translation>
+    </message>
+    <message>
+        <source>Fit</source>
+        <translation>Passend</translation>
+    </message>
+    <message>
+        <source>Aligned</source>
+        <translation>Ausgerichtet</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation>Zentriert</translation>
     </message>
 </context>
 <context>
@@ -5795,15 +6594,15 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;Save</source>
-        <translation>&amp;Speichern</translation>
+        <translation type="obsolete">&amp;Speichern</translation>
     </message>
     <message>
         <source>Save &amp;As..</source>
-        <translation>Speichern &amp;unter..</translation>
+        <translation type="obsolete">Speichern &amp;unter..</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>&amp;Abbrechen</translation>
+        <translation type="obsolete">&amp;Abbrechen</translation>
     </message>
     <message>
         <source>Alt+C</source>
@@ -5815,7 +6614,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>QCad</source>
-        <translation></translation>
+        <translation>LibreCAD</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -5823,7 +6622,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>C&amp;lose</source>
-        <translation>Sc&amp;hliessen</translation>
+        <translation type="obsolete">Sc&amp;hliessen</translation>
     </message>
     <message>
         <source>Alt+L</source>
@@ -5831,61 +6630,95 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>again Still No Text supplied.</source>
-        <translation type="unfinished"></translation>
+        <translation>Immer noch kein Text vorhanden.</translation>
+    </message>
+    <message>
+        <source>Save As...</source>
+        <translation>Speichern unter...</translation>
     </message>
 </context>
 <context>
     <name>QG_FileDialog</name>
     <message>
         <source>Drawing Exchange DXF 2000 %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New Drawing Exchange DXF 2000 %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>New Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnungsformat DXF 2000 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF R12 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnungsformat DXF R12 %1</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation>LFF Schriftart %1</translation>
     </message>
     <message>
         <source>QCad Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD Schriftart %1</translation>
     </message>
     <message>
         <source>Jww Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Jww Zeichnung %1</translation>
     </message>
     <message>
         <source>Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Zeichnungsformat %1</translation>
     </message>
     <message>
         <source>QCad 1.x file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD 1.x Datei %1</translation>
     </message>
     <message>
         <source>Open Drawing</source>
-        <translation type="unfinished">Zeichnung öffnen</translation>
+        <translation type="obsolete">Zeichnung öffnen</translation>
     </message>
     <message>
         <source>Save Drawing As</source>
-        <translation type="unfinished">Zeichnung speichern als</translation>
+        <translation type="obsolete">Zeichnung speichern als</translation>
+    </message>
+    <message>
+        <source>Drawing Exchange DXF 2007 %1</source>
+        <translation>Zeichnungsformat DXF 2007 %1</translation>
+    </message>
+    <message>
+        <source>Drawing Exchange DXF 2004 %1</source>
+        <translation>Zeichnungsformat DXF 2004 %1</translation>
+    </message>
+    <message>
+        <source>Drawing Exchange DXF R14 %1</source>
+        <translation>Zeichnungsformat DXF R14 %1</translation>
+    </message>
+    <message>
+        <source>Block</source>
+        <comment>block file</comment>
+        <translation>Block</translation>
+    </message>
+    <message>
+        <source>Drawing</source>
+        <comment>drawing file</comment>
+        <translation>Zeichnung</translation>
+    </message>
+    <message>
+        <source>Open %1</source>
+        <translation>Öffne %1</translation>
+    </message>
+    <message>
+        <source>Save %1 As</source>
+        <translation>Speichere %1 unter</translation>
+    </message>
+    <message>
+        <source>dwg Drawing %1</source>
+        <translation>DWG Zeichnung %1</translation>
+    </message>
+    <message>
+        <source>Untitled</source>
+        <translation>Unbenannt</translation>
     </message>
 </context>
 <context>
     <name>QG_ImageOptions</name>
     <message>
         <source>Insert Options</source>
-        <translation>Insert Optionen</translation>
+        <translation>Optionen eingefügtes Objekt</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -5903,6 +6736,14 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
         <source>Scale Factor</source>
         <translation>Skalierfaktor</translation>
     </message>
+    <message>
+        <source>DPI</source>
+        <translation>DPI</translation>
+    </message>
+    <message>
+        <source>DPI of Image</source>
+        <translation>DPI des Bildes</translation>
+    </message>
 </context>
 <context>
     <name>QG_ImageOptionsDialog</name>
@@ -5912,15 +6753,15 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Bitmap Size</source>
-        <translation>Bitmap Grösse</translation>
+        <translation>Bitmap Größe</translation>
     </message>
     <message>
         <source>640</source>
-        <translation></translation>
+        <translation>640</translation>
     </message>
     <message>
         <source>480</source>
-        <translation></translation>
+        <translation>480</translation>
     </message>
     <message>
         <source>Width:</source>
@@ -5944,23 +6785,15 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>&amp;Cancel</source>
         <translation type="obsolete">&amp;Abbrechen</translation>
     </message>
     <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Resolution:</source>
@@ -5980,11 +6813,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>3</source>
-        <translation></translation>
+        <translation>3</translation>
     </message>
     <message>
         <source>4</source>
-        <translation></translation>
+        <translation>4</translation>
     </message>
     <message>
         <source>5</source>
@@ -5992,54 +6825,82 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>10</source>
-        <translation></translation>
+        <translation>10</translation>
     </message>
     <message>
         <source>15</source>
-        <translation></translation>
+        <translation>15</translation>
     </message>
     <message>
         <source>20</source>
-        <translation></translation>
+        <translation>20</translation>
     </message>
     <message>
         <source>25</source>
-        <translation></translation>
+        <translation>25</translation>
     </message>
     <message>
         <source>50</source>
-        <translation></translation>
+        <translation>50</translation>
     </message>
     <message>
         <source>75</source>
-        <translation></translation>
+        <translation>75</translation>
     </message>
     <message>
         <source>100</source>
-        <translation></translation>
+        <translation>100</translation>
     </message>
     <message>
         <source>150</source>
-        <translation></translation>
+        <translation>150</translation>
     </message>
     <message>
         <source>300</source>
-        <translation></translation>
+        <translation>300</translation>
     </message>
     <message>
         <source>600</source>
-        <translation></translation>
+        <translation>600</translation>
     </message>
     <message>
         <source>1200</source>
         <translation>1200</translation>
+    </message>
+    <message>
+        <source>Colouring</source>
+        <translation>Farbe</translation>
+    </message>
+    <message>
+        <source>Black / White</source>
+        <translation>Schwarz / Weiss</translation>
+    </message>
+    <message>
+        <source>Coloured</source>
+        <translation>Farbig</translation>
+    </message>
+    <message>
+        <source>Borders</source>
+        <translation>Ränder</translation>
+    </message>
+    <message>
+        <source>Top / Bottom - Border:</source>
+        <translation>Rand oben / unten:</translation>
+    </message>
+    <message>
+        <source>Left / Right - Border:</source>
+        <translation>Rand links / rechts:</translation>
+    </message>
+    <message>
+        <source>set same size</source>
+        <translation>setze gleiche Größe</translation>
     </message>
 </context>
 <context>
     <name>QG_InsertOptions</name>
     <message>
         <source>Insert Options</source>
-        <translation>Insert Optionen</translation>
+        <translation>Optionen eingefügtes Objekt</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -6063,11 +6924,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Number of Columns</source>
-        <translation>Anzahl spalten</translation>
+        <translation>Anzahl Spalten</translation>
     </message>
     <message>
         <source>Number of Rows</source>
-        <translation>Anzahl Reichen</translation>
+        <translation>Anzahl Reihen</translation>
     </message>
     <message>
         <source>Spacing:</source>
@@ -6093,11 +6954,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     <name>QG_LayerDialog</name>
     <message>
         <source>Layer Settings</source>
-        <translation>Layer Einstellungen</translation>
+        <translation>Einstellungen Ebene</translation>
     </message>
     <message>
         <source>Layer Name:</source>
-        <translation>Layer Name:</translation>
+        <translation>Ebenenname:</translation>
     </message>
     <message>
         <source>OK</source>
@@ -6105,7 +6966,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Abbrechen</translation>
+        <translation type="obsolete">Abbrechen</translation>
     </message>
     <message>
         <source>Default Pen</source>
@@ -6113,24 +6974,17 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
-    </message>
-    <message>
-        <source>Alt+O</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Esc</source>
-        <translation></translation>
+        <translation type="obsolete">&amp;OK</translation>
     </message>
     <message>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Help Layer should not appear in printout.</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Hilfsebene hat Instanzen von unendlichen geraden Linien, die für die geometrische Konstruktion verwendet werden können.
+Der Inhalt einer Hilfsebene ist nicht für den Ausdruck bestimmt.</translation>
     </message>
     <message>
         <source>Help Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Hilfsebene</translation>
     </message>
 </context>
 <context>
@@ -6141,51 +6995,55 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Show all layers</source>
-        <translation>Alle Layer anzeigen</translation>
+        <translation>Alle Ebenen anzeigen</translation>
     </message>
     <message>
         <source>Hide all layers</source>
-        <translation>Alle Layer verbergen</translation>
+        <translation>Alle Ebenen verbergen</translation>
     </message>
     <message>
         <source>Add a layer</source>
-        <translation>Layer hinzufügen</translation>
+        <translation>Ebene hinzufügen</translation>
     </message>
     <message>
         <source>Remove the current layer</source>
-        <translation>Aktuellen Layer entfernen</translation>
+        <translation>Aktuelle Ebene entfernen</translation>
     </message>
     <message>
         <source>Modify layer attributes / rename</source>
-        <translation>Layer Attribute editieren / umbenennen</translation>
+        <translation>Ebeneneigenschaften ändern / umbenennen</translation>
     </message>
     <message>
         <source>Layer Menu</source>
-        <translation>Layer Menu</translation>
+        <translation>Ebenen Menü</translation>
     </message>
     <message>
         <source>&amp;Defreeze all Layers</source>
-        <translation>Alle Layer &amp;auftauen</translation>
+        <translation>Alle Ebenen &amp;auftauen</translation>
     </message>
     <message>
         <source>&amp;Freeze all Layers</source>
-        <translation>Alle Layer &amp;einfrieren</translation>
+        <translation>Alle Ebenen &amp;einfrieren</translation>
     </message>
     <message>
         <source>&amp;Add Layer</source>
-        <translation>Layer &amp;hinzufügen</translation>
+        <translation>Ebene &amp;hinzufügen</translation>
     </message>
     <message>
         <source>&amp;Remove Layer</source>
-        <translation>Layer &amp;löschen</translation>
+        <translation>Ebene &amp;löschen</translation>
     </message>
     <message>
         <source>&amp;Edit Layer</source>
-        <translation>Layer&amp;attribute ändern</translation>
+        <translation>Ebenen&amp;eigenschaften ändern</translation>
     </message>
     <message>
         <source>&amp;Toggle Visibility</source>
-        <translation>&amp;Sichtbarkeit umschalten</translation>
+        <translation>S&amp;ichtbarkeit umschalten</translation>
+    </message>
+    <message>
+        <source>Looking for matching layer names</source>
+        <translation>Suche passende Ebenennamen</translation>
     </message>
 </context>
 <context>
@@ -6262,7 +7120,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Snap Point:</source>
-        <translation>Fang Punkt:</translation>
+        <translation>Fangpunkt:</translation>
     </message>
     <message>
         <source>Start</source>
@@ -6316,19 +7174,19 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Erzeuge geschlossene Kontur aus gezeichneten Linien</translation>
     </message>
     <message>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Letzte Linie rückgängig machen</translation>
     </message>
     <message>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Wiederhole letzte Zeichenfunktion</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished">Wieder herstellen</translation>
+        <translation>Wiederherstellen</translation>
     </message>
 </context>
 <context>
@@ -6426,43 +7284,43 @@ The contents of a Help Layer should not appear in printout.</source>
     <name>QG_LineTypeBox</name>
     <message>
         <source>By Layer</source>
-        <translation>Nach Layer</translation>
+        <translation>wie Ebene</translation>
     </message>
     <message>
         <source>By Block</source>
-        <translation>Nach Block</translation>
+        <translation>wie Block</translation>
     </message>
     <message>
         <source>No Pen</source>
-        <translation>Kein Stift</translation>
+        <translation>kein Stift</translation>
     </message>
     <message>
         <source>Continuous</source>
-        <translation>Durchgehend</translation>
+        <translation>durchgehend</translation>
     </message>
     <message>
         <source>Dot</source>
-        <translation>Gepunktet</translation>
+        <translation>gepunktet</translation>
     </message>
     <message>
         <source>Dot (small)</source>
-        <translation>Gepunktet (klein)</translation>
+        <translation>gepunktet (klein)</translation>
     </message>
     <message>
         <source>Dot (large)</source>
-        <translation>Gepunktet (gross)</translation>
+        <translation>gepunktet (gross)</translation>
     </message>
     <message>
         <source>Dash</source>
-        <translation>Gestrichelt</translation>
+        <translation>gestrichelt</translation>
     </message>
     <message>
         <source>Dash (small)</source>
-        <translation>Gestrichelt (klein)</translation>
+        <translation>gestrichelt (klein)</translation>
     </message>
     <message>
         <source>Dash (large)</source>
-        <translation>Gestrichelt (gross)</translation>
+        <translation>gestrichelt (gross)</translation>
     </message>
     <message>
         <source>Dash Dot</source>
@@ -6510,7 +7368,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Border (large)</source>
-        <translation>Rahmen (gross)</translation>
+        <translation>Rahmen (groß)</translation>
     </message>
     <message>
         <source>- Unchanged -</source>
@@ -6518,18 +7376,33 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
 </context>
 <context>
+    <name>QG_MTextOptions</name>
+    <message>
+        <source>Text Options</source>
+        <translation>Optionen für Text</translation>
+    </message>
+    <message>
+        <source>Text:</source>
+        <translation>Text:</translation>
+    </message>
+    <message>
+        <source>Angle:</source>
+        <translation>Winkel:</translation>
+    </message>
+</context>
+<context>
     <name>QG_ModifyOffsetOptions</name>
     <message>
         <source>Modify Offset Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Versatzoptionen ändern</translation>
     </message>
     <message>
         <source>Distance:</source>
-        <translation type="unfinished">Abstand:</translation>
+        <translation>Abstand:</translation>
     </message>
     <message>
         <source>Offset from original entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand vom Originalobjekt</translation>
     </message>
 </context>
 <context>
@@ -6548,7 +7421,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -6566,49 +7439,49 @@ The contents of a Help Layer should not appear in printout.</source>
     <name>QG_PenToolBar</name>
     <message>
         <source>Line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Linienfarbe</translation>
     </message>
     <message>
         <source>Line width</source>
-        <translation type="unfinished"></translation>
+        <translation>Linienstärke</translation>
     </message>
     <message>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Linientyp</translation>
     </message>
 </context>
 <context>
     <name>QG_PolylineEquidistantOptions</name>
     <message>
         <source>Line Relative Angle Options</source>
-        <translation type="unfinished">Optionen für Linien mit relativem Winkel</translation>
+        <translation>Optionen abstandsgleicher Polylinien</translation>
     </message>
     <message>
         <source>Spacing:</source>
-        <translation type="unfinished">Abstand:</translation>
+        <translation>Abstand:</translation>
     </message>
     <message>
         <source>Distance from original polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand von ursprünglicher Polylinie</translation>
     </message>
     <message>
         <source>Copies:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopien:</translation>
     </message>
 </context>
 <context>
     <name>QG_PolylineOptions</name>
     <message>
         <source>Polyline Options</source>
-        <translation type="unfinished">Polylinien Optionen</translation>
+        <translation>Optionen Polylinie</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished">Schliessen</translation>
+        <translation>Schließen</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">Zurück</translation>
+        <translation>Rückgängig</translation>
     </message>
     <message>
         <source>Arc</source>
@@ -6616,35 +7489,35 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Radius:</source>
-        <translation type="unfinished">Radius:</translation>
+        <translation>Radius:</translation>
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished">Linie</translation>
+        <translation>Linie</translation>
     </message>
     <message>
         <source>Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangential</translation>
     </message>
     <message>
         <source>Tan Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>Tan Radius</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Winkel</translation>
+        <translation>Winkel</translation>
     </message>
     <message>
         <source>Angle:</source>
-        <translation type="unfinished">Winkel:</translation>
+        <translation>Winkel:</translation>
     </message>
     <message>
         <source>Clockwise</source>
-        <translation type="unfinished">Uhrzeigersinn</translation>
+        <translation>Uhrzeigersinn</translation>
     </message>
     <message>
         <source>Counter Clockwise</source>
-        <translation type="unfinished">Gegenuhrzeigersinn</translation>
+        <translation>Gegenuhrzeigersinn</translation>
     </message>
 </context>
 <context>
@@ -6666,12 +7539,12 @@ The contents of a Help Layer should not appear in printout.</source>
         <translation>Auf Seite einpassen</translation>
     </message>
     <message>
-        <source>Paper scale factor larger than 1.0e6</source>
-        <translation type="unfinished"></translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Druckmaßstab ist auf den aktuellen Wert beschränkt</translation>
     </message>
     <message>
-        <source>Paper scale factor smaller than 1.0e-6</source>
-        <translation type="unfinished"></translation>
+        <source>fixed</source>
+        <translation>fixiert</translation>
     </message>
 </context>
 <context>
@@ -6709,11 +7582,11 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Ausgewählt</translation>
     </message>
     <message>
         <source>Total Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesamtlänge</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -6721,7 +7594,7 @@ The contents of a Help Layer should not appear in printout.</source>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Number of selected entities&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl ausgewählter Objekte</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -6729,7 +7602,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Total length of selected entities&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Gesamtlänge der ausgewählten Objekte</translation>
     </message>
 </context>
 <context>
@@ -6747,70 +7620,126 @@ p, li { white-space: pre-wrap; }
     <name>QG_SnapMiddleOptions</name>
     <message>
         <source>Snap Distance Options</source>
-        <translation type="unfinished">Optionen für Fangen mit Abstand</translation>
+        <translation>Optionen für Fangabstand</translation>
     </message>
     <message>
         <source>Middle Points:</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelpunkte:</translation>
     </message>
     <message>
         <source>Number of equidistant division points</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl abstandsgleicher Unterteilungspunkte</translation>
     </message>
 </context>
 <context>
     <name>QG_SnapToolBar</name>
     <message>
         <source>Snap</source>
-        <translation type="unfinished">Fangen</translation>
+        <translation>Fangen</translation>
     </message>
     <message>
         <source>Snap to Endpoints</source>
-        <translation type="unfinished">Endpunkte fangen</translation>
+        <translation>Endpunkte fangen</translation>
     </message>
     <message>
         <source>Snap to equidistant points of entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstandsgleiche Punkte von Objekten fangen</translation>
     </message>
     <message>
         <source>Snap to center points</source>
-        <translation type="unfinished">Mittelpunkte fangen</translation>
+        <translation>Mittelpunkte fangen</translation>
     </message>
     <message>
         <source>Snap to intersections automatically</source>
-        <translation type="unfinished">Schnittpunkte automatisch fangen</translation>
+        <translation>Schnittpunkte automatisch fangen</translation>
     </message>
     <message>
         <source>Snap to closest point on entity</source>
-        <translation type="unfinished">Nächsten Punkt auf einem Objekt fangen</translation>
+        <translation>Naheliegendsten Punkt eines Objekts fangen</translation>
     </message>
     <message>
         <source>Snap to point with given distance to endpoint</source>
-        <translation type="unfinished">Punkt mit gegebenem Abstand zu einem Endpunkt fangen</translation>
+        <translation>Punkt mit gegebenem Abstand zum Endpunkt fangen</translation>
     </message>
     <message>
         <source>Snap to intersections manually</source>
-        <translation type="unfinished">Schnittpunkte manuell fangen</translation>
+        <translation>Schnittpunkte manuell fangen</translation>
     </message>
     <message>
         <source>Snap to grid</source>
-        <translation type="unfinished">Rasterpunkte fangen</translation>
+        <translation>Rasterpunkte fangen</translation>
     </message>
     <message>
         <source>Restrict Horizontally</source>
-        <translation type="unfinished">Horizontal einschränken</translation>
+        <translation>Horizontal einschränken</translation>
     </message>
     <message>
         <source>Restrict Vertically</source>
-        <translation type="unfinished">Vertikal einschränken</translation>
+        <translation>Vertikal einschränken</translation>
     </message>
     <message>
         <source>Move relative Zero</source>
-        <translation type="unfinished">Relativer Nullpunkt setzen</translation>
+        <translation>Relativer Nullpunkt setzen</translation>
     </message>
     <message>
         <source>Lock relative Zero</source>
-        <translation type="unfinished">Relativen Nullpunkt festhalten</translation>
+        <translation>Relativen Nullpunkt fixieren</translation>
+    </message>
+    <message>
+        <source>Free Snap</source>
+        <translation>freies Fangen</translation>
+    </message>
+    <message>
+        <source>Snap on grid</source>
+        <translation>Raster fangen</translation>
+    </message>
+    <message>
+        <source>Snap on Endpoints</source>
+        <translation>Endpunkte fangen</translation>
+    </message>
+    <message>
+        <source>Snap on Entity</source>
+        <translation>Objekte fangen</translation>
+    </message>
+    <message>
+        <source>Snap Center</source>
+        <translation>Zentrum fangen</translation>
+    </message>
+    <message>
+        <source>Snap Middle</source>
+        <translation>Mittelpunkt fangen</translation>
+    </message>
+    <message>
+        <source>Snap Distance</source>
+        <translation>mit Abstand fangen</translation>
+    </message>
+    <message>
+        <source>Snap Intersection</source>
+        <translation>Schnittpunkte fangen</translation>
+    </message>
+    <message>
+        <source>Restrict Horizontal</source>
+        <translation>Horizontal einschränken</translation>
+    </message>
+    <message>
+        <source>Restrict Vertical</source>
+        <translation>Vertikal einschränken</translation>
+    </message>
+    <message>
+        <source>Restrict Orthogonal</source>
+        <translation>Orthogonal einschränken</translation>
+    </message>
+    <message>
+        <source>Restrict Nothing</source>
+        <translation>Keine Einschränkung</translation>
+    </message>
+    <message>
+        <source>Set relative zero position</source>
+        <translation>Relativen Nullpunkt setzen</translation>
+    </message>
+    <message>
+        <source>Lock relative zero position</source>
+        <translation>Relativen Nullpunkt fixieren</translation>
     </message>
 </context>
 <context>
@@ -6867,7 +7796,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Distance. Negative values for trimming, positive values for extending.</source>
-        <translation>Abstand. Negativer Wert für Verkürzen, Positiver Wert für verlängern.</translation>
+        <translation>Abstand. Negativer Wert für verkürzen, positiver Wert für verlängern.</translation>
     </message>
     <message>
         <source>Amount:</source>
@@ -6875,15 +7804,15 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished">Länge:</translation>
+        <translation>Länge:</translation>
     </message>
     <message>
         <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstand. Negative Werte zum Trimmer, positive zum Verlängern. Minuszeichen wird beim Trimmen auf absolute Gesamtlänge ignoriert.</translation>
     </message>
     <message>
         <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="unfinished"></translation>
+        <translation>Die eingegebene Länge wird als absolute Gesamtlänge nach dem Trimmen benutzt, nicht als Längenänderung</translation>
     </message>
 </context>
 <context>
@@ -6909,11 +7838,11 @@ p, li { white-space: pre-wrap; }
     <name>QG_WidthBox</name>
     <message>
         <source>By Layer</source>
-        <translation>Nach Layer</translation>
+        <translation>wie Ebene</translation>
     </message>
     <message>
         <source>By Block</source>
-        <translation>Nach Block</translation>
+        <translation>wie Block</translation>
     </message>
     <message>
         <source>Default</source>
@@ -6921,99 +7850,99 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>0.00mm</source>
-        <translation></translation>
+        <translation>0.00mm</translation>
     </message>
     <message>
         <source>0.05mm</source>
-        <translation></translation>
+        <translation>0.05mm</translation>
     </message>
     <message>
         <source>0.09mm</source>
-        <translation></translation>
+        <translation>0.09mm</translation>
     </message>
     <message>
         <source>0.13mm (ISO)</source>
-        <translation></translation>
+        <translation>0.13mm (ISO)</translation>
     </message>
     <message>
         <source>0.15mm</source>
-        <translation></translation>
+        <translation>0.15 mm</translation>
     </message>
     <message>
         <source>0.18mm (ISO)</source>
-        <translation></translation>
+        <translation>0.18mm (ISO)</translation>
     </message>
     <message>
         <source>0.20mm</source>
-        <translation></translation>
+        <translation>0.20mm</translation>
     </message>
     <message>
         <source>0.25mm (ISO)</source>
-        <translation></translation>
+        <translation>0.25mm (ISO)</translation>
     </message>
     <message>
         <source>0.30mm</source>
-        <translation></translation>
+        <translation>0.30mm</translation>
     </message>
     <message>
         <source>0.35mm (ISO)</source>
-        <translation></translation>
+        <translation>0.35mm (ISO)</translation>
     </message>
     <message>
         <source>0.40mm</source>
-        <translation></translation>
+        <translation>0.40mm</translation>
     </message>
     <message>
         <source>0.50mm (ISO)</source>
-        <translation></translation>
+        <translation>0.50mm (ISO)</translation>
     </message>
     <message>
         <source>0.53mm</source>
-        <translation></translation>
+        <translation>0.53mm</translation>
     </message>
     <message>
         <source>0.60mm</source>
-        <translation></translation>
+        <translation>0.60mm</translation>
     </message>
     <message>
         <source>0.70mm (ISO)</source>
-        <translation></translation>
+        <translation>0.70mm (ISO)</translation>
     </message>
     <message>
         <source>0.80mm</source>
-        <translation></translation>
+        <translation>0.80mm</translation>
     </message>
     <message>
         <source>0.90mm</source>
-        <translation></translation>
+        <translation>0.90 mm</translation>
     </message>
     <message>
         <source>1.00mm (ISO)</source>
-        <translation></translation>
+        <translation>1.00mm (ISO)</translation>
     </message>
     <message>
         <source>1.06mm</source>
-        <translation></translation>
+        <translation>1.06mm</translation>
     </message>
     <message>
         <source>1.20mm</source>
-        <translation></translation>
+        <translation>1.20 mm</translation>
     </message>
     <message>
         <source>1.40mm (ISO)</source>
-        <translation></translation>
+        <translation>1.40mm (ISO)</translation>
     </message>
     <message>
         <source>1.58mm</source>
-        <translation></translation>
+        <translation>1.58 mm</translation>
     </message>
     <message>
         <source>2.00mm (ISO)</source>
-        <translation></translation>
+        <translation>2.00mm (ISO)</translation>
     </message>
     <message>
         <source>2.11mm</source>
-        <translation></translation>
+        <translation>2.11mm</translation>
     </message>
     <message>
         <source>- Unchanged -</source>
@@ -7028,19 +7957,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Remove Layer</source>
-        <translation>Layer löschen</translation>
+        <translation>Ebene löschen</translation>
     </message>
     <message>
         <source>Layer &quot;%1&quot; and all entities on it will be removed.</source>
-        <translation>Layer &quot;%1&quot; und alle Objekte auf diesem Layer werden gelöscht.</translation>
+        <translation>Ebene &quot;%1&quot; und alle enthaltenen Objekte werden gelöscht.</translation>
     </message>
     <message>
         <source>Layer &quot;%1&quot; can never be removed.</source>
-        <translation>Layer &quot;%1&quot; kann nie entfernt werden.</translation>
+        <translation>Ebene &quot;%1&quot; kann nie entfernt werden.</translation>
     </message>
     <message>
         <source>Layer Dialog</source>
-        <translation>Layer Dialog</translation>
+        <translation>Ebenendialog</translation>
     </message>
     <message>
         <source>Remove Block</source>
@@ -7048,15 +7977,15 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Block &quot;%1&quot; and all its entities will be removed.</source>
-        <translation>Block &quot;%1&quot; und alle Objekte des Blocks werden gelöscht.</translation>
+        <translation>Block &quot;%1&quot; und alle Instanzen davon werden gelöscht.</translation>
     </message>
     <message>
         <source>Layer Properties</source>
-        <translation>Layer Eigenschaften</translation>
+        <translation>Ebeneneigenschaften</translation>
     </message>
     <message>
         <source>Layer with a name &quot;%1&quot; already exists. Please specify a different name.</source>
-        <translation>Ein Layer mit Name &quot;%1&quot; existiert bereits. Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Eine Ebene mit Name &quot;%1&quot; existiert bereits, bitte einen anderen Namen wählen.</translation>
     </message>
 </context>
 <context>
@@ -7093,39 +8022,39 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Windows Bitmap</source>
-        <translation></translation>
+        <translation>Windows Bitmap</translation>
     </message>
     <message>
         <source>Joint Photographic Experts Group</source>
-        <translation></translation>
+        <translation>JPEG-Bild</translation>
     </message>
     <message>
         <source>Multiple-image Network Graphics</source>
-        <translation></translation>
+        <translation>Netzwerkgrafik mit mehreren Bildern</translation>
     </message>
     <message>
         <source>Portable Bit Map</source>
-        <translation></translation>
+        <translation>Portables Bitmap</translation>
     </message>
     <message>
         <source>Portable Grey Map</source>
-        <translation></translation>
+        <translation>Portables Graustufen-Bitmap</translation>
     </message>
     <message>
         <source>Portable Network Graphic</source>
-        <translation></translation>
+        <translation>Portable Netzwerkgrafik</translation>
     </message>
     <message>
         <source>Portable Pixel Map</source>
-        <translation></translation>
+        <translation>Portable Rastergrafik</translation>
     </message>
     <message>
         <source>X Bitmap Format</source>
-        <translation></translation>
+        <translation>X Bitmap Format</translation>
     </message>
     <message>
         <source>X Pixel Map</source>
-        <translation></translation>
+        <translation>X PixMap</translation>
     </message>
     <message>
         <source>All Image Files (%1)</source>
@@ -7133,15 +8062,15 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Graphics Interchange Format</source>
-        <translation></translation>
+        <translation>GIF-Bildformat</translation>
     </message>
     <message>
         <source>Drawing Exchange %1</source>
-        <translation></translation>
+        <translation>Zeichnenformat %1</translation>
     </message>
     <message>
         <source>QCad 1.x file %1</source>
-        <translation></translation>
+        <translation>LibreCAD 1.x Datei %1</translation>
     </message>
     <message>
         <source>Font %1</source>
@@ -7153,87 +8082,87 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>None</source>
-        <translation></translation>
+        <translation>Keine</translation>
     </message>
     <message>
         <source>Inch</source>
-        <translation></translation>
+        <translation>Inch</translation>
     </message>
     <message>
         <source>Foot</source>
-        <translation></translation>
+        <translation>Fuß</translation>
     </message>
     <message>
         <source>Mile</source>
-        <translation></translation>
+        <translation>Meile</translation>
     </message>
     <message>
         <source>Millimeter</source>
-        <translation></translation>
+        <translation>Millimeter</translation>
     </message>
     <message>
         <source>Centimeter</source>
-        <translation></translation>
+        <translation>Zentimeter</translation>
     </message>
     <message>
         <source>Meter</source>
-        <translation></translation>
+        <translation>Meter</translation>
     </message>
     <message>
         <source>Kilometer</source>
-        <translation></translation>
+        <translation>Kilometer</translation>
     </message>
     <message>
         <source>Microinch</source>
-        <translation></translation>
+        <translation>Mikroinch</translation>
     </message>
     <message>
         <source>Mil</source>
-        <translation></translation>
+        <translation>Mil</translation>
     </message>
     <message>
         <source>Yard</source>
-        <translation></translation>
+        <translation>Yard</translation>
     </message>
     <message>
         <source>Angstrom</source>
-        <translation></translation>
+        <translation>Angström</translation>
     </message>
     <message>
         <source>Nanometer</source>
-        <translation></translation>
+        <translation>Nanometer</translation>
     </message>
     <message>
         <source>Micron</source>
-        <translation></translation>
+        <translation>Mikrometer</translation>
     </message>
     <message>
         <source>Decimeter</source>
-        <translation></translation>
+        <translation>Dezimeter</translation>
     </message>
     <message>
         <source>Decameter</source>
-        <translation></translation>
+        <translation>Dekameter</translation>
     </message>
     <message>
         <source>Hectometer</source>
-        <translation></translation>
+        <translation>Hektometer</translation>
     </message>
     <message>
         <source>Gigameter</source>
-        <translation></translation>
+        <translation>Gigameter</translation>
     </message>
     <message>
         <source>Astro</source>
-        <translation></translation>
+        <translation>Astronomische Einheit</translation>
     </message>
     <message>
         <source>Lightyear</source>
-        <translation></translation>
+        <translation>Lichtjahr</translation>
     </message>
     <message>
         <source>Parsec</source>
-        <translation></translation>
+        <translation>Parsec</translation>
     </message>
     <message>
         <source>Export Image</source>
@@ -7253,43 +8182,135 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Loading...</source>
-        <translation type="unfinished"></translation>
+        <translation>Lade...</translation>
     </message>
     <message>
         <source>enter an integer number</source>
-        <translation type="unfinished"></translation>
+        <translation>Ganzzahl eingeben</translation>
     </message>
     <message>
         <source>LibreCAD query</source>
-        <translation type="unfinished"></translation>
+        <translation>LibreCAD Anfrage</translation>
     </message>
     <message>
         <source>enter a number</source>
-        <translation type="unfinished"></translation>
+        <translation>Zahl eingeben</translation>
     </message>
     <message>
         <source>enter text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text eingeben</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation>LFF Schriftart %1</translation>
     </message>
     <message>
         <source>Jww %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Jww %1</translation>
     </message>
     <message>
         <source>Block %1 already exist, renamed to: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Block %1 existiert bereits; Er wurde zu %2 umbenannt</translation>
     </message>
     <message>
         <source>All Image Files (%1) </source>
-        <translation type="unfinished"></translation>
+        <translation>Alle Bilddateien (%1) </translation>
     </message>
     <message>
-        <source>New Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <source>Scalable Vector Graphics</source>
+        <translation>Skalierbare Vektorgrafik</translation>
+    </message>
+    <message>
+        <source>SGI Black &amp; White</source>
+        <translation>SGI Schwarz &amp; Weiß</translation>
+    </message>
+    <message>
+        <source>Encapsulated PostScript</source>
+        <translation>Encapsulated PostScript</translation>
+    </message>
+    <message>
+        <source>Encapsulated PostScript Format</source>
+        <translation>Encapsulated PostScript Format</translation>
+    </message>
+    <message>
+        <source>Encapsulated PostScript Interchange</source>
+        <translation>Encapsulated PostScript Austausch</translation>
+    </message>
+    <message>
+        <source>Windows Icon</source>
+        <translation>Windows Icon</translation>
+    </message>
+    <message>
+        <source>JPEG 2000</source>
+        <translation>JPEG 2000</translation>
+    </message>
+    <message>
+        <source>ZSoft Paintbrush</source>
+        <translation>ZSoft Paintbrush</translation>
+    </message>
+    <message>
+        <source>PC Paint</source>
+        <translation>PC Paint</translation>
+    </message>
+    <message>
+        <source>SGI-Bilddatei</source>
+        <translation>SGI-Bilddatei</translation>
+    </message>
+    <message>
+        <source>Targa Image File</source>
+        <translation>Targa Image File</translation>
+    </message>
+    <message>
+        <source>Tagged Image File Format</source>
+        <translation>Tagged Image File Format</translation>
+    </message>
+    <message>
+        <source>Old Drawing Exchange %1</source>
+        <translation>Altes Zeichnungsformat %1</translation>
+    </message>
+    <message>
+        <source>Opened dwg file version %1.</source>
+        <translation>DWG Datei Version %1 geöffnet.</translation>
+    </message>
+    <message>
+        <source>unknown error opening dwg file</source>
+        <translation>Unbekannter Fehler beim Öffnen der DWG Datei</translation>
+    </message>
+    <message>
+        <source>can&apos;t open this dwg file</source>
+        <translation>Öffnen der DWG Datei nicht möglich</translation>
+    </message>
+    <message>
+        <source>unsupported dwg version</source>
+        <translation>Nicht unterstützte DWG Version</translation>
+    </message>
+    <message>
+        <source>error reading file header in dwg file</source>
+        <translation>Fehler beim Lesen der DWG Kopfdaten</translation>
+    </message>
+    <message>
+        <source>error reading header vars in dwg file</source>
+        <translation>Fehler beim Lesen der DWG Variablen</translation>
+    </message>
+    <message>
+        <source>error reading classes in dwg file</source>
+        <translation>Fehler beim Lesen der DWG Klassen</translation>
+    </message>
+    <message>
+        <source>error reading offsets in dwg file</source>
+        <translation>Fehler beim Lesen der DWG Offsets</translation>
+    </message>
+    <message>
+        <source>error reading tables in dwg file</source>
+        <translation>Fehler beim Lesen der DWG Tabellen</translation>
+    </message>
+    <message>
+        <source>error reading entities in dwg file</source>
+        <translation>Fehler beim Lesen der DWG Objekte</translation>
+    </message>
+    <message>
+        <source>dwg Drawing %1</source>
+        <translation>DWG Zeichnung %1</translation>
     </message>
 </context>
 <context>
@@ -7311,7 +8332,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Rename Block</source>
-        <translation>Block um&amp;benennen</translation>
+        <translation>Block &amp;umbenennen</translation>
     </message>
     <message>
         <source>Rename Block and all Inserts</source>
@@ -7338,7 +8359,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Create Block</source>
-        <translation>&amp;Block erstellen</translation>
+        <translation>Block &amp;erstellen</translation>
     </message>
 </context>
 <context>
@@ -7349,7 +8370,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Edit Block</source>
-        <translation>Block &amp;editieren</translation>
+        <translation>Block &amp;bearbeiten</translation>
     </message>
 </context>
 <context>
@@ -7368,7 +8389,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Ex&amp;plode</source>
-        <translation type="unfinished"></translation>
+        <translation>Block aufb&amp;rechen</translation>
     </message>
 </context>
 <context>
@@ -7399,11 +8420,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Hide all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle &amp;verbergen</translation>
     </message>
     <message>
         <source>&amp;Show all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle &amp;anzeigen</translation>
     </message>
 </context>
 <context>
@@ -7518,6 +8539,17 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
 </context>
 <context>
+    <name>RS_ActionBlocksSave</name>
+    <message>
+        <source>&amp;Save Block</source>
+        <translation>Block &amp;speichern</translation>
+    </message>
+    <message>
+        <source>No block activated to save</source>
+        <translation>Kein Block zum Speichern ausgewählt</translation>
+    </message>
+</context>
+<context>
     <name>RS_ActionBlocksToggleView</name>
     <message>
         <source>Toggle Block Visibility</source>
@@ -7533,7 +8565,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Toggle Block &amp;Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;ichtbarkeit Block umschalten</translation>
     </message>
 </context>
 <context>
@@ -7948,7 +8980,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify base entity</source>
-        <translation>Basiselement angeben</translation>
+        <translation>Basisobjekt angeben</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -7960,15 +8992,15 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation>Basiselement angeben</translation>
+        <translation>Basisobjekt angeben</translation>
     </message>
     <message>
         <source>Specify end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Endpunkt angeben</translation>
     </message>
     <message>
         <source>Arc &amp;Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>Bogen &amp;tangential</translation>
     </message>
 </context>
 <context>
@@ -8119,58 +9151,190 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionDrawCircleInscribe</name>
     <message>
         <source>Circle &amp;Inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Inkreis</translation>
     </message>
     <message>
         <source>Specify the first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Erste Linie auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify the second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweite Linie angeben</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify the third line</source>
-        <translation type="unfinished"></translation>
+        <translation>Dritte Linie auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan1_2P</name>
+    <message>
+        <source>Circle Tangential 2 P&amp;oints</source>
+        <translation>Kreis tangential zu 2 P&amp;unkten</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Specify the first point on the tangent circle</source>
+        <translation>Ersten Punkt auf tangentem Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Specify the second point on the tangent circle</source>
+        <translation>Zweiten Punkt auf tangentem Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation>Mittelpunkt des tangenten Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Specify a line/arc/circle</source>
+        <translation>Eine Linie/Bogen/Kreis auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan2</name>
+    <message>
+        <source>Circle Tangential &amp;2</source>
+        <translation>Kreis tangential &amp;2</translation>
+    </message>
+    <message>
+        <source>Specify the first line/arc/circle</source>
+        <translation>Erste Linie/Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Specify the second line/arc/circle</source>
+        <translation>Zweite Linie/Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation>Mittelpunkt des tangenten Kreis auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan2_1P</name>
+    <message>
+        <source>Common Tangential Circle 1 Point</source>
+        <translation>Allgemeiner tangentialer Kreis 1 Punkt</translation>
+    </message>
+    <message>
+        <source>Specify a line/arc/circle</source>
+        <translation>Eine Linie/Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Specify the another arc/circle</source>
+        <translation>Anderen Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Specify a point on the tangent circle</source>
+        <translation>Einen Punkt auf dem tangentialen Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation>Mittelpunkt des tangentialen Kreis auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawCircleTan3</name>
+    <message>
+        <source>Circle Tangential &amp;3</source>
+        <translation>Kreis tangential &amp;3</translation>
+    </message>
+    <message>
+        <source>Specify the first arc/circle</source>
+        <translation type="obsolete">Ersten Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Specify the second arc/circle</source>
+        <translation type="obsolete">Zweiten Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Specify the third arc/circle</source>
+        <translation type="obsolete">Dritten Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Select the center of the tangent circle</source>
+        <translation>Mittelpunkt des tangentialen Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Specify the first line/arc/circle</source>
+        <translation>Erste Linie/Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Specify the second line/arc/circle</source>
+        <translation>Zweite Linie/Bogen/Kreis auswählen</translation>
+    </message>
+    <message>
+        <source>Specify the third line/arc/circle</source>
+        <translation>Dritte Linie/Bogen/Kreis auswählen</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipse4Points</name>
     <message>
         <source>Ellipse &amp;4 Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipse &amp;4 Punkte</translation>
     </message>
     <message>
         <source>Specify the first point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersten Punkt auf der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify the second point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweiten Punkt auf der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify the third point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Dritten Punkt auf der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Specify the fourth point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Vierten Punkt auf der Ellipse auswählen</translation>
     </message>
 </context>
 <context>
@@ -8233,100 +9397,100 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Ellipse &amp;Arc (Axis)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipse &amp;Bogen (Achse)</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipseCenter3Points</name>
     <message>
         <source>Ellipse Center and &amp;3 Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipse Mittelpunkt und &amp;3 Punkte</translation>
     </message>
     <message>
         <source>Specify the center of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelpunkt der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify the first point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersten Punkt auf der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Specify the second point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweiten Punkt auf der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify the third point on ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Dritten Punkt auf der Ellipse auswählen</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipseFociPoint</name>
     <message>
         <source>Ellipse &amp;Foci Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipse Bre&amp;nnpunkte</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
-        <translation type="unfinished">Ungültiger Ausdruck</translation>
+        <translation>Ungültiger Ausdruck</translation>
     </message>
     <message>
         <source>Specify first focus of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersten Brennpunkt der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify second focus of ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweiten Brennpunkt auf der Ellipse auswählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify a point on ellipse or total distance to foci</source>
-        <translation type="unfinished"></translation>
+        <translation>Einen Punkt auf der Ellipse auswählen oder die Gesamtlänge der Brennstrahlen angeben</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipseInscribe</name>
     <message>
         <source>Ellipse &amp;Inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipse &amp;Innenliegend</translation>
     </message>
     <message>
         <source>Specify the first line</source>
-        <translation type="unfinished"></translation>
+        <translation>Erste Linie auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify the second line</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweite Linie auswählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify the third line</source>
-        <translation type="unfinished"></translation>
+        <translation>Dritte Linie auswählen</translation>
     </message>
     <message>
         <source>Specify the fourth line</source>
-        <translation type="unfinished"></translation>
+        <translation>Vierte Linie auswählen</translation>
     </message>
 </context>
 <context>
@@ -8337,7 +9501,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Hatch</source>
-        <translation>&amp;Schraffur</translation>
+        <translation>Schra&amp;ffur</translation>
     </message>
     <message>
         <source>Draw Hatches and Solid Fills</source>
@@ -8392,7 +9556,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Insert &amp;Image</source>
-        <translation type="unfinished"></translation>
+        <translation>B&amp;ild einfügen</translation>
+    </message>
+    <message>
+        <source>Enter dpi:</source>
+        <translation>DPI eingeben:</translation>
     </message>
 </context>
 <context>
@@ -8411,7 +9579,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation>Kann nicht zurück: Noch nicht genug Segmente definiert.</translation>
+        <translation>Rückgängig nicht möglich: Noch nicht genug Objekte definiert.</translation>
     </message>
     <message>
         <source>Specify first point:</source>
@@ -8443,11 +9611,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kann Liniensequenz nicht schließen. Nicht genügend Objekte ausgewählt oder bereits geschlossen.</translation>
     </message>
     <message>
         <source>Cannot redo: Not previous line segment defined.</source>
-        <translation type="unfinished"></translation>
+        <translation>Wiederherstellen nicht möglich: Kein vorausgehendes Objekt ausgewählt.</translation>
     </message>
 </context>
 <context>
@@ -8519,7 +9687,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Vertical</source>
-        <translation type="unfinished">Vertikal</translation>
+        <translation>Vertikal</translation>
     </message>
 </context>
 <context>
@@ -8620,30 +9788,30 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Vertical</source>
-        <translation type="unfinished">Vertikal</translation>
+        <translation>Vertikal</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawLineOrthTan</name>
     <message>
         <source>Tangent &amp;Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangente &amp;Rechtwinklig</translation>
     </message>
     <message>
         <source>Select a line</source>
-        <translation type="unfinished"></translation>
+        <translation>Eine Linie auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Select circle, arc or ellipse</source>
-        <translation type="unfinished">Kreisbogen, Kreis oder Ellipse wählen</translation>
+        <translation>Kreis, Bogen oder Ellipse auswählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
 </context>
 <context>
@@ -8670,7 +9838,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify Distance &lt;%1&gt; or select entity or [%2]</source>
-        <translation>Abstand &lt;%1&gt; angeben oder [%2]</translation>
+        <translation>Abstand &lt;%1&gt; angeben oder Objekt wählen oder [%2]</translation>
     </message>
     <message>
         <source>Parallel</source>
@@ -8690,11 +9858,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Concentric</source>
-        <translation type="unfinished">&amp;Konzentrisch</translation>
+        <translation>&amp;Konzentrisch</translation>
     </message>
     <message>
         <source>&amp;Parallel</source>
-        <translation type="unfinished">&amp;Parallel</translation>
+        <translation>&amp;Parallel</translation>
     </message>
 </context>
 <context>
@@ -8713,7 +9881,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select entity</source>
-        <translation>Objekt selektieren</translation>
+        <translation>Objekt auswählen</translation>
     </message>
     <message>
         <source>Specify through point</source>
@@ -8826,62 +9994,62 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionDrawLinePolygonCenCor</name>
     <message>
         <source>Pol&amp;ygon (Cen,Cor)</source>
-        <translation type="unfinished">Pol&amp;ygon (Zentrum,Ecke)</translation>
+        <translation>Pol&amp;ygon (Mittelpunkt,Ecke)</translation>
     </message>
     <message>
         <source>Specify center</source>
-        <translation type="unfinished">Zentrum angeben</translation>
+        <translation>Mittelpunkt auswählen</translation>
     </message>
     <message>
         <source>Specify a corner</source>
-        <translation type="unfinished">Eine Ecke angeben</translation>
+        <translation>Eine Ecke auswählen</translation>
     </message>
     <message>
         <source>Enter number:</source>
-        <translation type="unfinished"></translation>
+        <translation>Anzahl eingeben:</translation>
     </message>
     <message>
         <source>Not a valid number. Try 1..9999</source>
-        <translation type="unfinished">Keine gültige Anzahl. Versuchen Sie 1..9999</translation>
+        <translation>Keine gültige Anzahl. Versuchen Sie 1..9999</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
-        <translation type="unfinished">Ungültiger Ausdruck</translation>
+        <translation>Ungültiger Ausdruck</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawLinePolygonCorCor</name>
     <message>
         <source>Polygo&amp;n (Cor,Cor)</source>
-        <translation type="unfinished">Polygo&amp;n (2 Ecken)</translation>
+        <translation>Polygo&amp;n (2 Ecken)</translation>
     </message>
     <message>
         <source>Specify first corner</source>
-        <translation type="unfinished">Erste Ecke angeben</translation>
+        <translation>Erste Ecke auswählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify second corner</source>
-        <translation type="unfinished">Zweite Ecke angeben</translation>
+        <translation>Zweite Ecke auswählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Number:</source>
-        <translation type="unfinished">Anzahl:</translation>
+        <translation>Anzahl:</translation>
     </message>
     <message>
         <source>Not a valid number. Try 1..9999</source>
-        <translation type="unfinished">Keine gültige Anzahl. Versuchen Sie 1..9999</translation>
+        <translation>Keine gültige Anzahl. Versuchen Sie 1..9999</translation>
     </message>
     <message>
         <source>Not a valid expression.</source>
-        <translation type="unfinished">Kein gültiger Befehl.</translation>
+        <translation>Ungültiger Ausdruck.</translation>
     </message>
 </context>
 <context>
@@ -8971,7 +10139,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select base entity</source>
-        <translation>Basis Objekt wählen</translation>
+        <translation>Basisobjekt wählen</translation>
     </message>
     <message>
         <source>Specify position</source>
@@ -9053,11 +10221,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select first circle or arc</source>
-        <translation>Ersten Kreisbogen oder Kreis wählen</translation>
+        <translation type="obsolete">Ersten Kreisbogen oder Kreis wählen</translation>
     </message>
     <message>
         <source>Select second circle or arc</source>
-        <translation>Zweiten Kreisbogen oder Kreis wählen</translation>
+        <translation type="obsolete">Zweiten Kreisbogen oder Kreis wählen</translation>
     </message>
     <message>
         <source>Back</source>
@@ -9074,6 +10242,37 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Draw tangent (circle, circle)</source>
         <translation type="obsolete">Tangente von Kreis zu Kreis zeichnen</translation>
+    </message>
+    <message>
+        <source>Select first circle or ellipse</source>
+        <translation>Ersten Kreis oder Ellipse auswählen</translation>
+    </message>
+    <message>
+        <source>Select second circle or ellipse</source>
+        <translation>Zweiten Kreis oder Ellipse auswählen</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionDrawMText</name>
+    <message>
+        <source>&amp;MText</source>
+        <translation>Text &amp;mehrzeilig</translation>
+    </message>
+    <message>
+        <source>Specify insertion point</source>
+        <translation>Einfügepunkt angeben</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Enter text:</source>
+        <translation>Text eingeben:</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
     </message>
 </context>
 <context>
@@ -9107,39 +10306,39 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Polyline</source>
-        <translation type="unfinished">&amp;Polylinie</translation>
+        <translation>Pol&amp;ylinie</translation>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation type="unfinished">Polylinien zeichnen</translation>
+        <translation>Polylinien zeichnen</translation>
     </message>
     <message>
         <source>Specify first point</source>
-        <translation type="unfinished">Ersten Punkt angeben</translation>
+        <translation>Ersten Punkt angeben</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify next point or [%1]</source>
-        <translation type="unfinished">Nächsten Punkt angeben oder [%1]</translation>
+        <translation>Nächsten Punkt angeben oder [%1]</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Zurück</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify next point</source>
-        <translation type="unfinished">Nächsten Punkt angeben</translation>
+        <translation>Nächsten Punkt angeben</translation>
     </message>
     <message>
         <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
-        <translation type="unfinished">Kann Liniensequenz nicht schliessen: Noch nicht genug Segmente definiert.</translation>
+        <translation>Kann Liniensequenz nicht schliessen: Noch nicht genug Objekte definiert.</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished">Kann nicht zurück: Noch nicht genug Segmente definiert.</translation>
+        <translation>Rückgängig nicht möglich: Noch nicht genug Objekte definiert.</translation>
     </message>
     <message>
         <source>Draw</source>
@@ -9186,7 +10385,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation>Kann nicht zurück: Noch nicht genug Segmente definiert.</translation>
+        <translation>Rückgängig nicht möglich: Noch nicht genug Objekte definiert.</translation>
     </message>
 </context>
 <context>
@@ -9218,6 +10417,10 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Draw Text Entities</source>
         <translation type="obsolete">Text Objekt erstellen</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Zweiten Punkt angeben</translation>
     </message>
 </context>
 <context>
@@ -9306,7 +10509,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Redo</source>
-        <translation>&amp;Wieder herstellen</translation>
+        <translation>&amp;Wiederherstellen</translation>
     </message>
     <message>
         <source>Redoes last action</source>
@@ -9314,11 +10517,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Nothing to undo!</source>
-        <translation type="unfinished"></translation>
+        <translation>Nichts Rückgängig zu machen!</translation>
     </message>
     <message>
         <source>Nothing to redo!</source>
-        <translation type="unfinished"></translation>
+        <translation>Nichts Wiederherzustellen!</translation>
     </message>
 </context>
 <context>
@@ -9329,11 +10532,18 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;New</source>
-        <translation type="unfinished">&amp;Neu</translation>
+        <translation>&amp;Neu</translation>
     </message>
     <message>
         <source>Creates a new drawing</source>
         <translation type="obsolete">Erstellt eine neue Zeichnung</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionFileNewTemplate</name>
+    <message>
+        <source>New From &amp;Template</source>
+        <translation>Neu von &amp;Vorlage</translation>
     </message>
 </context>
 <context>
@@ -9421,11 +10631,15 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>An&amp;gle between two lines</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Winkel zwischen zwei Linien</translation>
     </message>
     <message>
         <source>Angle: %1</source>
-        <translation type="unfinished">Winkel: %1</translation>
+        <translation>Winkel: %1</translation>
+    </message>
+    <message>
+        <source> or %1%2</source>
+        <translation> oder %1%2</translation>
     </message>
 </context>
 <context>
@@ -9472,18 +10686,18 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Polygonal &amp;Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Polygon&amp;fläche</translation>
     </message>
     <message>
         <source>Closing Point: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Endpunkt: %1/%2</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionInfoDist</name>
     <message>
         <source>Distance: %1</source>
-        <translation>Abstand: %1</translation>
+        <translation type="obsolete">Abstand: %1</translation>
     </message>
     <message>
         <source>Specify first point of distance</source>
@@ -9507,11 +10721,15 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Distance Point to Point</source>
-        <translation>&amp;Abstand Punkt zu Punkt</translation>
+        <translation>Abstand &amp;Punkt zu Punkt</translation>
     </message>
     <message>
         <source>Measures the distance between two points</source>
         <translation type="obsolete">Misst die Distanz zwischen zwei Punkten</translation>
+    </message>
+    <message>
+        <source>Distance: %1 Cartesian: (%2 , %3), Polar: (%4&lt;%5 </source>
+        <translation>Abstand: %1 kartesisch: (%2 , %3), polar: (%4&lt;%5) </translation>
     </message>
 </context>
 <context>
@@ -9542,7 +10760,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Distance Entity to Point</source>
-        <translation>A&amp;bstand Objekt zu Punkt</translation>
+        <translation>Abstand &amp;Objekt zu Punkt</translation>
     </message>
     <message>
         <source>Measures the distance between an entity and a point</source>
@@ -9557,11 +10775,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Point is inside selected contour.</source>
-        <translation>Punkt ist innerhalb der selektierten Kontur.</translation>
+        <translation>Punkt ist innerhalb der ausgewählten Kontur.</translation>
     </message>
     <message>
         <source>Point is outside selected contour.</source>
-        <translation>Punkt ist ausserhalb der selektierten Kontur.</translation>
+        <translation>Punkt ist ausserhalb der ausgewählten Kontur.</translation>
     </message>
     <message>
         <source>Specify point</source>
@@ -9584,11 +10802,11 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionInfoTotalLength</name>
     <message>
         <source>Total Length of selected entities: %1</source>
-        <translation>Totale Länge der selektierten Objekte: %1</translation>
+        <translation>Gesamtlänge der ausgewählten Objekte: %1</translation>
     </message>
     <message>
         <source>At least one of the selected entities cannot be measured.</source>
-        <translation>Mindestens eines der selektierten Objekte kann nicht gemessen werden.</translation>
+        <translation>Mindestens eines der ausgewählten Objekte kann nicht gemessen werden.</translation>
     </message>
     <message>
         <source>Total length of selected entities</source>
@@ -9596,7 +10814,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Total length of selected entities</source>
-        <translation>&amp;Totale Länge der ausgewählen Elemente</translation>
+        <translation>&amp;Gesamtlänge der ausgewählen Objekte</translation>
     </message>
     <message>
         <source>Measures the total length of all selected entities</source>
@@ -9611,7 +10829,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Add Layer</source>
-        <translation>Layer &amp;hinzufügen</translation>
+        <translation>Ebene &amp;hinzufügen</translation>
     </message>
 </context>
 <context>
@@ -9622,7 +10840,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Edit Layer</source>
-        <translation>Layer &amp;editieren</translation>
+        <translation>Ebene &amp;Einstellungen</translation>
     </message>
 </context>
 <context>
@@ -9653,11 +10871,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Hide all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle &amp;verbergen</translation>
     </message>
     <message>
         <source>&amp;Show all</source>
-        <translation type="unfinished"></translation>
+        <translation>Alle an&amp;zeigen</translation>
     </message>
 </context>
 <context>
@@ -9668,7 +10886,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Remove Layer</source>
-        <translation>Layer &amp;löschen</translation>
+        <translation>Ebene &amp;löschen</translation>
     </message>
 </context>
 <context>
@@ -9687,14 +10905,14 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Toggle Layer Loc&amp;k</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sperre umschalten </translation>
     </message>
 </context>
 <context>
     <name>RS_ActionLayersTogglePrint</name>
     <message>
         <source>Toggle Layer &amp;Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Ebene &amp;drucken umschalten</translation>
     </message>
 </context>
 <context>
@@ -9713,7 +10931,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Toggle Layer Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;ichtbarkeit umschalten</translation>
     </message>
 </context>
 <context>
@@ -9767,7 +10985,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>(Un-)&amp;Lock Relative Zero</source>
-        <translation>Relativen Nullpunkt &amp;festhalten / loslassen</translation>
+        <translation>Relativen Nullpunkt &amp;sperren / freigeben</translation>
     </message>
     <message>
         <source>(Un-)Lock relative Zero</source>
@@ -9782,7 +11000,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Attributes</source>
-        <translation>&amp;Attribute</translation>
+        <translation>Attrib&amp;ute</translation>
     </message>
     <message>
         <source>Modify Entity Attributes</source>
@@ -9848,7 +11066,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify entity to cut</source>
-        <translation>Zu schneidendes Objekt wählen</translation>
+        <translation>abzuschneidendes Objekt wählen</translation>
     </message>
     <message>
         <source>Back</source>
@@ -9860,7 +11078,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify cutting point</source>
-        <translation>Schnittpunkt angeben</translation>
+        <translation>Schnittpunkt auswählen</translation>
     </message>
     <message>
         <source>Entity must be a line, arc or circle.</source>
@@ -9868,7 +11086,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cutting point is invalid.</source>
-        <translation>Schnittpunkt ist ungültig.</translation>
+        <translation>Position des Schnittpunkts ist ungültig.</translation>
     </message>
     <message>
         <source>Cutting point is not on entity.</source>
@@ -9888,11 +11106,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Divide</source>
-        <translation type="unfinished"></translation>
+        <translation>Au&amp;ftrennen</translation>
     </message>
     <message>
         <source>Entity must be a line, arc, circle or ellipse.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Linie, Bogen, Kreis oder Ellipse sein.</translation>
     </message>
 </context>
 <context>
@@ -9946,35 +11164,35 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Entities not in the same polyline.</source>
-        <translation>Elemente nicht in der gleichen Polylinie.</translation>
+        <translation>Objekte nicht in der gleichen Polylinie.</translation>
     </message>
     <message>
         <source>Parent of second entity is not a polyline</source>
-        <translation>Zweites Element nicht in Polylinie</translation>
+        <translation>Zweites Objekt nicht in Polylinie</translation>
     </message>
     <message>
         <source>Parent of second entity is NULL</source>
-        <translation>Zweites Element ist NULL</translation>
+        <translation>Zweites Objekt ist NULL</translation>
     </message>
     <message>
         <source>One of the chosen entities is NULL</source>
-        <translation>Eines der Elemente ist NULL</translation>
+        <translation>Eines der Objekte ist NULL</translation>
     </message>
     <message>
         <source>Parent of first entity is not a polyline</source>
-        <translation>Erstes Element nicht in Polylinie</translation>
+        <translation>Erstes Objekt nicht in Polylinie</translation>
     </message>
     <message>
         <source>Parent of first entity is NULL</source>
-        <translation>Erstes Element ist NULL</translation>
+        <translation>Erstes Objekt ist NULL</translation>
     </message>
     <message>
         <source>First entity is NULL</source>
-        <translation>Erstes Element ist NULL</translation>
+        <translation>Erstes Objekt ist NULL</translation>
     </message>
     <message>
         <source>Second entity is NULL</source>
-        <translation>Zweites Element ist NULL</translation>
+        <translation>Zweites Objekt ist NULL</translation>
     </message>
 </context>
 <context>
@@ -9993,7 +11211,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Delete selected</source>
-        <translation>Selektierte &amp;löschen</translation>
+        <translation>Ausge&amp;wählte löschen</translation>
     </message>
     <message>
         <source>Delete selected entities</source>
@@ -10008,7 +11226,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Properties</source>
-        <translation>&amp;Eigenschaften</translation>
+        <translation>&amp;Geometrie</translation>
     </message>
     <message>
         <source>Modify Entity Properties</source>
@@ -10023,7 +11241,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Explode Text into Letters</source>
-        <translation>&amp;Text in Buchstaben aufbrechen</translation>
+        <translation>Te&amp;xt in Buchstaben aufbrechen</translation>
     </message>
     <message>
         <source>Explodes Text Entities into single Letters</source>
@@ -10054,7 +11272,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Mirror</source>
-        <translation>S&amp;piegeln</translation>
+        <translation>Sp&amp;iegeln</translation>
     </message>
     <message>
         <source>Mirror Entities</source>
@@ -10105,7 +11323,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Invalid number of copies, use %1 </source>
-        <translation type="unfinished"></translation>
+        <translation>Ungültige Anzahl von Kopien, benutze %1 </translation>
     </message>
 </context>
 <context>
@@ -10160,15 +11378,15 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionModifyOffset</name>
     <message>
         <source>&amp;Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Versatz</translation>
     </message>
     <message>
         <source>Specify direction of offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Richtung des Versatz angeben</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
 </context>
 <context>
@@ -10195,11 +11413,11 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify rotation center</source>
-        <translation type="unfinished"></translation>
+        <translation>Mittelpunkt der Drehung angeben</translation>
     </message>
     <message>
         <source>Specify target point to rotate to</source>
-        <translation type="unfinished"></translation>
+        <translation>Zielpunkt der Drehung angeben</translation>
     </message>
 </context>
 <context>
@@ -10265,7 +11483,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>&amp;Runden</translation>
+        <translation>Run&amp;den</translation>
     </message>
     <message>
         <source>Round Entities</source>
@@ -10327,7 +11545,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Stretch</source>
-        <translation>&amp;Strecken</translation>
+        <translation>Strec&amp;ken</translation>
     </message>
     <message>
         <source>Stretch Entities</source>
@@ -10350,7 +11568,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select limiting entity</source>
-        <translation>Limitierendes Objekt wählen</translation>
+        <translation>Begrenzendes Objekt wählen</translation>
     </message>
     <message>
         <source>Select second trim entity</source>
@@ -10378,7 +11596,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Trim Two</source>
-        <translation>&amp;Trimmen Zwei</translation>
+        <translation>Trimmen &amp;beide</translation>
     </message>
     <message>
         <source>Trim two Entities</source>
@@ -10389,11 +11607,11 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionModifyTrimAmount</name>
     <message>
         <source>No entity found. </source>
-        <translation>Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden. </translation>
     </message>
     <message>
         <source>The chosen Entity is in a block. Please edit the block.</source>
-        <translation>Das gewählte Objekt ist Teil eines Blocks. Bitte editieren Sie den Block.</translation>
+        <translation>Das gewählte Objekt ist Teil eines Blocks. Bitte den Block bearbeiten.</translation>
     </message>
     <message>
         <source>The chosen Entity is not an atomic entity or cannot be trimmed.</source>
@@ -10405,7 +11623,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select entity to trim or enter distance:</source>
-        <translation>Zu trimmendes Objekt wählen oder Trimlänge eingeben:</translation>
+        <translation>Zu trimmendes Objekt wählen oder Länge eingeben:</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -10417,7 +11635,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Lengthen</source>
-        <translation>&amp;Verlängern</translation>
+        <translation>Verlä&amp;ngern</translation>
     </message>
     <message>
         <source>Lengthen by a given amount</source>
@@ -10437,6 +11655,49 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Settings for the current Drawing</source>
         <translation type="obsolete">Einstellungen für die aktuelle Zeichnung</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionOrder</name>
+    <message>
+        <source>move to bottom</source>
+        <translation>nach unten verschieben</translation>
+    </message>
+    <message>
+        <source>set to bottom</source>
+        <translation>ganz nach unten</translation>
+    </message>
+    <message>
+        <source>lower after entity</source>
+        <translation>nach unten, hinter Objekt</translation>
+    </message>
+    <message>
+        <source>lower over entity</source>
+        <translation>nach unten, über Objekt</translation>
+    </message>
+    <message>
+        <source>raise over entity</source>
+        <translation>nach oben, über Objekt</translation>
+    </message>
+    <message>
+        <source>move to top</source>
+        <translation>nach oben verschieben</translation>
+    </message>
+    <message>
+        <source>set to top</source>
+        <translation>ganz nach oben</translation>
+    </message>
+    <message>
+        <source>No Entity found.</source>
+        <translation>Kein Objekt gefunden.</translation>
+    </message>
+    <message>
+        <source>Choose entity for order</source>
+        <translation>Objekt zum Verschieben auswählen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
     </message>
 </context>
 <context>
@@ -10463,7 +11724,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify new node</source>
@@ -10471,7 +11732,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Polylinien-Segment angeben</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Add node</source>
@@ -10483,35 +11744,35 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Add node</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Knoten hinzufügen</translation>
     </message>
     <message>
         <source>Add polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
+        <translation>Knoten zur Polylinie hinzufügen</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Polylinie sein.</translation>
     </message>
     <message>
         <source>Adding point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkt ist ungültig.</translation>
     </message>
     <message>
         <source>Adding point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Punkt liegt nicht auf dem Objekt.</translation>
     </message>
     <message>
         <source>Specify polyline to add nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestimme die Polylinie, um Punkte hinzuzufügen</translation>
     </message>
     <message>
         <source>Specify adding node&apos;s point</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestimme die Lage des neuen Punktes</translation>
     </message>
 </context>
 <context>
@@ -10542,7 +11803,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Append node</source>
@@ -10554,47 +11815,47 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>A&amp;ppend node</source>
-        <translation type="unfinished"></translation>
+        <translation>Knoten &amp;hinzufügen</translation>
     </message>
     <message>
         <source>Append polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
+        <translation>Knoten der Polylinie hinzufügen</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Polylinie sein.</translation>
     </message>
     <message>
         <source>Click somewhere near the beginning or end of existing polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>In der Nähe vom Anfang oder Ende einer vorhandenen Polylinie klicken.</translation>
     </message>
     <message>
         <source>Specify the polyline somewhere near the beginning or end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Die Polylinie nahe bei ihrem Anfangs- oder Endpunkt bestimmen</translation>
     </message>
     <message>
         <source>Specify next point or [%1]</source>
-        <translation type="unfinished">Nächsten Punkt angeben oder [%1]</translation>
+        <translation>Nächsten Punkt angeben oder [%1]</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify next point</source>
-        <translation type="unfinished">Nächsten Punkt angeben</translation>
+        <translation>Nächsten Punkt angeben</translation>
     </message>
     <message>
         <source>Can not append nodes in a closed polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Einer geschlossenen Polylinie kann kein Knoten angehängt werden.</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished">Kann nicht zurück: Noch nicht genug Segmente definiert.</translation>
+        <translation>Rückgängig nicht möglich: Noch nicht genug Objekte definiert.</translation>
     </message>
 </context>
 <context>
@@ -10621,7 +11882,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify node to delete</source>
@@ -10629,7 +11890,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Zurück</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Delete node</source>
@@ -10637,35 +11898,43 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Delete node</source>
-        <translation type="unfinished">Knoten &amp;löschen</translation>
+        <translation>Knoten &amp;löschen</translation>
     </message>
     <message>
         <source>Delete polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
+        <translation>Knoten der Polylinie löschen</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Polylinie sein.</translation>
     </message>
     <message>
         <source>Adding point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Punkt ist ungültig.</translation>
     </message>
     <message>
         <source>Adding point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Punkt liegt nicht auf dem Objekt.</translation>
     </message>
     <message>
         <source>Specify polyline to delete node</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestimme Polylinie um Knoten zu löschen</translation>
     </message>
     <message>
         <source>Specify deleting node&apos;s point</source>
-        <translation type="unfinished"></translation>
+        <translation>Bestimme zu löschenden Knotenpunkt</translation>
+    </message>
+    <message>
+        <source>Deleting point is invalid.</source>
+        <translation>Der zu löschende Punkt ist ungültig.</translation>
+    </message>
+    <message>
+        <source>Deleting point is not on entity.</source>
+        <translation>Der zu löschende Punkt gehört zu keinem Objekt.</translation>
     </message>
 </context>
 <context>
@@ -10692,7 +11961,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify first limiting node</source>
@@ -10700,7 +11969,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Zurück</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Specify second limiting node</source>
@@ -10720,101 +11989,105 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Delete &amp;between two nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Löschen &amp;zwischen zwei Knoten</translation>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation type="unfinished">Löschen zwischen zwei Knoten</translation>
+        <translation>Löschen zwischen zwei Knoten</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Polylinie sein.</translation>
     </message>
     <message>
         <source>Deletinging point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der zu löschende Punkt ist ungültig.</translation>
     </message>
     <message>
         <source>Deleting point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der zu löschende Punkt gehört zu keinem Objekt.</translation>
     </message>
     <message>
         <source>Deleteinging point is not on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Der zu löschende Punkt gehört zu keinem Objekt.</translation>
     </message>
     <message>
         <source>Specify polyline to delete between two nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Polylinie bestimmen, aus der ein Segment zu löschen ist</translation>
     </message>
     <message>
         <source>Specify first node</source>
-        <translation type="unfinished"></translation>
+        <translation>Ersten Knoten bestimmen</translation>
     </message>
     <message>
         <source>Specify second node</source>
-        <translation type="unfinished"></translation>
+        <translation>Zweiten Knoten bestimmen</translation>
+    </message>
+    <message>
+        <source>Deleting point is invalid.</source>
+        <translation>Der zu löschende Punkt ist ungültig.</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionPolylineEquidistant</name>
     <message>
         <source>Create &amp;Equidistant Polylines</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Abstandsgleiche Polylinien erstellen</translation>
     </message>
     <message>
         <source>Create Equidistant Polylines</source>
-        <translation type="unfinished"></translation>
+        <translation>Abstandsgleiche Polylinien erstellen</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Polylinie sein.</translation>
     </message>
     <message>
         <source>Choose the original polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Wählen sie die ursprüngliche Polylinie</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionPolylineSegment</name>
     <message>
         <source>Create Polyline from Existing &amp;Segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Polylinie aus vorhandenen &amp;Objekten erstellen</translation>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Polylinie aus vorhandenen Objekten erstellen</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Choose one of the segments on the original polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Ein vorhandenes Segment der zu erstellenden Polylinie wählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Entity must be a line, arc or polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muß eine Linie, Bogen oder Polylinie sein.</translation>
     </message>
     <message>
         <source>Entity can not be a closed polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt kann keine geschlossene Polylinie sein.</translation>
     </message>
 </context>
 <context>
@@ -10837,19 +12110,19 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify first segment</source>
-        <translation type="unfinished">Erstes Segment wählen</translation>
+        <translation>Erstes Segment wählen</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Specify second segment</source>
-        <translation type="unfinished">Zweites Segment wählen</translation>
+        <translation>Zweites Segment wählen</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Zurück</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Trim segments</source>
@@ -10857,31 +12130,31 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Trim segments</source>
-        <translation type="unfinished">Segmente &amp;trimmen</translation>
+        <translation>Segmente &amp;trimmen</translation>
     </message>
     <message>
         <source>Trim polyline&apos;s segments</source>
-        <translation type="unfinished"></translation>
+        <translation>Segmente der Polylinie trimmen</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Kein Objekt gefunden.</translation>
+        <translation>Kein Objekt gefunden.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>Objekt muss eine Polylinie sein.</translation>
     </message>
     <message>
         <source>Specifying point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bezeichneter Punkt ist ungültig.</translation>
     </message>
     <message>
         <source>No Segment found on entity.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Segment im Objekt gefunden.</translation>
     </message>
     <message>
         <source>Specify polyline to trim</source>
-        <translation type="unfinished"></translation>
+        <translation>Polylinie zum Trimmen bestimmen</translation>
     </message>
 </context>
 <context>
@@ -10892,82 +12165,90 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Print Pre&amp;view</source>
-        <translation>Druck&amp;vorschau</translation>
+        <translation>D&amp;ruckvorschau</translation>
     </message>
     <message>
         <source>Shows a preview of a print</source>
         <translation type="obsolete">Zeigt Druckvorschau an</translation>
     </message>
     <message>
-        <source>Scale ratio too large. Keep the old scale</source>
-        <translation type="unfinished"></translation>
+        <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
+        <translation>RS_ActionPrintPreview::fit(): Unzulässiges Papierformat</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionSelect</name>
     <message>
         <source>Select to modify attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Bearbeiten der Eigenschaften</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Select to delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Löschen</translation>
     </message>
     <message>
         <source>Select to delete immediately</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum sofortigen Löschen</translation>
     </message>
     <message>
         <source>Select to move</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Verschieben</translation>
     </message>
     <message>
         <source>Select to rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Drehen</translation>
     </message>
     <message>
         <source>Select to scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Skalieren</translation>
     </message>
     <message>
         <source>Select to mirror</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Spiegeln</translation>
     </message>
     <message>
         <source>Select to move and rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Verschieben und Rotieren</translation>
     </message>
     <message>
         <source>Select for two axis rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum zweiachsig Drehen</translation>
     </message>
     <message>
         <source>Select to explode text</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Aufbrechen von Text</translation>
     </message>
     <message>
         <source>Select to create block</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Erstellen eines Blocks</translation>
     </message>
     <message>
         <source>Select to copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Kopieren</translation>
     </message>
     <message>
         <source>Select to cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Ausschneiden</translation>
     </message>
     <message>
         <source>No entity selected!</source>
-        <translation type="unfinished"></translation>
+        <translation>Kein Objekt ausgewählt!</translation>
     </message>
     <message>
         <source>Select to create offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Auswählen zum Erstellen eines Versatzes</translation>
+    </message>
+    <message>
+        <source>Select entities to order</source>
+        <translation>Objekte zum Anordnen auswählen</translation>
+    </message>
+    <message>
+        <source>Select to explode block</source>
+        <translation>Auswählen zum Aufbrechen eines Blocks</translation>
     </message>
 </context>
 <context>
@@ -10978,7 +12259,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select &amp;All</source>
-        <translation>&amp;Alles selektieren</translation>
+        <translation>&amp;Alles auswählen</translation>
     </message>
     <message>
         <source>Selects all Entities</source>
@@ -10990,7 +12271,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Deselect &amp;all</source>
-        <translation>&amp;Alles Deselktieren</translation>
+        <translation>&amp;Nichts auswählen</translation>
     </message>
     <message>
         <source>Deselects all Entities</source>
@@ -10998,7 +12279,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Ctrl+K</source>
-        <translation type="unfinished"></translation>
+        <translation>Strg+K</translation>
     </message>
 </context>
 <context>
@@ -11013,7 +12294,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>(De-)Select &amp;Contour</source>
-        <translation>&amp;Konturen (de-)selektieren</translation>
+        <translation>&amp;Konturen (ab-)auswählen</translation>
     </message>
     <message>
         <source>(De-)Selects connected entities</source>
@@ -11036,19 +12317,19 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation>Erste Ecke angeben</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <source>Choose first point of intersection line</source>
-        <translation>Anfangspunkt der Schnittlinie angeben</translation>
+        <translation>Anfangspunkt der Schnittlinie auswählen</translation>
     </message>
     <message>
         <source>Choose second point of intersection line</source>
-        <translation>Endpunkt der Schnittlinie angeben</translation>
+        <translation>Endpunkt der Schnittlinie auswählen</translation>
     </message>
     <message>
         <source>Select Intersected Entities</source>
-        <translation>Geschnittene Objekte selektieren</translation>
+        <translation>Sich &amp;schneidende Objekte auswählen</translation>
     </message>
     <message>
         <source>In&amp;tersected Entities</source>
@@ -11060,7 +12341,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Deselect Intersected Entities</source>
-        <translation>Geschnittene Objekte deselektieren</translation>
+        <translation>Sich schneidende Objekte abwählen</translation>
     </message>
     <message>
         <source>Deselect Inte&amp;rsected Entities</source>
@@ -11075,7 +12356,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionSelectInvert</name>
     <message>
         <source>Invert Selection</source>
-        <translation>Selektion invertieren</translation>
+        <translation>Auswahl &amp;umkehren</translation>
     </message>
     <message>
         <source>&amp;Invert Selection</source>
@@ -11090,7 +12371,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionSelectLayer</name>
     <message>
         <source>(De-)Select Layer</source>
-        <translation>Layer (de-)selektieren</translation>
+        <translation>&amp;Ebene (ab-)auswählen</translation>
     </message>
     <message>
         <source>(De-)Selects layers</source>
@@ -11101,7 +12382,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <name>RS_ActionSelectSingle</name>
     <message>
         <source>Select Entity</source>
-        <translation>Objekt selektieren</translation>
+        <translation>&amp;Objekt auswählen</translation>
     </message>
     <message>
         <source>(De-)&amp;Select Entity</source>
@@ -11124,7 +12405,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Choose second edge</source>
-        <translation>Zweite Ecke angeben</translation>
+        <translation>Zweite Ecke auswählen</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11132,7 +12413,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Select Window</source>
-        <translation>Bereich selektieren</translation>
+        <translation>&amp;Bereich auswählen</translation>
     </message>
     <message>
         <source>Select &amp;Window</source>
@@ -11144,7 +12425,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Deselect Window</source>
-        <translation>Bereich deselektieren</translation>
+        <translation>Bereich abwählen</translation>
     </message>
     <message>
         <source>Deselect &amp;Window</source>
@@ -11156,7 +12437,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Click and drag for the selection window</source>
-        <translation type="unfinished"></translation>
+        <translation>Klicken und ziehen für den Auswahlbereich</translation>
     </message>
 </context>
 <context>
@@ -11183,7 +12464,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Set &amp;Relative Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Relativen Nullpunkt setzen</translation>
     </message>
 </context>
 <context>
@@ -11244,7 +12525,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Auto Zoom</source>
-        <translation>&amp;Auto Ansicht</translation>
+        <translation>&amp;Alles anzeigen</translation>
     </message>
     <message>
         <source>Zooms automatic</source>
@@ -11259,7 +12540,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Zoom &amp;In</source>
-        <translation>Ansicht ver&amp;grössern</translation>
+        <translation>Ver&amp;größern</translation>
     </message>
     <message>
         <source>Zooms in</source>
@@ -11271,7 +12552,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
-        <translation>Ansicht ver&amp;kleinern</translation>
+        <translation>Ver&amp;kleinern</translation>
     </message>
     <message>
         <source>Zooms out</source>
@@ -11294,19 +12575,19 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Zoom &amp;Panning</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Verschieben</translation>
     </message>
     <message>
         <source>Click and drag to pan zoom</source>
-        <translation type="unfinished"></translation>
+        <translation>Klicken und ziehen um die Ansicht zu verschieben</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Abbrechen</translation>
+        <translation>Abbrechen</translation>
     </message>
     <message>
         <source>Zoom panning</source>
-        <translation type="unfinished"></translation>
+        <translation>Ansicht verschieben</translation>
     </message>
 </context>
 <context>
@@ -11325,7 +12606,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Previous &amp;View</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Letzte Ansicht</translation>
     </message>
 </context>
 <context>
@@ -11336,7 +12617,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Redraw</source>
-        <translation>&amp;Neu aufbauen</translation>
+        <translation>&amp;Neuzeichnen</translation>
     </message>
 </context>
 <context>
@@ -11363,7 +12644,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Window Zoom</source>
-        <translation>&amp;Fenster Zoom</translation>
+        <translation>&amp;Bereich auswählen</translation>
     </message>
     <message>
         <source>Zooms in a window</source>
@@ -11422,12 +12703,12 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>redo</source>
-        <translation>zlösch</translation>
+        <translation>wiederherstellen</translation>
     </message>
     <message>
         <source>r</source>
         <comment>redo</comment>
-        <translation type="unfinished">zlösch</translation>
+        <translation>w</translation>
     </message>
     <message>
         <source>arc</source>
@@ -11490,7 +12771,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>c</source>
         <comment>columns</comment>
-        <translation>s</translation>
+        <translation>sp</translation>
     </message>
     <message>
         <source>r</source>
@@ -11567,12 +12848,12 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>offset</source>
-        <translation>versatz</translation>
+        <translation>abstand</translation>
     </message>
     <message>
         <source>o</source>
         <comment>offset</comment>
-        <translation>v</translation>
+        <translation>abs</translation>
     </message>
     <message>
         <source>parallel</source>
@@ -11593,7 +12874,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>close</source>
-        <translation>schliessen</translation>
+        <translation>schließen</translation>
     </message>
     <message>
         <source>number</source>
@@ -11620,17 +12901,17 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>len</source>
         <comment>length</comment>
-        <translation>läng</translation>
+        <translation>län</translation>
     </message>
     <message>
         <source>l</source>
         <comment>length</comment>
-        <translation>l</translation>
+        <translation>lä</translation>
     </message>
     <message>
         <source>c</source>
         <comment>close</comment>
-        <translation>s</translation>
+        <translation>sc</translation>
     </message>
     <message>
         <source>num</source>
@@ -11640,12 +12921,12 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>n</source>
         <comment>number</comment>
-        <translation>a</translation>
+        <translation>an</translation>
     </message>
     <message>
         <source>t</source>
         <comment>through</comment>
-        <translation>d</translation>
+        <translation>du</translation>
     </message>
     <message>
         <source>par</source>
@@ -11701,12 +12982,12 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>r</source>
         <comment>radius</comment>
-        <translation>r</translation>
+        <translation>ra</translation>
     </message>
     <message>
         <source>t</source>
         <comment>text</comment>
-        <translation>t</translation>
+        <translation>te</translation>
     </message>
     <message>
         <source>chord length</source>
@@ -11720,11 +13001,11 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>l</source>
         <comment>chord length</comment>
-        <translation>s</translation>
+        <translation>sl</translation>
     </message>
     <message>
         <source>Command: %1</source>
-        <translation>Eingabe: %1</translation>
+        <translation>Befehl: %1</translation>
     </message>
     <message>
         <source>Available commands:</source>
@@ -11737,7 +13018,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>zw</source>
         <comment>zoom - window</comment>
-        <translation></translation>
+        <translation>ab</translation>
     </message>
     <message>
         <source>zoom - window</source>
@@ -11746,7 +13027,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>za</source>
         <comment>zoom - auto</comment>
-        <translation></translation>
+        <translation>aa</translation>
     </message>
     <message>
         <source>zoom - auto</source>
@@ -11755,7 +13036,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>zp</source>
         <comment>zoom - pan</comment>
-        <translation></translation>
+        <translation>av</translation>
     </message>
     <message>
         <source>zoom - pan</source>
@@ -11764,126 +13045,126 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>da</source>
         <comment>dimension - aligned</comment>
-        <translation></translation>
+        <translation>ma</translation>
     </message>
     <message>
         <source>dh</source>
         <comment>dimension - horizontal</comment>
-        <translation></translation>
+        <translation>mh</translation>
     </message>
     <message>
         <source>dv</source>
         <comment>dimension - vertical</comment>
-        <translation></translation>
+        <translation>mv</translation>
     </message>
     <message>
         <source>dr</source>
         <comment>dimension - linear</comment>
-        <translation></translation>
+        <translation>ml</translation>
     </message>
     <message>
         <source>ld</source>
         <comment>dimension - leader</comment>
-        <translation></translation>
+        <translation>mf</translation>
     </message>
     <message>
         <source>sg</source>
         <comment>snap - grid</comment>
-        <translation></translation>
+        <translation>fr</translation>
     </message>
     <message>
         <source>se</source>
         <comment>snap - end</comment>
-        <translation></translation>
+        <translation>fe</translation>
     </message>
     <message>
         <source>si</source>
         <comment>snap - intersection</comment>
-        <translation></translation>
+        <translation>fs</translation>
     </message>
     <message>
         <source>sm</source>
         <comment>snap - middle</comment>
-        <translation></translation>
+        <translation>fm</translation>
     </message>
     <message>
         <source>sn</source>
         <comment>snap - nearest</comment>
-        <translation></translation>
+        <translation>fn</translation>
     </message>
     <message>
         <source>np</source>
         <comment>snap - nearest point</comment>
-        <translation></translation>
+        <translation>fp</translation>
     </message>
     <message>
         <source>tn</source>
         <comment>Deselect all</comment>
-        <translation></translation>
+        <translation>an</translation>
     </message>
     <message>
         <source>ch</source>
         <comment>modify - bevel (chamfer)</comment>
-        <translation></translation>
+        <translation>na</translation>
     </message>
     <message>
         <source>xt</source>
         <comment>modify - trim (extend)</comment>
-        <translation></translation>
+        <translation>nn</translation>
     </message>
     <message>
         <source>rm</source>
         <comment>modify - trim</comment>
-        <translation></translation>
+        <translation>nt</translation>
     </message>
     <message>
         <source>mv</source>
         <comment>modify - move</comment>
-        <translation></translation>
+        <translation>nv</translation>
     </message>
     <message>
         <source>mi</source>
         <comment>modify - mirror</comment>
-        <translation></translation>
+        <translation>ni</translation>
     </message>
     <message>
         <source>ro</source>
         <comment>modify - rotate</comment>
-        <translation></translation>
+        <translation>nr</translation>
     </message>
     <message>
         <source>sz</source>
         <comment>modify - scale</comment>
-        <translation></translation>
+        <translation>ns</translation>
     </message>
     <message>
         <source>ss</source>
         <comment>modify - stretch</comment>
-        <translation></translation>
+        <translation>nk</translation>
     </message>
     <message>
         <source>er</source>
         <comment>modify - delete (erase)</comment>
-        <translation></translation>
+        <translation>nl</translation>
     </message>
     <message>
         <source>oo</source>
         <comment>modify - undo (oops)</comment>
-        <translation></translation>
+        <translation>oo</translation>
     </message>
     <message>
         <source>uu</source>
         <comment>modify - redo</comment>
-        <translation></translation>
+        <translation>ww</translation>
     </message>
     <message>
         <source>xp</source>
         <comment>modify - explode</comment>
-        <translation></translation>
+        <translation>np</translation>
     </message>
     <message>
         <source>dimregen</source>
-        <translation></translation>
+        <translation>mn</translation>
     </message>
     <message>
         <source>po</source>
@@ -11926,7 +13207,7 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>zv</source>
         <comment>zoom - previous</comment>
-        <translation>zv</translation>
+        <translation>av</translation>
     </message>
     <message>
         <source>r</source>
@@ -11944,254 +13225,262 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>tm</source>
         <comment>modify - multi trim (extend)</comment>
-        <translation>tm</translation>
+        <translation>nb</translation>
     </message>
     <message>
         <source>da</source>
-        <translation type="unfinished"></translation>
+        <translation>ma</translation>
     </message>
     <message>
         <source>dh</source>
-        <translation type="unfinished"></translation>
+        <translation>mh</translation>
     </message>
     <message>
         <source>dr</source>
-        <translation type="unfinished"></translation>
+        <translation>ml</translation>
     </message>
     <message>
         <source>dv</source>
-        <translation type="unfinished"></translation>
+        <translation>mv</translation>
     </message>
     <message>
         <source>ld</source>
-        <translation type="unfinished"></translation>
+        <translation>mf</translation>
     </message>
     <message>
         <source>tm</source>
-        <translation type="unfinished">tm</translation>
+        <translation>nb</translation>
     </message>
     <message>
         <source>xt</source>
-        <translation type="unfinished"></translation>
+        <translation>nn</translation>
     </message>
     <message>
         <source>rm</source>
-        <translation type="unfinished"></translation>
+        <translation>nt</translation>
     </message>
     <message>
         <source>mv</source>
-        <translation type="unfinished"></translation>
+        <translation>nv</translation>
     </message>
     <message>
         <source>ch</source>
-        <translation type="unfinished"></translation>
+        <translation>na</translation>
     </message>
     <message>
         <source>mi</source>
-        <translation type="unfinished"></translation>
+        <translation>ni</translation>
     </message>
     <message>
         <source>ro</source>
-        <translation type="unfinished"></translation>
+        <translation>nr</translation>
     </message>
     <message>
         <source>sz</source>
-        <translation type="unfinished"></translation>
+        <translation>ns</translation>
     </message>
     <message>
         <source>ss</source>
-        <translation type="unfinished"></translation>
+        <translation>nk</translation>
     </message>
     <message>
         <source>er</source>
-        <translation type="unfinished"></translation>
+        <translation>nl</translation>
     </message>
     <message>
         <source>oo</source>
-        <translation type="unfinished"></translation>
+        <translation>oo</translation>
     </message>
     <message>
         <source>uu</source>
-        <translation type="unfinished"></translation>
+        <translation>ww</translation>
     </message>
     <message>
         <source>xp</source>
-        <translation type="unfinished"></translation>
+        <translation>np</translation>
     </message>
     <message>
         <source>os</source>
-        <translation type="unfinished"></translation>
+        <translation>fa</translation>
     </message>
     <message>
         <source>sg</source>
-        <translation type="unfinished"></translation>
+        <translation>fr</translation>
     </message>
     <message>
         <source>se</source>
-        <translation type="unfinished"></translation>
+        <translation>fe</translation>
     </message>
     <message>
         <source>si</source>
-        <translation type="unfinished"></translation>
+        <translation>fs</translation>
     </message>
     <message>
         <source>sn</source>
-        <translation type="unfinished"></translation>
+        <translation>fn</translation>
     </message>
     <message>
         <source>sm</source>
-        <translation type="unfinished"></translation>
+        <translation>fm</translation>
     </message>
     <message>
         <source>np</source>
-        <translation type="unfinished"></translation>
+        <translation>fp</translation>
     </message>
     <message>
         <source>tn</source>
-        <translation type="unfinished"></translation>
+        <translation>an</translation>
     </message>
     <message>
         <source>kill</source>
-        <translation type="unfinished"></translation>
+        <translation>kill</translation>
     </message>
     <message>
         <source>k</source>
-        <translation type="unfinished"></translation>
+        <translation>k</translation>
     </message>
     <message>
         <source>back</source>
-        <translation type="unfinished"></translation>
+        <translation>zurück</translation>
     </message>
     <message>
         <source>b</source>
         <comment>back</comment>
-        <translation type="unfinished"></translation>
+        <translation>z</translation>
     </message>
     <message>
         <source>li</source>
-        <translation type="unfinished"></translation>
+        <translation>li</translation>
     </message>
     <message>
         <source>pl</source>
-        <translation type="unfinished"></translation>
+        <translation>pl</translation>
     </message>
     <message>
         <source>pa</source>
-        <translation type="unfinished">pa</translation>
+        <translation>pa</translation>
     </message>
     <message>
         <source>ar</source>
-        <translation type="unfinished"></translation>
+        <translation>bo</translation>
     </message>
     <message>
         <source>rect</source>
-        <translation type="unfinished"></translation>
+        <translation>recht</translation>
     </message>
     <message>
         <source>redraw</source>
-        <translation type="unfinished"></translation>
+        <translation>neuzeichnen</translation>
     </message>
     <message>
         <source>zr</source>
-        <translation type="unfinished">zr</translation>
+        <translation>zr</translation>
     </message>
     <message>
         <source>zw</source>
-        <translation type="unfinished"></translation>
+        <translation>ab</translation>
     </message>
     <message>
         <source>za</source>
-        <translation type="unfinished"></translation>
+        <translation>aa</translation>
     </message>
     <message>
         <source>zp</source>
-        <translation type="unfinished"></translation>
+        <translation>av</translation>
     </message>
     <message>
         <source>zv</source>
-        <translation type="unfinished">zv</translation>
+        <translation>av</translation>
     </message>
     <message>
         <source>u</source>
-        <translation type="unfinished">z</translation>
+        <translation>z</translation>
     </message>
     <message>
         <source>os</source>
         <comment>snap - free</comment>
-        <translation type="unfinished"></translation>
+        <translation>fa</translation>
     </message>
     <message>
         <source>sc</source>
-        <translation type="unfinished"></translation>
+        <translation>fz</translation>
     </message>
     <message>
         <source>sc</source>
         <comment>snap - center</comment>
-        <translation type="unfinished"></translation>
+        <translation>fz</translation>
     </message>
     <message>
         <source>sd</source>
-        <translation type="unfinished"></translation>
+        <translation>fb</translation>
     </message>
     <message>
         <source>sd</source>
         <comment>snap - distance</comment>
-        <translation type="unfinished"></translation>
+        <translation>fd</translation>
     </message>
     <message>
         <source>sf</source>
-        <translation type="unfinished"></translation>
+        <translation>fa</translation>
     </message>
     <message>
         <source>sf</source>
         <comment>snap - free</comment>
-        <translation type="unfinished"></translation>
+        <translation>fa</translation>
     </message>
     <message>
         <source>sa</source>
-        <translation type="unfinished"></translation>
+        <translation>aa</translation>
     </message>
     <message>
         <source>sa</source>
         <comment>Select all</comment>
-        <translation type="unfinished"></translation>
+        <translation>aa</translation>
     </message>
     <message>
         <source>number</source>
         <comment>number</comment>
-        <translation type="unfinished">anzahl</translation>
+        <translation>anzahl</translation>
     </message>
     <message>
         <source>reversed</source>
         <comment>reversed</comment>
-        <translation type="unfinished">umkehren</translation>
+        <translation>umgekehrt</translation>
     </message>
     <message>
         <source>rev</source>
         <comment>reversed</comment>
-        <translation type="unfinished">um</translation>
+        <translation>um</translation>
     </message>
     <message>
         <source>r</source>
         <comment>reversed</comment>
-        <translation type="unfinished"></translation>
+        <translation>u</translation>
     </message>
     <message>
         <source>row</source>
-        <translation type="unfinished"></translation>
+        <translation>reihe</translation>
     </message>
     <message>
         <source>r</source>
         <comment>row</comment>
-        <translation type="unfinished"></translation>
+        <translation>r</translation>
     </message>
     <message>
         <source>Command not found: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Anweisung nicht gefunden: %1</translation>
     </message>
     <message>
         <source>Accepted keycode: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tastencode akzeptiert: %1</translation>
+    </message>
+    <message>
+        <source>mtext</source>
+        <translation>mtext</translation>
+    </message>
+    <message>
+        <source>dpi</source>
+        <translation>dpi</translation>
     </message>
 </context>
 </TS>

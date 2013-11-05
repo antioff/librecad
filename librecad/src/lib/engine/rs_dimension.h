@@ -29,6 +29,7 @@
 #define RS_DIMENSION_H
 
 #include "rs_entitycontainer.h"
+#include "rs_mtext.h"
 
 /**
  * Holds the data that is common to all dimension entities.
@@ -36,9 +37,19 @@
 class RS_DimensionData : public RS_Flags {
 public:
     /**
-     * Default constructor. Leaves the data object uninitialized.
+	 * Default constructor
      */
-    RS_DimensionData() {}
+	RS_DimensionData():
+		definitionPoint(false),
+		middleOfText(false),
+		valign(RS_MTextData::VABottom),
+		halign(RS_MTextData::HALeft),
+		lineSpacingStyle(RS_MTextData::Exact),
+		lineSpacingFactor(0.0),
+		text(""),
+		style(""),
+		angle(0.0)
+	{}
 
     /**
      * Constructor with initialisation.
@@ -58,9 +69,9 @@ public:
      */
     RS_DimensionData(const RS_Vector& definitionPoint,
                      const RS_Vector& middleOfText,
-                     RS2::VAlign valign,
-                     RS2::HAlign halign,
-                     RS2::TextLineSpacingStyle lineSpacingStyle,
+                     RS_MTextData::VAlign valign,
+                     RS_MTextData::HAlign halign,
+                     RS_MTextData::MTextLineSpacingStyle lineSpacingStyle,
                      double lineSpacingFactor,
                      QString text,
                      QString style,
@@ -95,11 +106,11 @@ public:
     /** Middle point of dimension text */
     RS_Vector middleOfText;
     /** Vertical alignment */
-    RS2::VAlign valign;
+    RS_MTextData::VAlign valign;
     /** Horizontal alignment */
-    RS2::HAlign halign;
+    RS_MTextData::HAlign halign;
     /** Line spacing style */
-    RS2::TextLineSpacingStyle lineSpacingStyle;
+    RS_MTextData::MTextLineSpacingStyle lineSpacingStyle;
     /** Line spacing factor */
     double lineSpacingFactor;
     /**
@@ -148,7 +159,11 @@ public:
      * Must be overwritten by implementing dimension entity class
      * to update the subentities which make up the dimension entity.
      */
-    virtual void update(bool autoText=false) = 0;
+    virtual void update() {
+            updateDim();
+        }
+
+    virtual void updateDim(bool autoText=false) = 0;
 
     void updateCreateDimensionLine(const RS_Vector& p1, const RS_Vector& p2,
                   bool arrow1=true, bool arrow2=true, bool autoText=false);
@@ -161,15 +176,15 @@ public:
         return data.middleOfText;
     }
 
-    RS2::VAlign getVAlign() {
+    RS_MTextData::VAlign getVAlign() {
         return data.valign;
     }
 
-    RS2::HAlign getHAlign() {
+    RS_MTextData::HAlign getHAlign() {
         return data.halign;
     }
 
-    RS2::TextLineSpacingStyle getLineSpacingStyle() {
+    RS_MTextData::MTextLineSpacingStyle getLineSpacingStyle() {
         return data.lineSpacingStyle;
     }
 
@@ -189,12 +204,14 @@ public:
         return data.angle;
     }
 
+    double getGeneralScale();
     double getArrowSize();
     double getTickSize();
     double getExtensionLineExtension();
     double getExtensionLineOffset();
     double getDimensionLineGap();
     double getTextHeight();
+    bool getAlignText();
 
         double getGraphicVariable(const QString& key, double defMM, int code);
 

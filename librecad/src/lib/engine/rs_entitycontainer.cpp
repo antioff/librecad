@@ -25,6 +25,7 @@
 **********************************************************************/
 
 
+#include <QDebug>
 #include "rs_entitycontainer.h"
 
 #include "rs_debug.h"
@@ -33,6 +34,7 @@
 #include "rs_line.h"
 #include "rs_insert.h"
 #include "rs_spline.h"
+#include "rs_solid.h"
 #include "rs_information.h"
 #include "rs_graphicview.h"
 
@@ -286,15 +288,21 @@ void RS_EntityContainer::selectWindow(RS_Vector v1, RS_Vector v2,
                          se!=NULL && included==false;
                          se=ec->nextEntity(RS2::ResolveAll)) {
 
-                        for (int i=0; i<4; ++i) {
-                            sol = RS_Information::getIntersection(
-                                        se, &l[i], true);
-                            if (sol.hasValid()) {
-                                included = true;
-                                break;
+                        if (se->rtti() == RS2::EntitySolid){
+                            included = ((RS_Solid *)se)->isInCrossWindow(v1,v2);
+                        } else {
+                            for (int i=0; i<4; ++i) {
+                                sol = RS_Information::getIntersection(
+                                            se, &l[i], true);
+                                if (sol.hasValid()) {
+                                    included = true;
+                                    break;
+                                }
                             }
                         }
                     }
+                } else if (e->rtti() == RS2::EntitySolid){
+                    included = ((RS_Solid *)e)->isInCrossWindow(v1,v2);
                 } else {
                     for (int i=0; i<4; ++i) {
                         sol = RS_Information::getIntersection(e, &l[i], true);
@@ -347,6 +355,66 @@ void RS_EntityContainer::addEntity(RS_Entity* entity) {
     }
 }
 
+
+/**
+ * Insert a entity at the end of entities list and updates the
+ * borders of this entity-container if autoUpdateBorders is true.
+ */
+void RS_EntityContainer::appendEntity(RS_Entity* entity){
+    if (entity==NULL)
+        return;
+    entities.append(entity);
+    if (autoUpdateBorders)
+        adjustBorders(entity);
+}
+
+/**
+ * Insert a entity at the start of entities list and updates the
+ * borders of this entity-container if autoUpdateBorders is true.
+ */
+void RS_EntityContainer::prependEntity(RS_Entity* entity){
+    if (entity==NULL)
+        return;
+    entities.prepend(entity);
+    if (autoUpdateBorders)
+        adjustBorders(entity);
+}
+
+/**
+ * Move a entity list in this container at the given position,
+ * the borders of this entity-container if autoUpdateBorders is true.
+ */
+void RS_EntityContainer::moveEntity(int index, QList<RS_Entity *> entList){
+    if (entList.isEmpty()) return;
+    int ci = 0; //current index for insert without invert order
+    bool ret, into = false;
+    RS_Entity *mid = NULL;
+    if (index < 1) {
+        ci = 0;
+    } else if (index >= entities.size() ) {
+        ci = entities.size() - entList.size();
+    } else {
+        into = true;
+        mid = entities.at(index);
+    }
+
+    for (int i = 0; i < entList.size(); ++i) {
+        RS_Entity *e = entList.at(i);
+        ret = entities.removeOne(e);
+        //if e not exist in entities list remove from entList
+        if (!ret) {
+            entList.removeAt(i);
+        }
+    }
+    if (into) {
+        ci = entities.indexOf(mid);
+    }
+
+    for (int i = 0; i < entList.size(); ++i) {
+        RS_Entity *e = entList.at(i);
+            entities.insert(ci++, e);
+    }
+}
 
 /**
  * Inserts a entity to this container at the given position and updates
@@ -430,6 +498,9 @@ void RS_EntityContainer::clear() {
  * Counts all entities (branches of the tree).
  */
 unsigned int RS_EntityContainer::count() {
+    return entities.size();
+}
+unsigned int RS_EntityContainer::count() const{
     return entities.size();
 }
 
@@ -626,7 +697,7 @@ void RS_EntityContainer::updateDimensions(bool autoText) {
         e = entities.at(i);
         if (RS_Information::isDimension(e->rtti())) {
             // update and reposition label:
-            ((RS_Dimension*)e)->update(autoText);
+            ((RS_Dimension*)e)->updateDim(autoText);
         } else if (e->isContainer()) {
             ((RS_EntityContainer*)e)->updateDimensions(autoText);
         }
@@ -767,6 +838,26 @@ RS_Entity* RS_EntityContainer::firstEntity(RS2::ResolveLevel level) {
     }
         break;
 
+    case RS2::ResolveAllButTextImage:
+    case RS2::ResolveAllButTexts: {
+        subContainer=NULL;
+        if (!entities.isEmpty()) {
+            entIdx = 0;
+            e = entities.first();
+        }
+        if (e!=NULL && e->isContainer() && e->rtti()!=RS2::EntityText && e->rtti()!=RS2::EntityMText) {
+            subContainer = (RS_EntityContainer*)e;
+            e = ((RS_EntityContainer*)e)->firstEntity(level);
+            // emtpy container:
+            if (e==NULL) {
+                subContainer = NULL;
+                e = nextEntity(level);
+            }
+        }
+        return e;
+    }
+        break;
+
     case RS2::ResolveAll: {
         subContainer=NULL;
         if (!entities.isEmpty()) {
@@ -819,6 +910,18 @@ RS_Entity* RS_EntityContainer::lastEntity(RS2::ResolveLevel level) {
         return e;
     }
         break;
+    case RS2::ResolveAllButTextImage:
+    case RS2::ResolveAllButTexts: {
+        if (!entities.isEmpty())
+            e = entities.last();
+        subContainer = NULL;
+        if (e!=NULL && e->isContainer() && e->rtti()!=RS2::EntityText && e->rtti()!=RS2::EntityMText) {
+            subContainer = (RS_EntityContainer*)e;
+            e = ((RS_EntityContainer*)e)->lastEntity(level);
+        }
+        return e;
+    }
+        break;
 
     case RS2::ResolveAll: {
         if (!entities.isEmpty())
@@ -856,6 +959,7 @@ RS_Entity* RS_EntityContainer::nextEntity(RS2::ResolveLevel level) {
         if (subContainer!=NULL) {
             e = subContainer->nextEntity(level);
             if (e!=NULL) {
+                --entIdx; //return a sub-entity, index not advanced
                 return e;
             } else {
                 if ( entIdx < entities.size() )
@@ -866,6 +970,35 @@ RS_Entity* RS_EntityContainer::nextEntity(RS2::ResolveLevel level) {
                 e = entities.at(entIdx);
         }
         if (e!=NULL && e->isContainer() && e->rtti()!=RS2::EntityInsert) {
+            subContainer = (RS_EntityContainer*)e;
+            e = ((RS_EntityContainer*)e)->firstEntity(level);
+            // emtpy container:
+            if (e==NULL) {
+                subContainer = NULL;
+                e = nextEntity(level);
+            }
+        }
+        return e;
+    }
+        break;
+
+    case RS2::ResolveAllButTextImage:
+    case RS2::ResolveAllButTexts: {
+        RS_Entity* e=NULL;
+        if (subContainer!=NULL) {
+            e = subContainer->nextEntity(level);
+            if (e!=NULL) {
+                --entIdx; //return a sub-entity, index not advanced
+                return e;
+            } else {
+                if ( entIdx < entities.size() )
+                    e = entities.at(entIdx);
+            }
+        } else {
+            if ( entIdx < entities.size() )
+                e = entities.at(entIdx);
+        }
+        if (e!=NULL && e->isContainer() && e->rtti()!=RS2::EntityText && e->rtti()!=RS2::EntityMText ) {
             subContainer = (RS_EntityContainer*)e;
             e = ((RS_EntityContainer*)e)->firstEntity(level);
             // emtpy container:
@@ -940,6 +1073,33 @@ RS_Entity* RS_EntityContainer::prevEntity(RS2::ResolveLevel level) {
                 e = entities.at(entIdx);
         }
         if (e!=NULL && e->isContainer() && e->rtti()!=RS2::EntityInsert) {
+            subContainer = (RS_EntityContainer*)e;
+            e = ((RS_EntityContainer*)e)->lastEntity(level);
+            // emtpy container:
+            if (e==NULL) {
+                subContainer = NULL;
+                e = prevEntity(level);
+            }
+        }
+        return e;
+    }
+
+    case RS2::ResolveAllButTextImage:
+    case RS2::ResolveAllButTexts: {
+        RS_Entity* e=NULL;
+        if (subContainer!=NULL) {
+            e = subContainer->prevEntity(level);
+            if (e!=NULL) {
+                return e;
+            } else {
+                if (entIdx >= 0)
+                    e = entities.at(entIdx);
+            }
+        } else {
+            if (entIdx >= 0)
+                e = entities.at(entIdx);
+        }
+        if (e!=NULL && e->isContainer() && e->rtti()!=RS2::EntityText && e->rtti()!=RS2::EntityMText) {
             subContainer = (RS_EntityContainer*)e;
             e = ((RS_EntityContainer*)e)->lastEntity(level);
             // emtpy container:
@@ -1043,10 +1203,11 @@ RS_Vector RS_EntityContainer::getNearestEndpoint(const RS_Vector& coord,
          en = const_cast<RS_EntityContainer*>(this)->nextEntity()) {
 
         if (en->isVisible()
-                && en->getParent()->rtti() != RS2::EntityInsert         /**Insert*/
+                //&& en->getParent()->rtti() != RS2::EntityInsert         /**Insert*/
                 //&& en->rtti() != RS2::EntityPoint         /**Point*/
                 //&& en->getParent()->rtti() != RS2::EntitySpline
-                && en->getParent()->rtti() != RS2::EntityText         /**< Text 15*/
+                //&& en->getParent()->rtti() != RS2::EntityMText        /**< Text 15*/
+                //&& en->getParent()->rtti() != RS2::EntityText         /**< Text 15*/
                 && en->getParent()->rtti() != RS2::EntityDimAligned   /**< Aligned Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimLinear    /**< Linear Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimRadial    /**< Radial Dimension */
@@ -1086,22 +1247,27 @@ RS_Vector RS_EntityContainer::getNearestEndpoint(const RS_Vector& coord,
     //RS_Entity* en;
     //while ( (en = it.current()) != NULL ) {
     //    ++it;
+
+    unsigned i0=0;
     for (RS_Entity* en = const_cast<RS_EntityContainer*>(this)->firstEntity();
          en != NULL;
          en = const_cast<RS_EntityContainer*>(this)->nextEntity()) {
 
-        if (en->isVisible()
-                && en->getParent()->rtti() != RS2::EntityInsert         /**Insert*/
+
+        if (/*en->isVisible()*/
+                //&& en->getParent()->rtti() != RS2::EntityInsert         /**Insert*/
                 //&& en->rtti() != RS2::EntityPoint         /**Point*/
                 //&& en->getParent()->rtti() != RS2::EntitySpline
-                && en->getParent()->rtti() != RS2::EntityText         /**< Text 15*/
-                && en->getParent()->rtti() != RS2::EntityDimAligned   /**< Aligned Dimension */
+                //&& en->getParent()->rtti() != RS2::EntityMText        /**< Text 15*/
+                //&& en->getParent()->rtti() != RS2::EntityText         /**< Text 15*/
+                /*&&*/ en->getParent()->rtti() != RS2::EntityDimAligned   /**< Aligned Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimLinear    /**< Linear Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimRadial    /**< Radial Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimDiametric /**< Diametric Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimAngular   /**< Angular Dimension */
                 && en->getParent()->rtti() != RS2::EntityDimLeader    /**< Leader Dimension */
                 ){//no end point for Insert, text, Dim
+//            std::cout<<"find nearest for entity "<<i0<<std::endl;
             point = en->getNearestEndpoint(coord, &curDist);
             if (point.valid && curDist<minDist) {
                 closestPoint = point;
@@ -1114,8 +1280,13 @@ RS_Vector RS_EntityContainer::getNearestEndpoint(const RS_Vector& coord,
                 }
             }
         }
+        i0++;
     }
 
+//    std::cout<<__FILE__<<" : "<<__FUNCTION__<<" : line "<<__LINE__<<std::endl;
+//    std::cout<<"count()="<<const_cast<RS_EntityContainer*>(this)->count()<<"\tminDist= "<<minDist<<"\tclosestPoint="<<closestPoint;
+//    if(pEntity != NULL) std::cout<<"\t*pEntity="<<*pEntity;
+//    std::cout<<std::endl;
     return closestPoint;
 }
 
@@ -1133,6 +1304,7 @@ RS_Vector RS_EntityContainer::getNearestPointOnEntity(const RS_Vector& coord,
              && en->getParent()->rtti() != RS2::EntityInsert         /**Insert*/
              //&& en->rtti() != RS2::EntityPoint         /**Point*/
              && en->getParent()->rtti() != RS2::EntitySpline
+             && en->getParent()->rtti() != RS2::EntityMText        /**< Text 15*/
              && en->getParent()->rtti() != RS2::EntityText         /**< Text 15*/
              && en->getParent()->rtti() != RS2::EntityDimAligned   /**< Aligned Dimension */
              && en->getParent()->rtti() != RS2::EntityDimLinear    /**< Linear Dimension */
@@ -1152,35 +1324,28 @@ RS_Vector RS_EntityContainer::getNearestPointOnEntity(const RS_Vector& coord,
 
 RS_Vector RS_EntityContainer::getNearestCenter(const RS_Vector& coord,
                                                double* dist) {
-
     double minDist = RS_MAXDOUBLE;  // minimum measured distance
-    double curDist = RS_MAXDOUBLE;                 // currently measured distance
-    RS_Vector closestPoint;         // closest found endpoint
+    double curDist = RS_MAXDOUBLE;  // currently measured distance
+    RS_Vector closestPoint(false);  // closest found endpoint
     RS_Vector point;                // endpoint found
-    //std::cout<<"RS_EntityContainer::getNearestMiddle() middlePoints="<<middlePoints<<std::endl;
 
-    for (RS_Entity* en =const_cast<RS_EntityContainer*>(this)-> firstEntity(RS2::ResolveAll);
+    for (RS_Entity* en = const_cast<RS_EntityContainer*>(this)->firstEntity();
          en != NULL;
-         en =const_cast<RS_EntityContainer*>(this)-> nextEntity(RS2::ResolveAll)) {
+         en = const_cast<RS_EntityContainer*>(this)->nextEntity()) {
 
-        if (en->isVisible() && ! en->isContainer()) {
-            if (
-                    en->getParent()->rtti() == RS2::EntityInsert         /**Insert*/
-                    //|| en->rtti() == RS2::EntityPoint         /**Point*/
-                    || en->getParent()->rtti() == RS2::EntitySpline
-                    || en->getParent()->rtti() == RS2::EntityText         /**< Text 15*/
-                    || en->getParent()->rtti() == RS2::EntityDimAligned   /**< Aligned Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimLinear    /**< Linear Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimRadial    /**< Radial Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimDiametric /**< Diametric Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimAngular   /**< Angular Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimLeader    /**< Leader Dimension */
-                    ){//no middle point for Spline, Insert, text, Dim
-                continue;
-            }
-            //std::cout<<"en->rtti()="<<en->rtti()<<"  en->getParent()->rtti()="<< en->getParent()->rtti() <<std::endl;
+        if (en->isVisible()
+                && en->getParent()->rtti() != RS2::EntitySpline
+                && en->getParent()->rtti() != RS2::EntityMText        /**< Text 16*/
+                && en->getParent()->rtti() != RS2::EntityText         /**< Text 17*/
+                && en->getParent()->rtti() != RS2::EntityDimAligned   /**< Aligned Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimLinear    /**< Linear Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimRadial    /**< Radial Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimDiametric /**< Diametric Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimAngular   /**< Angular Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimLeader    /**< Leader Dimension */
+                ){//no center point for spline, text, Dim
             point = en->getNearestCenter(coord, &curDist);
-            if (curDist<minDist) {
+            if (point.valid && curDist<minDist) {
                 closestPoint = point;
                 minDist = curDist;
             }
@@ -1199,35 +1364,28 @@ RS_Vector RS_EntityContainer::getNearestMiddle(const RS_Vector& coord,
                                                double* dist,
                                                int middlePoints
                                                ) const{
-
     double minDist = RS_MAXDOUBLE;  // minimum measured distance
-    double curDist = RS_MAXDOUBLE;                 // currently measured distance
-    RS_Vector closestPoint;         // closest found endpoint
+    double curDist = RS_MAXDOUBLE;  // currently measured distance
+    RS_Vector closestPoint(false);  // closest found endpoint
     RS_Vector point;                // endpoint found
-    //std::cout<<"RS_EntityContainer::getNearestMiddle() middlePoints="<<middlePoints<<std::endl;
 
-    for (RS_Entity* en =const_cast<RS_EntityContainer*>(this)-> firstEntity(RS2::ResolveAll);
+    for (RS_Entity* en = const_cast<RS_EntityContainer*>(this)->firstEntity();
          en != NULL;
-         en =const_cast<RS_EntityContainer*>(this)-> nextEntity(RS2::ResolveAll)) {
+         en = const_cast<RS_EntityContainer*>(this)->nextEntity()) {
 
-        if (en->isVisible() && ! en->isContainer()) {
-            if (
-                    en->getParent()->rtti() == RS2::EntityInsert         /**Insert*/
-                    //|| en->rtti() == RS2::EntityPoint         /**Point*/
-                    || en->getParent()->rtti() == RS2::EntitySpline
-                    || en->getParent()->rtti() == RS2::EntityText         /**< Text 15*/
-                    || en->getParent()->rtti() == RS2::EntityDimAligned   /**< Aligned Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimLinear    /**< Linear Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimRadial    /**< Radial Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimDiametric /**< Diametric Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimAngular   /**< Angular Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimLeader    /**< Leader Dimension */
-                    ){//no middle point for Spline, Insert, text, Dim
-                continue;
-            }
-            //std::cout<<"en->rtti()="<<en->rtti()<<"  en->getParent()->rtti()="<< en->getParent()->rtti() <<std::endl;
+        if (en->isVisible()
+                && en->getParent()->rtti() != RS2::EntitySpline
+                && en->getParent()->rtti() != RS2::EntityMText        /**< Text 16*/
+                && en->getParent()->rtti() != RS2::EntityText         /**< Text 17*/
+                && en->getParent()->rtti() != RS2::EntityDimAligned   /**< Aligned Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimLinear    /**< Linear Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimRadial    /**< Radial Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimDiametric /**< Diametric Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimAngular   /**< Angular Dimension */
+                && en->getParent()->rtti() != RS2::EntityDimLeader    /**< Leader Dimension */
+                ){//no midle point for spline, text, Dim
             point = en->getNearestMiddle(coord, &curDist, middlePoints);
-            if (curDist<minDist) {
+            if (point.valid && curDist<minDist) {
                 closestPoint = point;
                 minDist = curDist;
             }
@@ -1267,23 +1425,23 @@ RS_Vector RS_EntityContainer::getNearestIntersection(const RS_Vector& coord,
                                                      double* dist) {
 
     double minDist = RS_MAXDOUBLE;  // minimum measured distance
-    double curDist;                 // currently measured distance
-    RS_Vector closestPoint(false); // closest found endpoint
+    double curDist = RS_MAXDOUBLE;  // currently measured distance
+    RS_Vector closestPoint(false);  // closest found endpoint
     RS_Vector point;                // endpoint found
     RS_VectorSolutions sol;
     RS_Entity* closestEntity;
 
-    closestEntity = getNearestEntity(coord, NULL, RS2::ResolveAll);
+    closestEntity = getNearestEntity(coord, NULL, RS2::ResolveAllButTextImage);
 
     if (closestEntity!=NULL) {
-        for (RS_Entity* en = firstEntity(RS2::ResolveAll);
+        for (RS_Entity* en = firstEntity(RS2::ResolveAllButTextImage);
              en != NULL;
-             en = nextEntity(RS2::ResolveAll)) {
+             en = nextEntity(RS2::ResolveAllButTextImage)) {
             if (
                     !en->isVisible()
                     || en == closestEntity
                     || en->rtti() == RS2::EntityPoint         /**Point*/
-                    || en->getParent()->rtti() == RS2::EntityInsert         /**Insert*/
+                    || en->getParent()->rtti() == RS2::EntityMText        /**< Text 15*/
                     || en->getParent()->rtti() == RS2::EntityText         /**< Text 15*/
                     || en->getParent()->rtti() == RS2::EntityDimAligned   /**< Aligned Dimension */
                     || en->getParent()->rtti() == RS2::EntityDimLinear    /**< Linear Dimension */
@@ -1291,7 +1449,8 @@ RS_Vector RS_EntityContainer::getNearestIntersection(const RS_Vector& coord,
                     || en->getParent()->rtti() == RS2::EntityDimDiametric /**< Diametric Dimension */
                     || en->getParent()->rtti() == RS2::EntityDimAngular   /**< Angular Dimension */
                     || en->getParent()->rtti() == RS2::EntityDimLeader    /**< Leader Dimension */
-                    ){//do not do intersection for point for Spline, Insert, text, Dim
+                    || en->getParent()->rtti() == RS2::EntityImage    /**< Leader Dimension */
+                    ){//do not do intersection for point, text, Dim
                 continue;
             }
 
@@ -1305,26 +1464,12 @@ RS_Vector RS_EntityContainer::getNearestIntersection(const RS_Vector& coord,
                 minDist=curDist;
             }
 
-            //                for (int i=0; i<4; i++) {
-            //                    point = sol.get(i);
-            //                    if (point.valid) {
-            //                        curDist = coord.distanceTo(point);
-
-            //                        if (curDist<minDist) {
-            //                            closestPoint = point;
-            //                            minDist = curDist;
-            //                            if (dist!=NULL) {
-            //                                *dist = curDist;
-            //                            }
-            //                        }
-            //                    }
-            //                }
         }
-        //}
     }
     if(dist!=NULL && closestPoint.valid) {
         *dist=minDist;
     }
+
     return closestPoint;
 }
 
@@ -1407,6 +1552,8 @@ double RS_EntityContainer::getDistanceToPoint(const RS_Vector& coord,
         if (e->isVisible()) {
             RS_DEBUG->print("entity: getDistanceToPoint");
             RS_DEBUG->print("entity: %d", e->rtti());
+            // bug#426, need to ignore Images to find nearest intersections
+            if(level==RS2::ResolveAllButTextImage && e->rtti()==RS2::EntityImage) continue;
             curDist = e->getDistanceToPoint(coord, &subEntity, level, solidDist);
 
             RS_DEBUG->print("entity: getDistanceToPoint: OK");
@@ -1476,6 +1623,8 @@ RS_Entity* RS_EntityContainer::getNearestEntity(const RS_Vector& coord,
 bool RS_EntityContainer::optimizeContours() {
 //    std::cout<<"RS_EntityContainer::optimizeContours: begin"<<std::endl;
 
+//    DEBUG_HEADER();
+//    std::cout<<"loop with count()="<<count()<<std::endl;
     RS_DEBUG->print("RS_EntityContainer::optimizeContours");
 
     RS_EntityContainer tmp;
@@ -1484,7 +1633,7 @@ bool RS_EntityContainer::optimizeContours() {
 
     /** accept all full circles **/
     QList<RS_Entity*> enList;
-    for (uint ci=0; ci<count(); ++ci) {
+    for (unsigned ci=0; ci<count(); ++ci) {
         RS_Entity* e1=entityAt(ci);
         if (!e1->isEdge() || e1->isContainer() ) {
             enList<<e1;
@@ -1496,9 +1645,17 @@ bool RS_EntityContainer::optimizeContours() {
             enList<<e1;
             continue;
         }
+        if(e1->rtti()==RS2::EntityEllipse) {
+            if(static_cast<RS_Ellipse*>(e1)->isArc() == false){
+            tmp.addEntity(e1->clone());
+            enList<<e1;
+            continue;
+            }
+}
     }
     //    std::cout<<"RS_EntityContainer::optimizeContours: 1"<<std::endl;
 
+    /** remove unsupported entities */
     const auto itEnd=enList.end();
     for(auto it=enList.begin();it!=itEnd;it++){
         removeEntity(*it);
@@ -1512,7 +1669,9 @@ bool RS_EntityContainer::optimizeContours() {
         current=entityAt(0)->clone();
         tmp.addEntity(current);
         removeEntity(entityAt(0));
-    }else return false;
+    }else {
+        if(tmp.count()==0) return false;
+    }
 //    std::cout<<"RS_EntityContainer::optimizeContours: 3"<<std::endl;
     RS_Vector vpStart;
     RS_Vector vpEnd;
@@ -1525,8 +1684,9 @@ bool RS_EntityContainer::optimizeContours() {
     /** connect entities **/
     while(count()>0){
         double dist(0.);
+//        std::cout<<" count()="<<count()<<std::endl;
         getNearestEndpoint(vpEnd,&dist,&next);
-        if(dist>1e-4) {
+        if(dist>1e-8) {
             if(vpEnd.squaredTo(vpStart)<1e-8){
                 RS_Entity* e2=entityAt(0);
                 tmp.addEntity(e2->clone());
@@ -1537,16 +1697,26 @@ bool RS_EntityContainer::optimizeContours() {
             }
             closed=false;
         }
-        if(vpEnd.squaredTo(next->getStartpoint())<1e-8){
-            vpEnd=next->getEndpoint();
-        }else{
-            vpEnd=next->getStartpoint();
-        }
-        next->setProcessed(true);
-        tmp.addEntity(next->clone());
-         removeEntity(next);
+        if(next && closed){ 			//workaround if next is NULL
+            next->setProcessed(true);
+            RS_Entity* eTmp = next->clone();
+            if(vpEnd.squaredTo(next->getStartpoint())>1e-8)
+                eTmp->revertDirection();
+            vpEnd=( vpEnd.squaredTo(next->getStartpoint()) > vpEnd.squaredTo(next->getEndpoint()) )? next->getStartpoint():next->getEndpoint();
+            tmp.addEntity(eTmp);
+        	removeEntity(next);
+        } else { 			//workaround if next is NULL
+//      	    std::cout<<"RS_EntityContainer::optimizeContours: next is NULL" <<std::endl;
+
+        	closed=false;	//workaround if next is NULL
+        	break;			//workaround if next is NULL
+        } 					//workaround if next is NULL
     }
-    if( vpEnd.squaredTo(vpStart)>1e-8) closed=false;
+//    DEBUG_HEADER();
+    if(vpEnd.valid && vpEnd.squaredTo(vpStart)>1e-8) {
+//        std::cout<<"ds2="<<vpEnd.squaredTo(vpStart)<<std::endl;
+        closed=false;
+    }
 //    std::cout<<"RS_EntityContainer::optimizeContours: 5"<<std::endl;
 
 

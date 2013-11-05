@@ -198,12 +198,14 @@ RS_Vector RS_Snapper::snapPoint(QMouseEvent* e) {
         snapSpot=mouseCoord; //default to snapFree
     } else {
 //        std::cout<<"mouseCoord.distanceTo(snapSpot)="<<mouseCoord.distanceTo(snapSpot)<<std::endl;
-//        std::cout<<"snapRange="<<snapRange<<std::endl;
+        //        std::cout<<"snapRange="<<snapRange<<std::endl;
 
         //retreat to snapFree when distance is more than half grid
-        RS_Vector&& ds=mouseCoord - snapSpot;
-        RS_Vector&& grid=graphicView->getGrid()->getCellVector()*0.5;
-        if( fabs(ds.x) > fabs(grid.x) ||  fabs(ds.y) > fabs(grid.y) ) snapSpot = mouseCoord;
+        if(snapMode.snapFree){
+            RS_Vector&& ds=mouseCoord - snapSpot;
+            RS_Vector&& grid=graphicView->getGrid()->getCellVector()*0.5;
+            if( fabs(ds.x) > fabs(grid.x) ||  fabs(ds.y) > fabs(grid.y) ) snapSpot = mouseCoord;
+        }
 
         //another choice is to keep snapRange in GUI coordinates instead of graph coordinates
 //        if (mouseCoord.distanceTo(snapSpot) > snapRange ) snapSpot = mouseCoord;
@@ -235,18 +237,26 @@ RS_Vector RS_Snapper::snapPoint(QMouseEvent* e) {
     //}
     //else snapCoord = snapSpot;
 
-    drawSnapper();
-
-    if (RS_DIALOGFACTORY!=NULL) {
-        RS_DIALOGFACTORY->updateCoordinateWidget(snapCoord,
-                snapCoord - graphicView->getRelativeZero());
-    }
-
-        RS_DEBUG->print("RS_Snapper::snapPoint: OK");
+    snapPoint(snapSpot, false);
 
     return snapCoord;
 }
 
+
+/**manually set snapPoint*/
+RS_Vector RS_Snapper::snapPoint(const RS_Vector& coord, bool setSpot)
+{
+    if(coord.valid){
+        snapSpot=coord;
+        if(setSpot) snapCoord = coord;
+        drawSnapper();
+        if (RS_DIALOGFACTORY!=NULL) {
+            RS_DIALOGFACTORY->updateCoordinateWidget(snapCoord,
+                    snapCoord - graphicView->getRelativeZero());
+        }
+    }
+    return coord;
+}
 double RS_Snapper::getSnapRange() const
 {
     if(graphicView != NULL)
@@ -492,13 +502,16 @@ RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos, RS2::EntityType enType,
 //                    std::cout<<"RS_Snapper::catchEntity(): parent->rtti()="<<parent->rtti()<<" enType= "<<enType<<std::endl;
                 if(parent->rtti() == enType) {
                     matchFound=true;
+                    ec.addEntity(en);
                     break;
                 }
                 parent=parent->getParent();
             }
             if(matchFound==false) continue;
         }
-        ec.addEntity(en);
+        if (en->rtti() == enType){
+            ec.addEntity(en);
+        }
     }
     if (ec.count() == 0 ) return NULL;
     double dist(0.);
@@ -558,9 +571,9 @@ RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, RS2::EntityType enType,
 
 RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, const QVector<RS2::EntityType>& enTypeList,
                                    RS2::ResolveLevel level) {
-    RS_Entity** pten = NULL;
+    RS_Entity* pten = NULL;
     RS_Vector coord(RS_Vector(graphicView->toGraphX(e->x()), graphicView->toGraphY(e->y())));
-    switch(enTypeList.size()<1) {
+    switch(enTypeList.size()) {
     case 0:
         return catchEntity(coord, level);
     default:
@@ -576,13 +589,13 @@ RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, const QVector<RS2::EntityType
             }
         }
         if(ec.count()>0){
-            ec.getDistanceToPoint(coord, pten, RS2::ResolveNone);
+            ec.getDistanceToPoint(coord, &pten, RS2::ResolveNone);
+            return pten;
         }
-        return *pten;
     }
 
     }
-
+    return NULL;
 }
 
 /**
@@ -723,6 +736,7 @@ unsigned int RS_Snapper::snapModeToInt(const RS_SnapMode& s)
     default:
         ret=0;
     }
+    ret <<=1;ret |= s.snapFree;
     ret <<=1;ret |= s.snapGrid;
     ret <<=1;ret |= s.snapEndpoint;
     ret <<=1;ret |= s.snapMiddle;
@@ -752,6 +766,8 @@ RS_SnapMode RS_Snapper::intToSnapMode(unsigned int ret)
     s.snapEndpoint =ret & binaryOne;
     ret >>= 1;
     s.snapGrid =ret & binaryOne;
+    ret >>= 1;
+    s.snapFree =ret & binaryOne;
     ret >>= 1;
     switch (ret) {
     case 1:

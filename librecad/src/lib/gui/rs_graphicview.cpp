@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <limits.h>
 #include "qc_applicationwindow.h"
 #include "rs_graphicview.h"
 
@@ -33,6 +34,7 @@
 #include "rs_graphic.h"
 #include "rs_grid.h"
 #include "rs_painter.h"
+#include "rs_mtext.h"
 #include "rs_text.h"
 #include "rs_settings.h"
 #include "rs_dialogfactory.h"
@@ -48,6 +50,7 @@
 RS_GraphicView::RS_GraphicView()
     : background(), foreground(),
       savedViews(16), savedViewIndex(0),savedViewCount(0),previousViewTime(QDateTime::currentDateTime())
+    ,m_bIsCleanUp(false)
 {
     drawingMode = RS2::ModeFull;
     printing = false;
@@ -113,6 +116,7 @@ RS_GraphicView::~RS_GraphicView() {
  * Must be called by any derrived class in the destructor.
  */
 void RS_GraphicView::cleanUp() {
+    m_bIsCleanUp=true;
     //delete eventHandler;
     delete eventHandler;
 }
@@ -636,7 +640,7 @@ void RS_GraphicView::zoomAuto(bool axis, bool keepAspectRatio) {
         }
         //    std::cout<<" RS_GraphicView::zoomAuto("<<axis<<","<<keepAspectRatio<<")"<<std::endl;
 
-        double fx, fy;
+        double fx=1., fy=1.;
         unsigned short fFlags=0;
 
         if (sx>RS_TOLERANCE) {
@@ -728,10 +732,10 @@ void RS_GraphicView::zoomPrevious() {
  * switch back later with @see restoreView().
  */
 void RS_GraphicView::saveView() {
-    QDateTime t=QDateTime::currentDateTime();
+    QDateTime noUpdateWindow=QDateTime::currentDateTime().addMSecs(-500);
     //do not update view within 500 milliseconds
-    if(previousViewTime.msecsTo(t)< 500) return;
-    previousViewTime = t;
+    if(previousViewTime > noUpdateWindow) return;
+    previousViewTime = QDateTime::currentDateTime();
     savedViews[savedViewIndex]=std::make_tuple(offsetX,offsetY,factor);
     savedViewIndex = (savedViewIndex+1)%savedViews.size();
     if(savedViewCount<savedViews.size()) savedViewCount++;
@@ -855,7 +859,6 @@ void RS_GraphicView::zoomWindow(RS_Vector v1, RS_Vector v2,
                                 bool keepAspectRatio) {
 
 
-    saveView();
 
     double zoomX=480.0;    // Zoom for X-Axis
     double zoomY=640.0;    // Zoom for Y-Axis   (Set smaller one)
@@ -900,6 +903,14 @@ void RS_GraphicView::zoomWindow(RS_Vector v1, RS_Vector v2,
     int pixTop   =(int)(v2.y*zoomY);
     int pixRight =(int)(v2.x*zoomX);
     int pixBottom=(int)(v1.y*zoomY);
+    if(  pixLeft == INT_MIN || pixLeft== INT_MAX ||
+         pixRight == INT_MIN || pixRight== INT_MAX ||
+         pixTop == INT_MIN || pixTop== INT_MAX ||
+         pixBottom == INT_MIN || pixBottom== INT_MAX ) {
+        RS_DIALOGFACTORY->commandMessage("Requested zooming factor out of range. Zooming not changed");
+        return;
+    }
+    saveView();
 
     // Set new offset for zero point:
     offsetX = - pixLeft + (getWidth() -pixRight +pixLeft)/2;
@@ -1255,8 +1266,8 @@ void RS_GraphicView::drawEntity(RS_Painter *painter, RS_Entity* e, double& patte
     if (!e->isVisible()) {
         return;
     }
-    if( isPrintPreview() ) {
-        //do not draw help layer on print preview
+    if( isPrintPreview() || isPrinting() ) {
+        //do not draw help layer on print preview or print
             if(e->isHelpLayer()) return;
     }
 
@@ -1274,8 +1285,16 @@ void RS_GraphicView::drawEntity(RS_Painter *painter, RS_Entity* e, double& patte
 
     //RS_DEBUG->print("draw plain");
     if (isDraftMode()) {
+        // large mtexts as rectangles:
+        if (e->rtti()==RS2::EntityMText) {
+            if (toGuiDX(((RS_MText*)e)->getHeight())<4 || e->countDeep()>100) {
+                painter->drawRect(toGui(e->getMin()), toGui(e->getMax()));
+            } else {
+                drawEntityPlain(painter, e, patternOffset);
+            }
+        }
         // large texts as rectangles:
-        if (e->rtti()==RS2::EntityText) {
+        else if (e->rtti()==RS2::EntityText) {
             if (toGuiDX(((RS_Text*)e)->getHeight())<4 || e->countDeep()>100) {
                 painter->drawRect(toGui(e->getMin()), toGui(e->getMax()));
             } else {
@@ -1837,7 +1856,6 @@ double RS_GraphicView::toGraphDX(int d) {
 double RS_GraphicView::toGraphDY(int d) {
     return d/factor.y;
 }
-
 
 
 /**

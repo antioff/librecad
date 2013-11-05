@@ -89,10 +89,13 @@ bool RS_FileIO::fileExport(RS_Graphic& graphic, const QString& file,
         extension = QFileInfo(file).suffix().toLower();
 
         if (extension=="dxf") {
-            type = RS2::FormatDXF;
+            type = RS2::FormatDXFRW;
         }
         else if (extension=="cxf") {
             type = RS2::FormatCXF;
+        }
+        else if (extension=="lff") {
+            type = RS2::FormatLFF;
         }
     }
 
@@ -118,6 +121,10 @@ RS2::FormatType RS_FileIO::detectFormat(const QString& file) {
         type = RS2::FormatLFF;
     } else if (ext=="cxf") {
         type = RS2::FormatCXF;
+#ifdef DWGSUPPORT
+    } else if (ext=="dwg") {
+        type = RS2::FormatDWG;
+#endif
     } else if (ext=="dxf") {
         type = RS2::FormatDXF1;
         QFile f(file);
@@ -137,21 +144,14 @@ RS2::FormatType RS_FileIO::detectFormat(const QString& file) {
             int c=0;
             while (!ts.atEnd() && ++c<100) {
                 line = ts.readLine();
-                if (line=="$ACADVER") {
-#ifdef USE_DXFRW
+                if (line=="$ACADVER" || line=="ENTITIES") {
                     type = RS2::FormatDXFRW;
-#else
-                    type = RS2::FormatDXF;
-#endif
+                    break;
                 }
                 // very simple reduced DXF:
-                if (line=="ENTITIES" && c<10) {
-#ifdef USE_DXFRW
-                    type = RS2::FormatDXFRW;
-#else
-                    type = RS2::FormatDXF;
-#endif
-                }
+//                if (line=="ENTITIES" && c<10) {
+//                    type = RS2::FormatDXFRW;
+//                }
             }
             f.close();
         }

@@ -29,13 +29,15 @@
 #ifndef RS_ELLIPSE_H
 #define RS_ELLIPSE_H
 
-#ifdef  HAS_BOOST
+// Workaround for Qt bug: https://bugreports.qt-project.org/browse/QTBUG-22829
+// TODO: the Q_MOC_RUN detection shouldn't be necessary after this Qt bug is resolved
+#ifndef Q_MOC_RUN
 #include <boost/version.hpp>
 #include <boost/math/tools/roots.hpp>
 #include <boost/math/special_functions/ellint_2.hpp>
-
 #endif
 
+class LC_Quadratic;
 #include "rs_atomicentity.h"
 
 /**
@@ -63,7 +65,7 @@ public:
 
     friend std::ostream& operator << (std::ostream& os, const RS_EllipseData& ed) {
         os << "(" << ed.center <<
-           "/" << ed.majorP <<
+           " " << ed.majorP <<
            " " << ed.ratio <<
            " " << ed.angle1 <<
            "," << ed.angle2 <<
@@ -241,11 +243,23 @@ public:
         return data.majorP.magnitude();
     }
 
+    /** @return the point by major minor radius directions */
+    RS_Vector getMajorPoint() const{
+        return data.center + data.majorP;
+    }
+    RS_Vector getMinorPoint() const{
+        return data.center +
+                RS_Vector(-data.majorP.y, data.majorP.x)*data.ratio;
+    }
+
     /** @return The minor radius of this ellipse */
     double getMinorRadius() const {
         return data.majorP.magnitude()*data.ratio;
     }
     bool isArc() const; //is the ellipse an Arc, i.e., angle1/angle2 not both 0
+    virtual bool isEdge() const {
+        return true;
+    }
     bool createFrom4P(const RS_VectorSolutions& sol);
     bool createFromCenter3Points(const RS_VectorSolutions& sol);
     bool createFromQuadratic(const QVector<double>& dn);//from quadratic form: dn[0] x^2 + dn[1] xy + dn[2] y^2 =1
@@ -285,7 +299,11 @@ public:
     virtual void mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2);
     virtual void moveRef(const RS_Vector& ref, const RS_Vector& offset);
 
+    /** whether the entity's bounding box intersects with visible portion of graphic view
+    */
+    bool isVisibleInWindow(RS_GraphicView* view) const;
     virtual void draw(RS_Painter* painter, RS_GraphicView* view, double& patternOffset);
+    virtual void drawVisible(RS_Painter* painter, RS_GraphicView* view, double& patternOffset);
 
     friend std::ostream& operator << (std::ostream& os, const RS_Ellipse& a);
 
@@ -296,12 +314,22 @@ public:
     virtual double getDirection1() const;
     virtual double getDirection2() const;
 
+    /** return the equation of the entity
+    for quadratic,
+
+    return a vector contains:
+    m0 x^2 + m1 xy + m2 y^2 + m3 x + m4 y + m5 =0
+
+    for linear:
+    m0 x + m1 y + m2 =0
+    **/
+    virtual LC_Quadratic getQuadratic() const;
+
 protected:
     RS_EllipseData data;
 
 };
 
-#ifdef  HAS_BOOST
 //functor to solve for distance, used by snapDistance
 class EllipseDistanceFunctor
 {
@@ -343,7 +371,6 @@ private:
     double ra;
     double k2;
 };
-#endif
 
 
 #endif

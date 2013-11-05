@@ -10,30 +10,33 @@ DEFINES += QC_VERSION="\"master\""
 DEFINES += QC_DELAYED_SPLASH_SCREEN=1
 DEFINES += HAS_BOOST=1
 
-SCMREVISION="2.0.0alpha3"
+DEFINES -= DWGSUPPORT
 
-# uncomment USEQTDIALOG=1 to use QFileDialog instead "native" FileDialog
-# KDE returns the first filter that match the pattern "*.dxf" instead the selected
-# DEFINES += USEQTDIALOG=1
-
-DEFINES += USE_DXFRW=1
+SCMREVISION="2.0.0rc2"
 
 # Store intermedia stuff somewhere else
 GENERATED_DIR = ../../generated/librecad
 # Use common project definitions.
-include(../../settings.pro)
-include(../../common.pro)
+include(../../common.pri)
+include(./muparser.pri)
+include(./boost.pri)
 
 #uncomment to use 2D rs_vector instead of 3D
 #DEFINES += RS_VECTOR2D=1
 
 CONFIG += qt \
-    warn_on \
-    link_prl \
-    help verbose
+     warn_on \
+     link_prl \
+     verbose
+
+greaterThan( QT_MAJOR_VERSION, 4 ) {
+    # in Qt5 help is deprecated in CONFIG
+    QT += widgets printsupport help
+} else {
+    CONFIG += help 
+} 
 
 PRE_TARGETDEPS += ../../generated/lib/libdxfrw.a
-PRE_TARGETDEPS += ../../generated/lib/libdxflib.a
 PRE_TARGETDEPS += ../../generated/lib/libjwwlib.a
 
 DESTDIR = $${INSTALLDIR}
@@ -48,14 +51,14 @@ unix {
         DEFINES += QC_APPDIR="\"LibreCAD\""
         DEFINES += QINITIMAGES_LIBRECAD="qInitImages_LibreCAD"
         RC_FILE = ../res/main/librecad.icns
-        QMAKE_POST_LINK = cd ../.. && scripts/postprocess-osx.sh
+        QMAKE_POST_LINK = cd $$_PRO_FILE_PWD_/../.. && scripts/postprocess-osx.sh
     }
     else {
         TARGET = librecad
         DEFINES += QC_APPDIR="\"librecad\""
         DEFINES += QINITIMAGES_LIBRECAD="qInitImages_librecad"
         RC_FILE = ../res/main/librecad.icns
-        QMAKE_POST_LINK = cd ../.. && scripts/postprocess-unix.sh
+        QMAKE_POST_LINK = cd $$_PRO_FILE_PWD_/../.. && scripts/postprocess-unix.sh
     }
 }
 win32 {
@@ -64,19 +67,15 @@ win32 {
     DEFINES += QINITIMAGES_LIBRECAD="qInitImages_LibreCAD"
 
     RC_FILE = ../res/main/librecad.rc
-    QMAKE_POST_LINK = ..\\..\\scripts\\postprocess-win.bat
+    QMAKE_POST_LINK = $$_PRO_FILE_PWD_\\..\\..\\scripts\\postprocess-win.bat
 }
 
 # Additional libraries to load
 LIBS += -L../../generated/lib  \
-    -ldxflib \
     -ldxfrw \
-    -ljwwlib \
-    -lmuparser
-
+    -ljwwlib
 
 DEPENDPATH += \
-    ../../libraries/dxflib/src \
     ../../libraries/libdxfrw/src \
     ../../libraries/jwwlib/src \
     cmd \
@@ -138,6 +137,7 @@ HEADERS += \
     lib/engine/rs_fontlist.h \
     lib/engine/rs_graphic.h \
     lib/engine/rs_hatch.h \
+    lib/engine/lc_hyperbola.h \
     lib/engine/rs_insert.h \
     lib/engine/rs_image.h \
     lib/engine/rs_layer.h \
@@ -145,6 +145,7 @@ HEADERS += \
     lib/engine/rs_layerlistlistener.h \
     lib/engine/rs_leader.h \
     lib/engine/rs_line.h \
+    lib/engine/rs_mtext.h \
     lib/engine/rs_overlayline.h \
     lib/engine/rs_overlaybox.h \
     lib/engine/rs_pattern.h \
@@ -167,7 +168,6 @@ HEADERS += \
     lib/engine/rs_vector.h \
     lib/fileio/rs_fileio.h \
     lib/filters/rs_filtercxf.h \
-    lib/filters/rs_filterdxf.h \
     lib/filters/rs_filterdxfrw.h \
     lib/filters/rs_filterdxf1.h \
     lib/filters/rs_filterjww.h \
@@ -192,6 +192,7 @@ HEADERS += \
     lib/modification/rs_modification.h \
     lib/modification/rs_selection.h \
     lib/math/rs_math.h \
+    lib/math/lc_quadratic.h \
     lib/scripting/rs_python.h \
     lib/scripting/rs_simplepython.h \
     lib/scripting/rs_python_wrappers.h \
@@ -226,12 +227,14 @@ SOURCES += \
     lib/engine/rs_fontlist.cpp \
     lib/engine/rs_graphic.cpp \
     lib/engine/rs_hatch.cpp \
+    lib/engine/lc_hyperbola.cpp \
     lib/engine/rs_insert.cpp \
     lib/engine/rs_image.cpp \
     lib/engine/rs_layer.cpp \
     lib/engine/rs_layerlist.cpp \
     lib/engine/rs_leader.cpp \
     lib/engine/rs_line.cpp \
+    lib/engine/rs_mtext.cpp \
     lib/engine/rs_overlayline.cpp \
     lib/engine/rs_overlaybox.cpp \
     lib/engine/rs_pattern.cpp \
@@ -251,7 +254,6 @@ SOURCES += \
     lib/engine/rs_vector.cpp \
     lib/fileio/rs_fileio.cpp \
     lib/filters/rs_filtercxf.cpp \
-    lib/filters/rs_filterdxf.cpp \
     lib/filters/rs_filterdxfrw.cpp \
     lib/filters/rs_filterdxf1.cpp \
     lib/filters/rs_filterjww.cpp \
@@ -268,6 +270,7 @@ SOURCES += \
     lib/information/rs_information.cpp \
     lib/information/rs_infoarea.cpp \
     lib/math/rs_math.cpp \
+    lib/math/lc_quadratic.cpp \
     lib/modification/rs_modification.cpp \
     lib/modification/rs_selection.cpp \
     lib/scripting/rs_python.cpp \
@@ -310,6 +313,8 @@ HEADERS += actions/rs_actionblocksadd.h \
     actions/rs_actiondrawcircle3p.h \
     actions/rs_actiondrawcirclecr.h \
     actions/rs_actiondrawcircleinscribe.h \
+    actions/rs_actiondrawcircletan1_2p.h \
+    actions/rs_actiondrawcircletan2_1p.h \
     actions/rs_actiondrawcircletan2.h \
     actions/rs_actiondrawcircletan3.h \
     actions/rs_actiondrawellipseaxis.h \
@@ -333,13 +338,16 @@ HEADERS += actions/rs_actionblocksadd.h \
     actions/rs_actiondrawlinerelangle.h \
     actions/rs_actiondrawlinetangent1.h \
     actions/rs_actiondrawlinetangent2.h \
+    actions/rs_actiondrawmtext.h \
     actions/rs_actiondrawpoint.h \
+    actions/rs_actiondrawpolyline.h \
     actions/rs_actiondrawspline.h \
     actions/rs_actiondrawtext.h \
     actions/rs_actioneditcopy.h \
     actions/rs_actioneditpaste.h \
     actions/rs_actioneditundo.h \
     actions/rs_actionfilenew.h \
+    actions/rs_actionfilenewtemplate.h \
     actions/rs_actionfileopen.h \
     actions/rs_actionfilesave.h \
     actions/rs_actionfilesaveas.h \
@@ -378,7 +386,15 @@ HEADERS += actions/rs_actionblocksadd.h \
     actions/rs_actionmodifytrimamount.h \
     actions/rs_actionmodifyexplodetext.h \
     actions/rs_actionoptionsdrawing.h \
+    actions/rs_actionorder.h \
     actions/rs_actionparisdebugcreatecontainer.h \
+    actions/rs_actionpolylineadd.h \
+    actions/rs_actionpolylineappend.h \
+    actions/rs_actionpolylinedel.h \
+    actions/rs_actionpolylinedelbetween.h \
+    actions/rs_actionpolylinetrim.h \
+    actions/rs_actionpolylineequidistant.h \
+    actions/rs_actionpolylinesegment.h \
     actions/rs_actionprintpreview.h \
     actions/rs_actionselect.h \
     actions/rs_actionselectall.h \
@@ -401,15 +417,7 @@ HEADERS += actions/rs_actionblocksadd.h \
     actions/rs_actionzoomprevious.h \
     actions/rs_actionzoomredraw.h \
     actions/rs_actionzoomscroll.h \
-    actions/rs_actionzoomwindow.h \
-    actions/rs_actiondrawpolyline.h \
-    actions/rs_actionpolylineadd.h \
-    actions/rs_actionpolylineappend.h \
-    actions/rs_actionpolylinedel.h \
-    actions/rs_actionpolylinedelbetween.h \
-    actions/rs_actionpolylinetrim.h \
-    actions/rs_actionpolylineequidistant.h \
-    actions/rs_actionpolylinesegment.h
+    actions/rs_actionzoomwindow.h
 
 SOURCES += actions/rs_actionblocksadd.cpp \
     actions/rs_actionblocksattributes.cpp \
@@ -437,6 +445,8 @@ SOURCES += actions/rs_actionblocksadd.cpp \
     actions/rs_actiondrawcircle3p.cpp \
     actions/rs_actiondrawcirclecr.cpp \
     actions/rs_actiondrawcircleinscribe.cpp \
+    actions/rs_actiondrawcircletan1_2p.cpp \
+    actions/rs_actiondrawcircletan2_1p.cpp \
     actions/rs_actiondrawcircletan2.cpp \
     actions/rs_actiondrawcircletan3.cpp \
     actions/rs_actiondrawellipseaxis.cpp \
@@ -460,6 +470,7 @@ SOURCES += actions/rs_actionblocksadd.cpp \
     actions/rs_actiondrawlinerelangle.cpp \
     actions/rs_actiondrawlinetangent1.cpp \
     actions/rs_actiondrawlinetangent2.cpp \
+    actions/rs_actiondrawmtext.cpp \
     actions/rs_actiondrawpoint.cpp \
     actions/rs_actiondrawpolyline.cpp \
     actions/rs_actiondrawspline.cpp \
@@ -468,6 +479,7 @@ SOURCES += actions/rs_actionblocksadd.cpp \
     actions/rs_actioneditpaste.cpp \
     actions/rs_actioneditundo.cpp \
     actions/rs_actionfilenew.cpp \
+    actions/rs_actionfilenewtemplate.cpp \
     actions/rs_actionfileopen.cpp \
     actions/rs_actionfilesave.cpp \
     actions/rs_actionfilesaveas.cpp \
@@ -506,6 +518,7 @@ SOURCES += actions/rs_actionblocksadd.cpp \
     actions/rs_actionmodifytrimamount.cpp \
     actions/rs_actionmodifyexplodetext.cpp \
     actions/rs_actionoptionsdrawing.cpp \
+    actions/rs_actionorder.cpp \
     actions/rs_actionparisdebugcreatecontainer.cpp \
     actions/rs_actionpolylineadd.cpp \
     actions/rs_actionpolylineappend.cpp \
@@ -592,6 +605,7 @@ HEADERS += ui/qg_actionfactory.h \
     ui/forms/qg_dlgdimlinear.h \
     ui/forms/qg_dlgellipse.h \
     ui/forms/qg_dlghatch.h \
+    ui/forms/qg_dlgimage.h \
     ui/forms/qg_dlgimageoptions.h \
     ui/forms/qg_dlginitial.h \
     ui/forms/qg_dlginsert.h \
@@ -599,6 +613,7 @@ HEADERS += ui/qg_actionfactory.h \
     ui/forms/qg_dlgmirror.h \
     ui/forms/qg_dlgmove.h \
     ui/forms/qg_dlgmoverotate.h \
+    ui/forms/qg_dlgmtext.h \
     ui/forms/qg_dlgoptionsdrawing.h \
     ui/forms/qg_dlgoptionsgeneral.h \
     ui/forms/qg_dlgpoint.h \
@@ -624,6 +639,7 @@ HEADERS += ui/qg_actionfactory.h \
     ui/forms/qg_modifyoffsetoptions.h \
     ui/forms/qg_mousewidget.h \
     ui/forms/qg_moverotateoptions.h \
+    ui/forms/qg_mtextoptions.h \
     ui/forms/qg_polylineoptions.h \
     ui/forms/qg_polylineequidistantoptions.h \
     ui/forms/qg_printpreviewoptions.h \
@@ -684,6 +700,7 @@ SOURCES += ui/qg_actionfactory.cpp \
     ui/forms/qg_dlgdimlinear.cpp \
     ui/forms/qg_dlgellipse.cpp \
     ui/forms/qg_dlghatch.cpp \
+    ui/forms/qg_dlgimage.cpp \
     ui/forms/qg_dlgimageoptions.cpp \
     ui/forms/qg_dlginitial.cpp \
     ui/forms/qg_dlginsert.cpp \
@@ -691,6 +708,7 @@ SOURCES += ui/qg_actionfactory.cpp \
     ui/forms/qg_dlgmirror.cpp \
     ui/forms/qg_dlgmove.cpp \
     ui/forms/qg_dlgmoverotate.cpp \
+    ui/forms/qg_dlgmtext.cpp \
     ui/forms/qg_dlgoptionsdrawing.cpp \
     ui/forms/qg_dlgoptionsgeneral.cpp \
     ui/forms/qg_dlgpoint.cpp \
@@ -716,6 +734,7 @@ SOURCES += ui/qg_actionfactory.cpp \
     ui/forms/qg_modifyoffsetoptions.cpp \
     ui/forms/qg_mousewidget.cpp \
     ui/forms/qg_moverotateoptions.cpp \
+    ui/forms/qg_mtextoptions.cpp \
     ui/forms/qg_polylineoptions.cpp \
     ui/forms/qg_polylineequidistantoptions.cpp \
     ui/forms/qg_printpreviewoptions.cpp \
@@ -756,6 +775,7 @@ FORMS = ui/forms/qg_commandwidget.ui \
     ui/forms/qg_dlghatch.ui \
     ui/forms/qg_dlginitial.ui \
     ui/forms/qg_dlginsert.ui \
+    ui/forms/qg_dlgimage.ui \
     ui/forms/qg_dlgimageoptions.ui \
     ui/forms/qg_dlgarc.ui \
     ui/forms/qg_dlgcircle.ui \
@@ -766,6 +786,7 @@ FORMS = ui/forms/qg_commandwidget.ui \
     ui/forms/qg_dlgmirror.ui \
     ui/forms/qg_dlgmove.ui \
     ui/forms/qg_dlgmoverotate.ui \
+    ui/forms/qg_dlgmtext.ui \
     ui/forms/qg_dlgoptionsdrawing.ui \
     ui/forms/qg_dlgoptionsgeneral.ui \
     ui/forms/qg_dlgpoint.ui \
@@ -791,6 +812,7 @@ FORMS = ui/forms/qg_commandwidget.ui \
     ui/forms/qg_modifyoffsetoptions.ui \
     ui/forms/qg_mousewidget.ui \
     ui/forms/qg_moverotateoptions.ui \
+    ui/forms/qg_mtextoptions.ui \
     ui/forms/qg_polylineoptions.ui \
     ui/forms/qg_polylineequidistantoptions.ui \
     ui/forms/qg_printpreviewoptions.ui \
@@ -844,35 +866,40 @@ contains(DEFINES, EMU_C99) {
 # If Qt 4.3 or Qt 4.4 is used, add the respective workaround
 # source files and defines.
 
-contains(QT_MINOR_VERSION, 0)|contains(QT_MINOR_VERSION, 1)|contains(QT_MINOR_VERSION, 2) {
-    error(Qt version $$[QT_VERSION] is too old, should be version 4.3 or newer.)
+contains(QT_MAJOR_VERSION, 4)   {
+
+    contains(QT_MINOR_VERSION, 0)|contains(QT_MINOR_VERSION, 1)|contains(QT_MINOR_VERSION, 2) {
+        error("Qt version $$[QT_VERSION] is too old, should be version 4.3 or newer.")
+    }
+
+    contains(QT_MINOR_VERSION, 3) {
+        !build_pass:verbose:message(Emulating Qt version 4.4 and 4.5.)
+        SOURCES += main/emu_qt44.cpp main/emu_qt45.cpp
+        HEADERS += main/emu_qt44.h   main/emu_qt45.h
+
+        !build_pass:verbose:message(Using QAssistantClient.)
+        CONFIG += assistant
+    }
+
+    contains(QT_MINOR_VERSION, 4) {
+        !build_pass:verbose:message(Emulating Qt version 4.5.)
+        SOURCES += main/emu_qt45.cpp
+        HEADERS += main/emu_qt45.h
+    }
+
+    contains(QT_MINOR_VERSION, 5)|contains(QT_MINOR_VERSION, 6)|contains(QT_MINOR_VERSION, 7) {
+        !build_pass:verbose:message(Using Qt version $$[QT_VERSION].)
+    }
+
+# QT_MAJOR_VERSION = 4 
 }
-
-contains(QT_MINOR_VERSION, 3) {
-    !build_pass:verbose:message(Emulating Qt version 4.4 and 4.5.)
-    SOURCES += main/emu_qt44.cpp main/emu_qt45.cpp
-    HEADERS += main/emu_qt44.h   main/emu_qt45.h
-
-    !build_pass:verbose:message(Using QAssistantClient.)
-    CONFIG += assistant
-}
-
-contains(QT_MINOR_VERSION, 4) {
-    !build_pass:verbose:message(Emulating Qt version 4.5.)
-    SOURCES += main/emu_qt45.cpp
-    HEADERS += main/emu_qt45.h
-}
-
-contains(QT_MINOR_VERSION, 5)|contains(QT_MINOR_VERSION, 6)|contains(QT_MINOR_VERSION, 7) {
-    !build_pass:verbose:message(Using Qt version $$[QT_VERSION].)
-}
-
 
 RESOURCES += ../res/main/main.qrc
 
 # ################################################################################
 # Translations
-TRANSLATIONS = ../ts/librecad_cs.ts \
+TRANSLATIONS = ../ts/librecad_ca.ts \
+    ../ts/librecad_cs.ts \
     ../ts/librecad_et.ts \
     ../ts/librecad_en.ts \
     ../ts/librecad_en_au.ts \
@@ -911,6 +938,7 @@ TRANSLATIONS = ../ts/librecad_cs.ts \
     ../ts/librecad_pl.ts \
     ../ts/librecad_pt_br.ts \
     ../ts/librecad_pt_pt.ts \
+    ../ts/librecad_ro_ro.ts \
     ../ts/librecad_ru.ts \
     ../ts/librecad_sk.ts \
     ../ts/librecad_sq_al.ts \

@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include "rs_arc.h"
+#include <cmath>
 
 #include "rs_constructionline.h"
 #include "rs_linetypepattern.h"
@@ -32,6 +33,9 @@
 #include "rs_math.h"
 #include "rs_graphicview.h"
 #include "rs_painter.h"
+#include "lc_quadratic.h"
+#include "rs_painterqt.h"
+
 
 #ifdef EMU_C99
 #include "emu_c99.h"
@@ -63,7 +67,7 @@ bool RS_Arc::createFrom3P(const RS_Vector& p1, const RS_Vector& p2,
         double ra2=vra.squared()*0.5;
         double rb2=vrb.squared()*0.5;
         double crossp=vra.x * vrb.y - vra.y * vrb.x;
-        if (fabs(crossp)< RS_TOLERANCE*RS_TOLERANCE) {
+        if (fabs(crossp)< RS_TOLERANCE2) {
                 RS_DEBUG->print(RS_Debug::D_WARNING, "RS_Arc::createFrom3P(): "
                         "Cannot create a arc with radius 0.0.");
                 return false;
@@ -274,7 +278,7 @@ RS_Vector RS_Arc::getNearestEndpoint(const RS_Vector& coord, double* dist) const
 RS_VectorSolutions RS_Arc::getTangentPoint(const RS_Vector& point) const {
     RS_VectorSolutions ret;
     double r2(getRadius()*getRadius());
-    if(r2<RS_TOLERANCE*RS_TOLERANCE) return ret; //circle too small
+    if(r2<RS_TOLERANCE2) return ret; //circle too small
     RS_Vector vp(point-getCenter());
     double c2(vp.squared());
     if(c2<r2-getRadius()*2.*RS_TOLERANCE) {
@@ -287,7 +291,7 @@ RS_VectorSolutions RS_Arc::getTangentPoint(const RS_Vector& point) const {
         vp1*=getRadius()*sqrt(c2-r2)/c2;
         vp *= r2/c2;
         vp += getCenter();
-        if(vp1.squared()>RS_TOLERANCE*RS_TOLERANCE) {
+        if(vp1.squared()>RS_TOLERANCE2) {
             ret.push_back(vp+vp1);
             ret.push_back(vp-vp1);
             return ret;
@@ -534,6 +538,8 @@ void RS_Arc::moveStartpoint(const RS_Vector& pos) {
     // polyline arcs: move point not angle:
     //if (parent!=NULL && parent->rtti()==RS2::EntityPolyline) {
     double bulge = getBulge();
+    if(fabs(bulge - M_PI/2.)<RS_TOLERANCE_ANGLE) return;
+
     createFrom2PBulge(pos, getEndpoint(), bulge);
     correctAngles(); // make sure angleLength is no more than 2*M_PI
     //}
@@ -631,110 +637,61 @@ void RS_Arc::trimEndpoint(const RS_Vector& pos) {
     calculateBorders();
 }
 
-
+/**
+  *@ trimCoord, mouse point
+  *@  trimPoint, trim to this point
+  */
 RS2::Ending RS_Arc::getTrimPoint(const RS_Vector& trimCoord,
-                                 const RS_Vector& /*trimPoint*/) {
+                                 const RS_Vector& trimPoint) {
 
     //double angEl = data.center.angleTo(trimPoint);
-    double angM = data.center.angleTo(trimCoord);
-    if (RS_Math::getAngleDifference(angM, data.angle1) > RS_Math::getAngleDifference(data.angle2,angM)) {
-        return RS2::EndingStart;
-    } else {
+    double angMouse = data.center.angleTo(trimCoord);
+    double angTrim = data.center.angleTo(trimPoint);
+
+    if( RS_Math::isAngleBetween(angMouse , data.angle1, angTrim, isReversed())) {
+
         return RS2::EndingEnd;
+    } else {
+
+        return RS2::EndingStart;
     }
 }
 
-RS_Vector RS_Arc::prepareTrim(const RS_Vector& trimCoord,
+RS_Vector RS_Arc::prepareTrim(const RS_Vector& mousePoint,
                               const RS_VectorSolutions& trimSol) {
 //special trimming for ellipse arc
     if( ! trimSol.hasValid() ) return (RS_Vector(false));
-    if( trimSol.getNumber() == 1 ) return (trimSol.get(0));
-    double am=data.center.angleTo(trimCoord);
-    QList<double> ias;
-    double ia(0.),ia2(0.);
-    RS_Vector is,is2;
-    for(int ii=0; ii<trimSol.getNumber(); ii++) { //find closest according to arc angle
-        ias.append(data.center.angleTo(trimSol.get(ii)));
-        //std::cout<<"( "<<ias[ii]<<" ) ";
-        if( !ii ||  fabs( remainder( ias[ii] - am, 2*M_PI)) < fabs( remainder( ia -am, 2*M_PI)) ) {
-            ia = ias[ii];
-            is = trimSol.get(ii);
+    if( trimSol.size() == 1 ) return (trimSol.get(0));
+    double aMin=getAngle1();
+    double aMax=getAngle2();
+    if(isReversed()) qSwap(aMin, aMax);
+    const double angleMouse=getArcAngle(mousePoint);
+    RS_Vector vp=trimSol.at(0);
+    double da=fabs(remainder(getArcAngle(vp) - angleMouse, 2.*M_PI));
+
+    for(size_t i=1; i<trimSol.size(); i++){
+        const double da1=fabs(remainder(getArcAngle(trimSol.at(i)) - angleMouse, 2.*M_PI));
+        if(da1<da){
+            vp=trimSol.at(i);
+            da=da1;
         }
     }
-    //std::cout<<std::endl;
-    qSort(ias.begin(),ias.end());
-    for(int ii=0; ii<trimSol.getNumber(); ii++) { //find segment to enclude trimCoord
-        if ( ! RS_Math::isSameDirection(ia,ias[ii],RS_TOLERANCE)) continue;
-        if( RS_Math::isAngleBetween(am,ias[(ii+trimSol.getNumber()-1)% trimSol.getNumber()],ia,isReversed()))  {
-            ia2=ias[(ii+trimSol.getNumber()-1)% trimSol.getNumber()];
-        } else {
-            ia2=ias[(ii+1)% trimSol.getNumber()];
-        }
-        break;
-    }
-    if( RS_Math::isSameDirection(ia2,ia,RS_TOLERANCE) ) {
-        is2=is;
-    } else {
-        for(int ii=0; ii<trimSol.getNumber(); ii++) { //find segment to enclude trimCoord
-            if ( ! RS_Math::isSameDirection(ia2,data.center.angleTo(trimSol.get(ii)),RS_TOLERANCE) ) continue;
-            is2=trimSol.get(ii);
-            break;
+
+    if( da < fabs(remainder(aMin - angleMouse, 2.*M_PI)) && da < fabs(remainder(aMax - angleMouse, 2.*M_PI))) return vp;
+    bool revDirection=( da > fabs(remainder(aMin - angleMouse, 2.*M_PI)))?true:false;
+
+    vp=trimSol.at(0);
+    da=RS_Math::getAngleDifference(angleMouse, getArcAngle(vp), revDirection);
+
+    for(size_t i=1; i<trimSol.size(); i++){
+        const double da1=RS_Math::getAngleDifference(angleMouse, getArcAngle(trimSol.at(i)), revDirection);
+        if(da1<da){
+            vp=trimSol.at(i);
+            da=da1;
         }
     }
-    if(RS_Math::isSameDirection(getAngle1(),getAngle2(),RS_TOLERANCE_ANGLE)) {
-        //whole circle
-        if( RS_Math::isAngleBetween(am,ia,ia2,isReversed()) ) {
-            setAngle1(ia);
-            setAngle2(ia2);
-        } else {
-            setAngle2(ia);
-            setAngle1(ia2);
-        }
-    } else {
-        double dia=fabs(remainder(ia-am,2*M_PI));
-        double dia2=fabs(remainder(ia2-am,2*M_PI));
-        double ai_min=std::min(dia,dia2);
-        double da1=fabs(remainder(getAngle1()-am,2*M_PI));
-        double da2=fabs(remainder(getAngle2()-am,2*M_PI));
-        double da_min=std::min(da1,da2);
-        if( da_min < ai_min ) {
-            //trimming one end of arc
-            bool irev= RS_Math::isAngleBetween(am,ia2,ia, isReversed()) ;
-            //std::cout<<"angle1="<<getAngle1()<<" angle2="<<getAngle2()<<" am="<< am<<" ia="<<ia<<" ia2="<<ia2<<" irev="<<irev<<std::endl;
-            if ( RS_Math::isAngleBetween(ia,getAngle1(),getAngle2(), isReversed()) &&
-                    RS_Math::isAngleBetween(ia2,getAngle1(),getAngle2(), isReversed()) ) { //
-                if(irev) {
-                    setAngle2(ia);
-                    setAngle1(ia2);
-                } else {
-                    setAngle1(ia);
-                    setAngle2(ia2);
-                }
-                da1=fabs(remainder(getAngle1()-am,2*M_PI));
-                da2=fabs(remainder(getAngle2()-am,2*M_PI));
-            }
-            if( ((da1 < da2) && (RS_Math::isAngleBetween(ia2,ia,getAngle1(),isReversed()))) ||
-                    ((da1 > da2) && (RS_Math::isAngleBetween(ia2,getAngle2(),ia,isReversed())))
-              ) {
-                RS_Math::swap(is,is2);
-                // std::cout<<"reset: angle1="<<getAngle1()<<" angle2="<<getAngle2()<<" am="<< am<<" is="<<data.center.angleTo(is)<<" ia2="<<ia2<<std::endl;
-            }
-        } else {
-            //choose intersection as new end
-            if( dia > dia2) {
-                RS_Math::swap(is,is2);
-                RS_Math::swap(ia,ia2);
-            }
-            if(RS_Math::isAngleBetween(ia,getAngle1(),getAngle2(),isReversed())) {
-                if(RS_Math::isAngleBetween(am,getAngle1(),ia,isReversed())) {
-                    setAngle2(ia);
-                } else {
-                    setAngle1(ia);
-                }
-            }
-        }
-    }
-    return is;
+    return vp;
+
 }
 
 
@@ -819,10 +776,13 @@ void RS_Arc::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
 
 
 void RS_Arc::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
+    if(fabs(fabs(getAngleLength()-M_PI)-M_PI)<RS_TOLERANCE_ANGLE){
+        move(offset);
+        return;
+    }
     if (ref.distanceTo(startpoint)<1.0e-4) {
         moveStartpoint(startpoint+offset);
-    }
-    if (ref.distanceTo(endpoint)<1.0e-4) {
+    }else if (ref.distanceTo(endpoint)<1.0e-4) {
         moveEndpoint(endpoint+offset);
     }
     correctAngles(); // make sure angleLength is no more than 2*M_PI
@@ -852,14 +812,72 @@ void RS_Arc::stretch(const RS_Vector& firstCorner,
     correctAngles(); // make sure angleLength is no more than 2*M_PI
 }
 
-
-
+/** find the visible part of the arc, and call drawVisible() to draw */
 void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
+                  double& patternOffset) {
+
+    //only draw the visible portion of line
+    RS_Vector vpMin(view->toGraph(0,view->getHeight()));
+    RS_Vector vpMax(view->toGraph(view->getWidth(),0));
+    QPolygonF visualBox(QRectF(vpMin.x,vpMin.y,vpMax.x-vpMin.x, vpMax.y-vpMin.y));
+
+    RS_Vector vpStart(isReversed()?getEndpoint():getStartpoint());
+    RS_Vector vpEnd(isReversed()?getStartpoint():getEndpoint());
+
+    QVector<RS_Vector> vertex(0);
+    for(unsigned short i=0;i<4;i++){
+        const QPointF& vp(visualBox.at(i));
+        vertex<<RS_Vector(vp.x(),vp.y());
+    }
+    /** angles at cross points */
+    QVector<double> crossPoints(0);
+
+    double baseAngle=isReversed()?getAngle2():getAngle1();
+    for(unsigned short i=0;i<4;i++){
+        RS_Line line(NULL,RS_LineData(vertex.at(i),vertex.at((i+1)%4)));
+        auto&& vpIts=RS_Information::getIntersection(
+                    static_cast<RS_Entity*>(this),
+                    &line,
+                    true);
+        if( vpIts.size()==0) continue;
+        foreach(RS_Vector vp, vpIts.getVector()){
+            auto&& ap1=getTangentDirection(vp).angle();
+            auto&& ap2=line.getTangentDirection(vp).angle();
+            //ignore tangent points, because the arc doesn't cross over
+            if( fabs( remainder(ap2 - ap1, M_PI) ) < RS_TOLERANCE_ANGLE) continue;
+            crossPoints.push_back(
+                        RS_Math::getAngleDifference(baseAngle, getCenter().angleTo(vp))
+                        );
+        }
+    }
+    if(vpStart.isInWindowOrdered(vpMin, vpMax)) crossPoints.push_back(0.);
+    if(vpEnd.isInWindowOrdered(vpMin, vpMax)) crossPoints.push_back(getAngleLength());
+
+    //sorting
+    qSort(crossPoints.begin(),crossPoints.end());
+    //draw visible
+    RS_Arc arc(*this);
+    arc.setPen(getPen());
+    arc.setSelected(isSelected());
+    arc.setReversed(false);
+    for(int i=0;i<crossPoints.size()-1;i+=2){
+        arc.setAngle1(baseAngle+crossPoints[i]);
+        arc.setAngle2(baseAngle+crossPoints[i+1]);
+        arc.drawVisible(painter,view,patternOffset);
+    }
+
+}
+
+/** directly draw the arc, assuming the whole arc is within visible window */
+void RS_Arc::drawVisible(RS_Painter* painter, RS_GraphicView* view,
                   double& patternOffset) {
 
     if (painter==NULL || view==NULL) {
         return;
     }
+    //visible in grahic view
+    if(isVisibleInWindow(view)==false) return;
+
     RS_Vector cp=view->toGui(getCenter());
     double ra=getRadius()*view->getFactor().x;
     double length=getLength()*view->getFactor().x;
@@ -915,16 +933,19 @@ void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
 
 
     // create scaled pattern:
-    double* da;
+    QVector<double> da(0);
     double patternSegmentLength(pat->totalLength);
+    double ira=1./ra;
     int i(0);          // index counter
     if(pat->num>0) {
-        da=new double[pat->num];
+        double dpmm=static_cast<RS_PainterQt*>(painter)->getDpmm();
+        da.resize(pat->num);
         while(i<pat->num){
             //        da[j] = pat->pattern[i++] * styleFactor;
             //fixme, stylefactor needed
-            da[i] =isReversed()? -fabs(pat->pattern[i]):fabs(pat->pattern[i]);
-            da[i]/=ra;
+            da[i] =dpmm*(isReversed()? -fabs(pat->pattern[i]):fabs(pat->pattern[i]));
+            if( fabs(da[i]) < 1. ) da[i] = (da[i]>=0.)?1.:-1.;
+            da[i] *= ira;
             i++;
         }
     }else {
@@ -946,10 +967,10 @@ void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
 
     if(isReversed()) {//always draw from a1 to a2, so, patternOffset is is automatic
         if(a1<a2+RS_TOLERANCE_ANGLE) a2 -= 2.*M_PI;
-        total = a1 - total/ra; //in angle
+        total = a1 - total*ira; //in angle
     }else{
         if(a2<a1+RS_TOLERANCE_ANGLE) a2 += 2.*M_PI;
-        total = a1 + total/ra; //in angle
+        total = a1 + total*ira; //in angle
     }
     double limit(fabs(a1-a2));
     double t2;
@@ -971,8 +992,6 @@ void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
         }
         total=t2;
     }
-
-    delete[] da;
 }
 
 
@@ -1035,6 +1054,25 @@ double RS_Arc::getBulge() const {
     return bulge;
 }
 
+/** return the equation of the entity
+for quadratic,
+
+return a vector contains:
+m0 x^2 + m1 xy + m2 y^2 + m3 x + m4 y + m5 =0
+
+for linear:
+m0 x + m1 y + m2 =0
+**/
+LC_Quadratic RS_Arc::getQuadratic() const
+{
+    std::vector<double> ce(6,0.);
+    ce[0]=1.;
+    ce[2]=1.;
+    ce[5]=-data.radius*data.radius;
+    LC_Quadratic ret(ce);
+    ret.move(data.center);
+    return ret;
+}
 
 
 /**

@@ -38,9 +38,12 @@
 class RS_ConstructionLineData {
 public:
     /**
-     * Default constructor. Leaves the data object uninitialized.
+	 * Default constructor
      */
-    RS_ConstructionLineData() {}
+	RS_ConstructionLineData():
+		point1(false),
+		point2(false)
+	{}
 
     RS_ConstructionLineData(const RS_Vector& point1,
                             const RS_Vector& point2) {
@@ -113,8 +116,17 @@ public:
     RS_Vector getPoint2() const {
         return data.point2;
     }
+    /** return the equation of the entity
+for quadratic,
 
-    virtual RS_Vector getMiddlePoint(void);
+return a vector contains:
+m0 x^2 + m1 xy + m2 y^2 + m3 x + m4 y + m5 =0
+
+for linear:
+m0 x + m1 y + m2 =0
+**/
+    virtual LC_Quadratic getQuadratic() const;
+    virtual RS_Vector getMiddlePoint(void) const;
     virtual RS_Vector getNearestEndpoint(const RS_Vector& coord,
                                          double* dist = NULL)const;
     virtual RS_Vector getNearestPointOnEntity(const RS_Vector& coord,

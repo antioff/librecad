@@ -31,12 +31,12 @@
 #include "rs_block.h"
 #include "rs_color.h"
 #include "rs_dimension.h"
-#include "rs_dimaligned.h"
 #include "rs_insert.h"
 #include "rs_layer.h"
 #include "rs_leader.h"
 #include "rs_polyline.h"
 #include "rs_solid.h"
+#include "rs_mtext.h"
 #include "rs_text.h"
 #include "rs_image.h"
 
@@ -57,26 +57,37 @@ class RS_FilterDXFRW : public RS_FilterInterface, DRW_Interface {
 public:
     RS_FilterDXFRW();
     ~RS_FilterDXFRW();
-	
-	virtual bool canImport(const QString &fileName, RS2::FormatType t) const {
+        
+    virtual bool canImport(const QString &/*fileName*/, RS2::FormatType t) const {
+#ifdef DWGSUPPORT
+        return (t==RS2::FormatDXFRW || t==RS2::FormatDWG);
+#else
         return (t==RS2::FormatDXFRW);
-	}
-	
-	virtual bool canExport(const QString &fileName, RS2::FormatType t) const {
-        return (t==RS2::FormatDXFRW || t==RS2::FormatDXF12);
+#endif
+        }
+        
+    virtual bool canExport(const QString &/*fileName*/, RS2::FormatType t) const {
+        return (t==RS2::FormatDXFRW || t==RS2::FormatDXFRW2004 || t==RS2::FormatDXFRW2000
+                || t==RS2::FormatDXFRW14 || t==RS2::FormatDXFRW12);
     }
 
     // Import:
-    virtual bool fileImport(RS_Graphic& g, const QString& file, RS2::FormatType /*type*/);
+    virtual bool fileImport(RS_Graphic& g, const QString& file, RS2::FormatType type);
 
     // Methods from DRW_CreationInterface:
     virtual void addHeader(const DRW_Header* data);
     virtual void addLType(const DRW_LType& /*data*/){}
     virtual void addLayer(const DRW_Layer& data);
+    virtual void addDimStyle(const DRW_Dimstyle& /*data*/){}
+    virtual void addVport(const DRW_Vport& data);
+    virtual void addTextStyle(const DRW_Textstyle& /*data*/){}
     virtual void addBlock(const DRW_Block& data);
+    virtual void setBlock(const int handle);
     virtual void endBlock();
     virtual void addPoint(const DRW_Point& data);
     virtual void addLine(const DRW_Line& data);
+    virtual void addRay(const DRW_Ray& data);
+    virtual void addXline(const DRW_Xline& data);
     virtual void addCircle(const DRW_Circle& data);
     virtual void addArc(const DRW_Arc& data);
     virtual void addEllipse(const DRW_Ellipse& data);
@@ -99,6 +110,7 @@ public:
     virtual void addDimOrdinate(const DRW_DimOrdinate *data);
     virtual void addLeader(const DRW_Leader *data);
     virtual void addHatch(const DRW_Hatch* data);
+    virtual void addViewport(const DRW_Viewport& /*data*/){}
     virtual void addImage(const DRW_Image* data);
     virtual void linkImage(const DRW_ImageDef* data);
 
@@ -112,13 +124,11 @@ public:
     virtual void writeEntities();
     virtual void writeLTypes();
     virtual void writeLayers();
+    virtual void writeTextstyles();
+    virtual void writeVports();
     virtual void writeBlockRecords();
     virtual void writeBlocks();
-
-//    void writeVariables(DL_WriterA& dw);
-//    void writeLayer(DL_WriterA& dw, RS_Layer* l);
-//    void writeAppid(DL_WriterA& dw, const char* appid);
-//    void writeBlock(DL_WriterA& dw, RS_Block* blk);
+    virtual void writeDimstyles();
 
     void writePoint(RS_Point* p);
     void writeLine(RS_Line* l);
@@ -129,51 +139,41 @@ public:
     void writeLWPolyline(RS_Polyline* l);
     void writeSpline(RS_Spline* s);
     void writeInsert(RS_Insert* i);
+    void writeMText(RS_MText* t);
     void writeText(RS_Text* t);
     void writeHatch(RS_Hatch* h);
     void writeImage(RS_Image* i);
     void writeLeader(RS_Leader* l);
-    void writeDimAligned(RS_DimAligned* d);
+    void writeDimension(RS_Dimension* d);
+    void writePolyline(RS_Polyline* p);
 
-    /*    void writeDimLinear(const DRW_DimLinear *data);
-        void writeDimRadial(const DRW_DimRadial *data);
-        void writeDimDiametric(const DRW_DimDiametric *data);
-        void writeDimAngular(const DRW_DimAngular *data);
-        void writeDimAngular3P(const DRW_DimAngular3p *data);
-        void writeDimOrdinate(const DRW_DimOrdinate *data);*/
-
-    void writePolyline(DL_WriterA& dw,
-                RS_Polyline* l, const DRW_Entity& attrib);
-	void writeDimension(DL_WriterA& dw, RS_Dimension* d, 
-                const DRW_Entity& attrib);
-	void writeEntityContainer(DL_WriterA& dw, RS_EntityContainer* con, 
+/*	void writeEntityContainer(DL_WriterA& dw, RS_EntityContainer* con,
                 const DRW_Entity& attrib);
 	void writeAtomicEntities(DL_WriterA& dw, RS_EntityContainer* c, 
-                const DRW_Entity& attrib, RS2::ResolveLevel level);
+                const DRW_Entity& attrib, RS2::ResolveLevel level);*/
 	
 
     void setEntityAttributes(RS_Entity* entity, const DRW_Entity* attrib);
     void getEntityAttributes(DRW_Entity* ent, const RS_Entity* entity);
 
     static QString toDxfString(const QString& str);
-    static QString toNativeString(const char* data, const QString& encoding);
-    QString getDXFEncoding();
+    static QString toNativeString(const QString& data);
 
 public:
     RS_Pen attributesToPen(const DRW_Layer* att) const;
 
-    static RS_Color numberToColor(int num, bool comp=false);
-    static int colorToNumber(const RS_Color& col);
+    static RS_Color numberToColor(int num);
+    static int colorToNumber(const RS_Color& col, int *rgb);
 
     static RS2::LineType nameToLineType(const QString& name);
     static QString lineTypeToName(RS2::LineType lineType);
     //static QString lineTypeToDescription(RS2::LineType lineType);
 
-    static RS2::LineWidth numberToWidth(int num);
-    static int widthToNumber(RS2::LineWidth width);
+    static RS2::LineWidth numberToWidth(DRW_LW_Conv::lineWidth lw);
+    static DRW_LW_Conv::lineWidth widthToNumber(RS2::LineWidth width);
 
-	static RS2::AngleFormat numberToAngleFormat(int num);
-	static int angleFormatToNumber(RS2::AngleFormat af);
+        static RS2::AngleFormat numberToAngleFormat(int num);
+        static int angleFormatToNumber(RS2::AngleFormat af);
 
 	static RS2::Unit numberToUnit(int num);
 	static int unitToNumber(RS2::Unit unit);
@@ -184,6 +184,10 @@ public:
 
 private:
     void writeEntity(RS_Entity* e);
+#ifdef DWGSUPPORT
+    void printDwgError(int le);
+    QString printDwgVersion(int v);
+#endif
 
 private:
     /** Pointer to the graphic we currently operate on. */
@@ -201,8 +205,17 @@ private:
     QString dimStyle;
     /** text style. */
     QString textStyle;
-
-    dxfRW *dxf;
+    /** Temporary list to handle unnamed blocks fot write R12 dxf. */
+    QHash <RS_Entity*, QString> noNameBlock;
+    QHash <QString, QString> fontList;
+    bool oldMText;
+    dxfRW *dxfW;
+    /** If saved version are 2004 or above can save color in RGB value. */
+    bool exactColor;
+    /** hash of block containers and handleBlock numbers to read dwg files */
+    QHash<int, RS_EntityContainer*> blockHash;
+    /** Pointer to entity container to store posible horphan entites like paper space */
+    RS_EntityContainer* dummyContainer;
 };
 
 #endif

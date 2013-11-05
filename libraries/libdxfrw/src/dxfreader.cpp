@@ -13,7 +13,9 @@
 #include <stdlib.h>
 #include <fstream>
 #include <string>
+#include <sstream>
 #include "dxfreader.h"
+#include "drw_textcodec.h"
 
 #ifdef DRW_DBG
 #include <iostream> //for debug
@@ -96,6 +98,19 @@ bool dxfReader::readRec(int *codeData, bool skip) {
         return false;
 
     return (filestr->good());
+}
+int dxfReader::getHandleString(){
+    int res;
+#if defined(__APPLE__)
+    int Succeeded = sscanf ( strData.c_str(), "%x", &res );
+    if ( !Succeeded || Succeeded == EOF )
+        res = 0;
+#else
+    std::istringstream Convert(strData);
+    if ( !(Convert >> std::hex >>res) )
+        res = 0;
+#endif
+    return res;
 }
 
 bool dxfReaderBinary::readCode(int *code) {
@@ -184,7 +199,7 @@ bool dxfReaderAscii::readCode(int *code) {
 }
 bool dxfReaderAscii::readString(std::string *text) {
     std::getline(*filestr, *text);
-    if (text->at(text->size()-1) == '\r')
+    if (!text->empty() && text->at(text->size()-1) == '\r')
         text->erase(text->size()-1);
     return (filestr->good());
 }
@@ -218,8 +233,18 @@ bool dxfReaderAscii::readInt64() {
 bool dxfReaderAscii::readDouble() {
     std::string text;
     if (readString(&text)){
-        doubleData = strtod(text.c_str(), NULL);
-        DBG(doubleData); DBG("\n");
+#if defined(__APPLE__)
+	int succeeded=sscanf( & (text[0]), "%lg", &doubleData);
+        if(succeeded != 1) {
+            DBG("dxfReaderAscii::readDouble(): reading double error: ");
+            DBG(text);
+            DBG('\n');
+        }
+#else
+        std::istringstream sd(text);
+        sd >> doubleData;
+        DBG(doubleData); DBG('\n');
+#endif
         return true;
     } else
         return false;

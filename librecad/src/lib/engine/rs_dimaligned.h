@@ -36,9 +36,12 @@
 class RS_DimAlignedData {
 public:
     /**
-     * Default constructor. Leaves the data object uninitialized.
+	 * Default constructor
      */
-    RS_DimAlignedData() {}
+	RS_DimAlignedData():
+		extensionPoint1(false),
+		extensionPoint2(false)
+	{}
 
     /**
      * Constructor with initialisation.
@@ -109,7 +112,7 @@ public:
 
     virtual QString getMeasuredLabel();
 
-    virtual void update(bool autoText=false);
+    virtual void updateDim(bool autoText=false);
 
     RS_Vector getExtensionPoint1() {
         return edata.extensionPoint1;

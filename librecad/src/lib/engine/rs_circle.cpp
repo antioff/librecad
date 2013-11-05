@@ -2,6 +2,7 @@
 **
 ** This file is part of the LibreCAD project, a 2D CAD program
 **
+** Copyright (C) 2011-2012 Dongxu Li (dongxuli2011@gmail.com)
 ** Copyright (C) 2010 R. van Twisk (librecad@rvt.dds.nl)
 ** Copyright (C) 2001-2003 RibbonSoft. All rights reserved.
 **
@@ -24,7 +25,7 @@
 **
 **********************************************************************/
 
-
+#include <QDebug>
 #include "rs_circle.h"
 
 //#include <values.h>
@@ -34,6 +35,8 @@
 #include "rs_graphicview.h"
 #include "rs_painter.h"
 #include "rs_linetypepattern.h"
+#include "lc_hyperbola.h"
+#include "lc_quadratic.h"
 
 
 
@@ -70,6 +73,13 @@ double RS_Circle::getAngleLength() const {
  */
 double RS_Circle::getLength() const {
     return 2*M_PI*data.radius;
+}
+
+bool RS_Circle::isTangent(const RS_CircleData&  circleData){
+    double d=circleData.center.distanceTo(data.center);
+    if( fabs(d-fabs(circleData.radius - data.radius))<RS_TOLERANCE ||
+            fabs(d-fabs(circleData.radius + data.radius))<RS_TOLERANCE ) return true;
+    return false;
 }
 
 
@@ -128,7 +138,7 @@ bool RS_Circle::createFrom3P(const RS_Vector& p1, const RS_Vector& p2,
         double ra2=vra.squared()*0.5;
         double rb2=vrb.squared()*0.5;
         double crossp=vra.x * vrb.y - vra.y * vrb.x;
-        if (fabs(crossp)< RS_TOLERANCE*RS_TOLERANCE) {
+        if (fabs(crossp)< RS_TOLERANCE2) {
                 RS_DEBUG->print(RS_Debug::D_WARNING, "RS_Circle::createFrom3P(): "
                         "Cannot create a circle with radius 0.0.");
                 return false;
@@ -144,14 +154,14 @@ bool RS_Circle::createFrom3P(const RS_Vector& p1, const RS_Vector& p2,
 bool RS_Circle::createFrom3P(const RS_VectorSolutions& sol) {
     if(sol.getNumber() < 2) return false;
     if(sol.getNumber() == 2) return createFrom2P(sol.get(0),sol.get(1));
-    if((sol.get(1)-sol.get(2)).squared() < RS_TOLERANCE*RS_TOLERANCE)
+    if((sol.get(1)-sol.get(2)).squared() < RS_TOLERANCE2)
         return createFrom2P(sol.get(0),sol.get(1));
     RS_Vector vra(sol.get(1) - sol.get(0));
     RS_Vector vrb(sol.get(2) - sol.get(0));
     double ra2=vra.squared()*0.5;
     double rb2=vrb.squared()*0.5;
     double crossp=vra.x * vrb.y - vra.y * vrb.x;
-    if (fabs(crossp)< RS_TOLERANCE*RS_TOLERANCE) {
+    if (fabs(crossp)< RS_TOLERANCE2) {
         RS_DEBUG->print(RS_Debug::D_WARNING, "RS_Circle::createFrom3P(): "
                         "Cannot create a circle with radius 0.0.");
         return false;
@@ -224,7 +234,7 @@ bool RS_Circle::createInscribe(const RS_Vector& coord, const QVector<RS_Line*>& 
     RS_Vector vp1(sol.get(0));
     RS_Vector dvp(vp1-vp0);
     double a(dvp.squared());
-    if( a< RS_TOLERANCE*RS_TOLERANCE) return false; //three lines share a common intersecting point
+    if( a< RS_TOLERANCE2) return false; //three lines share a common intersecting point
     RS_Vector vp(coord - vp0);
     vp -= dvp*(RS_Vector::dotP(dvp,vp)/a); //normal component
     RS_Vector vl0(tri[0]->getEndpoint() - tri[0]->getStartpoint());
@@ -253,6 +263,16 @@ QVector<RS_Entity* > RS_Circle::offsetTwoSides(const double& distance) const
     if(getRadius()>distance)
     ret<<new RS_Circle(NULL,RS_CircleData(getCenter(),getRadius()-distance));
     return ret;
+}
+
+RS_VectorSolutions RS_Circle::createTan1_2P(const RS_AtomicEntity* circle, const QVector<RS_Vector> points)
+{
+    RS_VectorSolutions ret;
+    if(circle==NULL||points.size()<2) return ret;
+    return LC_Quadratic::getIntersection(
+                LC_Quadratic(circle,points[0]),
+                LC_Quadratic(circle,points[1])
+                );
 }
 
 /**
@@ -313,6 +333,7 @@ QList<RS_Circle> RS_Circle::createTan3(const QVector<RS_AtomicEntity*>& circles)
             i++;
         }
     }
+//        DEBUG_HEADER();
 //    std::cout<<"after testing, ret.size()="<<ret.size()<<std::endl;
     return ret;
 }
@@ -326,11 +347,19 @@ bool RS_Circle::testTan3(const QVector<RS_AtomicEntity*>& circles)
 //        std::cout<<__FILE__<<" : "<<__FUNCTION__<<" : line "<<__LINE__<<std::endl;
 //        std::cout<<"to verify Center = ( "<<data.center.x<<" , "<<data.center.y<<" ), r= "<<data.radius<<std::endl;
     for(auto it=circles.begin();it!=itEnd;it++){
-//        std::cout<<"with Center = ( "<<(*it)->getCenter().x<<" , "<<(*it)->getCenter().y<<" ), r= "<<(*it)->getRadius()<<std::endl;
+        const double r0 = fabs(data.radius);
+        const double r1 = fabs((*it)->getRadius());
+
         const double dist=fabs((data.center - (*it)->getCenter()).magnitude());
-        if(  fabs(dist -  fabs( data.radius - (*it)->getRadius()))>RS_TOLERANCE
-             && fabs(dist - data.radius - (*it)->getRadius())>RS_TOLERANCE ) return false;
-//        std::cout<<"accepted"<<std::endl;
+//        DEBUG_HEADER();
+//        std::cout<<"testing: "<<getCenter()<<" r="<<getRadius()<<". \twith Center = ( "<<(*it)->getCenter().x<<" , "<<(*it)->getCenter().y<<" ), r= "<<(*it)->getRadius()<<std::endl;
+//        std::cout<<"r0="<<r0<<"\tr1="<<r1<<"\tdist="<<dist<<"\tdelta0="<<fabs(dist - fabs(r0 - r1)) <<"\tdelta1="<<fabs(dist - fabs(r0 + r1))
+//                <<"\t"<<sqrt(DBL_EPSILON)*qMax(r0,r1)<<std::endl;
+
+        if( dist < qMax(r0,r1) )
+                return fabs(dist - fabs(r0 - r1)) <= sqrt(DBL_EPSILON)*qMax(r0,r1);
+        else
+                return fabs(dist - fabs(r0 + r1)) <= sqrt(DBL_EPSILON)*qMax(r0,r1);
     }
     return true;
 }
@@ -353,7 +382,7 @@ QList<RS_Circle> RS_Circle::solveAppolloniusSingle(const QList<RS_Circle>& circl
     for(size_t i=0;i<3;i++){
         if(circles[i].getCenter().valid==false) return ret;
         centers.push_back(circles[i].getCenter());
-        radii.push_back(circles[i].getRadius());
+        radii.push_back(fabs(circles[i].getRadius()));
     }
 /** form the linear equation to solve center in radius **/
     QVector<QVector<double> > mat(2,QVector<double>(3,0.));
@@ -361,16 +390,31 @@ QList<RS_Circle> RS_Circle::solveAppolloniusSingle(const QList<RS_Circle>& circl
     mat[0][1]=centers[2].y - centers[0].y;
     mat[1][0]=centers[2].x - centers[1].x;
     mat[1][1]=centers[2].y - centers[1].y;
-    if(fabs(mat[0][0]*mat[1][1] - mat[0][1]*mat[1][0])<RS_TOLERANCE*RS_TOLERANCE){
-        std::cout<<"The provided circles are in a line, not common tangent circle"<<std::endl;
+    if(fabs(mat[0][0]*mat[1][1] - mat[0][1]*mat[1][0])<RS_TOLERANCE2){
+//        DEBUG_HEADER();
+//        std::cout<<"The provided circles are in a line, not common tangent circle"<<std::endl;
+        size_t i0=0;
+        if( centers[0].distanceTo(centers[1]) <= RS_TOLERANCE ||  centers[0].distanceTo(centers[2]) <= RS_TOLERANCE) i0 = 1;
+        LC_Quadratic lc0(& (circles[i0]), & (circles[(i0+1)%3]));
+        LC_Quadratic lc1(& (circles[i0]), & (circles[(i0+2)%3]));
+        auto&& c0 = LC_Quadratic::getIntersection(lc0, lc1);
+//        qDebug()<<"c0.size()="<<c0.size();
+        for(size_t i=0; i<c0.size(); i++){
+            const double dc =  c0[i].distanceTo(centers[i0]);
+            ret<<RS_Circle(NULL, RS_CircleData(c0[i], fabs(dc - radii[i0])));
+            if( dc > radii[i0]) {
+                ret<<RS_Circle(NULL, RS_CircleData(c0[i], dc + radii[i0]));
+            }
+        }
+        return ret;
     }
     // r^0 term
     mat[0][2]=0.5*(centers[2].squared()-centers[0].squared()+radii[0]*radii[0]-radii[2]*radii[2]);
     mat[1][2]=0.5*(centers[2].squared()-centers[1].squared()+radii[1]*radii[1]-radii[2]*radii[2]);
-//    std::cout<<__FILE__<<" : "<<__FUNCTION__<<" : line "<<__LINE__<<std::endl;
-//    for(unsigned short i=0;i<=1;i++){
-//        std::cout<<"eqs P:"<<i<<" : "<<mat[i][0]<<"*x + "<<mat[i][1]<<"*y = "<<mat[i][2]<<std::endl;
-//    }
+    std::cout<<__FILE__<<" : "<<__FUNCTION__<<" : line "<<__LINE__<<std::endl;
+    for(unsigned short i=0;i<=1;i++){
+        std::cout<<"eqs P:"<<i<<" : "<<mat[i][0]<<"*x + "<<mat[i][1]<<"*y = "<<mat[i][2]<<std::endl;
+    }
 //    QVector<QVector<double> > sm(2,QVector<double>(2,0.));
     QVector<double> sm(2,0.);
     if(RS_Math::linearSolver(mat,sm)==false){
@@ -461,7 +505,7 @@ RS_Vector RS_Circle::getNearestPointOnEntity(const RS_Vector& coord,
 RS_VectorSolutions RS_Circle::getTangentPoint(const RS_Vector& point) const {
     RS_VectorSolutions ret;
     double r2(getRadius()*getRadius());
-    if(r2<RS_TOLERANCE*RS_TOLERANCE) return ret; //circle too small
+    if(r2<RS_TOLERANCE2) return ret; //circle too small
     RS_Vector vp(point-getCenter());
     double c2(vp.squared());
     if(c2<r2-getRadius()*2.*RS_TOLERANCE) {
@@ -474,7 +518,7 @@ RS_VectorSolutions RS_Circle::getTangentPoint(const RS_Vector& point) const {
         vp1*=getRadius()*sqrt(c2-r2)/c2;
         vp *= r2/c2;
         vp += getCenter();
-        if(vp1.squared()>RS_TOLERANCE*RS_TOLERANCE) {
+        if(vp1.squared()>RS_TOLERANCE2) {
             ret.push_back(vp+vp1);
             ret.push_back(vp-vp1);
             return ret;
@@ -617,7 +661,8 @@ void RS_Circle::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
 
 void RS_Circle::scale(const RS_Vector& center, const RS_Vector& factor) {
     data.center.scale(center, factor);
-    data.radius *= factor.x;
+    //radius allways is positive
+    data.radius *= fabs(factor.x);
     scaleBorders(center,factor);
 //    calculateBorders();
 }
@@ -630,103 +675,36 @@ void RS_Circle::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
 }
 
 
-void RS_Circle::draw(RS_Painter* painter, RS_GraphicView* view, double& /*patternOffset*/) {
+/** whether the entity's bounding box intersects with visible portion of graphic view
+//fix me, need to handle overlay container separately
+*/
+bool RS_Circle::isVisibleInWindow(RS_GraphicView* view) const
+{
 
-    if (painter==NULL || view==NULL) {
-        return;
+    RS_Vector vpMin(view->toGraph(0,view->getHeight()));
+    RS_Vector vpMax(view->toGraph(view->getWidth(),0));
+    QPolygonF visualBox(QRectF(vpMin.x,vpMin.y,vpMax.x-vpMin.x, vpMax.y-vpMin.y));
+    QVector<RS_Vector> vps;
+    for(unsigned short i=0;i<4;i++){
+        const QPointF& vp(visualBox.at(i));
+        vps<<RS_Vector(vp.x(),vp.y());
     }
-    RS_Vector cp(view->toGui(getCenter()));
-    double ra(fabs(getRadius()*view->getFactor().x));
-    //double styleFactor = getStyleFactor();
-
-    // simple style-less lines
-    if ( !isSelected() && (
-             getPen().getLineType()==RS2::SolidLine ||
-             view->getDrawingMode()==RS2::ModePreview)) {
-
-        painter->drawArc(cp,
-                         ra,
-                         0.0, 2*M_PI,
-                         false);
-        return;
+    for(unsigned short i=0;i<4;i++){
+        RS_Line line(NULL,RS_LineData(vps.at(i),vps.at((i+1)%4)));
+        RS_Circle c0(NULL, getData());
+        if( RS_Information::getIntersection(&c0, &line, true).size()>0) return true;
     }
-//    double styleFactor = getStyleFactor(view);
-    //        if (styleFactor<0.0) {
-    //            painter->drawArc(cp,
-    //                             ra,
-    //                             0.0, 2*M_PI,
-    //                             false);
-    //            return;
-    //        }
-
-    // Pattern:
-    RS_LineTypePattern* pat;
-    if (isSelected()) {
-        pat = &patternSelected;
-    } else {
-        pat = view->getPattern(getPen().getLineType());
-    }
-
-    if (pat==NULL) {
-        return;
-    }
-
-    if (ra<1.){
-        painter->drawArc(cp,
-                         ra,
-                         0.0, 2*M_PI,
-                         false);
-        return;
-    }
-
-    // Pen to draw pattern is always solid:
-    RS_Pen pen = painter->getPen();
-    pen.setLineType(RS2::SolidLine);
-    painter->setPen(pen);
-
-    // create pattern:
-    double* da=new double[pat->num>0?pat->num:0];
-    int i(0),j(0);          // index counter
-    if(pat->num>0){
-        while(i<pat->num){
-            //        da[j] = pat->pattern[i++] * styleFactor;
-            //fixme, styleFactor needed
-            da[i] = pat->pattern[i]/ra ;
-            i++;
-        }
-        j=i;
-    }else {
-        //invalid pattern
-        delete[] da;
-        painter->drawArc(cp,
-                         ra,
-                         0.,2.*M_PI,
-                         false);
-        return;
-    }
-
-    double curA ( 0.0);
-    double a2;
-    bool notDone=true;
-
-    for(i=0;notDone;i=(i+1)%j) {
-        a2= curA+fabs(da[i]);
-        if(a2>2.*M_PI) {
-            a2=2.*M_PI;
-            notDone=false;
-        }
-        if (da[i]>0.){
-            painter->drawArc(cp, ra,
-                             curA,
-                             a2,
-                             false);
-        }
-        curA=a2;
-    }
-
-    delete[] da;
+    if( getCenter().isInWindowOrdered(vpMin,vpMax)==false) return false;
+    return (vpMin-getCenter()).squared() > getRadius()*getRadius();
 }
 
+/** draw circle as a 2 pi arc */
+void RS_Circle::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOffset) {
+    RS_Arc arc(getParent(), RS_ArcData(getCenter(),getRadius(),0.,2.*M_PI, false));
+    arc.setSelected(isSelected());
+    arc.setPen(getPen());
+    arc.draw(painter,view,patternOffset);
+}
 
 
 void RS_Circle::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
@@ -744,6 +722,26 @@ void RS_Circle::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
     }
 }
 
+
+/** return the equation of the entity
+for quadratic,
+
+return a vector contains:
+m0 x^2 + m1 xy + m2 y^2 + m3 x + m4 y + m5 =0
+
+for linear:
+m0 x + m1 y + m2 =0
+**/
+LC_Quadratic RS_Circle::getQuadratic() const
+{
+    std::vector<double> ce(6,0.);
+    ce[0]=1.;
+    ce[2]=1.;
+    ce[5]=-data.radius*data.radius;
+    LC_Quadratic ret(ce);
+    ret.move(data.center);
+    return ret;
+}
 
 /**
  * Dumps the circle's data to stdout.

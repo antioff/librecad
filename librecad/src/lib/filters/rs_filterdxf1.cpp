@@ -25,7 +25,7 @@
 **********************************************************************/
 
 
-#include "rs_filterdxf.h"
+#include "rs_filterdxfrw.h"
 #include "rs_filterdxf1.h"
 
 #include <iostream>
@@ -39,6 +39,8 @@
 #include "rs_dimangular.h"
 #include "rs_dimdiametric.h"
 #include "rs_dimradial.h"
+#include "rs_layer.h"
+#include "rs_leader.h"
 
 
 /**
@@ -555,14 +557,14 @@ bool RS_FilterDXF1::readFromBuffer() {
                                 case  6:  // style
                                     //if(currentLayer)
                                     //currentLayer->setStyle( graphic->nameToStyle(dxfLine) );
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
                                 case 39:  // Thickness
                                     //if(currentLayer) currentLayer->setWidth(dxfLine.toInt());
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     //if(currentLayer) {
                                     //	currentLayer->setColor( graphic->numberToColor(dxfLine.toInt(), !oldColorNumbers));
                                     //}
@@ -594,7 +596,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                             if(dxfLine.size()) {
                                 switch(code) {
                                 case  6:  // style
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
                                 case  8:  // Layer
                                     //if(dxfLine!=lastLayer) {
@@ -614,10 +616,10 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     vy1 = dxfLine.toDouble();
                                     break;
                                 case 39:  // Thickness
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     break;
                                 default:
                                     break;
@@ -646,7 +648,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                             if(dxfLine.size()) {
                                 switch(code) {
                                 case  6:  // style
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
                                 case  8:  // Layer
                                     //if(dxfLine!=lastLayer) {
@@ -674,10 +676,10 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     vy2 = dxfLine.toDouble();
                                     break;
                                 case 39:  // Thickness
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     break;
                                 default:
                                     break;
@@ -708,7 +710,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                             if(dxfLine.size()) {
                                 switch(code) {
                                 case  6:  // style
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
                                 case  8:  // Layer
                                     //if(dxfLine!=lastLayer) {
@@ -740,10 +742,10 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     va2 = RS_Math::correctAngle(dxfLine.toDouble()/ARAD);
                                     break;
                                 case 39:  // Thickness
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     break;
                                 default:
                                     break;
@@ -773,7 +775,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                             if(dxfLine.size()) {
                                 switch(code) {
                                 case  6:  // style
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
                                 case  8:  // Layer
                                     //if(dxfLine!=lastLayer) {
@@ -797,10 +799,10 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     vcr = dxfLine.toDouble();
                                     break;
                                 case 39:  // Thickness
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     break;
                                 default:
                                     break;
@@ -888,11 +890,11 @@ bool RS_FilterDXF1::readFromBuffer() {
                     //double vletterspace=2.0; // Text letter space
                     //double vwordspace=6.0;   // Text wordspace
                     QString vfont;         // font "normal", "cursive", ...
-                    RS2::HAlign vhalign=RS2::HAlignLeft;
+                    RS_MTextData::HAlign vhalign=RS_MTextData::HALeft;
                     // alignment (0=left, 1=center, 2=right)
                     //int   vattachement=7;   // 1=top left, 2, 3, 4, 5, 6, 7, 8, 9=bottom right
-                    //uint  vfl=0;            // special flags
-                    bool  codeSeven=false;  // Have we found a code seven?
+                    //unsigned  vfl=0;            // special flags
+//RLZ: unused                    bool  codeSeven=false;  // Have we found a code seven?
 
                     vtextStyle[0] = '\0';
                     vfont="normal";
@@ -918,7 +920,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     break;
 
                                 case  6:  // style
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
 
                                 case  7:  
@@ -981,7 +983,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                                         }*/
                                         }
                                     }
-                                    codeSeven=true;
+//RLZ: unused                                    codeSeven=true;
                                     break;
 
                                 case  8:  // Layer
@@ -1018,19 +1020,19 @@ bool RS_FilterDXF1::readFromBuffer() {
                                         //if(!mtext) {
                                         int v = dxfLine.toInt();
                                         if(v==1)
-                                            vhalign = RS2::HAlignCenter;
+                                            vhalign = RS_MTextData::HACenter;
                                         else if(v==2)
-                                            vhalign = RS2::HAlignRight;
+                                            vhalign = RS_MTextData::HARight;
                                         else
-                                            vhalign = RS2::HAlignLeft;
+                                            vhalign = RS_MTextData::HALeft;
                                         //}
                                     }
                                     break;
                                 case 39:  // Thickness
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     break;
                                 default:
                                     break;
@@ -1043,15 +1045,15 @@ bool RS_FilterDXF1::readFromBuffer() {
                         i[0] = '\0';
                     }
                     graphic->addEntity(
-                        new RS_Text(graphic,
-                                    RS_TextData(
+                        new RS_MText(graphic,
+                                    RS_MTextData(
                                         RS_Vector(vx1, vy1),
                                         vheight,
                                         100.0,
-                                        RS2::VAlignBottom,
+                                        RS_MTextData::VABottom,
                                         vhalign,
-                                        RS2::LeftToRight,
-                                        RS2::Exact,
+                                        RS_MTextData::LeftToRight,
+                                        RS_MTextData::Exact,
                                         1.0,
                                         vtext,
                                         vtextStyle,
@@ -1094,7 +1096,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                                         strDecodeDxfString(dimText);
                                     break;
                                 case  6:  // style
-                                    pen.setLineType(RS_FilterDXF::nameToLineType(dxfLine));
+                                    pen.setLineType(RS_FilterDXFRW::nameToLineType(dxfLine));
                                     break;
                                 case  8:  // Layer
                                     //if(dxfLine!=lastLayer) {
@@ -1157,10 +1159,10 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     typ = dxfLine.toInt();
                                     break;
                                 case 39:  // Thickness
-                                    pen.setWidth(RS_FilterDXF::numberToWidth(dxfLine.toInt()));
+                                    pen.setWidth(numberToWidth(dxfLine.toInt()));
                                     break;
                                 case 62:  // Color
-                                    pen.setColor(RS_FilterDXF::numberToColor(dxfLine.toInt()));
+                                    pen.setColor(RS_FilterDXFRW::numberToColor(dxfLine.toInt()));
                                     break;
 
                                 default:
@@ -1189,9 +1191,9 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     RS_DimensionData(
                                         RS_Vector(v10, v20),
                                         RS_Vector(0.0, 0.0),
-                                        RS2::VAlignBottom,
-                                        RS2::HAlignCenter,
-                                        RS2::Exact,
+                                        RS_MTextData::VABottom,
+                                        RS_MTextData::HACenter,
+                                        RS_MTextData::Exact,
                                         1.0,
                                         dimText,
                                         "ISO-25",
@@ -1226,9 +1228,9 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     RS_DimensionData(
                                         defP,
                                         RS_Vector(0.0, 0.0),
-                                        RS2::VAlignBottom,
-                                        RS2::HAlignCenter,
-                                        RS2::Exact,
+                                        RS_MTextData::VABottom,
+                                        RS_MTextData::HACenter,
+                                        RS_MTextData::Exact,
                                         1.0,
                                         dimText,
                                         "ISO-25",
@@ -1294,9 +1296,9 @@ bool RS_FilterDXF1::readFromBuffer() {
                                         RS_DimensionData(
                                             RS_Vector(v10, v20),
                                             RS_Vector(0.0, 0.0),
-                                            RS2::VAlignBottom,
-                                            RS2::HAlignCenter,
-                                            RS2::Exact,
+                                            RS_MTextData::VABottom,
+                                            RS_MTextData::HACenter,
+                                            RS_MTextData::Exact,
                                             1.0,
                                             dimText,
                                             "ISO-25",
@@ -1337,9 +1339,9 @@ bool RS_FilterDXF1::readFromBuffer() {
                                     RS_DimensionData(
                                         RS_Vector(v10, v20),
                                         RS_Vector(0.0, 0.0),
-                                        RS2::VAlignBottom,
-                                        RS2::HAlignCenter,
-                                        RS2::Exact,
+                                        RS_MTextData::VABottom,
+                                        RS_MTextData::HACenter,
+                                        RS_MTextData::Exact,
                                         1.0,
                                         dimText,
                                         "ISO-25",
@@ -1879,6 +1881,98 @@ bool RS_FilterDXF1::mtCompFloat(double _v1, double _v2, double _tol) {
         return true;
     else
         return false;
+}
+
+/**
+ * Converts a line width number (e.g. 1) into a RS2::LineWidth.
+ */
+RS2::LineWidth RS_FilterDXF1::numberToWidth(int num) {
+    switch (num) {
+    case -1:
+        return RS2::WidthByLayer;
+        break;
+    case -2:
+        return RS2::WidthByBlock;
+        break;
+    case -3:
+        return RS2::WidthDefault;
+        break;
+    default:
+        if (num<3) {
+            return RS2::Width00;
+        } else if (num<7) {
+            return RS2::Width01;
+        } else if (num<11) {
+            return RS2::Width02;
+        } else if (num<14) {
+            return RS2::Width03;
+        } else if (num<16) {
+            return RS2::Width04;
+        } else if (num<19) {
+            return RS2::Width05;
+        } else if (num<22) {
+            return RS2::Width06;
+        } else if (num<27) {
+            return RS2::Width07;
+        } else if (num<32) {
+            return RS2::Width08;
+        } else if (num<37) {
+            return RS2::Width09;
+        } else if (num<45) {
+            return RS2::Width10;
+        } else if (num<52) {
+            return RS2::Width11;
+        } else if (num<57) {
+            return RS2::Width12;
+        } else if (num<65) {
+            return RS2::Width13;
+        } else if (num<75) {
+            return RS2::Width14;
+        } else if (num<85) {
+            return RS2::Width15;
+        } else if (num<95) {
+            return RS2::Width16;
+        } else if (num<103) {
+            return RS2::Width17;
+        } else if (num<112) {
+            return RS2::Width18;
+        } else if (num<130) {
+            return RS2::Width19;
+        } else if (num<149) {
+            return RS2::Width20;
+        } else if (num<180) {
+            return RS2::Width21;
+        } else if (num<205) {
+            return RS2::Width22;
+        } else {
+            return RS2::Width23;
+        }
+        break;
+    }
+    return (RS2::LineWidth)num;
+}
+
+
+
+/**
+ * Converts a RS2::LineWidth into an int width.
+ */
+int RS_FilterDXF1::widthToNumber(RS2::LineWidth width) {
+    switch (width) {
+    case RS2::WidthByLayer:
+        return -1;
+        break;
+    case RS2::WidthByBlock:
+        return -2;
+        break;
+    case RS2::WidthDefault:
+        return -3;
+        break;
+    default:
+        return (int)width;
+        break;
+    }
+    return (int)width;
 }
 
 
