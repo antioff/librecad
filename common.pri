@@ -35,6 +35,11 @@ win32 {
         contains(QT_VERSION, ^4\\.8\\.[0-4]) {
             DEFINES += QT_NO_CONCURRENT=0
         }
+        # Silence warning: typedef '...' locally defined but not used [-Wunused-local-typedefs]
+        # this was caused by boost headers and g++ 4.8.0 (Qt 5.1 / MinGW 4.8)
+        greaterThan( QT_MAJOR_VERSION, 4 ) {
+            QMAKE_CXXFLAGS += -Wno-unused-local-typedefs
+        }
     }
     # On windows, check for MSVC compilers - they need help on C99
     # features and a hint to povide M_PI et al.
@@ -54,8 +59,8 @@ win32 {
 
 # c++11 is now obligatory for LibreCAD
 message(We will be using CPP11 features)
-QMAKE_CXXFLAGS_DEBUG += -std=c++0x -g
-QMAKE_CXXFLAGS += -std=c++0x -g
+QMAKE_CXXFLAGS_DEBUG += -std=c++11 -g
+QMAKE_CXXFLAGS += -std=c++11 -g
 
 # svg support
 QT += svg

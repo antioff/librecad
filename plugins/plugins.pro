@@ -47,10 +47,12 @@ TRANSLATIONS = ./ts/plugins_ca.ts \
     ./ts/plugins_es_ve.ts \
     ./ts/plugins_fi.ts \
     ./ts/plugins_fr.ts \
+    ./ts/plugins_hi.ts \
     ./ts/plugins_hu.ts \
     ./ts/plugins_id_ID.ts \
     ./ts/plugins_it.ts \
     ./ts/plugins_ja.ts \
+    ./ts/plugins_lv.ts \
     ./ts/plugins_nl.ts \
     ./ts/plugins_no.ts \
     ./ts/plugins_pa.ts \
@@ -60,6 +62,7 @@ TRANSLATIONS = ./ts/plugins_ca.ts \
     ./ts/plugins_ro_ro.ts \
     ./ts/plugins_ru.ts \
     ./ts/plugins_sk.ts \
+    ./ts/plugins_sl.ts \
     ./ts/plugins_sq_al.ts \
     ./ts/plugins_sv.ts \
     ./ts/plugins_tr.ts \

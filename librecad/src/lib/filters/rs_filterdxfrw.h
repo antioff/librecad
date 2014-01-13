@@ -49,7 +49,7 @@ class DL_WriterA;
 
 /**
  * This format filter class can import and export DXF files.
- * It depends on the dxflib library.
+ * It depends on the libdxfrw library.
  *
  * @author Rallaz
  */
@@ -183,6 +183,7 @@ public:
     static RS_FilterInterface* createFilter(){return new RS_FilterDXFRW();}
 
 private:
+    void prepareBlocks();
     void writeEntity(RS_Entity* e);
 #ifdef DWGSUPPORT
     void printDwgError(int le);

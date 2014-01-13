@@ -11,8 +11,9 @@ DEFINES += QC_DELAYED_SPLASH_SCREEN=1
 DEFINES += HAS_BOOST=1
 
 DEFINES -= DWGSUPPORT
+DEFINES -= JWW_WRITE_SUPPORT
 
-SCMREVISION="2.0.0rc2"
+SCMREVISION="2.0.2"
 
 # Store intermedia stuff somewhere else
 GENERATED_DIR = ../../generated/librecad
@@ -278,7 +279,9 @@ SOURCES += \
     lib/scripting/rs_python_wrappers.cpp \
     lib/scripting/rs_script.cpp \
     lib/scripting/rs_scriptlist.cpp \
-    ui/forms/qg_snaptoolbar.cpp
+    ui/forms/qg_snaptoolbar.cpp \
+    lib/engine/rs_color.cpp \
+    lib/engine/rs_pen.cpp
 
 # ################################################################################
 # Command
@@ -377,6 +380,7 @@ HEADERS += actions/rs_actionblocksadd.h \
     actions/rs_actionmodifymove.h \
     actions/rs_actionmodifymoverotate.h \
     actions/rs_actionmodifyoffset.h \
+    actions/rs_actionmodifyrevertdirection.h \
     actions/rs_actionmodifyrotate.h \
     actions/rs_actionmodifyrotate2.h \
     actions/rs_actionmodifyround.h \
@@ -509,6 +513,7 @@ SOURCES += actions/rs_actionblocksadd.cpp \
     actions/rs_actionmodifymove.cpp \
     actions/rs_actionmodifymoverotate.cpp \
     actions/rs_actionmodifyoffset.cpp \
+    actions/rs_actionmodifyrevertdirection.cpp \
     actions/rs_actionmodifyrotate.cpp \
     actions/rs_actionmodifyrotate2.cpp \
     actions/rs_actionmodifyround.cpp \
@@ -928,10 +933,12 @@ TRANSLATIONS = ../ts/librecad_ca.ts \
     ../ts/librecad_es_ve.ts \
     ../ts/librecad_fi.ts \
     ../ts/librecad_fr.ts \
+    ../ts/librecad_hi.ts \
     ../ts/librecad_hu.ts \
     ../ts/librecad_id_ID.ts \
     ../ts/librecad_it.ts \
     ../ts/librecad_ja.ts \
+    ../ts/librecad_lv.ts \
     ../ts/librecad_nl.ts \
     ../ts/librecad_no.ts \
     ../ts/librecad_pa.ts \
@@ -941,6 +948,7 @@ TRANSLATIONS = ../ts/librecad_ca.ts \
     ../ts/librecad_ro_ro.ts \
     ../ts/librecad_ru.ts \
     ../ts/librecad_sk.ts \
+    ../ts/librecad_sl.ts \
     ../ts/librecad_sq_al.ts \
     ../ts/librecad_sv.ts \
     ../ts/librecad_tr.ts \
