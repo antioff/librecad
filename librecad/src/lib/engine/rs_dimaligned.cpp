@@ -72,7 +72,7 @@ RS_VectorSolutions RS_DimAligned::getRefPoints() {
  * measurement of this dimension.
  */
 QString RS_DimAligned::getMeasuredLabel() {
-    double dist = edata.extensionPoint1.distanceTo(edata.extensionPoint2);
+    double dist = edata.extensionPoint1.distanceTo(edata.extensionPoint2) * getGeneralFactor();
 
         RS_Graphic* graphic = getGraphic();
 
@@ -157,6 +157,15 @@ void RS_DimAligned::updateDim(bool autoText) {
     calculateBorders();
 }
 
+
+void RS_DimAligned::updateDimPoint(){
+    // temporary construction line
+    RS_ConstructionLine tmpLine( NULL,
+        RS_ConstructionLineData(edata.extensionPoint1, edata.extensionPoint2));
+
+    RS_Vector tmpP1 = tmpLine.getNearestPointOnEntity(data.definitionPoint);
+    data.definitionPoint += edata.extensionPoint2 - tmpP1;
+}
 
 
 bool RS_DimAligned::hasEndpointsWithinWindow(const RS_Vector& v1, const RS_Vector& v2) {

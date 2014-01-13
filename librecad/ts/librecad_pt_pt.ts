@@ -27,7 +27,7 @@
     <name>QC_ActionGetSelect</name>
     <message>
         <source>Select objects:</source>
-        <translation>Selecionar objeto:</translation>
+        <translation>Selecionar objetos:</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -46,11 +46,11 @@
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edita</translation>
+        <translation>Editar</translation>
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">Arquivo</translation>
+        <translation>Ficheiro</translation>
     </message>
     <message>
         <source>None</source>
@@ -58,7 +58,7 @@
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Exiba</translation>
+        <translation>Exibir</translation>
     </message>
     <message>
         <source>Library Browser</source>
@@ -94,7 +94,7 @@
     </message>
     <message>
         <source>&amp;View</source>
-        <translation>&amp;Exiba</translation>
+        <translation>&amp;Exibir</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -106,7 +106,7 @@
     </message>
     <message>
         <source>&amp;Block</source>
-        <translation>&amp;Carimbo</translation>
+        <translation>&amp;Bloco</translation>
     </message>
     <message>
         <source>&amp;Layer</source>
@@ -250,7 +250,7 @@
     </message>
     <message>
         <source>De&amp;bugging</source>
-        <translation type="unfinished"></translation>
+        <translation>Depuração</translation>
     </message>
     <message>
         <source>Command line</source>
@@ -266,7 +266,7 @@
     </message>
     <message>
         <source>Tile &amp;Horizontally</source>
-        <translation type="unfinished"></translation>
+        <translation>Dispôr &amp;Horizontalmente</translation>
     </message>
     <message>
         <source>Creating new file...</source>
@@ -274,7 +274,7 @@
     </message>
     <message>
         <source>Block &apos;%1&apos;</source>
-        <translation type="unfinished">Carimbo &apos;%1&apos;</translation>
+        <translation>Bloco  &apos;%1&apos;</translation>
     </message>
     <message>
         <source>unnamed document %1</source>
@@ -286,17 +286,19 @@
     </message>
     <message>
         <source>Opening recent file...</source>
-        <translation type="unfinished">Abrindo o arquivo recente...</translation>
+        <translation>A abrir o ficheiro recente...</translation>
     </message>
     <message>
         <source>Cannot open the file
 %1
 Please check the permissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível abrir o ficheiro
+%1
+por favor verifique as permissões.</translation>
     </message>
     <message>
         <source>Loaded document: </source>
-        <translation type="unfinished"></translation>
+        <translation>Documento carregado:</translation>
     </message>
     <message>
         <source>Opening aborted</source>
@@ -314,7 +316,7 @@ Please check the permissions.</source>
         <source>Cannot save the file
 %1
 Please check the permissions.</source>
-        <translation type="unfinished">Não pôde salvar o arquivo
+        <translation>Não pôde salvar o ficheiro
 %1
 Por favor verifique as permissões.</translation>
     </message>
@@ -324,18 +326,21 @@ Por favor verifique as permissões.</translation>
     </message>
     <message>
         <source>Auto-saving drawing...</source>
-        <translation type="unfinished"></translation>
+        <translation>A gravar automaticamente o desenho...</translation>
     </message>
     <message>
         <source>Auto-saved drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Desenho gravado automaticamente</translation>
     </message>
     <message>
         <source>Cannot auto-save the file
 %1
 Please check the permissions.
 Auto-save disabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível gravar automaticamente o ficheiro
+%1
+Por favor verificar as permissões.
+Gravação automática desligada.</translation>
     </message>
     <message>
         <source>Exporting drawing...</source>
@@ -367,35 +372,35 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Print preview for %1</source>
-        <translation type="unfinished">Prévia de impressão para %1</translation>
+        <translation>Visualização prévia de impressão para %1</translation>
     </message>
     <message>
         <source>Exiting application...</source>
-        <translation type="unfinished">Encerrando o aplicativo...</translation>
+        <translation>Saindo da aplicação...</translation>
     </message>
     <message>
         <source>Modules: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Módulos: %1</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuda</translation>
     </message>
     <message>
         <source>Bugger, I couldn&apos;t find the helpfiles on the filesystem.</source>
-        <translation type="unfinished"></translation>
+        <translation>Erro, eu não consegui encontrar os ficheiros de ajuda no sistema de ficheiros.</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Importar</translation>
     </message>
     <message>
         <source>Compiled on: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilado em: %1</translation>
     </message>
     <message>
         <source>Program Icons Supplied by</source>
-        <translation type="unfinished"></translation>
+        <translation>Icons do programa Fornecidos por</translation>
     </message>
     <message>
         <source>Splash and Logo supplied by</source>
@@ -491,6 +496,10 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Qt Version: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Help files not found</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -886,14 +895,6 @@ in a separate window</source>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Circle inscribed in a triangle, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to 3 lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
-&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
-p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
@@ -920,6 +921,14 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1324,6 +1333,10 @@ p, li { white-space: pre-wrap; }
         <source>Offset (Experimental Feature, work in progress)</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Revert direction</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBarPoints</name>
@@ -1624,6 +1637,10 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3803,10 +3820,6 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Dimension Aligned</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3828,15 +3841,55 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>1.0</source>
-        <translation type="unfinished">1.0</translation>
+        <translation type="obsolete">1.0</translation>
     </message>
     <message>
         <source>2.0</source>
-        <translation type="unfinished">2.0</translation>
+        <translation type="obsolete">2.0</translation>
     </message>
     <message>
         <source>5.0</source>
-        <translation type="unfinished">5.0</translation>
+        <translation type="obsolete">5.0</translation>
+    </message>
+    <message>
+        <source>General Factor:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>0.2</source>
+        <translation type="unfinished">0.2</translation>
+    </message>
+    <message>
+        <source>20</source>
+        <translation type="unfinished">20</translation>
+    </message>
+    <message>
+        <source>50</source>
+        <translation type="unfinished">50</translation>
+    </message>
+    <message>
+        <source>100</source>
+        <translation type="unfinished">100</translation>
+    </message>
+    <message>
+        <source>200</source>
+        <translation type="unfinished">200</translation>
+    </message>
+    <message>
+        <source>500</source>
+        <translation type="unfinished">500</translation>
+    </message>
+    <message>
+        <source>1000</source>
+        <translation type="unfinished">1000</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4026,15 +4079,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>#404040</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>S&amp;elected Color:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>#739373</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4182,10 +4227,6 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>#A54747</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>400</source>
         <translation type="unfinished">400</translation>
     </message>
@@ -4211,6 +4252,34 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Template:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>#00FFFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>#0000FF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>#FFFF00</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>#FF00FF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>St&amp;art Handle Color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Handle Color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;End Handle Color:</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6092,67 +6161,67 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>1</source>
-        <translation type="unfinished">1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
         <source>2</source>
-        <translation type="unfinished">2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
         <source>3</source>
-        <translation type="unfinished">3</translation>
+        <translation type="obsolete">3</translation>
     </message>
     <message>
         <source>4</source>
-        <translation type="unfinished">4</translation>
+        <translation type="obsolete">4</translation>
     </message>
     <message>
         <source>5</source>
-        <translation type="unfinished">5</translation>
+        <translation type="obsolete">5</translation>
     </message>
     <message>
         <source>10</source>
-        <translation type="unfinished">10</translation>
+        <translation type="obsolete">10</translation>
     </message>
     <message>
         <source>15</source>
-        <translation type="unfinished">15</translation>
+        <translation type="obsolete">15</translation>
     </message>
     <message>
         <source>20</source>
-        <translation type="unfinished">20</translation>
+        <translation type="obsolete">20</translation>
     </message>
     <message>
         <source>25</source>
-        <translation type="unfinished">25</translation>
+        <translation type="obsolete">25</translation>
     </message>
     <message>
         <source>50</source>
-        <translation type="unfinished">50</translation>
+        <translation type="obsolete">50</translation>
     </message>
     <message>
         <source>75</source>
-        <translation type="unfinished">75</translation>
+        <translation type="obsolete">75</translation>
     </message>
     <message>
         <source>100</source>
-        <translation type="unfinished">100</translation>
+        <translation type="obsolete">100</translation>
     </message>
     <message>
         <source>150</source>
-        <translation type="unfinished">150</translation>
+        <translation type="obsolete">150</translation>
     </message>
     <message>
         <source>300</source>
-        <translation type="unfinished">300</translation>
+        <translation type="obsolete">300</translation>
     </message>
     <message>
         <source>600</source>
-        <translation type="unfinished">600</translation>
+        <translation type="obsolete">600</translation>
     </message>
     <message>
         <source>1200</source>
-        <translation type="unfinished">1200</translation>
+        <translation type="obsolete">1200</translation>
     </message>
     <message>
         <source>Background</source>
@@ -7168,7 +7237,7 @@ Você deseja manter suas modificações, ou as descartar?</translation>
     </message>
     <message>
         <source>0</source>
-        <translation type="unfinished">0</translation>
+        <translation type="obsolete">0</translation>
     </message>
     <message>
         <source>Selected</source>
@@ -8506,6 +8575,10 @@ Do you want to replace it?</source>
         <source>dwg Drawing %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QtBoolPropertyManager</name>
@@ -9071,7 +9144,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify end angle or [Angle/chord Length]</source>
-        <translation>Indique o ângulo de fim ou [Ângulo/Comprimento da corda]</translation>
+        <translation type="obsolete">Indique o ângulo de fim ou [Ângulo/Comprimento da corda]</translation>
     </message>
     <message>
         <source>Not a valid chord length</source>
@@ -9088,6 +9161,10 @@ Do you want to replace it?</source>
     <message>
         <source>Draw arcs</source>
         <translation type="obsolete">Desenhe arcos</translation>
+    </message>
+    <message>
+        <source>Specify end angle or [angle/chord length]</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9122,7 +9199,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify startpoint or [Center]</source>
-        <translation>Indique o ponto de início ou [Centro]</translation>
+        <translation type="obsolete">Indique o ponto de início ou [Centro]</translation>
+    </message>
+    <message>
+        <source>Specify startpoint or [center]</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9487,6 +9568,10 @@ Do you want to replace it?</source>
         <source>Specify the fourth point on ellipse</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipseArcAxis</name>
@@ -9664,6 +9749,26 @@ Do you want to replace it?</source>
     <message>
         <source>Invalid hatch area. Please check that the entities chosen form one or more closed contours.</source>
         <translation>Área de hachura inválida. Por favor verifique se as entidades selecionadas formam um ou mais contornos fechados.</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Invalid contour found!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hatch Error: Pattern not found!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hatch Error: Contour or pattern too small!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hatch Error: Contour too big!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hatch Error: Undefined Error!</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11571,6 +11676,17 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
+    <name>RS_ActionModifyRevertDirection</name>
+    <message>
+        <source>Re&amp;vert direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ctrl+R</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RS_ActionModifyRotate</name>
     <message>
         <source>Back</source>
@@ -12444,6 +12560,10 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to explode block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select to revert direction</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -13767,6 +13887,15 @@ não são exibidas para melhorar a performance de exibição.</translation>
     </message>
     <message>
         <source>dpi</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>re</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>re</source>
+        <comment>modify - revert direction</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>

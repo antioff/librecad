@@ -575,19 +575,23 @@ Automatisches speichern wurde deaktiviert.</translation>
     </message>
     <message>
         <source>Compiler: Clang %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler: Clang %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: GNU GCC %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler: Microsoft Visual C++&lt;br&gt;</translation>
     </message>
     <message>
         <source>Qt Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt Version: %1</translation>
+    </message>
+    <message>
+        <source>Help files not found</source>
+        <translation>Hilfedateien nicht gefunden</translation>
     </message>
 </context>
 <context>
@@ -2556,7 +2560,7 @@ Fenster editieren</translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Circle inscribed in a triangle, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to 3 lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>Zeichne Kreis in einem Dreieck, d.h. tangential zu den drei Seiten</translation>
+        <translation type="obsolete">Zeichne Kreis in einem Dreieck, d.h. tangential zu den drei Seiten</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2597,6 +2601,14 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>Zeichne Kreis tangential zu drei Linien/Bögen/Kreisen</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>Zeichne Kreis in einem Dreieck, d.h. tangential zu den drei Seiten. Bitte die neuere Funktion &quot;Kreis tangential 3&quot; benutzen.</translation>
     </message>
 </context>
 <context>
@@ -3006,7 +3018,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Edit Entity Geometry</source>
-        <translation>Objektgeometrie ändern</translation>
+        <translation>Objekteigenschaften ändern</translation>
     </message>
     <message>
         <source>Mirror</source>
@@ -3035,6 +3047,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Offset (Experimental Feature, work in progress)</source>
         <translation>Versatz (experimentell, in Bearbeitung)</translation>
+    </message>
+    <message>
+        <source>Revert direction</source>
+        <translation>Richtung umkehren</translation>
     </message>
 </context>
 <context>
@@ -3381,6 +3397,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Clear</source>
         <translation>Löschen</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koordinaten oder Kommando eingeben&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -5156,7 +5176,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>Textausrichtung.</translation>
+        <translation type="obsolete">Textausrichtung.</translation>
     </message>
     <message>
         <source>Dimension Aligned</source>
@@ -5168,11 +5188,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>General Scale:</source>
-        <translation>Allgemeiner Maßstab:</translation>
+        <translation>Skalierung Text und Spitzen:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplikationsfaktor für alle Bemaßungswerte.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplikationsfaktor für alle Bemaßungsgrößen.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0.5</source>
@@ -5180,15 +5200,55 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>1.0</source>
-        <translation>1.0</translation>
+        <translation type="obsolete">1.0</translation>
     </message>
     <message>
         <source>2.0</source>
-        <translation>2.0</translation>
+        <translation type="obsolete">2.0</translation>
     </message>
     <message>
         <source>5.0</source>
-        <translation>5.0</translation>
+        <translation type="obsolete">5.0</translation>
+    </message>
+    <message>
+        <source>General Factor:</source>
+        <translation>Zeichnungsmaßstab:</translation>
+    </message>
+    <message>
+        <source>0.2</source>
+        <translation>0.2</translation>
+    </message>
+    <message>
+        <source>20</source>
+        <translation>20</translation>
+    </message>
+    <message>
+        <source>50</source>
+        <translation>50</translation>
+    </message>
+    <message>
+        <source>100</source>
+        <translation>100</translation>
+    </message>
+    <message>
+        <source>200</source>
+        <translation>200</translation>
+    </message>
+    <message>
+        <source>500</source>
+        <translation>500</translation>
+    </message>
+    <message>
+        <source>1000</source>
+        <translation>1000</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Multiplikationsfaktor für alle Bemaßungsgeometrien.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Textausrichtung.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -5347,7 +5407,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>#404040</source>
-        <translation>#404040</translation>
+        <translation type="obsolete">#404040</translation>
     </message>
     <message>
         <source>Fontsize</source>
@@ -5411,11 +5471,11 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>#739373</source>
-        <translation>#739373</translation>
+        <translation type="obsolete">#739373</translation>
     </message>
     <message>
         <source>&amp;Highlighted Color:</source>
-        <translation>&amp;Hervorgehobene Farbe:</translation>
+        <translation>Her&amp;vorgehobene Farbe:</translation>
     </message>
     <message>
         <source>Minimal Grid Spacing:</source>
@@ -5467,7 +5527,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>#A54747</source>
-        <translation>#A54747</translation>
+        <translation type="obsolete">#A54747</translation>
     </message>
     <message>
         <source>400</source>
@@ -5496,6 +5556,34 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     <message>
         <source>Template:</source>
         <translation>Vorlage:</translation>
+    </message>
+    <message>
+        <source>#00FFFF</source>
+        <translation>#00FFFF</translation>
+    </message>
+    <message>
+        <source>#0000FF</source>
+        <translation>#0000FF</translation>
+    </message>
+    <message>
+        <source>#FFFF00</source>
+        <translation>#FFFF00</translation>
+    </message>
+    <message>
+        <source>#FF00FF</source>
+        <translation>#FF00FF</translation>
+    </message>
+    <message>
+        <source>St&amp;art Handle Color:</source>
+        <translation>&amp;Erster Griff:</translation>
+    </message>
+    <message>
+        <source>&amp;Handle Color:</source>
+        <translation>&amp;Griffe:</translation>
+    </message>
+    <message>
+        <source>&amp;End Handle Color:</source>
+        <translation>&amp;Letzter Griff:</translation>
     </message>
 </context>
 <context>
@@ -6805,67 +6893,67 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message>
         <source>1</source>
-        <translation>1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
         <source>2</source>
-        <translation>2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
         <source>3</source>
-        <translation>3</translation>
+        <translation type="obsolete">3</translation>
     </message>
     <message>
         <source>4</source>
-        <translation>4</translation>
+        <translation type="obsolete">4</translation>
     </message>
     <message>
         <source>5</source>
-        <translation>5</translation>
+        <translation type="obsolete">5</translation>
     </message>
     <message>
         <source>10</source>
-        <translation>10</translation>
+        <translation type="obsolete">10</translation>
     </message>
     <message>
         <source>15</source>
-        <translation>15</translation>
+        <translation type="obsolete">15</translation>
     </message>
     <message>
         <source>20</source>
-        <translation>20</translation>
+        <translation type="obsolete">20</translation>
     </message>
     <message>
         <source>25</source>
-        <translation>25</translation>
+        <translation type="obsolete">25</translation>
     </message>
     <message>
         <source>50</source>
-        <translation>50</translation>
+        <translation type="obsolete">50</translation>
     </message>
     <message>
         <source>75</source>
-        <translation>75</translation>
+        <translation type="obsolete">75</translation>
     </message>
     <message>
         <source>100</source>
-        <translation>100</translation>
+        <translation type="obsolete">100</translation>
     </message>
     <message>
         <source>150</source>
-        <translation>150</translation>
+        <translation type="obsolete">150</translation>
     </message>
     <message>
         <source>300</source>
-        <translation>300</translation>
+        <translation type="obsolete">300</translation>
     </message>
     <message>
         <source>600</source>
-        <translation>600</translation>
+        <translation type="obsolete">600</translation>
     </message>
     <message>
         <source>1200</source>
-        <translation>1200</translation>
+        <translation type="obsolete">1200</translation>
     </message>
     <message>
         <source>Colouring</source>
@@ -7578,7 +7666,7 @@ Der Inhalt einer Hilfsebene ist nicht für den Ausdruck bestimmt.</translation>
     </message>
     <message>
         <source>0</source>
-        <translation>0</translation>
+        <translation type="obsolete">0</translation>
     </message>
     <message>
         <source>Selected</source>
@@ -8312,6 +8400,10 @@ Wollen Sie die Datei überschreiben?</translation>
         <source>dwg Drawing %1</source>
         <translation>DWG Zeichnung %1</translation>
     </message>
+    <message>
+        <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksAdd</name>
@@ -8898,7 +8990,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify end angle or [Angle/chord Length]</source>
-        <translation>Endwinkel eingeben oder [Winkel/Sehnenlänge]</translation>
+        <translation type="obsolete">Endwinkel eingeben oder [Winkel/Sehnenlänge]</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -8915,6 +9007,10 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Draw arcs</source>
         <translation type="obsolete">Kreisbogen zeichnen</translation>
+    </message>
+    <message>
+        <source>Specify end angle or [angle/chord length]</source>
+        <translation>Endwinkel oder Sehnenlänge angeben [winkel/sehnenlänge]</translation>
     </message>
 </context>
 <context>
@@ -8941,7 +9037,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Specify startpoint or [Center]</source>
-        <translation>Startpunkt angeben oder [Zentrum]</translation>
+        <translation type="obsolete">Startpunkt angeben oder [Zentrum]</translation>
     </message>
     <message>
         <source>Specify second point</source>
@@ -8962,6 +9058,10 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Draw arcs with 3 points</source>
         <translation type="obsolete">Kreisbogen mit 3 Punkten</translation>
+    </message>
+    <message>
+        <source>Specify startpoint or [center]</source>
+        <translation>Startpunkt angeben oder [zentrum]</translation>
     </message>
 </context>
 <context>
@@ -9336,6 +9436,10 @@ Wollen Sie die Datei überschreiben?</translation>
         <source>Specify the fourth point on ellipse</source>
         <translation>Vierten Punkt auf der Ellipse auswählen</translation>
     </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation>Kann keine eindeutige Ellipse festlegen</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipseAxis</name>
@@ -9514,6 +9618,26 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Hatch created successfully.</source>
         <translation>Schraffur erfolgreich erstellt.</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Invalid contour found!</source>
+        <translation>Schraffur Fehler: Ungültige Kontur gefunden!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Pattern not found!</source>
+        <translation>Schraffur Fehler: Muster nicht gefunden!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Contour or pattern too small!</source>
+        <translation>Schraffur Fehler: Kontur oder Muster zu klein!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Contour too big!</source>
+        <translation>Schraffur Fehler: Kontur zu groß!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Undefined Error!</source>
+        <translation>Schraffur Fehler: Unbekannter Fehler!</translation>
     </message>
 </context>
 <context>
@@ -11226,7 +11350,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>&amp;Properties</source>
-        <translation>&amp;Geometrie</translation>
+        <translation>&amp;Eigenschaften</translation>
     </message>
     <message>
         <source>Modify Entity Properties</source>
@@ -11387,6 +11511,17 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Back</source>
         <translation>Zurück</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionModifyRevertDirection</name>
+    <message>
+        <source>Re&amp;vert direction</source>
+        <translation>&amp;Richtung umkehren</translation>
+    </message>
+    <message>
+        <source>Ctrl+R</source>
+        <translation>Strg+R</translation>
     </message>
 </context>
 <context>
@@ -12249,6 +12384,10 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Select to explode block</source>
         <translation>Auswählen zum Aufbrechen eines Blocks</translation>
+    </message>
+    <message>
+        <source>Select to revert direction</source>
+        <translation>Auswahl zum Umkehren der Richtung</translation>
     </message>
 </context>
 <context>
@@ -13481,6 +13620,15 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>dpi</source>
         <translation>dpi</translation>
+    </message>
+    <message>
+        <source>re</source>
+        <translation>um</translation>
+    </message>
+    <message>
+        <source>re</source>
+        <comment>modify - revert direction</comment>
+        <translation>um</translation>
     </message>
 </context>
 </TS>

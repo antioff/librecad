@@ -146,28 +146,28 @@
         <translation>修改(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1264"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1268"/>
         <source>&amp;Snap</source>
         <translation>貼齊(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1275"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1279"/>
         <source>&amp;Info</source>
         <translation>資訊(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1303"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1307"/>
         <source>&amp;Layer</source>
         <translation>圖層(&amp;L)</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="661"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1334"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1338"/>
         <source>&amp;Block</source>
         <translation>圖塊(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1385"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1389"/>
         <source>&amp;Scripts</source>
         <translation>腳本(&amp;S)</translation>
     </message>
@@ -176,153 +176,158 @@
         <translation type="obsolete">&amp;CAM</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1402"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1406"/>
         <source>About</source>
         <translation>關於</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1409"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1413"/>
         <source>&amp;Manual</source>
         <translation>手冊(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1457"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1461"/>
         <source>Insert Image</source>
         <translation>插入影像</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1546"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1550"/>
         <source>&amp;Window</source>
         <translation>視窗(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1553"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1557"/>
         <source>&amp;Help</source>
         <translation>說明(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1561"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1565"/>
         <source>De&amp;bugging</source>
         <translation>除錯(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1606"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1610"/>
         <source>Pen Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇繪圖筆</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1614"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1618"/>
         <source>Snap Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇捕捉</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1624"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1628"/>
         <source>Tool Options</source>
-        <translation type="unfinished"></translation>
+        <translation>工具選項</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1635"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1639"/>
         <source>CAD Tools</source>
-        <translation type="unfinished">CAD 工具</translation>
+        <translation>CAD 工具</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1796"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1800"/>
         <source>Layer List</source>
         <translation>圖層清單</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1817"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1821"/>
         <source>Block List</source>
         <translation>圖塊清單</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1838"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1842"/>
         <source>Library Browser</source>
         <translation>資料庫瀏覽器</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1847"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1851"/>
         <source>Command line</source>
         <translation>指令列</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1916"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1920"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2160"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2164"/>
         <source>Su&amp;b-Window mode</source>
-        <translation type="unfinished"></translation>
+        <translation>子視窗模式(&amp;b)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2163"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2167"/>
         <source>&amp;Cascade</source>
         <translation>重疊顯示(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2165"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2169"/>
         <source>&amp;Tile</source>
         <translation>並排(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2166"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2170"/>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>垂直並排(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2167"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2171"/>
         <source>Tile &amp;Horizontally</source>
         <translation>水平並排(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2168"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2172"/>
         <source>Ta&amp;b mode</source>
-        <translation type="unfinished"></translation>
+        <translation>分頁模式(&amp;b)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2463"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2467"/>
         <source>Creating new file...</source>
         <translation>新建圖檔...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2472"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2476"/>
         <source>Block &apos;%1&apos;</source>
         <translation>圖塊 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2474"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2478"/>
         <source>unnamed document %1</source>
         <translation>未命名文件 %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2548"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2552"/>
         <source>New Drawing created.</source>
         <translation>新繪圖已建立。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2603"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2607"/>
         <source>New document from template: </source>
-        <translation type="unfinished"></translation>
+        <translation>從模版新建檔案</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2651"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2655"/>
         <source>Select Template aborted</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇模板中止</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2725"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2729"/>
         <source>Opening recent file...</source>
         <translation>開啟最近的檔案...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2801"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2805"/>
         <source>Warning: File already opened : </source>
         <translation>警告：檔案已開啟：</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2667"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2834"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3939"/>
+        <source>Help files not found</source>
+        <translation>未找到幫助資料檔案</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2671"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2838"/>
         <source>Cannot open the file
 %1
 Please check the permissions.</source>
@@ -331,38 +336,38 @@ Please check the permissions.</source>
 請檢查檔案權限。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2896"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2900"/>
         <source>Loaded document: </source>
         <translation>載入的文件：</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2903"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2907"/>
         <source>Opening aborted</source>
         <translation>已中止開啟</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2917"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2921"/>
         <source>Saving drawing...</source>
         <translation>繪圖儲存中...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2929"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2988"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2933"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2992"/>
         <source>Saved drawing: %1</source>
         <translation>已儲存繪圖: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2932"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2936"/>
         <source>Cannot save the file </source>
         <translation>無法儲存檔案</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2934"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2938"/>
         <source> , please check the filename and permissions.</source>
         <translation>，請檢查檔案名和權限。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2980"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2984"/>
         <source>Cannot save the file
 %1
 Please check the permissions.</source>
@@ -371,67 +376,67 @@ Please check the permissions.</source>
 請檢查檔案權限。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3838"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3847"/>
         <source>Compiler: Clang %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>編譯器: Clang %1.%2.%3</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3840"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3849"/>
         <source>Compiler: GNU GCC %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>編譯器: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3842"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3851"/>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>編譯器: 微软 MSVC++</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3844"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3853"/>
         <source>Qt Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt版本: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3857"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3866"/>
         <source>Please consider donating to LibreCAD to help maintain the source code and website.</source>
         <translation>請考慮捐贈給LibreCAD以幫助保持源代碼和網站。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2960"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2964"/>
         <source>Saving drawing under new filename...</source>
         <translation>以新檔名儲存繪圖...</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="630"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>檔案</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="692"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>編輯</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="728"/>
         <source>Draw &amp;Order</source>
-        <translation type="unfinished"></translation>
+        <translation>同層物件次序</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="763"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>視圖</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3001"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3005"/>
         <source>Auto-saving drawing...</source>
         <translation>繪圖自動儲存中...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3009"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3013"/>
         <source>Auto-saved drawing</source>
         <translation>繪圖已自動儲存</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3014"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3018"/>
         <source>Cannot auto-save the file
 %1
 Please check the permissions.
@@ -442,77 +447,77 @@ Auto-save disabled.</source>
 無法自動儲存。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3019"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3023"/>
         <source>Auto-saving failed</source>
-        <translation type="unfinished"></translation>
+        <translation>自動保存失敗</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3032"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3036"/>
         <source>Exporting drawing...</source>
         <translation>正在匯出繪圖...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3070"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3074"/>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>導出為</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3134"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3138"/>
         <source>Exported: %1</source>
         <translation>已匯出: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3174"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3178"/>
         <source>Exporting...</source>
         <translation>匯出...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3262"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3266"/>
         <source>Export complete</source>
         <translation>匯出完成</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3264"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3268"/>
         <source>Export failed!</source>
         <translation>匯出失敗！</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3345"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3349"/>
         <source>Printing...</source>
         <translation>列印...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3435"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3439"/>
         <source>Printing complete</source>
         <translation>列印完成</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3520"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3524"/>
         <source>Print preview for %1</source>
         <translation>預覽列印 %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3587"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3591"/>
         <source>Exiting application...</source>
         <translation>退出程式...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3819"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3828"/>
         <source>None</source>
         <translation>無</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3825"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3834"/>
         <source>About...</source>
         <translation>關於...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3833"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3842"/>
         <source>Version: %1</source>
         <translation>版本: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3835"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3844"/>
         <source>SCM Revision: %1</source>
         <translation>SCM 版本: %1</translation>
     </message>
@@ -525,17 +530,17 @@ Auto-save disabled.</source>
         <translation type="obsolete">SVN 修訂: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3845"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3854"/>
         <source>Compiled on: %1</source>
         <translation>編譯: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3847"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3856"/>
         <source>Program Icons Supplied by</source>
         <translation>程式圖示提供</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3848"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3857"/>
         <source>Splash and Logo supplied by</source>
         <translation>登入畫面與標誌提供</translation>
     </message>
@@ -544,12 +549,12 @@ Auto-save disabled.</source>
         <translation type="obsolete">日期: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3850"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3859"/>
         <source>Modules: %1</source>
         <translation>模組: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3852"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3861"/>
         <source>Main Website : </source>
         <translation>主網站：</translation>
     </message>
@@ -558,12 +563,12 @@ Auto-save disabled.</source>
         <translation type="obsolete">請捐贈 LibreCAD，以幫助維持源碼與其網站。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3922"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3931"/>
         <source>Help</source>
         <translation>求助</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3930"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3939"/>
         <source>Bugger, I couldn&apos;t find the helpfiles on the filesystem.</source>
         <translation>報錯，我在檔案系統上無法找到說明文件。</translation>
     </message>
@@ -591,42 +596,42 @@ Auto-save disabled.</source>
 <context>
     <name>QG_ActionFactory</name>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="254"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="255"/>
         <source>&amp;Export...</source>
         <translation>匯出(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="263"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="264"/>
         <source>&amp;Close</source>
         <translation>關閉(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="274"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="275"/>
         <source>&amp;Print...</source>
         <translation>列印(&amp;P)...</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="295"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="296"/>
         <source>&amp;Quit</source>
         <translation>&amp;離開</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="311"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="312"/>
         <source>&amp;Grid</source>
         <translation>格點(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="313"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="314"/>
         <source>CTRL-G</source>
         <translation>CTRL-G</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="321"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="322"/>
         <source>&amp;Draft</source>
         <translation>草圖(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="330"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="331"/>
         <source>&amp;Statusbar</source>
         <translation>狀態列(&amp;S)</translation>
     </message>
@@ -647,7 +652,7 @@ Auto-save disabled.</source>
         <translation type="obsolete">返回(&amp;b)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="413"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="414"/>
         <source>&amp;Selection pointer</source>
         <translation>選擇指向</translation>
     </message>
@@ -696,22 +701,22 @@ Auto-save disabled.</source>
         <translation type="obsolete">垂直限制(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1363"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1369"/>
         <source>&amp;Preferences</source>
         <translation>偏好設定(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1365"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1371"/>
         <source>&amp;Application Preferences</source>
         <translation>應用程式偏好設定(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1388"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1394"/>
         <source>Open IDE</source>
         <translation>開啟 IDE</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1398"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1404"/>
         <source>Run Script..</source>
         <translation>執行腳本..</translation>
     </message>
@@ -858,12 +863,12 @@ Auto-save disabled.</source>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="181"/>
         <source>Create Block</source>
-        <translation type="unfinished">建立圖塊</translation>
+        <translation>建立圖塊</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="189"/>
         <source>Add an empty block</source>
-        <translation type="unfinished"></translation>
+        <translation>新增空白圖塊</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="197"/>
@@ -880,17 +885,17 @@ Auto-save disabled.</source>
         <source>Edit the active block
 in a separate window</source>
         <translation>在分離視窗中
-編輯作用中圖塊</translation>
+編輯使用中圖塊</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="222"/>
         <source>save the active block to a file</source>
-        <translation type="unfinished"></translation>
+        <translation>保存當前圖塊作為檔案</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="230"/>
         <source>Insert the active block</source>
-        <translation>插入作用中圖塊</translation>
+        <translation>插入當前圖塊</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_blockwidget.cpp" line="331"/>
@@ -1013,13 +1018,25 @@ in a separate window</source>
         <translation>以三點繪圓</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="300"/>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Circle inscribed in a triangle, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to 3 lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>繪製三角形內切圓，同3線相切</translation>
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;繪製三角形內切圓, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, 同3線相切&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="300"/>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>繪製三線切圓. 推薦“繪製一個三線/弧/圓的切圓”代替本方法</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="342"/>
@@ -1028,7 +1045,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>繪製兩個圓的切圓, 指定半徑</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="384"/>
@@ -1037,7 +1054,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>繪製一個三線/弧/圓的切圓</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="426"/>
@@ -1046,7 +1063,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of a circle, passing two given points&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>通過兩個點，繪製一個指定圓的切圓</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="468"/>
@@ -1055,7 +1072,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, passing a given point&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>通過一個點，繪製兩個指定圓的切圓</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarcircles.ui" line="44"/>
@@ -1152,7 +1169,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarellipses.ui" line="204"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>繪製指定中心，並通過3點的橢圓</translation>
     </message>
     <message>
         <source>Draw Ellipse with by center and 3 points on ellipse</source>
@@ -1365,7 +1382,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarmain.ui" line="305"/>
         <source>Insert Multi-line Text</source>
-        <translation type="unfinished"></translation>
+        <translation>插入多行文本</translation>
     </message>
     <message>
         <source>Insert Text</source>
@@ -1556,7 +1573,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarmodify.ui" line="418"/>
         <source>Offset (Experimental Feature, work in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>偏移(试验中功能）</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarmodify.ui" line="532"/>
@@ -1572,6 +1589,11 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/forms/qg_cadtoolbarmodify.ui" line="760"/>
         <source>Explode Text into Letters</source>
         <translation>將文字分解成字母</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_cadtoolbarmodify.ui" line="870"/>
+        <source>Revert direction</source>
+        <translation>逆向</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_cadtoolbarmodify.ui" line="608"/>
@@ -1836,22 +1858,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_circletan2options.ui" line="32"/>
         <source>Circle Tangential2 Options</source>
-        <translation type="unfinished"></translation>
+        <translation>兩圓切線選項</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_circletan2options.ui" line="56"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>繪製切圓的半徑</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_circletan2options.ui" line="59"/>
         <source>Radius:</source>
-        <translation type="unfinished">半徑：</translation>
+        <translation>半徑：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_circletan2options.ui" line="69"/>
         <source>Radius of tangential circle</source>
-        <translation type="unfinished"></translation>
+        <translation>切圓半徑</translation>
     </message>
 </context>
 <context>
@@ -1863,7 +1885,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="85"/>
-        <location filename="../src/ui/qg_colorbox.cpp" line="190"/>
+        <location filename="../src/ui/qg_colorbox.cpp" line="191"/>
         <source>By Layer</source>
         <translation>依圖層</translation>
     </message>
@@ -1963,7 +1985,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/qg_commandedit.cpp" line="91"/>
         <source>clear</source>
-        <translation type="unfinished"></translation>
+        <translation>清除</translation>
     </message>
 </context>
 <context>
@@ -1976,7 +1998,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="35"/>
         <source>Command history and output</source>
-        <translation type="unfinished"></translation>
+        <translation>命令記錄和輸出</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="88"/>
@@ -1985,9 +2007,14 @@ p, li { white-space: pre-wrap; }
         <translation>指令：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_commandwidget.ui" line="108"/>
+        <location filename="../src/ui/forms/qg_commandwidget.ui" line="104"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>輸入坐標或命令</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_commandwidget.ui" line="111"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>清除</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="109"/>
@@ -2461,62 +2488,62 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="26"/>
         <source>Image</source>
-        <translation type="unfinished"></translation>
+        <translation>圖像</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished">圖層：</translation>
+        <translation>圖層：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="80"/>
         <source>Geometry</source>
-        <translation type="unfinished">圖形</translation>
+        <translation>圖形</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="86"/>
         <source>Width:</source>
-        <translation type="unfinished">寬度：</translation>
+        <translation>寬度：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="116"/>
         <source>Height:</source>
-        <translation type="unfinished">高度：</translation>
+        <translation>高度：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="123"/>
         <source>insert (x):</source>
-        <translation type="unfinished"></translation>
+        <translation>插入 (x):</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="130"/>
         <source>Scale:</source>
-        <translation type="unfinished">比例：</translation>
+        <translation>比例：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="166"/>
         <source>Size (px):</source>
-        <translation type="unfinished"></translation>
+        <translation>大小 (px):</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="183"/>
         <source>path:</source>
-        <translation type="unfinished"></translation>
+        <translation>路徑:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="206"/>
         <source>insert (y):</source>
-        <translation type="unfinished"></translation>
+        <translation>插入 (y):</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="223"/>
         <source>Angle:</source>
-        <translation type="unfinished">角度：</translation>
+        <translation>角度：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="260"/>
         <source>DPI</source>
-        <translation type="unfinished"></translation>
+        <translation>DPI</translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -2613,12 +2640,12 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="159"/>
         <source>Scale X:</source>
-        <translation type="unfinished"></translation>
+        <translation>縮放 X:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="179"/>
         <source>Scale Y:</source>
-        <translation type="unfinished"></translation>
+        <translation>縮放 Y:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="189"/>
@@ -2713,757 +2740,757 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="14"/>
         <source>MText</source>
-        <translation type="unfinished"></translation>
+        <translation>多行文本</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="39"/>
         <source>Layer:</source>
-        <translation type="unfinished">圖層：</translation>
+        <translation>圖層：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="72"/>
         <source>Font</source>
-        <translation type="unfinished">字型</translation>
+        <translation>字型</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="91"/>
         <source>&amp;Height:</source>
-        <translation type="unfinished">高度(&amp;H)：</translation>
+        <translation>高度(&amp;H)：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="146"/>
         <source>Line &amp;spacing:</source>
-        <translation type="unfinished">行距(&amp;S)：</translation>
+        <translation>行距(&amp;S)：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="175"/>
         <source>&amp;Default line spacing</source>
-        <translation type="unfinished">預設行距(&amp;D)</translation>
+        <translation>預設行距(&amp;D)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="178"/>
         <source>Alt+D</source>
-        <translation type="unfinished">Alt+D</translation>
+        <translation>Alt+D</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="198"/>
         <source>Alignment</source>
-        <translation type="unfinished">對齊</translation>
+        <translation>對齊</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="216"/>
         <source>Top Right</source>
-        <translation type="unfinished">右上</translation>
+        <translation>右上</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="245"/>
         <source>Top Left</source>
-        <translation type="unfinished">左上</translation>
+        <translation>左上</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="274"/>
         <source>Middle Left</source>
-        <translation type="unfinished">左中</translation>
+        <translation>左中</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="303"/>
         <source>Middle Center</source>
-        <translation type="unfinished">正中央</translation>
+        <translation>正中央</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="332"/>
         <source>Middle Right</source>
-        <translation type="unfinished">右中</translation>
+        <translation>右中</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="361"/>
         <source>Bottom Left</source>
-        <translation type="unfinished">左下</translation>
+        <translation>左下</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="390"/>
         <source>Bottom Right</source>
-        <translation type="unfinished">右下</translation>
+        <translation>右下</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="419"/>
         <source>Bottom Center</source>
-        <translation type="unfinished">中下</translation>
+        <translation>中下</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="448"/>
         <source>Top Center</source>
-        <translation type="unfinished">中上</translation>
+        <translation>中上</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="480"/>
         <source>Angle</source>
-        <translation type="unfinished">角度</translation>
+        <translation>角度</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="523"/>
         <source>Text:</source>
-        <translation type="unfinished">文字：</translation>
+        <translation>文字：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="549"/>
         <source>Clear Text</source>
-        <translation type="unfinished">清除文字</translation>
+        <translation>清除文字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="563"/>
         <source>Load Text From File</source>
-        <translation type="unfinished">從檔案載入文字</translation>
+        <translation>從檔案載入文字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="577"/>
         <source>Save Text To File</source>
-        <translation type="unfinished">將文字儲存至檔案</translation>
+        <translation>將文字儲存至檔案</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="591"/>
         <source>Cut</source>
-        <translation type="unfinished">剪下</translation>
+        <translation>剪下</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="605"/>
         <source>Copy</source>
-        <translation type="unfinished">複製</translation>
+        <translation>複製</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="619"/>
         <source>Paste</source>
-        <translation type="unfinished">貼上</translation>
+        <translation>貼上</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="660"/>
         <source>Insert Symbol</source>
-        <translation type="unfinished">插入符號</translation>
+        <translation>插入符號</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="673"/>
         <source>Diameter (ø)</source>
-        <translation type="unfinished">直徑 (ø)</translation>
+        <translation>直徑 (ø)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="678"/>
         <source>Degree (°)</source>
-        <translation type="unfinished">度 (°)</translation>
+        <translation>度 (°)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="683"/>
         <source>Plus / Minus (±)</source>
-        <translation type="unfinished">正 / 負 (±)</translation>
+        <translation>正 / 負 (±)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="688"/>
         <source>At (@)</source>
-        <translation type="unfinished">At (@)</translation>
+        <translation>At (@)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="693"/>
         <source>Hash (#)</source>
-        <translation type="unfinished">井號(#)</translation>
+        <translation>井號(#)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="698"/>
         <source>Dollar ($)</source>
-        <translation type="unfinished">美元 ($)</translation>
+        <translation>美元 ($)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="703"/>
         <source>Copyright (©)</source>
-        <translation type="unfinished">著作權 (©)</translation>
+        <translation>著作權 (©)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="708"/>
         <source>Registered (®)</source>
-        <translation type="unfinished">註冊(®)</translation>
+        <translation>註冊(®)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="713"/>
         <source>Paragraph (§)</source>
-        <translation type="unfinished">款(§)</translation>
+        <translation>款(§)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="718"/>
         <source>Pi (π)</source>
-        <translation type="unfinished">圓周率(π)</translation>
+        <translation>圓周率(π)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="723"/>
         <source>Pound (£)</source>
-        <translation type="unfinished">英磅 (£)</translation>
+        <translation>英磅 (£)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="728"/>
         <source>Yen (¥)</source>
-        <translation type="unfinished">日元 (¥)</translation>
+        <translation>日元 (¥)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="733"/>
         <source>Times (×)</source>
-        <translation type="unfinished">乘 (×)</translation>
+        <translation>乘 (×)</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="738"/>
         <source>Division (÷)</source>
-        <translation type="unfinished">除 (÷)</translation>
+        <translation>除 (÷)</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="749"/>
         <source>Insert Unicode</source>
-        <translation type="unfinished">插入Unicode字元</translation>
+        <translation>插入Unicode字元</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="755"/>
         <source>Page:</source>
-        <translation type="unfinished">頁面：</translation>
+        <translation>頁面：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="765"/>
         <source>Char:</source>
-        <translation type="unfinished">字元：</translation>
+        <translation>字元：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="788"/>
         <source>[0000-007F] Basic Latin</source>
-        <translation type="unfinished">[0000-007F] 基本拉丁字母</translation>
+        <translation>[0000-007F] 基本拉丁字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="793"/>
         <source>[0080-00FF] Latin-1 Supplementary</source>
-        <translation type="unfinished">[0080-00FF] 拉丁字母補充-1</translation>
+        <translation>[0080-00FF] 拉丁字母補充-1</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="798"/>
         <source>[0100-017F] Latin Extended-A</source>
-        <translation type="unfinished">[0100-017F] 拉丁字母擴充-A</translation>
+        <translation>[0100-017F] 拉丁字母擴充-A</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="803"/>
         <source>[0180-024F] Latin Extended-B</source>
-        <translation type="unfinished">[0180-024F] 拉丁字母擴充-B</translation>
+        <translation>[0180-024F] 拉丁字母擴充-B</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="808"/>
         <source>[0250-02AF] IPA Extensions</source>
-        <translation type="unfinished">[0250-02AF] 國際音標擴充</translation>
+        <translation>[0250-02AF] 國際音標擴充</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="813"/>
         <source>[02B0-02FF] Spacing Modifier Letters</source>
-        <translation type="unfinished">[02B0-02FF] 間隔修飾字母</translation>
+        <translation>[02B0-02FF] 間隔修飾字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="818"/>
         <source>[0300-036F] Combining Diacritical Marks</source>
-        <translation type="unfinished">[0300-036F] 組合音標附加符號</translation>
+        <translation>[0300-036F] 組合音標附加符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="823"/>
         <source>[0370-03FF] Greek and Coptic</source>
-        <translation type="unfinished">[0370-03FF] 希臘字母和古埃及語</translation>
+        <translation>[0370-03FF] 希臘字母和古埃及語</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="828"/>
         <source>[0400-04FF] Cyrillic</source>
-        <translation type="unfinished">[0400-04FF] 斯拉夫語</translation>
+        <translation>[0400-04FF] 斯拉夫語</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="833"/>
         <source>[0500-052F] Cyrillic Supplementary</source>
-        <translation type="unfinished">[0500-052F] 斯拉夫語補充</translation>
+        <translation>[0500-052F] 斯拉夫語補充</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="838"/>
         <source>[0530-058F] Armenian</source>
-        <translation type="unfinished">[0530-058F] 亞美尼亞文</translation>
+        <translation>[0530-058F] 亞美尼亞文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="843"/>
         <source>[0590-05FF] Hebrew</source>
-        <translation type="unfinished">[0590-05FF] 希伯來文</translation>
+        <translation>[0590-05FF] 希伯來文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="848"/>
         <source>[0600-06FF] Arabic</source>
-        <translation type="unfinished">[0600-06FF] 阿拉伯文</translation>
+        <translation>[0600-06FF] 阿拉伯文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="853"/>
         <source>[0700-074F] Syriac</source>
-        <translation type="unfinished">[0700-074F] 敘利亞文</translation>
+        <translation>[0700-074F] 敘利亞文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="858"/>
         <source>[0780-07BF] Thaana</source>
-        <translation type="unfinished">[0780-07BF] 它拿字母</translation>
+        <translation>[0780-07BF] 它拿字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="863"/>
         <source>[0900-097F] Devanagari</source>
-        <translation type="unfinished">[0900-097F] 梵文</translation>
+        <translation>[0900-097F] 梵文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="868"/>
         <source>[0980-09FF] Bengali</source>
-        <translation type="unfinished">[0980-09FF] 孟加拉文</translation>
+        <translation>[0980-09FF] 孟加拉文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="873"/>
         <source>[0A00-0A7F] Gurmukhi</source>
-        <translation type="unfinished">[0A00-0A7F] 古爾穆奇語</translation>
+        <translation>[0A00-0A7F] 古爾穆奇語</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="878"/>
         <source>[0A80-0AFF] Gujarati</source>
-        <translation type="unfinished">[0A80-0AFF] 古吉拉特語</translation>
+        <translation>[0A80-0AFF] 古吉拉特語</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="883"/>
         <source>[0B00-0B7F] Oriya</source>
-        <translation type="unfinished">[0B00-0B7F] 歐利亞文</translation>
+        <translation>[0B00-0B7F] 歐利亞文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="888"/>
         <source>[0B80-0BFF] Tamil</source>
-        <translation type="unfinished">[0B80-0BFF] 坦米爾文</translation>
+        <translation>[0B80-0BFF] 坦米爾文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="893"/>
         <source>[0C00-0C7F] Telugu</source>
-        <translation type="unfinished">[0C00-0C7F] 泰魯古文</translation>
+        <translation>[0C00-0C7F] 泰魯古文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="898"/>
         <source>[0C80-0CFF] Kannada</source>
-        <translation type="unfinished">[0C80-0CFF] 卡納達文</translation>
+        <translation>[0C80-0CFF] 卡納達文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="903"/>
         <source>[0D00-0D7F] Malayalam</source>
-        <translation type="unfinished">[0D00-0D7F] 馬拉亞拉姆文</translation>
+        <translation>[0D00-0D7F] 馬拉亞拉姆文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="908"/>
         <source>[0D80-0DFF] Sinhala</source>
-        <translation type="unfinished">[0D80-0DFF] 僧伽羅字母</translation>
+        <translation>[0D80-0DFF] 僧伽羅字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="913"/>
         <source>[0E00-0E7F] Thai</source>
-        <translation type="unfinished">[0E00-0E7F] 泰文</translation>
+        <translation>[0E00-0E7F] 泰文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="918"/>
         <source>[0E80-0EFF] Lao</source>
-        <translation type="unfinished">[0E80-0EFF] 寮國文</translation>
+        <translation>[0E80-0EFF] 寮國文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="923"/>
         <source>[0F00-0FFF] Tibetan</source>
-        <translation type="unfinished">[0F00-0FFF] 藏文</translation>
+        <translation>[0F00-0FFF] 藏文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="928"/>
         <source>[1000-109F] Myanmar</source>
-        <translation type="unfinished">[1000-109F] 緬甸文</translation>
+        <translation>[1000-109F] 緬甸文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="933"/>
         <source>[10A0-10FF] Georgian</source>
-        <translation type="unfinished">[10A0-10FF] 格魯吉亞文</translation>
+        <translation>[10A0-10FF] 格魯吉亞文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="938"/>
         <source>[1100-11FF] Hangul Jamo</source>
-        <translation type="unfinished">[1100-11FF] 韓文字母</translation>
+        <translation>[1100-11FF] 韓文字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="943"/>
         <source>[1200-137F] Ethiopic</source>
-        <translation type="unfinished">[1200-137F] 衣索比亞文</translation>
+        <translation>[1200-137F] 衣索比亞文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="948"/>
         <source>[13A0-13FF] Cherokee</source>
-        <translation type="unfinished">[13A0-13FF] 切羅基文</translation>
+        <translation>[13A0-13FF] 切羅基文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="953"/>
         <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
-        <translation type="unfinished">[1400-167F] 加拿大土著統一音節文字</translation>
+        <translation>[1400-167F] 加拿大土著統一音節文字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="958"/>
         <source>[1680-169F] Ogham</source>
-        <translation type="unfinished">[1680-169F] 歐甘文</translation>
+        <translation>[1680-169F] 歐甘文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="963"/>
         <source>[16A0-16FF] Runic</source>
-        <translation type="unfinished">[16A0-16FF] 古北歐文</translation>
+        <translation>[16A0-16FF] 古北歐文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="968"/>
         <source>[1700-171F] Tagalog</source>
-        <translation type="unfinished">[1700-171F] 他加祿文</translation>
+        <translation>[1700-171F] 他加祿文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="973"/>
         <source>[1720-173F] Hanunoo</source>
-        <translation type="unfinished">[1720-173F] 哈努諾文</translation>
+        <translation>[1720-173F] 哈努諾文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="978"/>
         <source>[1740-175F] Buhid</source>
-        <translation type="unfinished">[1740-175F] 布希德文</translation>
+        <translation>[1740-175F] 布希德文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="983"/>
         <source>[1760-177F] Tagbanwa</source>
-        <translation type="unfinished">[1760-177F] 塔加班瓦文</translation>
+        <translation>[1760-177F] 塔加班瓦文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="988"/>
         <source>[1780-17FF] Khmer</source>
-        <translation type="unfinished">[1780-17FF] 高棉文</translation>
+        <translation>[1780-17FF] 高棉文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="993"/>
         <source>[1800-18AF] Mongolian</source>
-        <translation type="unfinished">[1800-18AF] 蒙古語</translation>
+        <translation>[1800-18AF] 蒙古語</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="998"/>
         <source>[1E00-1EFF] Latin Extended Additional</source>
-        <translation type="unfinished">[1E00-1EFF] 拉丁字母擴充附加</translation>
+        <translation>[1E00-1EFF] 拉丁字母擴充附加</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1003"/>
         <source>[1F00-1FFF] Greek Extended</source>
-        <translation type="unfinished">[1F00-1FFF] 希臘字母擴充</translation>
+        <translation>[1F00-1FFF] 希臘字母擴充</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1008"/>
         <source>[2000-206F] General Punctuation</source>
-        <translation type="unfinished">[2000-206F] 通用標點符號</translation>
+        <translation>[2000-206F] 通用標點符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1013"/>
         <source>[2070-209F] Superscripts and Subscripts</source>
-        <translation type="unfinished">[2070-209F] 下標及上標</translation>
+        <translation>[2070-209F] 下標及上標</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1018"/>
         <source>[20A0-20CF] Currency Symbols</source>
-        <translation type="unfinished">[20A0-20CF] 貨幣符號</translation>
+        <translation>[20A0-20CF] 貨幣符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1023"/>
         <source>[20D0-20FF] Combining Marks for Symbols</source>
-        <translation type="unfinished">[20D0-20FF] 符號用組合符號</translation>
+        <translation>[20D0-20FF] 符號用組合符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1028"/>
         <source>[2100-214F] Letterlike Symbols</source>
-        <translation type="unfinished">[2100-214F] 類字母符號</translation>
+        <translation>[2100-214F] 類字母符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1033"/>
         <source>[2150-218F] Number Forms</source>
-        <translation type="unfinished">[2150-218F] 數字形式</translation>
+        <translation>[2150-218F] 數字形式</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1038"/>
         <source>[2190-21FF] Arrows</source>
-        <translation type="unfinished">[2190-21FF] 箭頭符號</translation>
+        <translation>[2190-21FF] 箭頭符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1043"/>
         <source>[2200-22FF] Mathematical Operators</source>
-        <translation type="unfinished">[2200-22FF] 補充性數學運算符號</translation>
+        <translation>[2200-22FF] 補充性數學運算符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1048"/>
         <source>[2300-23FF] Miscellaneous Technical</source>
-        <translation type="unfinished">[2300-23FF] 其他技術符號</translation>
+        <translation>[2300-23FF] 其他技術符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1053"/>
         <source>[2400-243F] Control Pictures</source>
-        <translation type="unfinished">[2400-243F] 控制圖像</translation>
+        <translation>[2400-243F] 控制圖像</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1058"/>
         <source>[2440-245F] Optical Character Recognition</source>
-        <translation type="unfinished">[2440-245F] 光學字元識別</translation>
+        <translation>[2440-245F] 光學字元識別</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1063"/>
         <source>[2460-24FF] Enclosed Alphanumerics</source>
-        <translation type="unfinished">[2460-24FF] 圈型字母數字</translation>
+        <translation>[2460-24FF] 圈型字母數字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1068"/>
         <source>[2500-257F] Box Drawing</source>
-        <translation type="unfinished">[2500-257F] 製表符號</translation>
+        <translation>[2500-257F] 製表符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1073"/>
         <source>[2580-259F] Block Elements</source>
-        <translation type="unfinished">[2580-259F] 圖塊元件</translation>
+        <translation>[2580-259F] 圖塊元件</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1078"/>
         <source>[25A0-25FF] Geometric Shapes</source>
-        <translation type="unfinished">[25A0-25FF] 幾何形狀</translation>
+        <translation>[25A0-25FF] 幾何形狀</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1083"/>
         <source>[2600-26FF] Miscellaneous Symbols</source>
-        <translation type="unfinished">[2600-26FF] 其他符號</translation>
+        <translation>[2600-26FF] 其他符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1088"/>
         <source>[2700-27BF] Dingbats</source>
-        <translation type="unfinished">[2700-27BF] 印刷符號</translation>
+        <translation>[2700-27BF] 印刷符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1093"/>
         <source>[27C0-27EF] Miscellaneous Mathematical Symbols-A</source>
-        <translation type="unfinished">[27C0-27EF] 其他數學符號-A</translation>
+        <translation>[27C0-27EF] 其他數學符號-A</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1098"/>
         <source>[27F0-27FF] Supplemental Arrows-A</source>
-        <translation type="unfinished">[27F0-27FF] 補充性箭頭符號-A</translation>
+        <translation>[27F0-27FF] 補充性箭頭符號-A</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1103"/>
         <source>[2800-28FF] Braille Patterns</source>
-        <translation type="unfinished">[2800-28FF] 盲人點字</translation>
+        <translation>[2800-28FF] 盲人點字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1108"/>
         <source>[2900-297F] Supplemental Arrows-B</source>
-        <translation type="unfinished">[2900-297F] 補充性箭頭符號-B</translation>
+        <translation>[2900-297F] 補充性箭頭符號-B</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1113"/>
         <source>[2980-29FF] Miscellaneous Mathematical Symbols-B</source>
-        <translation type="unfinished">[2980-29FF] 其他數學符號-B</translation>
+        <translation>[2980-29FF] 其他數學符號-B</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1118"/>
         <source>[2A00-2AFF] Supplemental Mathematical Operators</source>
-        <translation type="unfinished">[2A00-2AFF] 補充性數學運算符號</translation>
+        <translation>[2A00-2AFF] 補充性數學運算符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1123"/>
         <source>[2E80-2EFF] CJK Radicals Supplement</source>
-        <translation type="unfinished">[2E80-2EFF] 中日韓部首補充</translation>
+        <translation>[2E80-2EFF] 中日韓部首補充</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1128"/>
         <source>[2F00-2FDF] Kangxi Radicals</source>
-        <translation type="unfinished">[2F00-2FDF] 康熙字典部首</translation>
+        <translation>[2F00-2FDF] 康熙字典部首</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1133"/>
         <source>[2FF0-2FFF] Ideographic Description Characters</source>
-        <translation type="unfinished">[2FF0-2FFF] 漢字結構描述字元</translation>
+        <translation>[2FF0-2FFF] 漢字結構描述字元</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1138"/>
         <source>[3000-303F] CJK Symbols and Punctuation</source>
-        <translation type="unfinished">[3000-303F] 中日韓符號和標點</translation>
+        <translation>[3000-303F] 中日韓符號和標點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1143"/>
         <source>[3040-309F] Hiragana</source>
-        <translation type="unfinished">[3040-309F] 日文平假名</translation>
+        <translation>[3040-309F] 日文平假名</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1148"/>
         <source>[30A0-30FF] Katakana</source>
-        <translation type="unfinished">[30A0-30FF] 日文片假名</translation>
+        <translation>[30A0-30FF] 日文片假名</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1153"/>
         <source>[3100-312F] Bopomofo</source>
-        <translation type="unfinished">[3100-312F] 注音符號</translation>
+        <translation>[3100-312F] 注音符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1158"/>
         <source>[3130-318F] Hangul Compatibility Jamo</source>
-        <translation type="unfinished">[3130-318F] 韓文相容字母</translation>
+        <translation>[3130-318F] 韓文相容字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1163"/>
         <source>[3190-319F] Kanbun</source>
-        <translation type="unfinished">[3190-319F] 漢文標註號</translation>
+        <translation>[3190-319F] 漢文標註號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1168"/>
         <source>[31A0-31BF] Bopomofo Extended</source>
-        <translation type="unfinished">[31A0-31BF] 注音符號擴充</translation>
+        <translation>[31A0-31BF] 注音符號擴充</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1173"/>
         <source>[3200-32FF] Enclosed CJK Letters and Months</source>
-        <translation type="unfinished">[3200-32FF] 括號及圈型中日韓字母及月份</translation>
+        <translation>[3200-32FF] 括號及圈型中日韓字母及月份</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1178"/>
         <source>[3300-33FF] CJK Compatibility</source>
-        <translation type="unfinished">[3300-33FF] 中日韓相容字元</translation>
+        <translation>[3300-33FF] 中日韓相容字元</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1183"/>
         <source>[3400-4DBF] CJK Unified Ideographs Extension A</source>
-        <translation type="unfinished">[3400-4DBF] 中日韓統一表意文字擴充 A</translation>
+        <translation>[3400-4DBF] 中日韓統一表意文字擴充 A</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1188"/>
         <source>[4E00-9FAF] CJK Unified Ideographs</source>
-        <translation type="unfinished">[4E00-9FAF] 中日韓統一表意文字</translation>
+        <translation>[4E00-9FAF] 中日韓統一表意文字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1193"/>
         <source>[A000-A48F] Yi Syllables</source>
-        <translation type="unfinished">[A000-A48F] 彝文音節</translation>
+        <translation>[A000-A48F] 彝文音節</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1198"/>
         <source>[A490-A4CF] Yi Radicals</source>
-        <translation type="unfinished">[A490-A4CF] 彝文字母</translation>
+        <translation>[A490-A4CF] 彝文字母</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1203"/>
         <source>[AC00-D7AF] Hangul Syllables</source>
-        <translation type="unfinished">[AC00-D7AF] 韓文音節</translation>
+        <translation>[AC00-D7AF] 韓文音節</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1208"/>
         <source>[D800-DBFF] High Surrogates</source>
-        <translation type="unfinished">[D800-DBFF] 高半代用區</translation>
+        <translation>[D800-DBFF] 高半代用區</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1213"/>
         <source>[DC00-DFFF] Low Surrogate Area</source>
-        <translation type="unfinished">[DC00-DFFF] 低半代用區</translation>
+        <translation>[DC00-DFFF] 低半代用區</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1218"/>
         <source>[E000-F8FF] Private Use Area</source>
-        <translation type="unfinished">[E000-F8FF] 專用區</translation>
+        <translation>[E000-F8FF] 專用區</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1223"/>
         <source>[F900-FAFF] CJK Compatibility Ideographs</source>
-        <translation type="unfinished">[F900-FAFF] 中日韓相容表意文字</translation>
+        <translation>[F900-FAFF] 中日韓相容表意文字</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1228"/>
         <source>[FB00-FB4F] Alphabetic Presentation Forms</source>
-        <translation type="unfinished">[FB00-FB4F] 字母變體表達形式</translation>
+        <translation>[FB00-FB4F] 字母變體表達形式</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1233"/>
         <source>[FB50-FDFF] Arabic Presentation Forms-A</source>
-        <translation type="unfinished">[FB50-FDFF] 阿拉伯文表達形式-A</translation>
+        <translation>[FB50-FDFF] 阿拉伯文表達形式-A</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1238"/>
         <source>[FE00-FE0F] Variation Selectors</source>
-        <translation type="unfinished">[FE00-FE0F] 字型變換選取器</translation>
+        <translation>[FE00-FE0F] 字型變換選取器</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1243"/>
         <source>[FE20-FE2F] Combining Half Marks</source>
-        <translation type="unfinished">[FE20-FE2F] 組合半形符號</translation>
+        <translation>[FE20-FE2F] 組合半形符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1248"/>
         <source>[FE30-FE4F] CJK Compatibility Forms</source>
-        <translation type="unfinished">[FE30-FE4F] 中日韓相容格式</translation>
+        <translation>[FE30-FE4F] 中日韓相容格式</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1253"/>
         <source>[FE50-FE6F] Small Form Variants</source>
-        <translation type="unfinished">[FE50-FE6F] 小寫變體</translation>
+        <translation>[FE50-FE6F] 小寫變體</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1258"/>
         <source>[FE70-FEFF] Arabic Presentation Forms-B</source>
-        <translation type="unfinished">[FE70-FEFF] 阿拉伯文表達形式-B</translation>
+        <translation>[FE70-FEFF] 阿拉伯文表達形式-B</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1263"/>
         <source>[FF00-FFEF] Halfwidth and Fullwidth Forms</source>
-        <translation type="unfinished">[FF00-FFEF] 半形和全形字元</translation>
+        <translation>[FF00-FFEF] 半形和全形字元</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1268"/>
         <source>[FFF0-FFFF] Specials</source>
-        <translation type="unfinished">[FFF0-FFFF] 特殊符號</translation>
+        <translation>[FFF0-FFFF] 特殊符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1273"/>
         <source>[10300-1032F] Old Italic</source>
-        <translation type="unfinished">[10300-1032F] 古義大利文</translation>
+        <translation>[10300-1032F] 古義大利文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1278"/>
         <source>[10330-1034F] Gothic</source>
-        <translation type="unfinished">[10330-1034F] 哥德文</translation>
+        <translation>[10330-1034F] 哥德文</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1283"/>
         <source>[10400-1044F] Deseret</source>
-        <translation type="unfinished">[10400-1044F] 猶他大學音標</translation>
+        <translation>[10400-1044F] 猶他大學音標</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1288"/>
         <source>[1D000-1D0FF] Byzantine Musical Symbols</source>
-        <translation type="unfinished">[1D000-1D0FF] 拜占庭音樂符號</translation>
+        <translation>[1D000-1D0FF] 拜占庭音樂符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1293"/>
         <source>[1D100-1D1FF] Musical Symbols</source>
-        <translation type="unfinished">[1D100-1D1FF] 音樂符號</translation>
+        <translation>[1D100-1D1FF] 音樂符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1298"/>
         <source>[1D400-1D7FF] Mathematical Alphanumeric Symbols</source>
-        <translation type="unfinished">[1D400-1D7FF] 數學用字母數字符號</translation>
+        <translation>[1D400-1D7FF] 數學用字母數字符號</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1303"/>
         <source>[20000-2A6DF] CJK Unified Ideographs Extension B</source>
-        <translation type="unfinished">[20000-2A6DF] 中日韓統一表意文字擴充 B</translation>
+        <translation>[20000-2A6DF] 中日韓統一表意文字擴充 B</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1308"/>
         <source>[2F800-2FA1F] CJK Compatibility Ideographs Supplement</source>
-        <translation type="unfinished">[2F800-2FA1F] 中日韓相容表意文字補充</translation>
+        <translation>[2F800-2FA1F] 中日韓相容表意文字補充</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1313"/>
         <source>[E0000-E007F] Tags</source>
-        <translation type="unfinished">[E0000-E007F] 標籤</translation>
+        <translation>[E0000-E007F] 標籤</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1318"/>
         <source>[F0000-FFFFD] Supplementary Private Use Area-A</source>
-        <translation type="unfinished">[F0000-FFFFD] 補充專用區-A</translation>
+        <translation>[F0000-FFFFD] 補充專用區-A</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="1323"/>
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
-        <translation type="unfinished">[100000-10FFFD] 補充專用區-B</translation>
+        <translation>[100000-10FFFD] 補充專用區-B</translation>
     </message>
 </context>
 <context>
@@ -3550,7 +3577,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgmove.ui" line="102"/>
         <source>Number of copies. Maximum 100</source>
-        <translation type="unfinished"></translation>
+        <translation>份數，必須少於100</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmove.ui" line="128"/>
@@ -3753,279 +3780,332 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation>格點(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="430"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="424"/>
         <source>Grid Settings</source>
         <translation>格點設定</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="436"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="430"/>
         <source>Show Grid</source>
         <translation>顯示格點</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="479"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="562"/>
         <source>Crosshair</source>
         <translation>光標</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="498"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1124"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>文本對齊</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="496"/>
         <source>Left crosshair with isometric grid</source>
         <translation>等軸測格點左向光標</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="501"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="499"/>
         <source>Left</source>
         <translation>左向</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="520"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="518"/>
         <source>Top crosshair with isometric grid</source>
         <translation>等軸測格點頂向光標</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="523"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="521"/>
         <source>Top</source>
         <translation>頂向</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="542"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="540"/>
         <source>Right crosshair with isometric grid</source>
         <translation>等軸測格點右向光標</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="545"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="543"/>
         <source>Right</source>
         <translation>右向光標</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="555"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="437"/>
         <source>Use orthogonal grid</source>
         <translation>採用正交格點</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="558"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="440"/>
         <source>Orthogonal Grid</source>
         <translation>正交格點</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="568"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="450"/>
         <source>Use isometric grid</source>
         <translation>採用等軸測格點</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="571"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="453"/>
         <source>Isometric Grid</source>
         <translation>等軸測格點</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="590"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="583"/>
         <source>X Spacing:</source>
         <translation>X 間隔：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="610"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="664"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="603"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="645"/>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="262"/>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="265"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="384"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="389"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="388"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="393"/>
         <source>auto</source>
         <translation>自動</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="615"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="669"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="608"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="650"/>
         <source>0.01</source>
         <translation>0.01</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="620"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="674"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="714"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="613"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="655"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="728"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="816"/>
         <source>0.1</source>
         <translation>0.1</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="625"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="679"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="756"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="798"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="840"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="882"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="924"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="974"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="618"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="660"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="743"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="831"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="868"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="910"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="952"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="994"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1036"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1086"/>
         <source>1</source>
         <translation>1</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="630"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="684"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="623"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="665"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="758"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="846"/>
         <source>10</source>
         <translation>10</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="644"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="631"/>
         <source>Y Spacing:</source>
         <translation>Y 間隔：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="691"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="702"/>
         <source>&amp;Dimensions</source>
         <translation>標註(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="697"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="796"/>
         <source>General Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>基本比例尺:</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="707"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="718"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>所有尺寸乘以此值</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="719"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="738"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="826"/>
         <source>0.5</source>
-        <translation type="unfinished">0.5</translation>
+        <translation>0.5</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="724"/>
         <source>1.0</source>
-        <translation type="unfinished">1.0</translation>
+        <translation type="obsolete">1.0</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="729"/>
         <source>2.0</source>
-        <translation type="unfinished">2.0</translation>
+        <translation type="obsolete">2.0</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="734"/>
         <source>5.0</source>
-        <translation type="unfinished">5.0</translation>
+        <translation type="obsolete">5.0</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="742"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="854"/>
         <source>Text Height:</source>
         <translation>文字高度：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="774"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="816"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="858"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="900"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="942"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="992"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="886"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="928"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="970"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1012"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1054"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1104"/>
         <source>units</source>
         <translation>單位</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="761"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="803"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="845"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="887"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="929"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="979"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1103"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="748"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="836"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="873"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="915"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="957"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="999"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1041"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1091"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1215"/>
         <source>2</source>
         <translation>2</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="766"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="808"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="850"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="892"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="934"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="984"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="753"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="841"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="878"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="920"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="962"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1004"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1046"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1096"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="784"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="896"/>
         <source>Extension line extension:</source>
         <translation>延伸線延伸：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="910"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1022"/>
         <source>Arrow size:</source>
         <translation>箭頭大小：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="868"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="980"/>
         <source>Dimension line gap:</source>
         <translation>標註線間隔：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="826"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="708"/>
+        <source>General Factor:</source>
+        <translation>基本因子：</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="733"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="821"/>
+        <source>0.2</source>
+        <translation>0.2</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="763"/>
+        <source>20</source>
+        <translation>20</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="768"/>
+        <source>50</source>
+        <translation>50</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="773"/>
+        <source>100</source>
+        <translation>100</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="778"/>
+        <source>200</source>
+        <translation>200</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="783"/>
+        <source>500</source>
+        <translation>500</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="788"/>
+        <source>1000</source>
+        <translation>1000</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="806"/>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>所有幾何尺寸乘以此值</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="938"/>
         <source>Extension line offset:</source>
         <translation>延伸線偏移：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="952"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1064"/>
         <source>Tick size:</source>
-        <translation type="unfinished"></translation>
+        <translation>打勾尺寸:</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="962"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1074"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="969"/>
-        <source>0</source>
-        <translation type="unfinished">0</translation>
-    </message>
-    <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1002"/>
-        <source>Alignment:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1012"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1019"/>
-        <source>Dimension Aligned</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1024"/>
-        <source>Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>尺寸打勾大小。將它設置為0，將禁用的尺寸刻度。尺寸箭頭將不會被繪製, 如果啟用尺寸打勾。</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1081"/>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1114"/>
+        <source>Alignment:</source>
+        <translation>對準</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1131"/>
+        <source>Dimension Aligned</source>
+        <translation>對齊標注</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1136"/>
+        <source>Horizontal</source>
+        <translation>水平</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1193"/>
         <source>Splines</source>
         <translation>雲形線</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1089"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1201"/>
         <source>Number of line segments per spline patch:</source>
         <translation>每條雲形線路徑的線段數量：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1108"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1220"/>
         <source>4</source>
         <translation>4</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1113"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1225"/>
         <source>8</source>
         <translation>8</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1118"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1230"/>
         <source>16</source>
         <translation>16</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1123"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1235"/>
         <source>32</source>
         <translation>32</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1128"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="1240"/>
         <source>64</source>
         <translation>64</translation>
     </message>
@@ -4096,12 +4176,12 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation>測量單位</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="340"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="344"/>
         <source>Options</source>
         <translation>選項</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="341"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsdrawing.cpp" line="345"/>
         <source>For the length formats &apos;Engineering&apos; and &apos;Architectural&apos;, the unit must be set to Inch.</source>
         <translation>若長度格式為「工程」和「建築」，此單位必須設為英吋。</translation>
     </message>
@@ -4129,29 +4209,28 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation>圖形介面語言(&amp;G)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="55"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="58"/>
         <source>&amp;Command Language:</source>
         <translation>指令語言(&amp;C)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="77"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="396"/>
         <source>Colors</source>
         <translation>顏色</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="83"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="569"/>
         <source>Backgr&amp;ound:</source>
         <translation>背景(&amp;O)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="96"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="451"/>
         <source>G&amp;rid Color:</source>
         <translation>格點顏色(&amp;R)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="113"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="150"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="185"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="478"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="591"/>
         <source>#000000</source>
         <translation>#000000</translation>
     </message>
@@ -4164,24 +4243,23 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="obsolete">#c0c0c0</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="128"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="155"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="200"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="483"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="510"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="606"/>
         <source>#808080</source>
         <translation>#808080</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="163"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="518"/>
         <source>&amp;Meta Grid Color:</source>
         <translation>格點變化顏色(&amp;M)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="180"/>
         <source>#404040</source>
-        <translation>#404040</translation>
+        <translation type="obsolete">#404040</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="208"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="531"/>
         <source>S&amp;elected Color:</source>
         <translation>選取顏色(&amp;E)：</translation>
     </message>
@@ -4190,231 +4268,265 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="obsolete">#a54747</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="118"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="145"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="190"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="473"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="500"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="596"/>
         <source>#FFFFFF</source>
         <translation>#FFFFFF</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="123"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="140"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="195"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="505"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="601"/>
         <source>#C0C0C0</source>
         <translation>#C0C0C0</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="225"/>
         <source>#A54747</source>
-        <translation>#A54747</translation>
+        <translation type="obsolete">#A54747</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="237"/>
         <source>#739373</source>
-        <translation>#739373</translation>
+        <translation type="obsolete">#739373</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="245"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="544"/>
         <source>&amp;Highlighted Color:</source>
         <translation>亮顯顏色(&amp;H)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="293"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="90"/>
         <source>Fontsize</source>
         <translation>字體大小</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="299"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="180"/>
         <source>Statusbar:</source>
         <translation>狀態列：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="313"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="531"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="100"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="328"/>
         <source>5</source>
         <translation>5</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="318"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="536"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="105"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="333"/>
         <source>6</source>
         <translation>6</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="323"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="110"/>
         <source>7</source>
         <translation>7</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="328"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="541"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="115"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="338"/>
         <source>8</source>
         <translation>8</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="333"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="120"/>
         <source>9</source>
         <translation>9</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="338"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="546"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="125"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="343"/>
         <source>10</source>
         <translation>10</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="343"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="130"/>
         <source>11</source>
         <translation>11</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="348"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="135"/>
         <source>12</source>
         <translation>12</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="353"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="140"/>
         <source>14</source>
         <translation>14</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="396"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="193"/>
         <source>Graphic View</source>
         <translation>圖形檢視</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="402"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="199"/>
         <source>&amp;Show large crosshairs</source>
         <translation>顯示十字準星(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="405"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="202"/>
         <source>Alt+S</source>
         <translation>Alt+S</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="412"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="209"/>
         <source>A&amp;utomatically scale grid</source>
         <translation>自動縮放格點(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="415"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="212"/>
         <source>Alt+U</source>
         <translation>Alt+U</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="454"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="251"/>
         <source>Number of p&amp;review entities:</source>
         <translation>預覽的物件數量(&amp;R)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="471"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="521"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="268"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="318"/>
         <source>0</source>
         <translation>0</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="476"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="273"/>
         <source>50</source>
         <translation>50</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="481"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="278"/>
         <source>100</source>
         <translation>100</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="486"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="283"/>
         <source>200</source>
         <translation>200</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="491"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="288"/>
         <source>400</source>
         <translation>400</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="496"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="293"/>
         <source>800</source>
         <translation>800</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="504"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="301"/>
         <source>Minimal Grid Spacing (px):</source>
         <translation>最小格點間隔 (px)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="526"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="323"/>
         <source>4</source>
         <translation>4</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="551"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="348"/>
         <source>15</source>
         <translation>15</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="556"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="353"/>
         <source>20</source>
         <translation>20</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="600"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="640"/>
+        <source>#00FFFF</source>
+        <translation>#00FFFF</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="423"/>
+        <source>#0000FF</source>
+        <translation>#0000FF</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="428"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="635"/>
+        <source>#FFFF00</source>
+        <translation>#FFFF00</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="433"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="645"/>
+        <source>#FF00FF</source>
+        <translation>#FF00FF</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="441"/>
+        <source>St&amp;art Handle Color:</source>
+        <translation>始點標誌，顏色 (&amp;a)：</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="653"/>
+        <source>&amp;Handle Color:</source>
+        <translation>標誌，顏色:</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="663"/>
+        <source>&amp;End Handle Color:</source>
+        <translation>終點標誌，顏色 (&amp;E)：</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="677"/>
         <source>&amp;Paths</source>
         <translation>路徑(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="606"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="683"/>
         <source>Translations:</source>
         <translation>翻譯：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="616"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="693"/>
         <source>Hatch Patterns:</source>
         <translation>剖面線樣式：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="626"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="703"/>
         <source>Fonts:</source>
         <translation>字型：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="636"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="713"/>
         <source>Scripts:</source>
         <translation>腳本：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="646"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="723"/>
         <source>Part Libraries:</source>
         <translation>構件函式庫：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="656"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="733"/>
         <source>Template:</source>
-        <translation type="unfinished"></translation>
+        <translation>模板:</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="725"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="802"/>
         <source>&amp;Defaults</source>
         <translation>預設值(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="743"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="820"/>
         <source>Defaults for new drawings</source>
         <translation>預設為新圖</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="755"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="832"/>
         <source>&amp;Unit:</source>
         <translation>單位(&amp;U)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="768"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="845"/>
         <source>Drawing unit.</source>
         <translation>繪圖單位</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="819"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="896"/>
         <source>Program Defaults</source>
         <translation>程式預設值</translation>
     </message>
@@ -4423,22 +4535,22 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="obsolete">自動存檔間隔分鐘數。</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="827"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="904"/>
         <source>Auto save time:</source>
         <translation>自動存檔時間：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="834"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="911"/>
         <source>Time between automatic saving of the document in minutes.</source>
         <translation>以分鐘為單位的文件自動保存時間間隔。</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="849"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="926"/>
         <source>When set, LibreCAD will automatically generate a backup of your current drawing.</source>
         <translation>如果設置，LibreCAD會自動生成當前繪圖的備份。</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="852"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="929"/>
         <source>Auto backup</source>
         <translation>自動備份</translation>
     </message>
@@ -4459,12 +4571,12 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="obsolete">Esc</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="262"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="229"/>
         <source>Preferences</source>
         <translation>偏好設定</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="263"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.cpp" line="230"/>
         <source>Please restart the application to apply all changes.</source>
         <translation>請重新啟動應用程式以套用所有變更。</translation>
     </message>
@@ -4972,69 +5084,69 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="169"/>
         <source>Layer:</source>
-        <translation type="unfinished">圖層：</translation>
+        <translation>圖層：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="202"/>
         <source>Font settings</source>
-        <translation type="unfinished"></translation>
+        <translation>字形設置</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="237"/>
         <source>Angle:</source>
-        <translation type="unfinished">角度：</translation>
+        <translation>角度：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="286"/>
         <source>Oblique:</source>
-        <translation type="unfinished"></translation>
+        <translation>傾斜:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="296"/>
         <source>Width factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>寬度係數:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="303"/>
         <source>Font:</source>
-        <translation type="unfinished"></translation>
+        <translation>字形</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="530"/>
         <source>Baseline Left</source>
-        <translation type="unfinished"></translation>
+        <translation>基線左</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="533"/>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="591"/>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="614"/>
         <source>...</source>
-        <translation type="unfinished">...</translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="588"/>
         <source>Baseline Right</source>
-        <translation type="unfinished"></translation>
+        <translation>基線右</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="611"/>
         <source>Baseline Center</source>
-        <translation type="unfinished"></translation>
+        <translation>基線中心</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="739"/>
         <source>Fit</source>
-        <translation type="unfinished"></translation>
+        <translation>適合</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="749"/>
         <source>Aligned</source>
-        <translation type="unfinished"></translation>
+        <translation>對齊</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="759"/>
         <source>Middle</source>
-        <translation type="unfinished">中間點</translation>
+        <translation>中間點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="790"/>
@@ -5710,7 +5822,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_exitdialog.cpp" line="79"/>
         <source>Save As...</source>
-        <translation type="unfinished"></translation>
+        <translation>保存為</translation>
     </message>
 </context>
 <context>
@@ -5718,7 +5830,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="89"/>
         <source>Drawing Exchange DXF 2000 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF 2000圖形交換檔案 ％1</translation>
     </message>
     <message>
         <source>New Drawing Exchange %1</source>
@@ -5727,79 +5839,79 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="91"/>
         <source>Drawing Exchange DXF R12 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF圖形交換檔案 R12 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="94"/>
         <source>LFF Font %1</source>
-        <translation type="unfinished">LFF 字型 %1</translation>
+        <translation>LFF 字型 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="98"/>
         <source>QCad Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation>QCad字形 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="99"/>
         <source>Jww Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation>JWW圖形交換檔案 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="92"/>
         <source>Drawing Exchange %1</source>
-        <translation type="unfinished">圖形交換%1</translation>
+        <translation>圖形交換檔案%1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="87"/>
         <source>Drawing Exchange DXF 2007 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF圖形交換檔案2007 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="88"/>
         <source>Drawing Exchange DXF 2004 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF圖形交換檔案2004 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="90"/>
         <source>Drawing Exchange DXF R14 %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF圖形交換檔案 R14 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="96"/>
         <source>dwg Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DWG檔案 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="100"/>
         <source>QCad 1.x file %1</source>
-        <translation type="unfinished">QCad 1.x 檔案 %1</translation>
+        <translation>QCad 1.x 檔案 %1</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="103"/>
         <source>Block</source>
         <comment>block file</comment>
-        <translation type="unfinished"></translation>
+        <translation>圖塊</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="106"/>
         <source>Drawing</source>
         <comment>drawing file</comment>
-        <translation type="unfinished"></translation>
+        <translation>圖形檔案</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_filedialog.cpp" line="148"/>
         <source>Open %1</source>
-        <translation type="unfinished"></translation>
+        <translation>打開 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="228"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="232"/>
         <source>Untitled</source>
-        <translation type="unfinished"></translation>
+        <translation>無標題</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="239"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="243"/>
         <source>Save %1 As</source>
-        <translation type="unfinished"></translation>
+        <translation>保存%1為</translation>
     </message>
     <message>
         <source>Open Drawing</source>
@@ -5840,12 +5952,12 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_imageoptions.ui" line="84"/>
         <source>DPI</source>
-        <translation type="unfinished"></translation>
+        <translation>DPI</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_imageoptions.ui" line="91"/>
         <source>DPI of Image</source>
-        <translation type="unfinished"></translation>
+        <translation>圖像DPI</translation>
     </message>
 </context>
 <context>
@@ -5876,7 +5988,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation>480</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="171"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="174"/>
         <source>640</source>
         <translation>640</translation>
     </message>
@@ -5891,97 +6003,81 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation>自動</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="48"/>
         <source>1</source>
-        <translation>1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="53"/>
         <source>2</source>
-        <translation>2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="58"/>
         <source>3</source>
-        <translation>3</translation>
+        <translation type="obsolete">3</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="63"/>
         <source>4</source>
-        <translation>4</translation>
+        <translation type="obsolete">4</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="68"/>
         <source>5</source>
-        <translation>5</translation>
+        <translation type="obsolete">5</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="73"/>
         <source>10</source>
-        <translation>10</translation>
+        <translation type="obsolete">10</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="78"/>
         <source>15</source>
-        <translation>15</translation>
+        <translation type="obsolete">15</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="83"/>
         <source>20</source>
-        <translation>20</translation>
+        <translation type="obsolete">20</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="88"/>
         <source>25</source>
-        <translation>25</translation>
+        <translation type="obsolete">25</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="93"/>
         <source>50</source>
-        <translation>50</translation>
+        <translation type="obsolete">50</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="98"/>
         <source>75</source>
-        <translation>75</translation>
+        <translation type="obsolete">75</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="103"/>
         <source>100</source>
-        <translation>100</translation>
+        <translation type="obsolete">100</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="108"/>
         <source>150</source>
-        <translation>150</translation>
+        <translation type="obsolete">150</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="113"/>
         <source>300</source>
-        <translation>300</translation>
+        <translation type="obsolete">300</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="118"/>
         <source>600</source>
-        <translation>600</translation>
+        <translation type="obsolete">600</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="123"/>
         <source>1200</source>
-        <translation>1200</translation>
+        <translation type="obsolete">1200</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="197"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="203"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="203"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="209"/>
         <source>White</source>
         <translation>白色</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="213"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="219"/>
         <source>Black</source>
         <translation>黑色</translation>
     </message>
@@ -6002,39 +6098,39 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="obsolete">Esc</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="252"/>
-        <source>Colouring</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="258"/>
+        <source>Colouring</source>
+        <translation>顏色</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="264"/>
         <source>Black / White</source>
-        <translation type="unfinished">黑/白</translation>
+        <translation>黑/白</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="268"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="274"/>
         <source>Coloured</source>
-        <translation type="unfinished"></translation>
+        <translation>彩色</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="304"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="310"/>
         <source>Borders</source>
-        <translation type="unfinished"></translation>
+        <translation>邊框線</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="320"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="326"/>
         <source>Top / Bottom - Border:</source>
-        <translation type="unfinished"></translation>
+        <translation>頂部/底部 - 邊框：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="327"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="333"/>
         <source>Left / Right - Border:</source>
-        <translation type="unfinished"></translation>
+        <translation>左/右 - 邊框：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="347"/>
+        <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="353"/>
         <source>set same size</source>
-        <translation type="unfinished"></translation>
+        <translation>設置相同尺寸</translation>
     </message>
 </context>
 <context>
@@ -6119,12 +6215,12 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <location filename="../src/ui/forms/qg_layerdialog.ui" line="29"/>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Help Layer should not appear in printout.</source>
-        <translation type="unfinished"></translation>
+        <translation>幫助層直線無限長幫助幾何構造。幫助層的內容，不會出現在列印輸出。</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_layerdialog.ui" line="33"/>
         <source>Help Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>幫助層</translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -6178,7 +6274,7 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="228"/>
         <source>Looking for matching layer names</source>
-        <translation type="unfinished"></translation>
+        <translation>尋找匹配層名</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_layerwidget.cpp" line="399"/>
@@ -6367,12 +6463,12 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_lineoptions.ui" line="82"/>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>重做繪製最後一條線</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_lineoptions.ui" line="85"/>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>重做</translation>
     </message>
 </context>
 <context>
@@ -6511,97 +6607,97 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="83"/>
         <source>Continuous</source>
-        <translation>Continuous</translation>
+        <translation>連續</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="84"/>
         <source>Dot</source>
-        <translation>Dot</translation>
+        <translation>點</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="85"/>
         <source>Dot (small)</source>
-        <translation>Dot (小)</translation>
+        <translation>點 (小)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="86"/>
         <source>Dot (large)</source>
-        <translation>Dot (大)</translation>
+        <translation>點(大)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="87"/>
         <source>Dash</source>
-        <translation>Dash</translation>
+        <translation>虛線</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="88"/>
         <source>Dash (small)</source>
-        <translation>Dash (小)</translation>
+        <translation>虛線 (小)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="89"/>
         <source>Dash (large)</source>
-        <translation>Dash (大)</translation>
+        <translation>虛線 (大)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="90"/>
         <source>Dash Dot</source>
-        <translation>Dash Dot</translation>
+        <translation>點虛線</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="91"/>
         <source>Dash Dot (small)</source>
-        <translation>Dash Dot (小)</translation>
+        <translation>點虛線 (小)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="92"/>
         <source>Dash Dot (large)</source>
-        <translation>Dash Dot (大)</translation>
+        <translation>點虛線 (大)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="93"/>
         <source>Divide</source>
-        <translation>Divide</translation>
+        <translation>分割線</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="94"/>
         <source>Divide (small)</source>
-        <translation>Divide (小)</translation>
+        <translation>分割線 (小)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="95"/>
         <source>Divide (large)</source>
-        <translation>Divide (大)</translation>
+        <translation>分割線 (大)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="96"/>
         <source>Center</source>
-        <translation>Center</translation>
+        <translation>中線</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="97"/>
         <source>Center (small)</source>
-        <translation>Center (小)</translation>
+        <translation>中線 (小)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="98"/>
         <source>Center (large)</source>
-        <translation>Center (大)</translation>
+        <translation>中線 (大)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="99"/>
         <source>Border</source>
-        <translation>Border</translation>
+        <translation>邊線</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="100"/>
         <source>Border (small)</source>
-        <translation>Border (小)</translation>
+        <translation>邊線 (小)</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_linetypebox.cpp" line="101"/>
         <source>Border (large)</source>
-        <translation>Border (大)</translation>
+        <translation>邊線 (大)</translation>
     </message>
 </context>
 <context>
@@ -6609,17 +6705,17 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_mtextoptions.ui" line="37"/>
         <source>Text Options</source>
-        <translation type="unfinished">文字選項</translation>
+        <translation>文字選項</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mtextoptions.ui" line="49"/>
         <source>Text:</source>
-        <translation type="unfinished">文字：</translation>
+        <translation>文字：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_mtextoptions.ui" line="89"/>
         <source>Angle:</source>
-        <translation type="unfinished">角度：</translation>
+        <translation>角度：</translation>
     </message>
 </context>
 <context>
@@ -6627,17 +6723,17 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_modifyoffsetoptions.ui" line="32"/>
         <source>Modify Offset Options</source>
-        <translation type="unfinished"></translation>
+        <translation>偏移選項</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_modifyoffsetoptions.ui" line="47"/>
         <source>Distance:</source>
-        <translation type="unfinished">距離：</translation>
+        <translation>距離：</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_modifyoffsetoptions.ui" line="63"/>
         <source>Offset from original entity</source>
-        <translation type="unfinished"></translation>
+        <translation>從原來實體偏移量</translation>
     </message>
 </context>
 <context>
@@ -6726,52 +6822,52 @@ The contents of a Help Layer should not appear in printout.</source>
         <translation>聚合線選項</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="44"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="53"/>
         <source>Close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="57"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="60"/>
         <source>Undo</source>
         <translation>復原</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="83"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="80"/>
         <source>Line</source>
         <translation>線</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="88"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="85"/>
         <source>Tangential</source>
         <translation>相切</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="93"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="90"/>
         <source>Tan Radius</source>
         <translation>相切半徑</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="98"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="95"/>
         <source>Angle</source>
         <translation>角度</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="112"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="103"/>
         <source>Radius:</source>
         <translation>半徑：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="147"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="126"/>
         <source>Angle:</source>
         <translation>角度：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="245"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="194"/>
         <source>Clockwise</source>
         <translation>順時針</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="220"/>
+        <location filename="../src/ui/forms/qg_polylineoptions.ui" line="175"/>
         <source>Counter Clockwise</source>
         <translation>逆時針</translation>
     </message>
@@ -6786,12 +6882,12 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="81"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>打印比例被鎖定的當前值</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="84"/>
         <source>fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>鎖定</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_printpreviewoptions.ui" line="97"/>
@@ -6872,10 +6968,8 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">選取的物件：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="146"/>
-        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="184"/>
         <source>0</source>
-        <translation>0</translation>
+        <translation type="obsolete">0</translation>
     </message>
 </context>
 <context>
@@ -6979,72 +7073,72 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="115"/>
         <source>Free Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>自由捕捉</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="120"/>
         <source>Snap on grid</source>
-        <translation type="unfinished"></translation>
+        <translation>捕捉格點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="125"/>
         <source>Snap on Endpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>捕捉端點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="130"/>
         <source>Snap on Entity</source>
-        <translation type="unfinished"></translation>
+        <translation>捕捉實體</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="135"/>
         <source>Snap Center</source>
-        <translation type="unfinished"></translation>
+        <translation>捕捉實體中心</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="140"/>
         <source>Snap Middle</source>
-        <translation type="unfinished"></translation>
+        <translation>捕捉中間點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="145"/>
         <source>Snap Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>根據距離捕捉</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="150"/>
         <source>Snap Intersection</source>
-        <translation type="unfinished"></translation>
+        <translation>捕捉交點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="169"/>
         <source>Restrict Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>限制水平方向</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="175"/>
         <source>Restrict Vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>限制垂直方向</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="182"/>
         <source>Restrict Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>限制水平/垂直方向</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="189"/>
         <source>Restrict Nothing</source>
-        <translation type="unfinished"></translation>
+        <translation>取消限制</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="196"/>
         <source>Set relative zero position</source>
-        <translation type="unfinished"></translation>
+        <translation>設置相對零點</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_snaptoolbar.cpp" line="202"/>
         <source>Lock relative zero position</source>
-        <translation type="unfinished"></translation>
+        <translation>鎖定相對零點</translation>
     </message>
 </context>
 <context>
@@ -7306,10 +7400,10 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>QMessageBox</name>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2670"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2838"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2979"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3013"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2674"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2842"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2983"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3017"/>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="169"/>
         <source>Warning</source>
         <translation>警告</translation>
@@ -7484,12 +7578,12 @@ p, li { white-space: pre-wrap; }
         <translation>秒差距</translation>
     </message>
     <message>
-        <location filename="../src/main/main.cpp" line="193"/>
+        <location filename="../src/main/main.cpp" line="299"/>
         <source>Loading..</source>
         <translation>正在載入..</translation>
     </message>
     <message>
-        <location filename="../src/main/main.cpp" line="219"/>
+        <location filename="../src/main/main.cpp" line="325"/>
         <source>Loading...</source>
         <translation>正在載入...</translation>
     </message>
@@ -7498,7 +7592,7 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">載入資料庫路徑..</translation>
     </message>
     <message>
-        <location filename="../src/main/main.cpp" line="237"/>
+        <location filename="../src/main/main.cpp" line="343"/>
         <source>Loading File %1..</source>
         <translation>正在載入檔案 %1..</translation>
     </message>
@@ -7574,83 +7668,83 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2070"/>
         <source>Scalable Vector Graphics</source>
-        <translation type="unfinished"></translation>
+        <translation>可縮放向量圖形</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2072"/>
         <source>SGI Black &amp; White</source>
-        <translation type="unfinished"></translation>
+        <translation>SGI黑白图像</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2074"/>
         <source>Encapsulated PostScript</source>
-        <translation type="unfinished"></translation>
+        <translation>EPS 封裝PostScript檔</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2076"/>
         <source>Encapsulated PostScript Format</source>
-        <translation type="unfinished"></translation>
+        <translation>EPS 封裝PostScript檔</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2078"/>
         <source>Encapsulated PostScript Interchange</source>
-        <translation type="unfinished"></translation>
+        <translation>EPSI 封裝PostScript檔</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2080"/>
         <source>Windows Icon</source>
-        <translation type="unfinished"></translation>
+        <translation>ICO，图标格式</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2082"/>
         <source>JPEG 2000</source>
-        <translation type="unfinished"></translation>
+        <translation>JPEG 2000</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2084"/>
         <source>ZSoft Paintbrush</source>
-        <translation type="unfinished"></translation>
+        <translation>PIC PCPaint格式</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2086"/>
         <source>PC Paint</source>
-        <translation type="unfinished"></translation>
+        <translation>PC Paint</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2088"/>
         <source>SGI-Bilddatei</source>
-        <translation type="unfinished"></translation>
+        <translation>RGB, SGI圖像格式</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2090"/>
         <source>Targa Image File</source>
-        <translation type="unfinished"></translation>
+        <translation>TGA Truevison圖像格式</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="2092"/>
         <source>Tagged Image File Format</source>
-        <translation type="unfinished"></translation>
+        <translation>TIFF 圖像格式</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="331"/>
-        <location filename="../src/ui/qg_filedialog.cpp" line="393"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="335"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="397"/>
         <source>Save Drawing As</source>
         <translation>另存圖形為</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="394"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="398"/>
         <source>%1 already exists.
 Do you want to replace it?</source>
         <translation>%1 已經存在。
 您確定要取代它嗎？</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="459"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="463"/>
         <source>Old Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DXF 舊制圖格式</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="460"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="464"/>
         <source>Drawing Exchange %1</source>
         <translation>圖形交換%1</translation>
     </message>
@@ -7659,110 +7753,115 @@ Do you want to replace it?</source>
         <translation type="obsolete">新dxf圖形交換檔案 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="463"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="467"/>
         <source>dwg Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation>DWG 制圖格式 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="465"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="469"/>
         <source>QCad 1.x file %1</source>
         <translation>QCad 1.x 檔案 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="466"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="470"/>
         <source>LFF Font %1</source>
         <translation>LFF 字型 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="467"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="471"/>
         <source>Font %1</source>
         <translation>字型 %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="468"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="472"/>
         <source>Jww %1</source>
         <translation>jww %1</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="492"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="496"/>
         <source>Open Drawing</source>
         <translation>開啟繪圖</translation>
     </message>
     <message>
-        <location filename="../src/main/doc_plugin_interface.cpp" line="1227"/>
+        <location filename="../src/main/doc_plugin_interface.cpp" line="1228"/>
         <source>enter an integer number</source>
         <translation>輸入整數</translation>
     </message>
     <message>
-        <location filename="../src/main/doc_plugin_interface.cpp" line="1231"/>
-        <location filename="../src/main/doc_plugin_interface.cpp" line="1253"/>
-        <location filename="../src/main/doc_plugin_interface.cpp" line="1270"/>
+        <location filename="../src/main/doc_plugin_interface.cpp" line="1232"/>
+        <location filename="../src/main/doc_plugin_interface.cpp" line="1254"/>
+        <location filename="../src/main/doc_plugin_interface.cpp" line="1271"/>
         <source>LibreCAD query</source>
         <translation>LibreCAD 查詢</translation>
     </message>
     <message>
-        <location filename="../src/main/doc_plugin_interface.cpp" line="1249"/>
+        <location filename="../src/main/doc_plugin_interface.cpp" line="1250"/>
         <source>enter a number</source>
         <translation>輸入數字</translation>
     </message>
     <message>
-        <location filename="../src/main/doc_plugin_interface.cpp" line="1266"/>
+        <location filename="../src/main/doc_plugin_interface.cpp" line="1267"/>
         <source>enter text</source>
         <translation>輸入文字</translation>
     </message>
     <message>
-        <location filename="../src/lib/modification/rs_modification.cpp" line="415"/>
+        <location filename="../src/lib/modification/rs_modification.cpp" line="448"/>
         <source>Block %1 already exist, renamed to: %2</source>
         <translation>圖塊%1已經存在, 重命名%2</translation>
     </message>
     <message>
         <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="121"/>
         <source>Opened dwg file version %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>已打開DWG制圖版本%1</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3651"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3690"/>
         <source>unknown error opening dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>打開dwg檔案時出現未知錯誤</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3655"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3694"/>
         <source>can&apos;t open this dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>無法打開DWG檔案</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3659"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3698"/>
         <source>unsupported dwg version</source>
-        <translation type="unfinished"></translation>
+        <translation>不支持DWG制圖版本</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3663"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3702"/>
         <source>error reading file header in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>讀dwg檔案頭時出現錯誤</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3667"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3706"/>
         <source>error reading header vars in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>讀dwg檔案頭變量時出現錯誤</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3671"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3710"/>
         <source>error reading classes in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>讀dwg檔案類時出現錯誤</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3675"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3714"/>
         <source>error reading offsets in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>讀dwg檔案偏移時出現錯誤</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3679"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3718"/>
         <source>error reading tables in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>讀dwg檔案表時出現錯誤</translation>
     </message>
     <message>
-        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3683"/>
+        <location filename="../src/lib/filters/rs_filterdxfrw.cpp" line="3722"/>
         <source>error reading entities in dwg file</source>
+        <translation>讀dwg檔案實體時出現錯誤</translation>
+    </message>
+    <message>
+        <location filename="../src/lib/engine/rs_graphic.cpp" line="340"/>
+        <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7912,12 +8011,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionblockssave.cpp" line="40"/>
         <source>&amp;Save Block</source>
-        <translation type="unfinished"></translation>
+        <translation>儲存圖塊 (&amp;S)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionblockssave.cpp" line="103"/>
         <source>No block activated to save</source>
-        <translation type="unfinished"></translation>
+        <translation>當前沒有圖塊可儲存</translation>
     </message>
 </context>
 <context>
@@ -8236,8 +8335,12 @@ Do you want to replace it?</source>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="380"/>
+        <source>Specify end angle or [angle/chord length]</source>
+        <translation>指定終止角度或[角度/弦長]</translation>
+    </message>
+    <message>
         <source>Specify end angle or [Angle/chord Length]</source>
-        <translation>指定結束角度或[角度 / 弦長]</translation>
+        <translation type="obsolete">指定結束角度或[角度 / 弦長]</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="384"/>
@@ -8263,9 +8366,13 @@ Do you want to replace it?</source>
         <translation>無效的弧形數據。</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="229"/>
         <source>Specify startpoint or [Center]</source>
-        <translation>指定起點或 [中心點]</translation>
+        <translation type="obsolete">指定起點或 [中心點]</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="229"/>
+        <source>Specify startpoint or [center]</source>
+        <translation>指定起始點或[中心]</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarc3p.cpp" line="230"/>
@@ -8298,7 +8405,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="53"/>
         <source>Arc &amp;Tangential</source>
-        <translation type="unfinished"></translation>
+        <translation>相切圓弧(&amp;T)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="266"/>
@@ -8504,39 +8611,39 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="60"/>
         <source>Circle Tangential 2 P&amp;oints</source>
-        <translation type="unfinished"></translation>
+        <translation>切圓，通過兩點 (&amp;o)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="430"/>
         <source>Specify a line/arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定直線/圓弧/圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="431"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="435"/>
         <source>Specify the first point on the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定切圓上第一點</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="436"/>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="441"/>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="445"/>
         <source>Back</source>
-        <translation type="unfinished">返回</translation>
+        <translation>返回</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="440"/>
         <source>Specify the second point on the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定切圓上第二點</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="444"/>
         <source>Select the center of the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇切圓的中心</translation>
     </message>
 </context>
 <context>
@@ -8544,33 +8651,33 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="56"/>
         <source>Circle Tangential &amp;2</source>
-        <translation type="unfinished"></translation>
+        <translation>切圓2 (&amp;2)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="338"/>
         <source>Specify the first line/arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定的第一行/圓弧/圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="339"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="343"/>
         <source>Specify the second line/arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>第二行指定/圓弧/圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="344"/>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="349"/>
         <source>Back</source>
-        <translation type="unfinished">返回</translation>
+        <translation>返回</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="348"/>
         <source>Select the center of the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇切圓的中心</translation>
     </message>
 </context>
 <context>
@@ -8578,39 +8685,39 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="59"/>
         <source>Common Tangential Circle 1 Point</source>
-        <translation type="unfinished"></translation>
+        <translation>兩個圓共同的切圓,切圓上一個點點</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="397"/>
         <source>Specify a line/arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定直線/圓弧/圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="398"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="402"/>
         <source>Specify the another arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定另一個圓弧/圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="403"/>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="408"/>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="412"/>
         <source>Back</source>
-        <translation type="unfinished">返回</translation>
+        <translation>返回</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="407"/>
         <source>Specify a point on the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>指定切圓的上的一個點</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="411"/>
         <source>Select the center of the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇切圓的中心</translation>
     </message>
 </context>
 <context>
@@ -8618,77 +8725,82 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="59"/>
         <source>Circle Tangential &amp;3</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="396"/>
-        <source>Specify the first line/arc/circle</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="401"/>
-        <source>Specify the second line/arc/circle</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="405"/>
-        <source>Specify the third line/arc/circle</source>
-        <translation type="unfinished"></translation>
+        <translation>切圓3 (&amp;3)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="397"/>
-        <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <source>Specify the first line/arc/circle</source>
+        <translation>指定第一線/圓弧/圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="402"/>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="406"/>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="411"/>
-        <source>Back</source>
-        <translation type="unfinished">返回</translation>
+        <source>Specify the second line/arc/circle</source>
+        <translation>指定第二條線/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="410"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="406"/>
+        <source>Specify the third line/arc/circle</source>
+        <translation>指定第三條線/圓弧/圓</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="398"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="403"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="407"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="412"/>
+        <source>Back</source>
+        <translation>返回</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="411"/>
         <source>Select the center of the tangent circle</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇切圓的中心</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipse4Points</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="55"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="56"/>
         <source>Ellipse &amp;4 Point</source>
         <translation>4點橢圓 (&amp;4)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="297"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="163"/>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation>不能唯一確定橢圓</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="303"/>
         <source>Specify the first point on ellipse</source>
         <translation>指定的橢圓上的第一點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="298"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="304"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="302"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="308"/>
         <source>Specify the second point on ellipse</source>
         <translation>指定橢圓的第二點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="303"/>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="308"/>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="313"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="309"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="314"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="319"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="307"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="313"/>
         <source>Specify the third point on ellipse</source>
         <translation>指定橢圓第三點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="312"/>
+        <location filename="../src/actions/rs_actiondrawellipse4points.cpp" line="318"/>
         <source>Specify the fourth point on ellipse</source>
         <translation>指定橢圓第四點</translation>
     </message>
@@ -8882,12 +8994,37 @@ Do you want to replace it?</source>
         <translation>剖面線(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="157"/>
+        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="159"/>
         <source>Hatch created successfully.</source>
         <translation>剖面線繪製成功。</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawhatch.cpp" line="162"/>
+        <source>Hatch Error: Invalid contour found!</source>
+        <translation>陰影錯誤：無效的輪廓！</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="165"/>
+        <source>Hatch Error: Pattern not found!</source>
+        <translation>陰影錯誤: 圖樣未找到!</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="168"/>
+        <source>Hatch Error: Contour or pattern too small!</source>
+        <translation>陰影錯誤: 輪廓或圖樣太小!</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="171"/>
+        <source>Hatch Error: Contour too big!</source>
+        <translation>陰影錯誤: 輪廓太大!</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="174"/>
+        <source>Hatch Error: Undefined Error!</source>
+        <translation>陰影錯誤: 未定義錯誤!</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawhatch.cpp" line="182"/>
         <source>Invalid hatch area. Please check that the entities chosen form one or more closed contours.</source>
         <translation>無效的剖面線範圍。請檢查是否選擇一個或多個封閉輪廓。</translation>
     </message>
@@ -8901,7 +9038,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawimage.cpp" line="52"/>
         <source>Insert &amp;Image</source>
-        <translation type="unfinished"></translation>
+        <translation>插入圖片 (&amp;I)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawimage.cpp" line="204"/>
@@ -8933,7 +9070,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawimage.cpp" line="297"/>
         <source>Enter dpi:</source>
-        <translation type="unfinished"></translation>
+        <translation>輸入 DPI:</translation>
     </message>
 </context>
 <context>
@@ -8972,12 +9109,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawline.cpp" line="370"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet, or already closed.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法閉合線序：沒有足夠的實體定義，或者已經閉合。</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawline.cpp" line="413"/>
         <source>Cannot redo: Not previous line segment defined.</source>
-        <translation type="unfinished"></translation>
+        <translation>無法重做：沒有以前定義的線段。</translation>
     </message>
     <message>
         <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
@@ -9172,13 +9309,13 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="57"/>
         <source>&amp;Parallel</source>
-        <translation type="unfinished"></translation>
+        <translation>平行線 (&amp;P)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="61"/>
         <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="65"/>
         <source>&amp;Concentric</source>
-        <translation type="unfinished"></translation>
+        <translation>同心 (&amp;C)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="136"/>
@@ -9495,12 +9632,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawlinetangent2.cpp" line="182"/>
         <source>Select first circle or ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇第一個圓或橢圓</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawlinetangent2.cpp" line="186"/>
         <source>Select second circle or ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇第二個圓或橢圓</translation>
     </message>
     <message>
         <source>Select first circle or arc</source>
@@ -9526,27 +9663,27 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawmtext.cpp" line="49"/>
         <source>&amp;MText</source>
-        <translation type="unfinished"></translation>
+        <translation>多行文本 (&amp;M)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawmtext.cpp" line="270"/>
         <source>Specify insertion point</source>
-        <translation type="unfinished">指定插入點</translation>
+        <translation>指定插入點</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawmtext.cpp" line="271"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawmtext.cpp" line="275"/>
         <source>Enter text:</source>
-        <translation type="unfinished">輸入文字：</translation>
+        <translation>輸入文字：</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawmtext.cpp" line="276"/>
         <source>Back</source>
-        <translation type="unfinished">返回</translation>
+        <translation>返回</translation>
     </message>
 </context>
 <context>
@@ -9680,7 +9817,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawtext.cpp" line="294"/>
         <source>Specify second point</source>
-        <translation type="unfinished">指定第二個點</translation>
+        <translation>指定第二個點</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawtext.cpp" line="299"/>
@@ -9766,7 +9903,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionfilenew.cpp" line="39"/>
         <source>&amp;New</source>
-        <translation type="unfinished"></translation>
+        <translation>新創建 (&amp;N)</translation>
     </message>
 </context>
 <context>
@@ -9774,7 +9911,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionfilenewtemplate.cpp" line="39"/>
         <source>New From &amp;Template</source>
-        <translation type="unfinished"></translation>
+        <translation>由模板新創建 (&amp;T)</translation>
     </message>
 </context>
 <context>
@@ -9819,7 +9956,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="86"/>
         <source> or %1%2</source>
-        <translation type="unfinished"></translation>
+        <translation>或 %1%2</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfoangle.cpp" line="88"/>
@@ -9876,7 +10013,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actioninfoarea.cpp" line="136"/>
         <source>Closing Point: %1/%2</source>
-        <translation type="unfinished"></translation>
+        <translation>閉合點: %1/%2</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfoarea.cpp" line="144"/>
@@ -9918,7 +10055,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="63"/>
         <source>Distance: %1 Cartesian: (%2 , %3), Polar: (%4&lt;%5 </source>
-        <translation type="unfinished"></translation>
+        <translation>距離: %1 坐標: (%2, %3), 極坐標: (%4&lt;%5</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actioninfodist.cpp" line="155"/>
@@ -10090,7 +10227,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionlayerstoggleprint.cpp" line="50"/>
         <source>Toggle Layer &amp;Print</source>
-        <translation type="unfinished"></translation>
+        <translation>切換層列印 (&amp;P)</translation>
     </message>
 </context>
 <context>
@@ -10403,7 +10540,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="127"/>
         <source>Invalid number of copies, use %1 </source>
-        <translation type="unfinished"></translation>
+        <translation>無效的份數，使用1％</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifymove.cpp" line="148"/>
@@ -10470,17 +10607,30 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionmodifyoffset.cpp" line="53"/>
         <source>&amp;Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>偏移 (&amp;O)</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifyoffset.cpp" line="115"/>
         <source>Specify direction of offset</source>
-        <translation type="unfinished"></translation>
+        <translation>指定偏移的方向</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionmodifyoffset.cpp" line="115"/>
         <source>Back</source>
-        <translation type="unfinished">返回</translation>
+        <translation>返回</translation>
+    </message>
+</context>
+<context>
+    <name>RS_ActionModifyRevertDirection</name>
+    <message>
+        <location filename="../src/actions/rs_actionmodifyrevertdirection.cpp" line="39"/>
+        <source>Re&amp;vert direction</source>
+        <translation>逆向 (&amp;v)</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionmodifyrevertdirection.cpp" line="41"/>
+        <source>Ctrl+R</source>
+        <translation>Ctrl+R</translation>
     </message>
 </context>
 <context>
@@ -10734,53 +10884,53 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="48"/>
         <source>move to bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>移至底層</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="50"/>
         <source>set to bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>移至到底層</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="53"/>
         <source>lower after entity</source>
-        <translation type="unfinished"></translation>
+        <translation>移至實體後</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="55"/>
         <source>lower over entity</source>
-        <translation type="unfinished"></translation>
+        <translation>移至實體前</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="58"/>
         <location filename="../src/actions/rs_actionorder.cpp" line="60"/>
         <source>raise over entity</source>
-        <translation type="unfinished"></translation>
+        <translation>升至實體前</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="64"/>
         <source>move to top</source>
-        <translation type="unfinished"></translation>
+        <translation>移至頂端</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="66"/>
         <source>set to top</source>
-        <translation type="unfinished"></translation>
+        <translation>設置為頂端</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="149"/>
         <source>No Entity found.</source>
-        <translation type="unfinished">找不到物件。</translation>
+        <translation>找不到物件。</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="175"/>
         <source>Choose entity for order</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇實體排序</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionorder.cpp" line="176"/>
         <source>Cancel</source>
-        <translation type="unfinished">取消</translation>
+        <translation>取消</translation>
     </message>
 </context>
 <context>
@@ -10927,12 +11077,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionpolylinedel.cpp" line="131"/>
         <source>Deleting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除點無效</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinedel.cpp" line="134"/>
         <source>Deleting point is not on entity.</source>
-        <translation type="unfinished">刪除的點不在物件上。</translation>
+        <translation>刪除的點不在物件上。</translation>
     </message>
     <message>
         <source>Adding point is invalid.</source>
@@ -11000,7 +11150,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="140"/>
         <source>Deleting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>刪除點無效。</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="156"/>
@@ -11087,12 +11237,12 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="284"/>
         <source>Entity must be a line, arc or polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>實體必須是直線，圓弧或折線。</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="287"/>
         <source>Entity can not be a closed polyline.</source>
-        <translation type="unfinished"></translation>
+        <translation>實體不能是一個閉合的折線。</translation>
     </message>
     <message>
         <source>Entity must be a line or arc.</source>
@@ -11180,9 +11330,9 @@ Do you want to replace it?</source>
         <translation>預覽列印(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionprintpreview.cpp" line="208"/>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="210"/>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
-        <translation type="unfinished"></translation>
+        <translation>RS_ActionPrintPreview::fit（）：無效的紙張尺寸</translation>
     </message>
 </context>
 <context>
@@ -11191,7 +11341,7 @@ Do you want to replace it?</source>
         <location filename="../src/actions/rs_actionselect.cpp" line="82"/>
         <location filename="../src/actions/rs_actionselect.cpp" line="93"/>
         <source>No entity selected!</source>
-        <translation type="unfinished"></translation>
+        <translation>沒有選擇實體！</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="124"/>
@@ -11215,13 +11365,14 @@ Do you want to replace it?</source>
         <location filename="../src/actions/rs_actionselect.cpp" line="163"/>
         <location filename="../src/actions/rs_actionselect.cpp" line="166"/>
         <location filename="../src/actions/rs_actionselect.cpp" line="169"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="172"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="127"/>
         <source>Select entities to order</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇實體排序</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="130"/>
@@ -11250,46 +11401,51 @@ Do you want to replace it?</source>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselect.cpp" line="145"/>
+        <source>Select to revert direction</source>
+        <translation>選擇逆向</translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionselect.cpp" line="148"/>
         <source>Select to rotate</source>
         <translation>選擇旋轉</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="148"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="151"/>
         <source>Select to scale</source>
         <translation>選擇縮放</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="151"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="154"/>
         <source>Select to mirror</source>
         <translation>選擇鏡像</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="154"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="157"/>
         <source>Select to move and rotate</source>
         <translation>選擇移動和旋轉</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="157"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="160"/>
         <source>Select to create offset</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇創建偏移</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="160"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="163"/>
         <source>Select for two axis rotation</source>
         <translation>選擇兩軸旋轉</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="163"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="166"/>
         <source>Select to explode text</source>
         <translation>選擇拆分文本</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="166"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="169"/>
         <source>Select to explode block</source>
-        <translation type="unfinished"></translation>
+        <translation>選擇拆分塊圖</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselect.cpp" line="169"/>
+        <location filename="../src/actions/rs_actionselect.cpp" line="172"/>
         <source>Select to create block</source>
         <translation>選擇創建塊圖</translation>
     </message>
@@ -11681,7 +11837,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="88"/>
         <location filename="../src/cmd/rs_commands.cpp" line="89"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="336"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="340"/>
         <source>text</source>
         <translation>文字</translation>
     </message>
@@ -11743,13 +11899,13 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="119"/>
         <location filename="../src/cmd/rs_commands.cpp" line="120"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="342"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="346"/>
         <source>undo</source>
         <translation>復原</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="122"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="343"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="347"/>
         <source>u</source>
         <comment>undo</comment>
         <translation>u</translation>
@@ -11757,7 +11913,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="124"/>
         <location filename="../src/cmd/rs_commands.cpp" line="125"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="345"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="349"/>
         <source>redo</source>
         <translatorcomment>重作~~沿用自AutoCAD中文版</translatorcomment>
         <translation>重作</translation>
@@ -11907,86 +12063,86 @@ Do you want to replace it?</source>
         <translation>mi</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="180"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="184"/>
         <source>ro</source>
         <comment>modify - rotate</comment>
         <translation>ro</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="179"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="181"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="183"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="185"/>
         <source>ro</source>
         <translation>ro</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="184"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="188"/>
         <source>sz</source>
         <comment>modify - scale</comment>
         <translation>sz</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="183"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="185"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="187"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="189"/>
         <source>sz</source>
         <translation>sz</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="188"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="192"/>
         <source>ss</source>
         <comment>modify - stretch</comment>
         <translation>ss</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="187"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="189"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="191"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="193"/>
         <source>ss</source>
         <translation>ss</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="192"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="196"/>
         <source>er</source>
         <comment>modify - delete (erase)</comment>
         <translation>er</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="191"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="193"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="195"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="197"/>
         <source>er</source>
         <translation>er</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="196"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="200"/>
         <source>oo</source>
         <comment>modify - undo (oops)</comment>
         <translation>oo</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="195"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="197"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="199"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="201"/>
         <source>oo</source>
         <translation>oo</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="200"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="204"/>
         <source>uu</source>
         <comment>modify - redo</comment>
         <translation>uu</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="199"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="201"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="203"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="205"/>
         <source>uu</source>
         <translation>uu</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="204"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="208"/>
         <source>xp</source>
         <comment>modify - explode</comment>
         <translation>xp</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="203"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="205"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="207"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="209"/>
         <source>xp</source>
         <translation>xp</translation>
     </message>
@@ -11996,43 +12152,43 @@ Do you want to replace it?</source>
         <translation type="obsolete">os</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="210"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="214"/>
         <source>os</source>
         <translation>os</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="229"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="233"/>
         <source>sg</source>
         <comment>snap - grid</comment>
         <translation>sg</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="228"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="230"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="232"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="234"/>
         <source>sg</source>
         <translation>sg</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="221"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="225"/>
         <source>se</source>
         <comment>snap - end</comment>
         <translation>se</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="220"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="222"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="224"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="226"/>
         <source>se</source>
         <translation>se</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="233"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="237"/>
         <source>si</source>
         <comment>snap - intersection</comment>
         <translation>si</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="232"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="234"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="236"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="238"/>
         <source>si</source>
         <translation>si</translation>
     </message>
@@ -12042,55 +12198,55 @@ Do you want to replace it?</source>
         <translation type="obsolete">sn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="240"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="242"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="244"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="246"/>
         <source>sn</source>
         <translation>sn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="237"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="241"/>
         <source>sm</source>
         <comment>snap - middle</comment>
         <translation>sm</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="236"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="238"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="240"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="242"/>
         <source>sm</source>
         <translation>sm</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="241"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="245"/>
         <source>sn</source>
         <comment>snap - nearest</comment>
         <translation>sn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="245"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="249"/>
         <source>np</source>
         <comment>snap - nearest point</comment>
         <translation>np</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="244"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="246"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="248"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="250"/>
         <source>np</source>
         <translation>np</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="254"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="258"/>
         <source>tn</source>
         <comment>Deselect all</comment>
         <translation>tn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="253"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="255"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="257"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="259"/>
         <source>tn</source>
         <translation>tn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="472"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="476"/>
         <source>Command: %1</source>
         <translation>指令: %1</translation>
     </message>
@@ -12196,130 +12352,130 @@ Do you want to replace it?</source>
         <translation type="obsolete">ex</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="257"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="277"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="261"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="281"/>
         <source>angle</source>
         <translation>角度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="259"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="289"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="263"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="293"/>
         <source>close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="260"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="285"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="264"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="289"/>
         <source>chord length</source>
         <translation>弦長</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="261"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="292"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="265"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="296"/>
         <source>columns</source>
         <translation>欄</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="262"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="266"/>
         <source>columnspacing</source>
         <translatorcomment>欄寬~~沿用Excel稱呼</translatorcomment>
         <translation>欄寬</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="263"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="300"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="267"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="304"/>
         <source>factor</source>
         <translation>係數</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="264"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="268"/>
         <source>length</source>
         <translation>長度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="265"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="269"/>
         <source>length1</source>
         <translation>長度1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="266"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="270"/>
         <source>length2</source>
         <translation>長度2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="267"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="271"/>
         <source>number</source>
         <translation>數字</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="268"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="323"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="272"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="327"/>
         <source>radius</source>
         <translation>半徑</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="269"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="273"/>
         <source>rows</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="270"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="274"/>
         <source>rowspacing</source>
         <translation>列高</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="271"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="339"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="275"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="343"/>
         <source>through</source>
         <translation>通過</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="272"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="276"/>
         <source>trim</source>
         <translation>修剪</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="326"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="330"/>
         <source>reversed</source>
         <comment>reversed</comment>
-        <translation type="unfinished">反轉</translation>
-    </message>
-    <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="327"/>
-        <source>rev</source>
-        <comment>reversed</comment>
-        <translation type="unfinished">rev</translation>
-    </message>
-    <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="328"/>
-        <source>r</source>
-        <comment>reversed</comment>
-        <translation type="unfinished">r</translation>
-    </message>
-    <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="330"/>
-        <source>row</source>
-        <translation type="unfinished"></translation>
+        <translation>反轉</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="331"/>
+        <source>rev</source>
+        <comment>reversed</comment>
+        <translation>rev</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="332"/>
+        <source>r</source>
+        <comment>reversed</comment>
+        <translation>r</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="334"/>
+        <source>row</source>
+        <translation>行</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="335"/>
         <source>r</source>
         <comment>row</comment>
-        <translation type="unfinished">r</translation>
+        <translation>r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="346"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="350"/>
         <source>r</source>
         <comment>redo</comment>
-        <translation type="unfinished">r</translation>
+        <translation>r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="348"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="352"/>
         <source>back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="278"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="282"/>
         <source>ang</source>
         <comment>angle</comment>
         <translation>ang</translation>
@@ -12328,301 +12484,313 @@ Do you want to replace it?</source>
         <location filename="../src/cmd/rs_commands.cpp" line="51"/>
         <location filename="../src/cmd/rs_commands.cpp" line="52"/>
         <source>li</source>
-        <translation type="unfinished">li</translation>
+        <translation>li</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="57"/>
         <location filename="../src/cmd/rs_commands.cpp" line="58"/>
         <source>pl</source>
-        <translation type="unfinished"></translation>
+        <translation>pl</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="65"/>
         <source>pa</source>
-        <translation type="unfinished">pa</translation>
+        <translation>pa</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="70"/>
         <location filename="../src/cmd/rs_commands.cpp" line="71"/>
         <source>ar</source>
-        <translation type="unfinished">ar</translation>
+        <translation>ar</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="81"/>
         <location filename="../src/cmd/rs_commands.cpp" line="83"/>
         <source>rect</source>
-        <translation type="unfinished"></translation>
+        <translation>rect</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="86"/>
         <location filename="../src/cmd/rs_commands.cpp" line="87"/>
         <source>mtext</source>
-        <translation type="unfinished"></translation>
+        <translation>mtext</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="93"/>
         <location filename="../src/cmd/rs_commands.cpp" line="95"/>
         <source>redraw</source>
-        <translation type="unfinished"></translation>
+        <translation>redraw</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="98"/>
         <source>zr</source>
-        <translation type="unfinished">zr</translation>
+        <translation>zr</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="101"/>
         <source>zw</source>
-        <translation type="unfinished">zw</translation>
+        <translation>zw</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="104"/>
         <source>za</source>
-        <translation type="unfinished">za</translation>
+        <translation>za</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="107"/>
         <source>zp</source>
-        <translation type="unfinished">zp</translation>
+        <translation>zp</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="110"/>
         <source>zv</source>
-        <translation type="unfinished">zv</translation>
+        <translation>zv</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="121"/>
         <source>u</source>
-        <translation type="unfinished">u</translation>
+        <translation>u</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="208"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="209"/>
-        <source>os</source>
-        <comment>snap - free</comment>
-        <translation type="unfinished">os</translation>
+        <location filename="../src/cmd/rs_commands.cpp" line="179"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="181"/>
+        <source>re</source>
+        <translation>re</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="180"/>
+        <source>re</source>
+        <comment>modify - revert direction</comment>
+        <translation>re</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="212"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="214"/>
-        <source>sc</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/cmd/rs_commands.cpp" line="213"/>
-        <source>sc</source>
-        <comment>snap - center</comment>
-        <translation type="unfinished"></translation>
+        <source>os</source>
+        <comment>snap - free</comment>
+        <translation>os</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="216"/>
         <location filename="../src/cmd/rs_commands.cpp" line="218"/>
-        <source>sd</source>
-        <translation type="unfinished"></translation>
+        <source>sc</source>
+        <translation>sc</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="217"/>
+        <source>sc</source>
+        <comment>snap - center</comment>
+        <translation>sc</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="220"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="222"/>
+        <source>sd</source>
+        <translation>sd</translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="221"/>
         <source>sd</source>
         <comment>snap - distance</comment>
-        <translation type="unfinished"></translation>
+        <translation>sd</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="224"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="226"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="228"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="230"/>
         <source>sf</source>
-        <translation type="unfinished"></translation>
+        <translation>sf</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="225"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="229"/>
         <source>sf</source>
         <comment>snap - free</comment>
-        <translation type="unfinished"></translation>
+        <translation>sf</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="249"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="251"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="253"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="255"/>
         <source>sa</source>
-        <translation type="unfinished"></translation>
+        <translation>sa</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="250"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="254"/>
         <source>sa</source>
         <comment>Select all</comment>
-        <translation type="unfinished"></translation>
+        <translation>sa</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="258"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="262"/>
         <source>dpi</source>
-        <translation type="unfinished"></translation>
+        <translation>dpi</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="279"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="283"/>
         <source>a</source>
         <comment>angle</comment>
         <translation>a</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="281"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="285"/>
         <source>center</source>
         <translation>中心</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="282"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="286"/>
         <source>cen</source>
         <comment>center</comment>
         <translation>cen</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="283"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="287"/>
         <source>c</source>
         <comment>center</comment>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="286"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="290"/>
         <source>length</source>
         <comment>chord length</comment>
         <translation>長度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="287"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="291"/>
         <source>l</source>
         <comment>chord length</comment>
         <translation>l</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="290"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="294"/>
         <source>c</source>
         <comment>close</comment>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="293"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="297"/>
         <source>cols</source>
         <comment>columns</comment>
         <translation>cols</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="294"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="298"/>
         <source>c</source>
         <comment>columns</comment>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="296"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="300"/>
         <source>columnspacing</source>
         <comment>columnspacing for inserts</comment>
         <translation>欄寬</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="297"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="301"/>
         <source>colspacing</source>
         <comment>columnspacing for inserts</comment>
         <translation>欄寬</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="298"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="302"/>
         <source>cs</source>
         <comment>columnspacing for inserts</comment>
         <translation>cs</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="301"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="305"/>
         <source>fact</source>
         <comment>factor</comment>
         <translation>fact</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="302"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="306"/>
         <source>f</source>
         <comment>factor</comment>
         <translation>f</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="304"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="308"/>
         <source>help</source>
         <translation>說明</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="305"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="309"/>
         <source>?</source>
         <comment>help</comment>
         <translation>?</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="307"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="311"/>
         <source>length</source>
         <comment>length</comment>
         <translation>長度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="308"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="312"/>
         <source>len</source>
         <comment>length</comment>
         <translation>len</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="309"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="313"/>
         <source>l</source>
         <comment>length</comment>
         <translation>l</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="311"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="315"/>
         <source>length1</source>
         <comment>length1</comment>
         <translation>長度1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="312"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="316"/>
         <source>len1</source>
         <comment>length1</comment>
         <translation>len1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="313"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="317"/>
         <source>l1</source>
         <comment>length1</comment>
         <translation>l1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="315"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="319"/>
         <source>length2</source>
         <comment>length2</comment>
         <translation>長度2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="316"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="320"/>
         <source>len2</source>
         <comment>length2</comment>
         <translation>len2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="317"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="321"/>
         <source>l2</source>
         <comment>length2</comment>
         <translation>l2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="319"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="323"/>
         <source>number</source>
         <comment>number</comment>
-        <translation type="unfinished">數字</translation>
+        <translation>數字</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="320"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="324"/>
         <source>num</source>
         <comment>number</comment>
         <translation>num</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="321"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="325"/>
         <source>n</source>
         <comment>number</comment>
         <translation>n</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="324"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="328"/>
         <source>r</source>
         <comment>radius</comment>
         <translation>r</translation>
@@ -12648,48 +12816,48 @@ Do you want to replace it?</source>
         <translation type="obsolete">r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="333"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="337"/>
         <source>rowspacing</source>
         <comment>rowspacing for inserts</comment>
         <translation>列高</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="334"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="338"/>
         <source>rs</source>
         <comment>rowspacing for inserts</comment>
         <translation>rs</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="337"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="341"/>
         <source>t</source>
         <comment>text</comment>
         <translation>t</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="340"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="344"/>
         <source>t</source>
         <comment>through</comment>
         <translation>t</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="349"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="353"/>
         <source>b</source>
         <comment>back</comment>
         <translation>b</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="508"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="531"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="512"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="535"/>
         <source>Command not found: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>命令未找到: %1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="515"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="519"/>
         <source>Accepted keycode: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>接受鍵碼: %1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="684"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="688"/>
         <source>Available commands:</source>
         <translation>可用的指令：</translation>
     </message>

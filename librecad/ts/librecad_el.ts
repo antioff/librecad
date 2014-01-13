@@ -216,11 +216,11 @@
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">Αρχείο</translation>
+        <translation>Αρχείο</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Επεξεργασία</translation>
+        <translation>Επεξεργασία</translation>
     </message>
     <message>
         <source>Vie&amp;ws</source>
@@ -232,7 +232,7 @@
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Εμφάνιση</translation>
+        <translation>Εμφάνιση</translation>
     </message>
     <message>
         <source>Pen</source>
@@ -240,7 +240,7 @@
     </message>
     <message>
         <source>Tool Options</source>
-        <translation type="unfinished">Επιλογές εργαλείου</translation>
+        <translation>Επιλογές εργαλείου</translation>
     </message>
     <message>
         <source>Layer List</source>
@@ -518,35 +518,40 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Pen Selection</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>CHECKME</translatorcomment>
+        <translation>Επιλογή πένας</translation>
     </message>
     <message>
         <source>Snap Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Επιλογή έλξης</translation>
     </message>
     <message>
         <source>CAD Tools</source>
-        <translation type="unfinished">Εργαλεία CAD</translation>
+        <translation>Εργαλεία CAD</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαγωγή ως</translation>
     </message>
     <message>
         <source>Compiler: Clang %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler: Clang %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: GNU GCC %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler: Microsoft Visual C++&lt;br&gt;</translation>
     </message>
     <message>
         <source>Qt Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt Version: %1</translation>
+    </message>
+    <message>
+        <source>Help files not found</source>
+        <translation>Τα αρχεία βοήθειας δεν βρέθηκαν</translation>
     </message>
 </context>
 <context>
@@ -2326,7 +2331,7 @@ in a separate window</source>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Circle inscribed in a triangle, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to 3 lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -2391,6 +2396,14 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Σχεδίαση κύκλου εφαπτόμενου σε τρεις γραμμές/τόξα/κύκλους&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2830,6 +2843,10 @@ p, li { white-space: pre-wrap; }
         <source>Offset (Experimental Feature, work in progress)</source>
         <translation>Αναπαραγωγή (πειραματικό χαρακτηριστικό, έργο σε εξέλιξη)</translation>
     </message>
+    <message>
+        <source>Revert direction</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBarPoints</name>
@@ -3176,6 +3193,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Clear</source>
         <translation>Εκκαθάριση</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;πληκτρολογήστε συντεταγμένες ή εντολές&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -4870,7 +4891,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignement.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στοίχιση κειμένου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Στοίχιση κειμένου.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Dimension Aligned</source>
@@ -4894,15 +4915,55 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>1.0</source>
-        <translation>1.0</translation>
+        <translation type="obsolete">1.0</translation>
     </message>
     <message>
         <source>2.0</source>
-        <translation>2.0</translation>
+        <translation type="obsolete">2.0</translation>
     </message>
     <message>
         <source>5.0</source>
-        <translation>5.0</translation>
+        <translation type="obsolete">5.0</translation>
+    </message>
+    <message>
+        <source>General Factor:</source>
+        <translation>Γενικός συντελεστής:</translation>
+    </message>
+    <message>
+        <source>0.2</source>
+        <translation>0.2</translation>
+    </message>
+    <message>
+        <source>20</source>
+        <translation>20</translation>
+    </message>
+    <message>
+        <source>50</source>
+        <translation>50</translation>
+    </message>
+    <message>
+        <source>100</source>
+        <translation>100</translation>
+    </message>
+    <message>
+        <source>200</source>
+        <translation>200</translation>
+    </message>
+    <message>
+        <source>500</source>
+        <translation>500</translation>
+    </message>
+    <message>
+        <source>1000</source>
+        <translation>1000</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κλίμακα προς πολλαπλασιασμό με όλες τις γεωμετρίες των διαστάσεων.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5049,7 +5110,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>#404040</source>
-        <translation>#404040</translation>
+        <translation type="obsolete">#404040</translation>
     </message>
     <message>
         <source>Fontsize</source>
@@ -5125,7 +5186,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>#739373</source>
-        <translation>#739373</translation>
+        <translation type="obsolete">#739373</translation>
     </message>
     <message>
         <source>&amp;Highlighted Color:</source>
@@ -5181,7 +5242,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>#A54747</source>
-        <translation>#A54747</translation>
+        <translation type="obsolete">#A54747</translation>
     </message>
     <message>
         <source>400</source>
@@ -5210,6 +5271,35 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>Template:</source>
         <translation>Πρότυπο:</translation>
+    </message>
+    <message>
+        <source>#00FFFF</source>
+        <translation>#00FFFF</translation>
+    </message>
+    <message>
+        <source>#0000FF</source>
+        <translation>#0000FF</translation>
+    </message>
+    <message>
+        <source>#FFFF00</source>
+        <translation>#FFFF00</translation>
+    </message>
+    <message>
+        <source>#FF00FF</source>
+        <translation>#FF00FF</translation>
+    </message>
+    <message>
+        <source>St&amp;art Handle Color:</source>
+        <translatorcomment>CHECKME και τα δύο παρακάτω</translatorcomment>
+        <translation>Χρώμα &amp;αρχικής λαβής:</translation>
+    </message>
+    <message>
+        <source>&amp;Handle Color:</source>
+        <translation>Χρώμα &amp;λαβής:</translation>
+    </message>
+    <message>
+        <source>&amp;End Handle Color:</source>
+        <translation>Χρώμα &amp;τελικής λαβής:</translation>
     </message>
 </context>
 <context>
@@ -6319,7 +6409,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Untitled</source>
-        <translation type="unfinished"></translation>
+        <translation>Χωρίς τίτλο</translation>
     </message>
 </context>
 <context>
@@ -6417,67 +6507,67 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>1</source>
-        <translation>1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
         <source>2</source>
-        <translation>2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
         <source>3</source>
-        <translation>3</translation>
+        <translation type="obsolete">3</translation>
     </message>
     <message>
         <source>4</source>
-        <translation>4</translation>
+        <translation type="obsolete">4</translation>
     </message>
     <message>
         <source>5</source>
-        <translation>5</translation>
+        <translation type="obsolete">5</translation>
     </message>
     <message>
         <source>10</source>
-        <translation>10</translation>
+        <translation type="obsolete">10</translation>
     </message>
     <message>
         <source>15</source>
-        <translation>15</translation>
+        <translation type="obsolete">15</translation>
     </message>
     <message>
         <source>20</source>
-        <translation>20</translation>
+        <translation type="obsolete">20</translation>
     </message>
     <message>
         <source>25</source>
-        <translation>25</translation>
+        <translation type="obsolete">25</translation>
     </message>
     <message>
         <source>50</source>
-        <translation>50</translation>
+        <translation type="obsolete">50</translation>
     </message>
     <message>
         <source>75</source>
-        <translation>75</translation>
+        <translation type="obsolete">75</translation>
     </message>
     <message>
         <source>100</source>
-        <translation>100</translation>
+        <translation type="obsolete">100</translation>
     </message>
     <message>
         <source>150</source>
-        <translation>150</translation>
+        <translation type="obsolete">150</translation>
     </message>
     <message>
         <source>300</source>
-        <translation>300</translation>
+        <translation type="obsolete">300</translation>
     </message>
     <message>
         <source>600</source>
-        <translation>600</translation>
+        <translation type="obsolete">600</translation>
     </message>
     <message>
         <source>1200</source>
-        <translation>1200</translation>
+        <translation type="obsolete">1200</translation>
     </message>
     <message>
         <source>Colouring</source>
@@ -7178,7 +7268,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>0</source>
-        <translation>0</translation>
+        <translation type="obsolete">0</translation>
     </message>
     <message>
         <source>Selected</source>
@@ -7920,6 +8010,10 @@ Do you want to replace it?</source>
         <source>dwg Drawing %1</source>
         <translation>Σχέδιο dwg %1</translation>
     </message>
+    <message>
+        <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksAdd</name>
@@ -8420,7 +8514,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify end angle or [Angle/chord Length]</source>
-        <translation>Καθορίστε την τελική γωνία ή [γωνία/μήκος χορδής]</translation>
+        <translation type="obsolete">Καθορίστε την τελική γωνία ή [γωνία/μήκος χορδής]</translation>
     </message>
     <message>
         <source>Specify included angle:</source>
@@ -8442,6 +8536,10 @@ Do you want to replace it?</source>
         <source>Draw arcs</source>
         <translation type="obsolete">Σχεδίαση τόξων</translation>
     </message>
+    <message>
+        <source>Specify end angle or [angle/chord length]</source>
+        <translation>Καθορίστε την τελική γωνία ή [γωνία/μήκος χορδής]</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawArc3P</name>
@@ -8451,7 +8549,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify startpoint or [Center]</source>
-        <translation>Καθορίστε το αρχικό σημείο ή [κέντρο]</translation>
+        <translation type="obsolete">Καθορίστε το αρχικό σημείο ή [κέντρο]</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -8480,6 +8578,10 @@ Do you want to replace it?</source>
     <message>
         <source>Draw arcs with 3 points</source>
         <translation type="obsolete">Σχεδίαση τόξων με 3 σημεία</translation>
+    </message>
+    <message>
+        <source>Specify startpoint or [center]</source>
+        <translation>Καθορίστε το αρχικό σημείο ή [κέντρο]</translation>
     </message>
 </context>
 <context>
@@ -8858,6 +8960,10 @@ Do you want to replace it?</source>
         <source>Specify the fourth point on ellipse</source>
         <translation>Καθορίστε το τέταρτο σημείο πάνω στην έλλειψη</translation>
     </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawEllipseAxis</name>
@@ -9036,6 +9142,26 @@ Do you want to replace it?</source>
     <message>
         <source>Hatch created successfully.</source>
         <translation>Η διαγράμμιση δημιουργήθηκε με επιτυχία.</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Invalid contour found!</source>
+        <translation>Σφάλμα διαγράμμισης: Βρέθηκε μη έγκυρο περίγραμμα!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Pattern not found!</source>
+        <translation>Σφάλμα διαγράμμισης: Δεν βρέθηκε το μοτίβο!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Contour or pattern too small!</source>
+        <translation>Σφάλμα διαγράμμισης: Το περίγραμμα ή το μοτίβο είναι πολύ μικρά!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Contour too big!</source>
+        <translation>Σφάλμα διαγράμμισης: Το περίγραμμα είναι πολύ μεγάλο!</translation>
+    </message>
+    <message>
+        <source>Hatch Error: Undefined Error!</source>
+        <translation>Σφάλμα διαγράμμισης: Μη ορισμένο σφάλμα!</translation>
     </message>
 </context>
 <context>
@@ -10111,7 +10237,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source> or %1%2</source>
-        <translation type="unfinished"></translation>
+        <translation> ή %1%2</translation>
     </message>
 </context>
 <context>
@@ -10825,6 +10951,17 @@ Do you want to replace it?</source>
     </message>
 </context>
 <context>
+    <name>RS_ActionModifyRevertDirection</name>
+    <message>
+        <source>Re&amp;vert direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ctrl+R</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RS_ActionModifyRotate</name>
     <message>
         <source>Rotate</source>
@@ -11533,6 +11670,10 @@ Do you want to replace it?</source>
         <source>Select to explode block</source>
         <translation>Επιλέξτε για διαχωρισμό μπλοκ</translation>
     </message>
+    <message>
+        <source>Select to revert direction</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionSelectAll</name>
@@ -11966,7 +12107,7 @@ Do you want to replace it?</source>
     <message>
         <source>u</source>
         <comment>undo</comment>
-        <translation></translation>
+        <translation>αν</translation>
     </message>
     <message>
         <source>redo</source>
@@ -12038,7 +12179,7 @@ Do you want to replace it?</source>
     <message>
         <source>c</source>
         <comment>columns</comment>
-        <translation></translation>
+        <translation>στ</translation>
     </message>
     <message>
         <source>r</source>
@@ -12115,7 +12256,7 @@ Do you want to replace it?</source>
     <message>
         <source>o</source>
         <comment>offset</comment>
-        <translation></translation>
+        <translation>αναπ</translation>
     </message>
     <message>
         <source>parallel</source>
@@ -12159,12 +12300,12 @@ Do you want to replace it?</source>
     <message>
         <source>l</source>
         <comment>length</comment>
-        <translation></translation>
+        <translation>μ</translation>
     </message>
     <message>
         <source>c</source>
         <comment>close</comment>
-        <translation></translation>
+        <translation>κλ</translation>
     </message>
     <message>
         <source>num</source>
@@ -12291,7 +12432,7 @@ Do you want to replace it?</source>
     <message>
         <source>zw</source>
         <comment>zoom - window</comment>
-        <translation></translation>
+        <translation>εστπαρ</translation>
     </message>
     <message>
         <source>za</source>
@@ -12449,12 +12590,12 @@ Do you want to replace it?</source>
     <message>
         <source>tn</source>
         <comment>Deselect all</comment>
-        <translation type="unfinished"></translation>
+        <translation>αο</translation>
     </message>
     <message>
         <source>ch</source>
         <comment>modify - bevel (chamfer)</comment>
-        <translation type="unfinished"></translation>
+        <translation>τφ</translation>
     </message>
     <message>
         <source>mt</source>
@@ -12464,61 +12605,63 @@ Do you want to replace it?</source>
     <message>
         <source>xt</source>
         <comment>modify - trim (extend)</comment>
-        <translation type="unfinished"></translation>
+        <translation>επ</translation>
     </message>
     <message>
         <source>rm</source>
         <comment>modify - trim</comment>
-        <translation type="unfinished"></translation>
+        <translation>τδ</translation>
     </message>
     <message>
         <source>mv</source>
         <comment>modify - move</comment>
-        <translation type="unfinished"></translation>
+        <translation>τμ</translation>
     </message>
     <message>
         <source>mi</source>
         <comment>modify - mirror</comment>
-        <translation type="unfinished"></translation>
+        <translation>τσ</translation>
     </message>
     <message>
         <source>ro</source>
         <comment>modify - rotate</comment>
-        <translation type="unfinished"></translation>
+        <translation>τπ</translation>
     </message>
     <message>
         <source>sz</source>
         <comment>modify - scale</comment>
-        <translation type="unfinished"></translation>
+        <translation>τκ</translation>
     </message>
     <message>
         <source>ss</source>
         <comment>modify - stretch</comment>
-        <translation type="unfinished"></translation>
+        <translation>κτ</translation>
     </message>
     <message>
         <source>er</source>
         <comment>modify - delete (erase)</comment>
-        <translation type="unfinished"></translation>
+        <translation>τδ</translation>
     </message>
     <message>
         <source>oo</source>
         <comment>modify - undo (oops)</comment>
-        <translation type="unfinished"></translation>
+        <translation>ωχ</translation>
     </message>
     <message>
         <source>uu</source>
         <comment>modify - redo</comment>
-        <translation type="unfinished"></translation>
+        <translation>ξν</translation>
     </message>
     <message>
         <source>xp</source>
         <comment>modify - explode</comment>
-        <translation type="unfinished"></translation>
+        <translatorcomment>διαχωρισμός</translatorcomment>
+        <translation>δχ</translation>
     </message>
     <message>
         <source>dimregen</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>επαναδημιουργία οντοτήτων διάστασης</translatorcomment>
+        <translation>επαναδημδια</translation>
     </message>
     <message>
         <source>po</source>
@@ -12530,11 +12673,13 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>l</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>μήκος;</translatorcomment>
+        <translation>μ</translation>
     </message>
     <message>
         <source>a</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>τόξο;</translatorcomment>
+        <translation>τξ</translation>
     </message>
     <message>
         <source>ci</source>
@@ -12561,11 +12706,11 @@ Do you want to replace it?</source>
     <message>
         <source>zv</source>
         <comment>zoom - previous</comment>
-        <translation type="unfinished"></translation>
+        <translation>εστπ</translation>
     </message>
     <message>
         <source>r</source>
-        <translation type="unfinished"></translation>
+        <translation>επ</translation>
     </message>
     <message>
         <source>polyline</source>
@@ -12579,7 +12724,7 @@ Do you want to replace it?</source>
     <message>
         <source>tm</source>
         <comment>modify - multi trim (extend)</comment>
-        <translation type="unfinished"></translation>
+        <translation>επεκ</translation>
     </message>
     <message>
         <source>da</source>
@@ -12603,55 +12748,55 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>tm</source>
-        <translation type="unfinished"></translation>
+        <translation>επεκ</translation>
     </message>
     <message>
         <source>xt</source>
-        <translation type="unfinished"></translation>
+        <translation>επ</translation>
     </message>
     <message>
         <source>rm</source>
-        <translation type="unfinished"></translation>
+        <translation>τδ</translation>
     </message>
     <message>
         <source>mv</source>
-        <translation type="unfinished"></translation>
+        <translation>τμ</translation>
     </message>
     <message>
         <source>ch</source>
-        <translation type="unfinished"></translation>
+        <translation>τφ</translation>
     </message>
     <message>
         <source>mi</source>
-        <translation type="unfinished"></translation>
+        <translation>τσ</translation>
     </message>
     <message>
         <source>ro</source>
-        <translation type="unfinished"></translation>
+        <translation>τπ</translation>
     </message>
     <message>
         <source>sz</source>
-        <translation type="unfinished"></translation>
+        <translation>τκ</translation>
     </message>
     <message>
         <source>ss</source>
-        <translation type="unfinished"></translation>
+        <translation>κτ</translation>
     </message>
     <message>
         <source>er</source>
-        <translation type="unfinished"></translation>
+        <translation>τδ</translation>
     </message>
     <message>
         <source>oo</source>
-        <translation type="unfinished"></translation>
+        <translation>ωχ</translation>
     </message>
     <message>
         <source>uu</source>
-        <translation type="unfinished"></translation>
+        <translation>ξν</translation>
     </message>
     <message>
         <source>xp</source>
-        <translation type="unfinished"></translation>
+        <translation>δχ</translation>
     </message>
     <message>
         <source>os</source>
@@ -12671,7 +12816,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>sn</source>
-        <translation type="unfinished"></translation>
+        <translation>ελκο</translation>
     </message>
     <message>
         <source>sm</source>
@@ -12683,15 +12828,15 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>tn</source>
-        <translation type="unfinished"></translation>
+        <translation>αο</translation>
     </message>
     <message>
         <source>kill</source>
-        <translation type="unfinished"></translation>
+        <translation>σκότωσε</translation>
     </message>
     <message>
         <source>k</source>
-        <translation type="unfinished"></translation>
+        <translation>σκοτ</translation>
     </message>
     <message>
         <source>back</source>
@@ -12700,7 +12845,7 @@ Do you want to replace it?</source>
     <message>
         <source>b</source>
         <comment>back</comment>
-        <translation type="unfinished"></translation>
+        <translation>επιστρ</translation>
     </message>
     <message>
         <source>li</source>
@@ -12708,7 +12853,8 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>pl</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>;;;;</translatorcomment>
+        <translation>πλ</translation>
     </message>
     <message>
         <source>pa</source>
@@ -12720,7 +12866,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>rect</source>
-        <translation type="unfinished"></translation>
+        <translation>ορθογ</translation>
     </message>
     <message>
         <source>redraw</source>
@@ -12732,7 +12878,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>zw</source>
-        <translation type="unfinished"></translation>
+        <translation>εστπα</translation>
     </message>
     <message>
         <source>za</source>
@@ -12744,11 +12890,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>zv</source>
-        <translation type="unfinished"></translation>
+        <translation>εστπ</translation>
     </message>
     <message>
         <source>u</source>
-        <translation type="unfinished"></translation>
+        <translation>αν</translation>
     </message>
     <message>
         <source>os</source>
@@ -12757,39 +12903,39 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>sc</source>
-        <translation type="unfinished"></translation>
+        <translation>λξκ</translation>
     </message>
     <message>
         <source>sc</source>
         <comment>snap - center</comment>
-        <translation type="unfinished"></translation>
+        <translation>λξκ</translation>
     </message>
     <message>
         <source>sd</source>
-        <translation type="unfinished"></translation>
+        <translation>λξα</translation>
     </message>
     <message>
         <source>sd</source>
         <comment>snap - distance</comment>
-        <translation type="unfinished"></translation>
+        <translation>λξα</translation>
     </message>
     <message>
         <source>sf</source>
-        <translation type="unfinished"></translation>
+        <translation>λξχ</translation>
     </message>
     <message>
         <source>sf</source>
         <comment>snap - free</comment>
-        <translation type="unfinished"></translation>
+        <translation>λξχ</translation>
     </message>
     <message>
         <source>sa</source>
-        <translation type="unfinished"></translation>
+        <translation>επο</translation>
     </message>
     <message>
         <source>sa</source>
         <comment>Select all</comment>
-        <translation type="unfinished"></translation>
+        <translation>επο</translation>
     </message>
     <message>
         <source>number</source>
@@ -12809,7 +12955,7 @@ Do you want to replace it?</source>
     <message>
         <source>r</source>
         <comment>reversed</comment>
-        <translation type="unfinished"></translation>
+        <translation>α</translation>
     </message>
     <message>
         <source>row</source>
@@ -12818,7 +12964,7 @@ Do you want to replace it?</source>
     <message>
         <source>r</source>
         <comment>row</comment>
-        <translation type="unfinished"></translation>
+        <translation>σ</translation>
     </message>
     <message>
         <source>Command not found: %1</source>
@@ -12830,11 +12976,21 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>mtext</source>
-        <translation type="unfinished"></translation>
+        <translation>πκείμενο</translation>
     </message>
     <message>
         <source>dpi</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>στιγμές ανά ίντσα</translatorcomment>
+        <translation>σαι</translation>
+    </message>
+    <message>
+        <source>re</source>
+        <translation type="unfinished">ορθ</translation>
+    </message>
+    <message>
+        <source>re</source>
+        <comment>modify - revert direction</comment>
+        <translation type="unfinished">ορθ</translation>
     </message>
 </context>
 </TS>
