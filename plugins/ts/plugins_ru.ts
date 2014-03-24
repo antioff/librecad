@@ -19,7 +19,7 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="40"/>
         <source>Import ESRI Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation>Импорт ESRI Shape-файла</translation>
     </message>
 </context>
 <context>
@@ -67,7 +67,7 @@
     <message>
         <location filename="../list/list.cpp" line="61"/>
         <source>Empty Entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Пустой объект</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="68"/>
@@ -82,17 +82,17 @@
     <message>
         <location filename="../list/list.cpp" line="74"/>
         <source>Layer</source>
-        <translation type="unfinished">Слой</translation>
+        <translation>Слой</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="76"/>
         <source>Color</source>
-        <translation type="unfinished">Цвет</translation>
+        <translation>Цвет</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="77"/>
         <source>Line type</source>
-        <translation type="unfinished">Тип линии</translation>
+        <translation>Тип линии</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="78"/>
@@ -546,7 +546,7 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="56"/>
         <source>Import ESRI Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Импорт ESRI Shape-файла</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="68"/>

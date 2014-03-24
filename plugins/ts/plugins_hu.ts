@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.0" language="hu_HU">
+<TS version="2.0" language="hu">
 <context>
     <name>AsciiFile</name>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="37"/>
         <location filename="../asciifile/asciifile.cpp" line="43"/>
         <source>Read ascii points</source>
-        <translation type="unfinished"></translation>
+        <translation>ascii pontok olvasása</translation>
     </message>
 </context>
 <context>
@@ -15,7 +15,7 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="40"/>
         <source>Import ESRI Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation>ESRI formafájl importálása</translation>
     </message>
 </context>
 <context>
@@ -24,27 +24,27 @@
         <location filename="../align/align.cpp" line="20"/>
         <location filename="../align/align.cpp" line="27"/>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Igazítás</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="40"/>
         <source>first base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>első bázispont:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="42"/>
         <source>first target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>első célpont:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="44"/>
         <source>second base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>második bázispont:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="46"/>
         <source>second target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>második célpont:</translation>
     </message>
 </context>
 <context>
@@ -53,12 +53,12 @@
         <location filename="../list/list.cpp" line="24"/>
         <location filename="../list/list.cpp" line="31"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Elemek listázása</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="47"/>
         <source>n</source>
-        <translation type="unfinished"></translation>
+        <translation>n</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="61"/>
@@ -68,32 +68,32 @@
     <message>
         <location filename="../list/list.cpp" line="68"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="68"/>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="74"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Fólia</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="76"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Szín</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="77"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Vonaltípus</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>Line thickness</source>
-        <translation type="unfinished"></translation>
+        <translation>Vonalvastagság</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
@@ -103,7 +103,7 @@
     <message>
         <location filename="../list/list.cpp" line="85"/>
         <source>POINT</source>
-        <translation type="unfinished"></translation>
+        <translation>PONT</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="86"/>
@@ -114,28 +114,28 @@
     <message>
         <location filename="../list/list.cpp" line="91"/>
         <source>LINE</source>
-        <translation type="unfinished"></translation>
+        <translation>VONAL</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="96"/>
         <source>from point</source>
-        <translation type="unfinished"></translation>
+        <translation>ponttól</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
         <source>to point</source>
-        <translation type="unfinished"></translation>
+        <translation>pontig</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="104"/>
         <location filename="../list/list.cpp" line="128"/>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>hossz</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="109"/>
         <source>Angle in XY plane</source>
-        <translation type="unfinished"></translation>
+        <translation>Szög az XY síkban</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="110"/>
@@ -145,50 +145,50 @@
     <message>
         <location filename="../list/list.cpp" line="115"/>
         <source>ARC</source>
-        <translation type="unfinished"></translation>
+        <translation>ÍV</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="116"/>
         <location filename="../list/list.cpp" line="132"/>
         <location filename="../list/list.cpp" line="142"/>
         <source>center point</source>
-        <translation type="unfinished"></translation>
+        <translation>középpont</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="122"/>
         <location filename="../list/list.cpp" line="136"/>
         <source>radius</source>
-        <translation type="unfinished"></translation>
+        <translation>sugár</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="123"/>
         <source>initial angle</source>
-        <translation type="unfinished"></translation>
+        <translation>kezdeti szög</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="124"/>
         <source>final angle</source>
-        <translation type="unfinished"></translation>
+        <translation>végső szög</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="131"/>
         <source>CIRCLE</source>
-        <translation type="unfinished"></translation>
+        <translation>KÖR</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="137"/>
         <source>circumference</source>
-        <translation type="unfinished"></translation>
+        <translation>kerület</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="138"/>
         <source>area</source>
-        <translation type="unfinished"></translation>
+        <translation>terület</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>ELLIPSE</source>
-        <translation type="unfinished"></translation>
+        <translation>ELLIPSZIS</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="145"/>
@@ -228,12 +228,12 @@
     <message>
         <location filename="../list/list.cpp" line="182"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Név</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
         <source>Insertion point</source>
-        <translation type="unfinished"></translation>
+        <translation>Beillesztési pont</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="188"/>
@@ -243,27 +243,27 @@
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Zárt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="190"/>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>Nem</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="190"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Igen</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
         <source>Vertices</source>
-        <translation type="unfinished"></translation>
+        <translation>Tetőpontok</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="199"/>
         <source>curvature</source>
-        <translation type="unfinished"></translation>
+        <translation>görbület</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="203"/>
@@ -349,7 +349,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Read ascii points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ascii pontok olvasása</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="241"/>
@@ -537,12 +537,12 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="75"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Fólia</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="56"/>
         <source>Import ESRI Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ESRI formafájl importálása</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="68"/>
@@ -569,12 +569,12 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="88"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Szín</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="101"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vonaltípus</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="114"/>
@@ -688,7 +688,7 @@
     <message>
         <location filename="../list/list.cpp" line="240"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Elemek listázása</translation>
     </message>
 </context>
 <context>
