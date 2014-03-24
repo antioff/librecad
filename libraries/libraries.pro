@@ -12,4 +12,11 @@ SUBDIRS     = \
         libdxfrw \
         jwwlib
 
+equals(build_muparser, "true"){
+        message("build muparser from source")
+        SUBDIRS += muparser
+}else{
+        message("Using external muparser lib")
+}
+
 

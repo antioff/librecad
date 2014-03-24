@@ -2129,7 +2129,7 @@ Automatické ukládání bylo vypnuto.</translation>
     </message>
     <message>
         <source>Check to trim both entities to the bevel</source>
-        <translation>Zkusí zkrátit oba prvky a vytvoří zkosení</translation>
+        <translation>Zkusit zkrátit oba prvky a vytvořit zkosení</translation>
     </message>
     <message>
         <source>Length 1:</source>
@@ -2429,7 +2429,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Soustředný</translation>
+        <translation>Soustředná</translation>
     </message>
 </context>
 <context>
@@ -2472,7 +2472,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Soustředný</translation>
+        <translation>Soustředná</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -2511,7 +2511,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Soustředný</translation>
+        <translation>Soustředné</translation>
     </message>
 </context>
 <context>
@@ -2764,7 +2764,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim / Extend two</source>
-        <translation>Zkrátit / Prodloužit oba dva</translation>
+        <translation>Zkrátit / Prodloužit dva</translation>
     </message>
     <message>
         <source>Trim / Extend</source>
@@ -2874,7 +2874,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Soustředný</translation>
+        <translation>Soustředná</translation>
     </message>
 </context>
 <context>
@@ -4142,7 +4142,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>[20D0-20FF] Combining Marks for Symbols</source>
-        <translation>[20D0-20FF] Kombinované znaky pro symboly</translation>
+        <translation>[20D0-20FF] Kombinující znaky pro symboly</translation>
     </message>
     <message>
         <source>[2100-214F] Letterlike Symbols</source>
@@ -4614,15 +4614,15 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>1</source>
-        <translation>1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
         <source>2</source>
-        <translation>2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
         <source>5</source>
-        <translation>5</translation>
+        <translation type="obsolete">5</translation>
     </message>
     <message>
         <source>Deg/min/sec</source>
@@ -4690,7 +4690,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>&amp;Main drawing unit:</source>
-        <translation>&amp;Hlavní jednotky výkresu:</translation>
+        <translation>&amp;Hlavní jednotka výkresu:</translation>
     </message>
     <message>
         <source>&amp;Format:</source>
@@ -4762,35 +4762,35 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>4</source>
-        <translation>4</translation>
+        <translation type="obsolete">4</translation>
     </message>
     <message>
         <source>8</source>
-        <translation>8</translation>
+        <translation type="obsolete">8</translation>
     </message>
     <message>
         <source>16</source>
-        <translation>16</translation>
+        <translation type="obsolete">16</translation>
     </message>
     <message>
         <source>32</source>
-        <translation>32</translation>
+        <translation type="obsolete">32</translation>
     </message>
     <message>
         <source>64</source>
-        <translation>64</translation>
+        <translation type="obsolete">64</translation>
     </message>
     <message>
         <source>0.01</source>
-        <translation>0.01</translation>
+        <translation type="obsolete">0.01</translation>
     </message>
     <message>
         <source>0.1</source>
-        <translation>0.1</translation>
+        <translation type="obsolete">0.1</translation>
     </message>
     <message>
         <source>10</source>
-        <translation>10</translation>
+        <translation type="obsolete">10</translation>
     </message>
     <message>
         <source>Crosshair</source>
@@ -4846,7 +4846,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>0</source>
-        <translation>0</translation>
+        <translation type="obsolete">0</translation>
     </message>
     <message>
         <source>Alignment:</source>
@@ -4870,7 +4870,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>0.5</source>
-        <translation>0.5</translation>
+        <translation type="obsolete">0.5</translation>
     </message>
     <message>
         <source>1.0</source>
@@ -4890,31 +4890,31 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>0.2</source>
-        <translation>0.2</translation>
+        <translation type="obsolete">0.2</translation>
     </message>
     <message>
         <source>20</source>
-        <translation>20</translation>
+        <translation type="obsolete">20</translation>
     </message>
     <message>
         <source>50</source>
-        <translation>50</translation>
+        <translation type="obsolete">50</translation>
     </message>
     <message>
         <source>100</source>
-        <translation>100</translation>
+        <translation type="obsolete">100</translation>
     </message>
     <message>
         <source>200</source>
-        <translation>200</translation>
+        <translation type="obsolete">200</translation>
     </message>
     <message>
         <source>500</source>
-        <translation>500</translation>
+        <translation type="obsolete">500</translation>
     </message>
     <message>
         <source>1000</source>
-        <translation>1000</translation>
+        <translation type="obsolete">1000</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -4965,19 +4965,19 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>0</source>
-        <translation>0</translation>
+        <translation type="obsolete">0</translation>
     </message>
     <message>
         <source>50</source>
-        <translation>50</translation>
+        <translation type="obsolete">50</translation>
     </message>
     <message>
         <source>100</source>
-        <translation>100</translation>
+        <translation type="obsolete">100</translation>
     </message>
     <message>
         <source>200</source>
-        <translation>200</translation>
+        <translation type="obsolete">200</translation>
     </message>
     <message>
         <source>Please restart QCad to apply all changes.</source>
@@ -5081,39 +5081,39 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>5</source>
-        <translation>5</translation>
+        <translation type="obsolete">5</translation>
     </message>
     <message>
         <source>6</source>
-        <translation>6</translation>
+        <translation type="obsolete">6</translation>
     </message>
     <message>
         <source>7</source>
-        <translation>7</translation>
+        <translation type="obsolete">7</translation>
     </message>
     <message>
         <source>8</source>
-        <translation>8</translation>
+        <translation type="obsolete">8</translation>
     </message>
     <message>
         <source>9</source>
-        <translation>9</translation>
+        <translation type="obsolete">9</translation>
     </message>
     <message>
         <source>10</source>
-        <translation>10</translation>
+        <translation type="obsolete">10</translation>
     </message>
     <message>
         <source>11</source>
-        <translation>11</translation>
+        <translation type="obsolete">11</translation>
     </message>
     <message>
         <source>12</source>
-        <translation>12</translation>
+        <translation type="obsolete">12</translation>
     </message>
     <message>
         <source>14</source>
-        <translation>14</translation>
+        <translation type="obsolete">14</translation>
     </message>
     <message>
         <source>#000000</source>
@@ -5157,15 +5157,15 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>4</source>
-        <translation>4</translation>
+        <translation type="obsolete">4</translation>
     </message>
     <message>
         <source>15</source>
-        <translation>15</translation>
+        <translation type="obsolete">15</translation>
     </message>
     <message>
         <source>20</source>
-        <translation>20</translation>
+        <translation type="obsolete">20</translation>
     </message>
     <message>
         <source>Please restart the application to apply all changes.</source>
@@ -5201,11 +5201,11 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>400</source>
-        <translation>400</translation>
+        <translation type="obsolete">400</translation>
     </message>
     <message>
         <source>800</source>
-        <translation>800</translation>
+        <translation type="obsolete">800</translation>
     </message>
     <message>
         <source>Drawing unit.</source>
@@ -5213,7 +5213,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>Time between automatic saving of the document in minutes.</source>
-        <translation>Doba mezi automatickým ukládáním dokumentu v minutách.</translation>
+        <translation>Doba mezi automatickým uložením dokumentu v minutách.</translation>
     </message>
     <message>
         <source>When set, LibreCAD will automatically generate a backup of your current drawing.</source>
@@ -5511,7 +5511,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>1.0</source>
-        <translation>1.0</translation>
+        <translation type="obsolete">1.0</translation>
     </message>
     <message>
         <source>Y</source>
@@ -5542,15 +5542,15 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>1</source>
-        <translation>1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
         <source>2</source>
-        <translation>2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
         <source>3</source>
-        <translation>3</translation>
+        <translation type="obsolete">3</translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -5917,7 +5917,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>[20D0-20FF] Combining Marks for Symbols</source>
-        <translation>[20D0-20FF] Kombinované znaky pro symboly</translation>
+        <translation>[20D0-20FF] Kombinující znaky pro symboly</translation>
     </message>
     <message>
         <source>[2100-214F] Letterlike Symbols</source>
@@ -6403,11 +6403,11 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message>
         <source>640</source>
-        <translation>640</translation>
+        <translation type="obsolete">640</translation>
     </message>
     <message>
         <source>480</source>
-        <translation>480</translation>
+        <translation type="obsolete">480</translation>
     </message>
     <message>
         <source>Width:</source>
@@ -7400,15 +7400,15 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>1</source>
-        <translation>1</translation>
+        <translation type="obsolete">1</translation>
     </message>
     <message>
         <source>2</source>
-        <translation>2</translation>
+        <translation type="obsolete">2</translation>
     </message>
     <message>
         <source>3</source>
-        <translation>3</translation>
+        <translation type="obsolete">3</translation>
     </message>
     <message>
         <source>Closed</source>
@@ -7912,7 +7912,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Old Drawing Exchange %1</source>
-        <translation>Starý výměnný formát kresby %1</translation>
+        <translation>Starý výměnný formát výkresu %1</translation>
     </message>
     <message>
         <source>Opened dwg file version %1.</source>
@@ -7960,7 +7960,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Soubor na disku byl změněn. Abyste zabránili ztrátě dat, uložte výkres do jiného souboru! Změněný soubor: %1</translation>
     </message>
 </context>
 <context>
@@ -8169,7 +8169,7 @@ Přejete si ho přepsat?</translation>
     <name>RS_ActionDefault</name>
     <message>
         <source>Choose second edge</source>
-        <translation>Zvolte druhou hranu</translation>
+        <translation>Zvolte druhou stranu</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11232,7 +11232,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation>Prvek musí být křivka.</translation>
+        <translation>Prvkem musí být křivka.</translation>
     </message>
     <message>
         <source>Adding point is invalid.</source>
@@ -11271,7 +11271,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation>Prvek musí být křivka.</translation>
+        <translation>Prvkem musí být křivka.</translation>
     </message>
     <message>
         <source>Click somewhere near the beginning or end of existing polyline.</source>
@@ -11326,7 +11326,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation>Prvek musí být křivka.</translation>
+        <translation>Prvkem musí být křivka.</translation>
     </message>
     <message>
         <source>Specify polyline to delete node</source>
@@ -11369,7 +11369,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation>Prvek musí být křivka.</translation>
+        <translation>Prvkem musí být křivka.</translation>
     </message>
     <message>
         <source>Deletinging point is invalid.</source>
@@ -11416,7 +11416,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation>Prvek musí být křivka.</translation>
+        <translation>Prvkem musí být křivka.</translation>
     </message>
     <message>
         <source>Choose the original polyline</source>
@@ -11451,7 +11451,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a line, arc or polyline.</source>
-        <translation>Prvek musí být úsečka, oblouk nebo křivka.</translation>
+        <translation>Prvkem musí být úsečka, oblouk nebo křivka.</translation>
     </message>
     <message>
         <source>Entity can not be a closed polyline.</source>
@@ -11482,11 +11482,11 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
-        <translation>Prvek musí být křivka.</translation>
+        <translation>Prvkem musí být křivka.</translation>
     </message>
     <message>
         <source>Specifying point is invalid.</source>
-        <translation>Zadaný bod je neplatný.</translation>
+        <translation>Zadání bodu je neplatné.</translation>
     </message>
     <message>
         <source>No Segment found on entity.</source>
@@ -11638,7 +11638,7 @@ Přejete si ho přepsat?</translation>
     <name>RS_ActionSelectContour</name>
     <message>
         <source>Entity must be an Atomic Entity.</source>
-        <translation>Prvek musí být samostatný prvek.</translation>
+        <translation>Prvkem musí být samostatný prvek.</translation>
     </message>
     <message>
         <source>(De-)Select Contour</source>

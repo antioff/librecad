@@ -13,14 +13,20 @@ DEFINES += HAS_BOOST=1
 DEFINES -= DWGSUPPORT
 DEFINES -= JWW_WRITE_SUPPORT
 
-SCMREVISION="2.0.2"
+SCMREVISION="2.0.3"
 
 # Store intermedia stuff somewhere else
 GENERATED_DIR = ../../generated/librecad
 # Use common project definitions.
 include(../../common.pri)
-include(./muparser.pri)
 include(./boost.pri)
+
+equals(build_muparser, "true"){
+    LIBS += -lmuparser
+    DEPENDPATH += ../../libraries/muparser/src
+}else{
+    include(./muparser.pri)
+}
 
 #uncomment to use 2D rs_vector instead of 3D
 #DEFINES += RS_VECTOR2D=1
@@ -66,6 +72,14 @@ win32 {
     TARGET = LibreCAD
     DEFINES += QC_APPDIR="\"LibreCAD\""
     DEFINES += QINITIMAGES_LIBRECAD="qInitImages_LibreCAD"
+
+    # add MSYSGIT_DIR = PathToGitBinFolder (without quotes) in custom.pro file, for commit hash in about dialog
+    !isEmpty( MSYSGIT_DIR ) {
+        SCMREVISION = $$system( \"$$MSYSGIT_DIR/git.exe\" describe --tags || echo "$${SCMREVISION}")
+        !isEmpty( SCMREVISION ) {
+            DEFINES += QC_SCMREVISION=\"$$SCMREVISION\"
+        }
+    }
 
     RC_FILE = ../res/main/librecad.rc
     QMAKE_POST_LINK = $$_PRO_FILE_PWD_\\..\\..\\scripts\\postprocess-win.bat
