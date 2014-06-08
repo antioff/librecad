@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE TS>
-<TS version="2.0" language="da_DK">
+<TS version="2.0" language="da">
 <context>
     <name>AsciiFile</name>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="37"/>
         <location filename="../asciifile/asciifile.cpp" line="43"/>
         <source>Read ascii points</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer ASCII punkter</translation>
     </message>
 </context>
 <context>
@@ -15,7 +15,7 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="40"/>
         <source>Import ESRI Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation>Importer ESRI Shapefil</translation>
     </message>
 </context>
 <context>
@@ -24,27 +24,27 @@
         <location filename="../align/align.cpp" line="20"/>
         <location filename="../align/align.cpp" line="27"/>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilpas</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="40"/>
         <source>first base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Første udgangspunkt:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="42"/>
         <source>first target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Første slutpunkt:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="44"/>
         <source>second base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Andet udgangspunkt:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="46"/>
         <source>second target point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Andet slutpunkt:</translation>
     </message>
 </context>
 <context>
@@ -53,89 +53,89 @@
         <location filename="../list/list.cpp" line="24"/>
         <location filename="../list/list.cpp" line="31"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis objekter</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="47"/>
         <source>n</source>
-        <translation type="unfinished"></translation>
+        <translation>n</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="61"/>
         <source>Empty Entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Slet objekt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="68"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="68"/>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="74"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Lag</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="76"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Farve</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="77"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Linjetype</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>Line thickness</source>
-        <translation type="unfinished"></translation>
+        <translation>Linjetykkelse</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="79"/>
         <source>ID</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ID</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="85"/>
         <source>POINT</source>
-        <translation type="unfinished"></translation>
+        <translation>UDPEG</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="86"/>
         <location filename="../list/list.cpp" line="195"/>
         <source>in point</source>
-        <translation type="unfinished"></translation>
+        <translation>aktuelle objekt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="91"/>
         <source>LINE</source>
-        <translation type="unfinished"></translation>
+        <translation>LINJE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="96"/>
         <source>from point</source>
-        <translation type="unfinished"></translation>
+        <translation>startpunkt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="99"/>
         <source>to point</source>
-        <translation type="unfinished"></translation>
+        <translation>slutpunkt</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="104"/>
         <location filename="../list/list.cpp" line="128"/>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>længde</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="109"/>
         <source>Angle in XY plane</source>
-        <translation type="unfinished"></translation>
+        <translation>Vinkel i XY-plan</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="110"/>
@@ -145,25 +145,25 @@
     <message>
         <location filename="../list/list.cpp" line="115"/>
         <source>ARC</source>
-        <translation type="unfinished"></translation>
+        <translation>CIRKELBUE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="116"/>
         <location filename="../list/list.cpp" line="132"/>
         <location filename="../list/list.cpp" line="142"/>
         <source>center point</source>
-        <translation type="unfinished"></translation>
+        <translation>centrum</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="122"/>
         <location filename="../list/list.cpp" line="136"/>
         <source>radius</source>
-        <translation type="unfinished"></translation>
+        <translation>radius</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="123"/>
         <source>initial angle</source>
-        <translation type="unfinished"></translation>
+        <translation>udgangsvinkel</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="124"/>
@@ -173,32 +173,32 @@
     <message>
         <location filename="../list/list.cpp" line="131"/>
         <source>CIRCLE</source>
-        <translation type="unfinished"></translation>
+        <translation>cirkel</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="137"/>
         <source>circumference</source>
-        <translation type="unfinished"></translation>
+        <translation>omkreds</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="138"/>
         <source>area</source>
-        <translation type="unfinished"></translation>
+        <translation>areal</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>ELLIPSE</source>
-        <translation type="unfinished"></translation>
+        <translation>ellipse</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="145"/>
         <source>major axis</source>
-        <translation type="unfinished"></translation>
+        <translation>hovedakse</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="163"/>
         <source>CONSTRUCTIONLINE</source>
-        <translation type="unfinished"></translation>
+        <translation>hjælpelinje</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="166"/>
@@ -208,27 +208,27 @@
     <message>
         <location filename="../list/list.cpp" line="169"/>
         <source>SOLID</source>
-        <translation type="unfinished"></translation>
+        <translation>massiv</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="173"/>
         <source>MTEXT</source>
-        <translation type="unfinished"></translation>
+        <translation>TEKSTAFSNIT</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="176"/>
         <source>TEXT</source>
-        <translation type="unfinished"></translation>
+        <translation>TEKST</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>INSERT</source>
-        <translation type="unfinished"></translation>
+        <translation>INDSÆT</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="182"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Navn</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -243,7 +243,7 @@
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Lukket</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="190"/>
@@ -253,7 +253,7 @@
     <message>
         <location filename="../list/list.cpp" line="190"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Ja</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="191"/>
@@ -263,7 +263,7 @@
     <message>
         <location filename="../list/list.cpp" line="199"/>
         <source>curvature</source>
-        <translation type="unfinished"></translation>
+        <translation>krumning</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="203"/>
@@ -273,12 +273,12 @@
     <message>
         <location filename="../list/list.cpp" line="206"/>
         <source>SPLINE</source>
-        <translation type="unfinished"></translation>
+        <translation>KURVE</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="209"/>
         <source>HATCH</source>
-        <translation type="unfinished"></translation>
+        <translation>SKRAVER</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="212"/>
@@ -308,12 +308,12 @@
     <message>
         <location filename="../list/list.cpp" line="227"/>
         <source>DIMANGULAR</source>
-        <translation type="unfinished"></translation>
+        <translation>VINKELMÅL</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="230"/>
         <source>UNKNOWN</source>
-        <translation type="unfinished"></translation>
+        <translation>UKENDT</translation>
     </message>
 </context>
 <context>
@@ -327,12 +327,12 @@
     <message>
         <location filename="../sameprop/sameprop.cpp" line="41"/>
         <source>select original entity:</source>
-        <translation type="unfinished"></translation>
+        <translation>vælg oprindelige helhed:</translation>
     </message>
     <message>
         <location filename="../sameprop/sameprop.cpp" line="43"/>
         <source>select entities to change</source>
-        <translation type="unfinished"></translation>
+        <translation>Vægl helheder at ændre</translation>
     </message>
 </context>
 <context>
@@ -349,7 +349,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="235"/>
         <source>Read ascii points</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Importer ASCII punkter</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="241"/>
@@ -537,12 +537,12 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="75"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Lag</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="56"/>
         <source>Import ESRI Shapefile</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Importer ESRI Shapefil</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="68"/>
@@ -569,12 +569,12 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="88"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Farve</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="101"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Linjetype</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="114"/>
@@ -688,7 +688,7 @@
     <message>
         <location filename="../list/list.cpp" line="240"/>
         <source>List entities</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Vis objekter</translation>
     </message>
 </context>
 <context>
@@ -751,6 +751,72 @@
     <message>
         <location filename="../sample/sample.cpp" line="132"/>
         <source>Sample plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>plot</name>
+    <message>
+        <location filename="../plotequation/plot.cpp" line="20"/>
+        <location filename="../plotequation/plot.cpp" line="27"/>
+        <source>Plot plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plot.cpp" line="27"/>
+        <source>Draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>plotDialog</name>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="6"/>
+        <source>Plot equation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="9"/>
+        <source>This plugin allows you to plot mathematical equations.
+If you don&apos;t want to use the parametric form, just leave out &quot;Equation2&quot;.
+You can use pi when you need the value of pi (i.e. (3*pi)).
+Use t or x in your equation as a variable/parameter.
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="13"/>
+        <source>Equation 1:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="14"/>
+        <source>Equation 2:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="17"/>
+        <source>start value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="18"/>
+        <source>end value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="19"/>
+        <source>step size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="23"/>
+        <source>Draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="24"/>
+        <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

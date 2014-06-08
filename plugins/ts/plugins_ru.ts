@@ -62,7 +62,7 @@
     <message>
         <location filename="../list/list.cpp" line="47"/>
         <source>n</source>
-        <translation type="unfinished"></translation>
+        <translation>№</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="61"/>
@@ -72,12 +72,12 @@
     <message>
         <location filename="../list/list.cpp" line="68"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="68"/>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="74"/>
@@ -102,23 +102,23 @@
     <message>
         <location filename="../list/list.cpp" line="79"/>
         <source>ID</source>
-        <translation>Идент.</translation>
+        <translation>Идентификатор</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="85"/>
         <source>POINT</source>
-        <translation type="unfinished"></translation>
+        <translation>ТОЧКА</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="86"/>
         <location filename="../list/list.cpp" line="195"/>
         <source>in point</source>
-        <translation type="unfinished"></translation>
+        <translation>в точке</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="91"/>
         <source>LINE</source>
-        <translation type="unfinished"></translation>
+        <translation>ЛИНИЯ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="96"/>
@@ -134,12 +134,12 @@
         <location filename="../list/list.cpp" line="104"/>
         <location filename="../list/list.cpp" line="128"/>
         <source>length</source>
-        <translation>длинна</translation>
+        <translation>длина</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="109"/>
         <source>Angle in XY plane</source>
-        <translation>Угол в плоскости XY</translation>
+        <translation>угол в плоскости XY</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="110"/>
@@ -149,7 +149,7 @@
     <message>
         <location filename="../list/list.cpp" line="115"/>
         <source>ARC</source>
-        <translation type="unfinished"></translation>
+        <translation>ДУГА</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="116"/>
@@ -177,7 +177,7 @@
     <message>
         <location filename="../list/list.cpp" line="131"/>
         <source>CIRCLE</source>
-        <translation type="unfinished"></translation>
+        <translation>ОКРУЖНОСТЬ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="137"/>
@@ -192,7 +192,7 @@
     <message>
         <location filename="../list/list.cpp" line="141"/>
         <source>ELLIPSE</source>
-        <translation type="unfinished"></translation>
+        <translation>ЭЛЛИПС</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="145"/>
@@ -217,22 +217,22 @@
     <message>
         <location filename="../list/list.cpp" line="173"/>
         <source>MTEXT</source>
-        <translation type="unfinished"></translation>
+        <translation>МНОГОСТРОЧНЫЙ ТЕКСТ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="176"/>
         <source>TEXT</source>
-        <translation type="unfinished"></translation>
+        <translation>ТЕКСТ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="179"/>
         <source>INSERT</source>
-        <translation type="unfinished"></translation>
+        <translation>ВСТАВКА</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="182"/>
         <source>Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Имя</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="183"/>
@@ -242,12 +242,12 @@
     <message>
         <location filename="../list/list.cpp" line="188"/>
         <source>POLYLINE</source>
-        <translation type="unfinished"></translation>
+        <translation>ЛОМАНАЯ ЛИНИЯ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="189"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Замкнута</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="190"/>
@@ -262,62 +262,62 @@
     <message>
         <location filename="../list/list.cpp" line="191"/>
         <source>Vertices</source>
-        <translation type="unfinished"></translation>
+        <translation>Вершины</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="199"/>
         <source>curvature</source>
-        <translation type="unfinished"></translation>
+        <translation>кривизна</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="203"/>
         <source>IMAGE</source>
-        <translation type="unfinished"></translation>
+        <translation>ИЗОБРАЖЕНИЕ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="206"/>
         <source>SPLINE</source>
-        <translation type="unfinished"></translation>
+        <translation>СПЛАЙН</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="209"/>
         <source>HATCH</source>
-        <translation type="unfinished"></translation>
+        <translation>ШТРИХОВКА</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="212"/>
         <source>DIMLEADER</source>
-        <translation type="unfinished"></translation>
+        <translation>РАЗМЕР-ВЫНОСКА</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="215"/>
         <source>DIMALIGNED</source>
-        <translation type="unfinished"></translation>
+        <translation>РАЗМЕР ВЫРОВНЕННЫЙ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="218"/>
         <source>DIMLINEAR</source>
-        <translation type="unfinished"></translation>
+        <translation>РАЗМЕР ЛИНЕЙНЫЙ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="221"/>
         <source>DIMRADIAL</source>
-        <translation type="unfinished"></translation>
+        <translation>РАЗМЕР РАДИАЛЬНЫЙ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="224"/>
         <source>DIMDIAMETRIC</source>
-        <translation type="unfinished"></translation>
+        <translation>РАЗМЕР ДИАМЕТРАЛЬНЫЙ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="227"/>
         <source>DIMANGULAR</source>
-        <translation type="unfinished"></translation>
+        <translation>РАЗМЕР УГЛОВОЙ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="230"/>
         <source>UNKNOWN</source>
-        <translation type="unfinished"></translation>
+        <translation>НЕИЗВЕСТНО</translation>
     </message>
 </context>
 <context>
@@ -756,6 +756,72 @@
         <location filename="../sample/sample.cpp" line="132"/>
         <source>Sample plugin</source>
         <translation type="unfinished">Пример дополнения</translation>
+    </message>
+</context>
+<context>
+    <name>plot</name>
+    <message>
+        <location filename="../plotequation/plot.cpp" line="20"/>
+        <location filename="../plotequation/plot.cpp" line="27"/>
+        <source>Plot plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plot.cpp" line="27"/>
+        <source>Draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>plotDialog</name>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="6"/>
+        <source>Plot equation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="9"/>
+        <source>This plugin allows you to plot mathematical equations.
+If you don&apos;t want to use the parametric form, just leave out &quot;Equation2&quot;.
+You can use pi when you need the value of pi (i.e. (3*pi)).
+Use t or x in your equation as a variable/parameter.
+</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="13"/>
+        <source>Equation 1:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="14"/>
+        <source>Equation 2:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="17"/>
+        <source>start value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="18"/>
+        <source>end value:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="19"/>
+        <source>step size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="23"/>
+        <source>Draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../plotequation/plotdialog.cpp" line="24"/>
+        <source>Cancel</source>
+        <translation type="unfinished">Отмена</translation>
     </message>
 </context>
 <context>

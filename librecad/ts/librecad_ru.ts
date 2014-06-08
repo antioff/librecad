@@ -32,6 +32,42 @@
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawCircle2PR</name>
+    <message>
+        <source>2 Points, Radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>radius=%1 is too small for points selected
+distance between points=%2 is larger than diameter=%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select from two possible circle centers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation type="unfinished">Укажите первую точку</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Отмена</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation type="unfinished">Укажите вторую точку</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -2078,6 +2114,29 @@ Auto-save disabled.</source>
     </message>
 </context>
 <context>
+    <name>QG_ActiveLayerName</name>
+    <message>
+        <source>Selection</source>
+        <translation type="unfinished">Выбор</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current Layer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QG_ArcOptions</name>
     <message>
         <source>Arc Options</source>
@@ -2133,11 +2192,11 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Trim</source>
-        <translation>Усечь</translation>
+        <translation>Отсечь</translation>
     </message>
     <message>
         <source>Check to trim both entities to the bevel</source>
-        <translation>Установите, чтобы усечь оба базовых объекта</translation>
+        <translation>Установите, чтобы отсечь оба базовых объекта</translation>
     </message>
     <message>
         <source>Length 1:</source>
@@ -2310,7 +2369,7 @@ in a separate window</source>
     </message>
     <message>
         <source>Circle with two opposite points</source>
-        <translation>Окружность по двум противоположным точкам</translation>
+        <translation>Окружность по двум точкам диаметра</translation>
     </message>
     <message>
         <source>Circle with center and radius</source>
@@ -2410,6 +2469,14 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px;margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot;font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Начертить окружность, вписанную втреугольник, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;font-style:italic;&quot;&gt;т.е.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;font-size:9pt;&quot;&gt;, касательную к трём отрезкам. Лучше вместо этогоиспользуйте функцию «Окружность → По трём касательным».&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2792,7 +2859,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim by amount</source>
-        <translation>Обрезать на величину</translation>
+        <translation type="obsolete">Обрезать на величину</translation>
     </message>
     <message>
         <source>Trim / Extend two</source>
@@ -2846,6 +2913,10 @@ p, li { white-space: pre-wrap; }
         <source>Revert direction</source>
         <translation>Обратить направление</translation>
     </message>
+    <message>
+        <source>Lengthen</source>
+        <translation type="unfinished">Удлиннить</translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBarPoints</name>
@@ -2866,7 +2937,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_CadToolBarPolylines</name>
     <message>
         <source>Polylines</source>
-        <translation>Ломаные</translation>
+        <translation>Полилинии</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2874,7 +2945,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Create Polyline</source>
-        <translation>Создать ломаную</translation>
+        <translation>Создать полилинию</translation>
     </message>
     <message>
         <source>Delete between two nodes</source>
@@ -3196,6 +3267,14 @@ p, li { white-space: pre-wrap; }
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Введите координаты или команду&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation type="unfinished">&amp;Копировать</translation>
+    </message>
+    <message>
+        <source>select&amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CoordinateWidget</name>
@@ -3227,7 +3306,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø</source>
-        <translation>ø</translation>
+        <translation type="obsolete">ø</translation>
     </message>
     <message utf8="true">
         <source>°</source>
@@ -3239,7 +3318,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶</source>
-        <translation>¶</translation>
+        <translation type="obsolete">¶</translation>
     </message>
     <message utf8="true">
         <source>×</source>
@@ -3252,6 +3331,14 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>...</source>
         <translation>…</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3274,7 +3361,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø (Diameter)</source>
-        <translation>ø (диаметр)</translation>
+        <translation type="obsolete">ø (диаметр)</translation>
     </message>
     <message utf8="true">
         <source>° (Degree)</source>
@@ -3286,7 +3373,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶ (Pi)</source>
-        <translation>¶ (число Пи)</translation>
+        <translation type="obsolete">¶ («пи»)</translation>
     </message>
     <message utf8="true">
         <source>× (Times)</source>
@@ -3295,6 +3382,14 @@ p, li { white-space: pre-wrap; }
     <message utf8="true">
         <source>÷ (Division)</source>
         <translation>÷ (знак деления)</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀ (Diameter)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π (Pi)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3918,7 +4013,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>⌀ (диаметр)</translation>
+        <translation type="obsolete">⌀ (диаметр)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -3954,7 +4049,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Pi (π)</source>
-        <translation>π (Пи)</translation>
+        <translation>π («пи»)</translation>
     </message>
     <message utf8="true">
         <source>Pound (£)</source>
@@ -4416,6 +4511,10 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
         <translation>[100000-10FFFD] Дополнительная частная плоскость B</translation>
     </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgMirror</name>
@@ -4433,11 +4532,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;Delete Original</source>
-        <translation>У&amp;далить оригинал</translation>
+        <translation>&amp;Удалить оригинал</translation>
     </message>
     <message>
         <source>&amp;Keep Original</source>
-        <translation>С&amp;охранить оригинал</translation>
+        <translation>&amp;Сохранить оригинал</translation>
     </message>
     <message>
         <source>Use current &amp;attributes</source>
@@ -4555,7 +4654,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;Delete Original</source>
-        <translation>У&amp;далить оригинал</translation>
+        <translation>&amp;Удалить оригинал</translation>
     </message>
     <message>
         <source>&amp;Keep Original</source>
@@ -4710,11 +4809,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Paper &amp;Height:</source>
-        <translation>Высо&amp;та бумаги:</translation>
+        <translation>&amp;Высота бумаги:</translation>
     </message>
     <message>
         <source>Paper &amp;Width:</source>
-        <translation>Ширина &amp;бумаги:</translation>
+        <translation>&amp;Ширина бумаги:</translation>
     </message>
     <message>
         <source>&amp;Units</source>
@@ -4722,7 +4821,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;Main drawing unit:</source>
-        <translation>&amp;Основаная единица измерения чертежа:</translation>
+        <translation>&amp;Основная единица измерения чертежа:</translation>
     </message>
     <message>
         <source>&amp;Format:</source>
@@ -4782,7 +4881,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;Grid</source>
-        <translation>&amp;По сетке</translation>
+        <translation>&amp;Сетка</translation>
     </message>
     <message>
         <source>Splines</source>
@@ -4902,7 +5001,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Масштабный множитель всех значений параметров размера.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Масштабный множитель всех параметров размера.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0.5</source>
@@ -4954,7 +5053,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Масштабный коэффициент размеров.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -5193,7 +5292,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Please restart the application to apply all changes.</source>
-        <translation>Пожалуйста перезапустите приложение для того, чтобы настройки подействовали.</translation>
+        <translation>Пожалуйста перезапустите приложение для изменения настроек.</translation>
     </message>
     <message>
         <source>Alt+S</source>
@@ -5428,7 +5527,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <name>QG_DlgRotate2</name>
     <message>
         <source>Rotate Two Options</source>
-        <translation>Параметры поворота вокруг двух центров</translation>
+        <translation>Параметры вращения вокруг двух центров</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -5511,11 +5610,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;Delete Original</source>
-        <translation>У&amp;далить оригинал</translation>
+        <translation>&amp;Удалить оригинал</translation>
     </message>
     <message>
         <source>&amp;Keep Original</source>
-        <translation>С&amp;охранить оригинал</translation>
+        <translation>&amp;Сохранить оригинал</translation>
     </message>
     <message>
         <source>&amp;Multiple Copies</source>
@@ -5527,7 +5626,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Scale by the same factor at both x- and y- directions</source>
-        <translation>Одинаковый коэффициент масштабирования в x- и y- направлении</translation>
+        <translation>Одинаковый коэффициент масштабирования в направлении x и y</translation>
     </message>
     <message>
         <source>Isotropic Scaling</source>
@@ -5689,7 +5788,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Диаметр (ø)</translation>
+        <translation type="obsolete">Диаметр (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -5729,11 +5828,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Pound (£)</source>
-        <translation>Английский фунт (£)</translation>
+        <translation>£ (фунт стерлингов)</translation>
     </message>
     <message utf8="true">
         <source>Yen (¥)</source>
-        <translation>Японская йена (¥)</translation>
+        <translation>¥ (йена)</translation>
     </message>
     <message utf8="true">
         <source>Times (×)</source>
@@ -6189,7 +6288,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&amp;Height:</source>
-        <translation>Высо&amp;та:</translation>
+        <translation>&amp;Высота:</translation>
     </message>
     <message>
         <source>Line &amp;spacing:</source>
@@ -6266,6 +6365,10 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>Middle</source>
         <translation>Середина</translation>
+    </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6661,12 +6764,21 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Help Layer should not appear in printout.</source>
-        <translation>На вспомогательном слое располагаются неограниченное количество линий, применяемых для геометрических построений.
+        <translation type="obsolete">На вспомогательном слое располагаются неограниченное количество линий, применяемых для геометрических построений.
 Содержимое вспомогательного слоя не выводится на печать.</translation>
     </message>
     <message>
         <source>Help Layer</source>
-        <translation>Вспомогательный слой</translation>
+        <translation type="obsolete">Вспомогательный слой</translation>
+    </message>
+    <message>
+        <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
+The contents of a Construction Layer should not appear in printout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Construction Layer</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7194,7 +7306,7 @@ The contents of a Help Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Toggle Black / White mode</source>
-        <translation>Переключить режим черный / белый</translation>
+        <translation>Переключить чёрно-белый режим</translation>
     </message>
     <message>
         <source>Center to page</source>
@@ -7990,6 +8102,10 @@ Do you want to replace it?</source>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksAdd</name>
@@ -8730,6 +8846,10 @@ Do you want to replace it?</source>
         <source>Draw circles with center and radius</source>
         <translation type="obsolete">Начертить окружность по центру и радиусу</translation>
     </message>
+    <message>
+        <source>radius=%1 is invalid</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleInscribe</name>
@@ -9067,6 +9187,10 @@ Do you want to replace it?</source>
     <message>
         <source>Specify the fourth line</source>
         <translation>Укажите четвёртую линию</translation>
+    </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12765,6 +12889,42 @@ Do you want to replace it?</source>
     <message>
         <source>re</source>
         <comment>modify - revert direction</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <comment>restrict - nothing</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <comment>restrict - orthogonal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <comment>restrict - horizontal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <comment>restrict - vertical</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

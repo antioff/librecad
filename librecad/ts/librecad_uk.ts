@@ -2,6 +2,42 @@
 <!DOCTYPE TS>
 <TS version="2.0" language="uk">
 <context>
+    <name>LC_ActionDrawCircle2PR</name>
+    <message>
+        <source>2 Points, Radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>radius=%1 is too small for points selected
+distance between points=%2 is larger than diameter=%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select from two possible circle centers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation type="unfinished">Вкажіть першу точку</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation type="unfinished">Вкажіть другу точку</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -16,7 +52,7 @@
     <name>QC_ActionGetPoint</name>
     <message>
         <source>Specify a point</source>
-        <translation>Вкажіть точку</translation>
+        <translation>Визначити точку</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -50,7 +86,7 @@
     </message>
     <message>
         <source>&amp;Edit</source>
-        <translation>&amp;Редагування</translation>
+        <translation>Редагувати</translation>
     </message>
     <message>
         <source>Focus on &amp;Command Line</source>
@@ -98,7 +134,7 @@
     </message>
     <message>
         <source>&amp;Draw</source>
-        <translation>&amp;Креслення</translation>
+        <translation>&amp;Накреслити</translation>
     </message>
     <message>
         <source>&amp;Dimension</source>
@@ -114,7 +150,7 @@
     </message>
     <message>
         <source>&amp;Info</source>
-        <translation>&amp;Інфо</translation>
+        <translation>&amp;Інформація</translation>
     </message>
     <message>
         <source>&amp;Layer</source>
@@ -174,7 +210,7 @@
     </message>
     <message>
         <source>&amp;Cascade</source>
-        <translation>&amp;Уступами</translation>
+        <translation>&amp;Каскадом</translation>
     </message>
     <message>
         <source>&amp;Tile</source>
@@ -253,10 +289,10 @@ Please check the permissions.</source>
 %1
 Please check the permissions.
 Auto-save disabled.</source>
-        <translation>Неможливо автоматично зберегти файл
+        <translation>Неможливо авто-зберегти файл
 %1
-Будь ласка, перевірте права доступу.
-Автозбереження вимкнуте.</translation>
+Перевірте, будь ласка, права доступу.
+Авто-збереження відключене.</translation>
     </message>
     <message>
         <source>Exporting drawing...</source>
@@ -264,7 +300,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Exported: %1</source>
-        <translation>Експортовано: %1</translation>
+        <translation>Експортування: %1</translation>
     </message>
     <message>
         <source>Exporting...</source>
@@ -292,7 +328,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Exiting application...</source>
-        <translation>Вихід з програми…</translation>
+        <translation>Закриття програми…</translation>
     </message>
     <message>
         <source>None</source>
@@ -328,7 +364,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Compiled on: %1</source>
-        <translation>Скомпільовано на дату: %1</translation>
+        <translation>Скомпільовано: %1</translation>
     </message>
     <message>
         <source>Program Icons Supplied by</source>
@@ -340,7 +376,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Main Website : </source>
-        <translation>Основний веб-сайт: </translation>
+        <translation>Інтернет-сайт: </translation>
     </message>
     <message>
         <source>Version: %1</source>
@@ -416,11 +452,11 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Pen Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Вибір пера</translation>
     </message>
     <message>
         <source>Snap Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Вибір прив’язки</translation>
     </message>
     <message>
         <source>Tool Options</source>
@@ -459,12 +495,12 @@ Auto-save disabled.</source>
     <name>QC_MDIWindow</name>
     <message>
         <source>Do you really want to close the drawing?</source>
-        <translation>Ви справді хочете закрити це креслення?</translation>
+        <translation>Ви дійсно бажаєте закрити креслення?</translation>
     </message>
     <message>
         <source>Do you really want to close the file
 %1?</source>
-        <translation>Ви справді бажаєте закрити файл
+        <translation>Ви дійсно хочете закрити файл?
 %1?</translation>
     </message>
     <message>
@@ -1308,7 +1344,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Grid</source>
-        <translation>&amp;За сіткою</translation>
+        <translation>&amp;Сітка</translation>
     </message>
     <message>
         <source>Grid positioning</source>
@@ -1984,6 +2020,29 @@ Auto-save disabled.</source>
     </message>
 </context>
 <context>
+    <name>QG_ActiveLayerName</name>
+    <message>
+        <source>Selection</source>
+        <translation type="unfinished">Вибір</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current Layer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QG_ArcOptions</name>
     <message>
         <source>Arc Options</source>
@@ -2316,6 +2375,14 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Накреслити коло, вписане в трикутник, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;тобто&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, дотичне до 3 ліній. Будь ласка, натомість використовуйте нову функцію &amp;quot;Коло дотичне трьом&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2711,7 +2778,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim by amount</source>
-        <translation>Усікти на величину</translation>
+        <translation type="obsolete">Усікти на величину</translation>
     </message>
     <message>
         <source>Trim / Extend two</source>
@@ -2763,7 +2830,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Повернути напрямок</translation>
+    </message>
+    <message>
+        <source>Lengthen</source>
+        <translation type="unfinished">Подовжити</translation>
     </message>
 </context>
 <context>
@@ -2987,7 +3058,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_CircleTan2Options</name>
     <message>
         <source>Circle Tangential2 Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Параметри кола, дотичного до двох об’єктів</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -3116,6 +3187,14 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;ввести координати або команди&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation type="unfinished">&amp;Копіювати</translation>
+    </message>
+    <message>
+        <source>select&amp;All</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3149,7 +3228,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø</source>
-        <translation>ø</translation>
+        <translation type="obsolete">ø</translation>
     </message>
     <message utf8="true">
         <source>°</source>
@@ -3161,7 +3240,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶</source>
-        <translation>¶</translation>
+        <translation type="obsolete">¶</translation>
     </message>
     <message utf8="true">
         <source>×</source>
@@ -3174,6 +3253,14 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>...</source>
         <translation>…</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3196,7 +3283,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø (Diameter)</source>
-        <translation>ø (діаметр)</translation>
+        <translation type="obsolete">ø (діаметр)</translation>
     </message>
     <message utf8="true">
         <source>° (Degree)</source>
@@ -3208,7 +3295,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶ (Pi)</source>
-        <translation>Число Пі (¶)</translation>
+        <translation type="obsolete">Число Пі (¶)</translation>
     </message>
     <message utf8="true">
         <source>× (Times)</source>
@@ -3217,6 +3304,14 @@ p, li { white-space: pre-wrap; }
     <message utf8="true">
         <source>÷ (Division)</source>
         <translation>Знак ділення (÷)</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀ (Diameter)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π (Pi)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3541,7 +3636,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>insert (x):</source>
-        <translation type="unfinished"></translation>
+        <translation>Положення (x): </translation>
     </message>
     <message>
         <source>Scale:</source>
@@ -3557,7 +3652,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>insert (y):</source>
-        <translation type="unfinished"></translation>
+        <translation>Положення (y): </translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -3845,7 +3940,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation> ⌀ (діаметр) </translation>
+        <translation type="obsolete"> ⌀ (діаметр) </translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -4343,6 +4438,10 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
         <translation>[100000-10FFFD] Додаткова область приватного користування -B</translation>
     </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgMirror</name>
@@ -4834,7 +4933,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Множник, що масштабує усі значення розмірів.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0.5</source>
@@ -4854,7 +4953,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>General Factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Загальний коефіцієнт: </translation>
     </message>
     <message>
         <source>0.2</source>
@@ -4886,11 +4985,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Множник, що масштабує усі геометричні розміри.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Вирівнювання тексту.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -5221,15 +5320,15 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>St&amp;art Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Колір &amp;початку вибраного: </translation>
     </message>
     <message>
         <source>&amp;Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Колір вибраного: </translation>
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Колір кінця вибраного: </translation>
     </message>
 </context>
 <context>
@@ -5653,7 +5752,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Діаметр (ø)</translation>
+        <translation type="obsolete">Діаметр (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -6197,7 +6296,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Oblique:</source>
-        <translation type="unfinished"></translation>
+        <translation>Нахил:</translation>
     </message>
     <message>
         <source>Width factor:</source>
@@ -6234,6 +6333,10 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>Middle</source>
         <translation>Середина</translation>
+    </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6629,12 +6732,21 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Help Layer should not appear in printout.</source>
-        <translation>На допоміжному шарі розташовується необмежена кількість ліній, застосовуваних для геометричних побудов.
+        <translation type="obsolete">На допоміжному шарі розташовується необмежена кількість ліній, застосовуваних для геометричних побудов.
 Вміст допоміжного шару не виводиться на друк.</translation>
     </message>
     <message>
         <source>Help Layer</source>
-        <translation>Допоміжний шар</translation>
+        <translation type="obsolete">Допоміжний шар</translation>
+    </message>
+    <message>
+        <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
+The contents of a Construction Layer should not appear in printout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Construction Layer</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7949,6 +8061,10 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
+        <translation>Файл на диску змінено.  Будь ласка, збережіть в інший файл, щоб уникнути втрати даних!  Змінений файл: %1</translation>
+    </message>
+    <message>
+        <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8339,7 +8455,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify end angle or [angle/chord length]</source>
-        <translation type="unfinished"></translation>
+        <translation>Вкажіть кінцевий кут або [кут/довжину хорди]</translation>
     </message>
 </context>
 <context>
@@ -8374,7 +8490,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify startpoint or [center]</source>
-        <translation type="unfinished"></translation>
+        <translation>Вкажіть початкову точку або [центр]</translation>
     </message>
 </context>
 <context>
@@ -8518,6 +8634,10 @@ Do you want to replace it?</source>
     <message>
         <source>Back</source>
         <translation>Назад</translation>
+    </message>
+    <message>
+        <source>radius=%1 is invalid</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8699,7 +8819,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Неможливо визначити однозначно еліпс</translation>
     </message>
 </context>
 <context>
@@ -8841,6 +8961,10 @@ Do you want to replace it?</source>
         <source>Specify the fourth line</source>
         <translation>Вкажіть четверту лінію</translation>
     </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation type="unfinished">Неможливо визначити однозначно еліпс</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawHatch</name>
@@ -8858,23 +8982,23 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Hatch Error: Invalid contour found!</source>
-        <translation type="unfinished"></translation>
+        <translation>Зловлена помилка: знайдений неправильний контур!</translation>
     </message>
     <message>
         <source>Hatch Error: Pattern not found!</source>
-        <translation type="unfinished"></translation>
+        <translation>Зловлена помилка: шаблон не знайдено!</translation>
     </message>
     <message>
         <source>Hatch Error: Contour or pattern too small!</source>
-        <translation type="unfinished"></translation>
+        <translation>Зловлена помилка: контур чи шаблон занадто малий!</translation>
     </message>
     <message>
         <source>Hatch Error: Contour too big!</source>
-        <translation type="unfinished"></translation>
+        <translation>Зловлена помилка: контур занадто великий!</translation>
     </message>
     <message>
         <source>Hatch Error: Undefined Error!</source>
-        <translation type="unfinished"></translation>
+        <translation>Зловлена помилка: на жаль, не визначена помилка!</translation>
     </message>
 </context>
 <context>
@@ -8952,7 +9076,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Cannot redo: Not previous line segment defined.</source>
-        <translation type="unfinished"></translation>
+        <translation>Не вдається повторити: не визначено попереднього сегмента лінії.</translation>
     </message>
 </context>
 <context>
@@ -10198,11 +10322,11 @@ Do you want to replace it?</source>
     <name>RS_ActionModifyRevertDirection</name>
     <message>
         <source>Re&amp;vert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Звернути напрямок</translation>
     </message>
     <message>
         <source>Ctrl+R</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+R</translation>
     </message>
 </context>
 <context>
@@ -10582,7 +10706,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Deleting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вилучувана точка є недійсна.</translation>
     </message>
     <message>
         <source>Deleting point is not on entity.</source>
@@ -10641,7 +10765,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Deleting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вилучувана точка є недійсна.</translation>
     </message>
 </context>
 <context>
@@ -10771,7 +10895,7 @@ Do you want to replace it?</source>
     <name>RS_ActionSelect</name>
     <message>
         <source>Select to modify attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Виберіть для зміни атрибутів</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -10823,7 +10947,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Виберіть об&apos;єкти для вирізання</translation>
     </message>
     <message>
         <source>No entity selected!</source>
@@ -10843,7 +10967,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Виберіть об’єкти для обернення напрямку</translation>
     </message>
 </context>
 <context>
@@ -10950,7 +11074,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Click and drag for the selection window</source>
-        <translation type="unfinished"></translation>
+        <translation>Натисніть та перетягніть, щоб вибрати вікном</translation>
     </message>
 </context>
 <context>
@@ -11003,7 +11127,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>No dimension entities found</source>
-        <translation>Не знайдені елементи розмірів</translation>
+        <translation>Не знайдено елементи розмірів</translation>
     </message>
 </context>
 <context>
@@ -11073,15 +11197,15 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify first edge</source>
-        <translation>Вкажіть перший край</translation>
+        <translation>Зазначте першу межу</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Відміна</translation>
+        <translation>Скасувати</translation>
     </message>
     <message>
         <source>Specify second edge</source>
-        <translation>Вкажіть другий край</translation>
+        <translation>Зазначте другу межу</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11158,7 +11282,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>rectang</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">прямокутні</translation>
     </message>
     <message>
         <source>text</source>
@@ -11748,7 +11872,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>redraw</source>
-        <translation type="unfinished"></translation>
+        <translation>перерисувати</translation>
     </message>
     <message>
         <source>zr</source>
@@ -11837,7 +11961,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>row</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">рядок</translation>
     </message>
     <message>
         <source>r</source>
@@ -11872,6 +11996,42 @@ Do you want to replace it?</source>
     <message>
         <source>re</source>
         <comment>modify - revert direction</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <comment>restrict - nothing</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <comment>restrict - orthogonal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <comment>restrict - horizontal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <comment>restrict - vertical</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

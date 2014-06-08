@@ -2,6 +2,42 @@
 <!DOCTYPE TS>
 <TS version="2.0" language="pt_BR">
 <context>
+    <name>LC_ActionDrawCircle2PR</name>
+    <message>
+        <source>2 Points, Radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>radius=%1 is too small for points selected
+distance between points=%2 is larger than diameter=%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select from two possible circle centers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation type="unfinished">Especifique o segundo ponto</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -82,7 +118,7 @@
     </message>
     <message>
         <source>&amp;Info</source>
-        <translation>&amp;Informações</translation>
+        <translation>&amp;Medidas e Dimensões</translation>
     </message>
     <message>
         <source>&amp;Line</source>
@@ -126,7 +162,7 @@
     </message>
     <message>
         <source>&amp;Dimension</source>
-        <translation>&amp;Dimensão</translation>
+        <translation>&amp;Cota</translation>
     </message>
     <message>
         <source>&lt;b&gt;Version:&lt;/b&gt; %1</source>
@@ -396,7 +432,7 @@ Salvamento automático desabilitado.</translation>
     </message>
     <message>
         <source>Compiled on: %1</source>
-        <translation>Compilado no: %1</translation>
+        <translation>Compilado em: %1</translation>
     </message>
     <message>
         <source>Program Icons Supplied by</source>
@@ -635,6 +671,29 @@ Salvamento automático desabilitado.</translation>
     </message>
 </context>
 <context>
+    <name>QG_ActiveLayerName</name>
+    <message>
+        <source>Selection</source>
+        <translation type="unfinished">Seleção</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current Layer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QG_ArcOptions</name>
     <message>
         <source>Clockwise</source>
@@ -673,7 +732,7 @@ Salvamento automático desabilitado.</translation>
     </message>
     <message>
         <source>Total subtending angle of the tangential arc</source>
-        <translation>Ângulo total subtendendo no arco tangente</translation>
+        <translation>Ângulo total subtendido no arco tangente</translation>
     </message>
     <message>
         <source>Radius</source>
@@ -965,6 +1024,10 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Desenhar círculo inscritono triângulo, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangencial para 3 linhas. Favor utilizar  o recurso mais recente &amp;quot;Círcle Tangentel 3&amp;quot; ao invés disso.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBarDim</name>
@@ -974,7 +1037,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Dimensions</source>
-        <translation>Dimensões</translation>
+        <translation>Cotas</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -982,31 +1045,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Aligned Dimension</source>
-        <translation>Dimensão alinhada</translation>
+        <translation>Cota alinhada</translation>
     </message>
     <message>
         <source>Linear Dimension</source>
-        <translation>Dimensão linear</translation>
+        <translation>Cota linear</translation>
     </message>
     <message>
         <source>Horizontal Dimension</source>
-        <translation>Dimensão horizontal</translation>
+        <translation>Cota horizontal</translation>
     </message>
     <message>
         <source>Vertical Dimension</source>
-        <translation>Dimensão vertical</translation>
+        <translation>Cota vertical</translation>
     </message>
     <message>
         <source>Radial Dimension</source>
-        <translation>Dimensão do raio</translation>
+        <translation>Cota do raio</translation>
     </message>
     <message>
         <source>Diametric Dimension</source>
-        <translation>Dimensão do diâmetro</translation>
+        <translation>Cota do diâmetro</translation>
     </message>
     <message>
         <source>Angular Dimension</source>
-        <translation>Dimensão angular</translation>
+        <translation>Cota angular</translation>
     </message>
     <message>
         <source>Leader</source>
@@ -1068,7 +1131,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_CadToolBarInfo</name>
     <message>
         <source>Info</source>
-        <translation>Informações</translation>
+        <translation>Medidas e Dimensões</translation>
     </message>
     <message>
         <source>Distance (Point, Point)</source>
@@ -1254,7 +1317,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Dimensions&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Dimensões&quot;</translation>
+        <translation>Mostrar barra de ferramenta &quot;Cotas&quot;</translation>
     </message>
     <message>
         <source>Create Hatch</source>
@@ -1270,7 +1333,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Info&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Informações&quot;</translation>
+        <translation>Mostrar barra de ferramenta &quot;Medidas e Dimensões&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Select&quot;</source>
@@ -1305,7 +1368,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim by amount</source>
-        <translation>Aparar em quantidade</translation>
+        <translation type="obsolete">Aparar em quantidade</translation>
     </message>
     <message>
         <source>Trim / Extend</source>
@@ -1373,7 +1436,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Revert direction</source>
-        <translation>Reverter direção</translation>
+        <translation>Inverter seleção da entidade</translation>
+    </message>
+    <message>
+        <source>Lengthen</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1681,6 +1748,14 @@ p, li { white-space: pre-wrap; }
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;tipo nas coordenadas ou comandos&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>select&amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CoordinateWidget</name>
@@ -1740,7 +1815,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linear Dimension Options</source>
-        <translation>Opções de dimensão linear</translation>
+        <translation>Opções de cota linear</translation>
     </message>
 </context>
 <context>
@@ -1771,11 +1846,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Dimension Options</source>
-        <translation>Opções de dimensão</translation>
+        <translation>Opções da cota</translation>
     </message>
     <message utf8="true">
         <source>ø</source>
-        <translation>ø</translation>
+        <translation type="obsolete">ø</translation>
     </message>
     <message utf8="true">
         <source>°</source>
@@ -1787,7 +1862,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶</source>
-        <translation>¶</translation>
+        <translation type="obsolete">¶</translation>
     </message>
     <message utf8="true">
         <source>×</source>
@@ -1801,16 +1876,24 @@ p, li { white-space: pre-wrap; }
         <source>...</source>
         <translation>...</translation>
     </message>
+    <message utf8="true">
+        <source>⌀</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_DimensionLabelEditor</name>
     <message>
         <source>Dimension Label Editor</source>
-        <translation>Editor de rótulo de dimensão</translation>
+        <translation>Editor de rótulo da cota</translation>
     </message>
     <message>
         <source>Dimension Label:</source>
-        <translation>Rótulo de dimensão:</translation>
+        <translation>Rótulo da cota:</translation>
     </message>
     <message>
         <source>Label:</source>
@@ -1822,7 +1905,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø (Diameter)</source>
-        <translation>ø (Diâmetro)</translation>
+        <translation type="obsolete">ø (Diâmetro)</translation>
     </message>
     <message utf8="true">
         <source>° (Degree)</source>
@@ -1834,7 +1917,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶ (Pi)</source>
-        <translation>¶ (Pi)</translation>
+        <translation type="obsolete">¶ (Pi)</translation>
     </message>
     <message utf8="true">
         <source>× (Times)</source>
@@ -1843,6 +1926,14 @@ p, li { white-space: pre-wrap; }
     <message utf8="true">
         <source>÷ (Division)</source>
         <translation>÷ (Divisão)</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀ (Diameter)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π (Pi)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2021,7 +2112,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linear Dimension</source>
-        <translation>Dimensão linear</translation>
+        <translation>Cota linear</translation>
     </message>
     <message>
         <source>Geometry</source>
@@ -2048,7 +2139,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Dimension</source>
-        <translation>Dimensão</translation>
+        <translation>Cota</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2672,7 +2763,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Diâmetro (ø)</translation>
+        <translation type="obsolete">Diâmetro (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -3170,6 +3261,10 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
         <translation>[100000-10FFFD] Área-B de Uso Privado Suplementar</translation>
     </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgMirror</name>
@@ -3527,7 +3622,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>Dimension line gap:</source>
-        <translation>Dimensão da diferença da linha:</translation>
+        <translation>Cota entre linhas:</translation>
     </message>
     <message>
         <source>Paper Format</source>
@@ -3679,7 +3774,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>&amp;Dimensions</source>
-        <translation>&amp;Dimensões</translation>
+        <translation>&amp;Cotas</translation>
     </message>
     <message>
         <source>Extension line extension:</source>
@@ -3851,7 +3946,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimensão da linha de grade. Configurar para 0 desabilitará a dimensão da linha da grade. A seta de dimensão não será desenhada quando a dimensão da linha de grade estiver habilitada.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Cota da linha de grade. Configurar para 0 desabilitará a cota da linha da grade. A seta de cota não será desenhada quando a cota da linha de grade estiver habilitada.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0</source>
@@ -3867,7 +3962,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>Dimension Aligned</source>
-        <translation>Dimensão alinhada</translation>
+        <translation>Cota alinhada</translation>
     </message>
     <message>
         <source>Horizontal</source>
@@ -3879,7 +3974,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Escalonar para multiplicar todos os valores das dimensões.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Escalonar para multiplicar todos os valores das cotas.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0.5</source>
@@ -5450,7 +5545,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Diâmetro (ø)</translation>
+        <translation type="obsolete">Diâmetro (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -5986,11 +6081,15 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>Aligned</source>
-        <translation>Alinhado</translation>
+        <translation>Alinhada</translation>
     </message>
     <message>
         <source>Middle</source>
         <translation>Meio</translation>
+    </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6452,12 +6551,21 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     <message>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Help Layer should not appear in printout.</source>
-        <translation>A camada de ajuda possui entidades com linhas retas infinitas detinadas a serem utilizadas para construções geométricas.
+        <translation type="obsolete">A camada de ajuda possui entidades com linhas retas infinitas detinadas a serem utilizadas para construções geométricas.
 O conteúdo de uma camada de ajuda não aparecerá na impressão.</translation>
     </message>
     <message>
         <source>Help Layer</source>
-        <translation>Camada de ajuda</translation>
+        <translation type="obsolete">Camada de ajuda</translation>
+    </message>
+    <message>
+        <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
+The contents of a Construction Layer should not appear in printout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Construction Layer</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8647,6 +8755,10 @@ Deseja substituí-lo?</translation>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
         <translation>Arquivo modificado no disco. Favor salvar em outro arquivo para evitar a perda de dados! Arquivo modificado: %1</translation>
     </message>
+    <message>
+        <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QtBoolPropertyManager</name>
@@ -8921,7 +9033,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Specify dimension line location</source>
-        <translation>Especifique a dimensão da linha de localização</translation>
+        <translation>Especifique a cota da linha de localização</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -8933,11 +9045,11 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>&amp;Aligned</source>
-        <translation>&amp;Alinhado</translation>
+        <translation>&amp;Alinhada</translation>
     </message>
     <message>
         <source>Enter dimension text:</source>
-        <translation>Insira a dimensão do texto:</translation>
+        <translation>Insira o texto na cota:</translation>
     </message>
     <message>
         <source>Specify first extension line origin</source>
@@ -8968,11 +9080,11 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Enter dimension text:</source>
-        <translation>Insira a dimensão do texto:</translation>
+        <translation>Insira o texto na cota:</translation>
     </message>
     <message>
         <source>Specify dimension arc line location</source>
-        <translation>Especifique a dimensão do arco da linha de localização</translation>
+        <translation>Especificar a cota do arco na linha de localização</translation>
     </message>
     <message>
         <source>Select first line</source>
@@ -8995,7 +9107,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Specify dimension line location</source>
-        <translation>Indicar a dimensão da localização de linha</translation>
+        <translation>Indicar a cota no local da linha</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9007,11 +9119,11 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>&amp;Diametric</source>
-        <translation>&amp;Diamétrico</translation>
+        <translation>&amp;Diamétrica</translation>
     </message>
     <message>
         <source>Enter dimension text:</source>
-        <translation>Insira a dimensão do texto:</translation>
+        <translation>Insira o texto na cota:</translation>
     </message>
 </context>
 <context>
@@ -9068,7 +9180,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Specify dimension line location</source>
-        <translation>Especifique a dimensão da linha de localização</translation>
+        <translation>Especificar a cota no local da linha</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9080,7 +9192,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Enter dimension text:</source>
-        <translation>Entre com a dimensão do texto:</translation>
+        <translation>Insira o texto na cota:</translation>
     </message>
     <message>
         <source>&amp;Linear</source>
@@ -9092,7 +9204,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Enter dimension line angle:</source>
-        <translation>Entre com o ângulo da linha de dimensão:</translation>
+        <translation>Entre com a cota do ângulo:</translation>
     </message>
     <message>
         <source>&amp;Horizontal</source>
@@ -9146,7 +9258,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Specify dimension line position or enter angle:</source>
-        <translation>Especifique a dimensão da linha de posicionamento ou entre com o ângulo:</translation>
+        <translation>Especifique a cota na posição da linha ou entre com o ângulo:</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9158,7 +9270,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Enter dimension text:</source>
-        <translation>Especifique a dimensão do texto:</translation>
+        <translation>Insira o texto na cota:</translation>
     </message>
     <message>
         <source>&amp;Radial</source>
@@ -9446,6 +9558,10 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Center, &amp;Radius</source>
         <translation>Centro, &amp;Raio</translation>
+    </message>
+    <message>
+        <source>radius=%1 is invalid</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9794,6 +9910,10 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Specify the fourth line</source>
         <translation>Especifique a quarta linha</translation>
+    </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation type="unfinished">Não é possível determinar uma elipse única</translation>
     </message>
 </context>
 <context>
@@ -10954,7 +11074,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>An&amp;gle between two lines</source>
-        <translation>Ân&amp;gulo entre duas linhas</translation>
+        <translation>Ân&amp;gulo</translation>
     </message>
     <message>
         <source>Angle: %1</source>
@@ -11005,7 +11125,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Polygonal &amp;Area</source>
-        <translation>&amp;Área poligonal</translation>
+        <translation>&amp;Área do polígono</translation>
     </message>
     <message>
         <source>Closing Point: %1/%2</source>
@@ -11032,7 +11152,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>&amp;Distance Point to Point</source>
-        <translation>&amp;Distância ponto a ponto</translation>
+        <translation>&amp;Régua</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11475,7 +11595,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Pick entity to delete</source>
-        <translation>Selecione as entidades para apagar</translation>
+        <translation>Selecionar as entidades para apagar</translation>
     </message>
 </context>
 <context>
@@ -12624,7 +12744,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Select entities to order</source>
-        <translation>Selecione as entidades para ordenar</translation>
+        <translation>Selecionar as entidades para ordenar</translation>
     </message>
     <message>
         <source>Select to explode block</source>
@@ -12632,7 +12752,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Select to revert direction</source>
-        <translation>Selecionar para reverter direção</translation>
+        <translation>Selecione para inverter a entidade</translation>
     </message>
 </context>
 <context>
@@ -13022,11 +13142,11 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Regenerated %1 dimension entities</source>
-        <translation>Foram regeneradas %1 entidades de dimensão</translation>
+        <translation>Foram regeneradas %1 entidades das cotas</translation>
     </message>
     <message>
         <source>No dimension entities found</source>
-        <translation>Nenhuma entidade de dimensão encontrada</translation>
+        <translation>Nenhuma entidade de cota encontrada</translation>
     </message>
     <message>
         <source>&amp;Regenerate Dimension Entities</source>
@@ -13034,7 +13154,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Regenerate Dimension Entities</source>
-        <translation>Regenerar dimensão de entidades</translation>
+        <translation>Regenerar cota de entidades</translation>
     </message>
 </context>
 <context>
@@ -13082,7 +13202,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <name>RS_ActionZoomAuto</name>
     <message>
         <source>&amp;Auto Zoom</source>
-        <translation>Zoom &amp;automático</translation>
+        <translation>Enquadrar</translation>
     </message>
     <message>
         <source>Zooms automatic</source>
@@ -13965,6 +14085,42 @@ não são exibidas para melhorar a performance de exibição.</translation>
         <source>re</source>
         <comment>modify - revert direction</comment>
         <translation>re</translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <comment>restrict - nothing</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <comment>restrict - orthogonal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <comment>restrict - horizontal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <comment>restrict - vertical</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
