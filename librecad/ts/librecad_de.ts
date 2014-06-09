@@ -32,6 +32,43 @@
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawCircle2PR</name>
+    <message>
+        <source>2 Points, Radius</source>
+        <translation>2 Punkte, Radius</translation>
+    </message>
+    <message>
+        <source>radius=%1 is too small for points selected
+distance between points=%2 is larger than diameter=%3</source>
+        <translation>Radius=%1 ist zu klein für die gewählten Punkte
+Abstand zwischen den Punkten=%2 ist größer als der Durchmesser=%3</translation>
+    </message>
+    <message>
+        <source>Select from two possible circle centers</source>
+        <translation>Einen der beiden möglichen Mittelpunkte auswählen</translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation>Ersten Punkt angeben</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Zweiten Punkt angeben</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation>Mittelpunkt auswählen</translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -2288,6 +2325,33 @@ wirklich schließen?</translation>
     </message>
 </context>
 <context>
+    <name>QG_ActiveLayerName</name>
+    <message>
+        <source>Selection</source>
+        <translation>Auswahl</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Current Layer</source>
+        <translation>aktuelle Ebene</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name der aktiven Ebene&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
     <name>QG_ArcOptions</name>
     <message>
         <source>Arc Options</source>
@@ -2609,6 +2673,10 @@ p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>Zeichne Kreis in einem Dreieck, d.h. tangential zu den drei Seiten. Bitte die neuere Funktion &quot;Kreis tangential 3&quot; benutzen.</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kreis mit 2 Punkten und Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2998,7 +3066,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim by amount</source>
-        <translation>Trimmen nach Maß</translation>
+        <translation type="obsolete">Trimmen nach Maß</translation>
     </message>
     <message>
         <source>Trim / Extend two</source>
@@ -3051,6 +3119,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Revert direction</source>
         <translation>Richtung umkehren</translation>
+    </message>
+    <message>
+        <source>Lengthen</source>
+        <translation type="unfinished">Verlängern</translation>
     </message>
 </context>
 <context>
@@ -3402,6 +3474,14 @@ p, li { white-space: pre-wrap; }
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Koordinaten oder Kommando eingeben&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation>&amp;Kopieren</translation>
+    </message>
+    <message>
+        <source>select&amp;All</source>
+        <translation>&amp;Alles auswählen</translation>
+    </message>
 </context>
 <context>
     <name>QG_CoordinateWidget</name>
@@ -3433,7 +3513,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø</source>
-        <translation>ø</translation>
+        <translation type="obsolete">ø</translation>
     </message>
     <message utf8="true">
         <source>°</source>
@@ -3445,7 +3525,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶</source>
-        <translation>¶</translation>
+        <translation type="obsolete">¶</translation>
     </message>
     <message utf8="true">
         <source>×</source>
@@ -3458,6 +3538,14 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>...</source>
         <translation>...</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀</source>
+        <translation>⌀</translation>
+    </message>
+    <message utf8="true">
+        <source>π</source>
+        <translation>π</translation>
     </message>
 </context>
 <context>
@@ -3480,7 +3568,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø (Diameter)</source>
-        <translation>ø (Durchmesser)</translation>
+        <translation type="obsolete">ø (Durchmesser)</translation>
     </message>
     <message utf8="true">
         <source>° (Degree)</source>
@@ -3492,7 +3580,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶ (Pi)</source>
-        <translation>¶ (Pi)</translation>
+        <translation type="obsolete">¶ (Pi)</translation>
     </message>
     <message utf8="true">
         <source>× (Times)</source>
@@ -3501,6 +3589,14 @@ p, li { white-space: pre-wrap; }
     <message utf8="true">
         <source>÷ (Division)</source>
         <translation>÷ (Geteilt)</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀ (Diameter)</source>
+        <translation>⌀ (Durchmesser)</translation>
+    </message>
+    <message utf8="true">
+        <source>π (Pi)</source>
+        <translation>π (Pi)</translation>
     </message>
 </context>
 <context>
@@ -4108,7 +4204,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Durchmesser (ø)</translation>
+        <translation type="obsolete">Durchmesser (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -4605,6 +4701,10 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     <message>
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
         <translation>[100000-10FFFD] private Nutzung, Ergänzung-B</translation>
+    </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation>Durchmesser (⌀)</translation>
     </message>
 </context>
 <context>
@@ -6095,7 +6195,7 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Durchmesser (ø)</translation>
+        <translation type="obsolete">Durchmesser (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -6665,6 +6765,10 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
         <source>Middle</source>
         <translation>Zentriert</translation>
     </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation>Durchmesser (⌀)</translation>
+    </message>
 </context>
 <context>
     <name>QG_ExitDialog</name>
@@ -7067,12 +7171,22 @@ Sie können diese Einstellungen auch später im Optionen Dialog von QCad ändern
     <message>
         <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Help Layer should not appear in printout.</source>
-        <translation>Eine Hilfsebene hat Instanzen von unendlichen geraden Linien, die für die geometrische Konstruktion verwendet werden können.
+        <translation type="obsolete">Eine Hilfsebene hat Instanzen von unendlichen geraden Linien, die für die geometrische Konstruktion verwendet werden können.
 Der Inhalt einer Hilfsebene ist nicht für den Ausdruck bestimmt.</translation>
     </message>
     <message>
         <source>Help Layer</source>
-        <translation>Hilfsebene</translation>
+        <translation type="obsolete">Hilfsebene</translation>
+    </message>
+    <message>
+        <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
+The contents of a Construction Layer should not appear in printout.</source>
+        <translation>Eine Entwurfsebene enthält Objekte von unendlichen geraden Linien, die für die Konstruktion benutzt werden können.
+Der Inhalt von Entwurfsebenen wird nicht ausgedruckt.</translation>
+    </message>
+    <message>
+        <source>Construction Layer</source>
+        <translation>Entwurfsebene</translation>
     </message>
 </context>
 <context>
@@ -8404,6 +8518,10 @@ Wollen Sie die Datei überschreiben?</translation>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
         <translation>Datei auf Datenträger verändert! Bitte unter anderem Namen speichern um Datenverlust zu verhindern! Geänderte Datei: %1</translation>
     </message>
+    <message>
+        <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
+        <translation>Schraffur nicht möglich, wegen einer Lücke=%1 zwischen (%2, %3) und (%4, %5)</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksAdd</name>
@@ -8481,7 +8599,7 @@ Wollen Sie die Datei überschreiben?</translation>
     </message>
     <message>
         <source>Ex&amp;plode</source>
-        <translation>Block aufb&amp;rechen</translation>
+        <translation>Aufb&amp;rechen</translation>
     </message>
 </context>
 <context>
@@ -9246,6 +9364,10 @@ Wollen Sie die Datei überschreiben?</translation>
         <source>Draw circles with center and radius</source>
         <translation type="obsolete">Kreis mit Zentrum und Radius zeichnen</translation>
     </message>
+    <message>
+        <source>radius=%1 is invalid</source>
+        <translation>Radius=%1 ist unzulässig</translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleInscribe</name>
@@ -9595,6 +9717,10 @@ Wollen Sie die Datei überschreiben?</translation>
     <message>
         <source>Specify the fourth line</source>
         <translation>Vierte Linie auswählen</translation>
+    </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
+        <translation>Kann keine eindeutige Ellipse festlegen</translation>
     </message>
 </context>
 <context>
@@ -13629,6 +13755,42 @@ Wollen Sie die Datei überschreiben?</translation>
         <source>re</source>
         <comment>modify - revert direction</comment>
         <translation>um</translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <comment>restrict - nothing</comment>
+        <translation>en</translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <translation>en</translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <comment>restrict - orthogonal</comment>
+        <translation>er</translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <translation>er</translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <comment>restrict - horizontal</comment>
+        <translation>eh</translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <translation>eh</translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <comment>restrict - vertical</comment>
+        <translation>ev</translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <translation>ev</translation>
     </message>
 </context>
 </TS>

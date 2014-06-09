@@ -12,8 +12,8 @@ SUBDIRS     = \
         libdxfrw \
         jwwlib
 
-equals(build_muparser, "true"){
-        message("build muparser from source")
+macx|win32|equals(build_muparser, "true"){
+        message("Using bundled muparser lib")
         SUBDIRS += muparser
 }else{
         message("Using external muparser lib")

@@ -32,36 +32,72 @@
     </message>
 </context>
 <context>
-    <name>QC_ActionGetEnt</name>
+    <name>LC_ActionDrawCircle2PR</name>
     <message>
-        <source>Select object:</source>
+        <source>2 Points, Radius</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>radius=%1 is too small for points selected
+distance between points=%2 is larger than diameter=%3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Select from two possible circle centers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first point</source>
+        <translation type="unfinished">Angiv første punkt</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation type="unfinished">Afbryd</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation type="unfinished">Angiv det andet punkt</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Tilbage</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>QC_ActionGetEnt</name>
+    <message>
+        <source>Select object:</source>
+        <translation>Vælg objekt:</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Afbryd</translation>
     </message>
 </context>
 <context>
     <name>QC_ActionGetPoint</name>
     <message>
         <source>Specify a point</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiv et punkt</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Afbryd</translation>
+        <translation>Afbryd</translation>
     </message>
 </context>
 <context>
     <name>QC_ActionGetSelect</name>
     <message>
         <source>Select objects:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vælg objekter:</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Afbryd</translation>
+        <translation>Afbryd</translation>
     </message>
 </context>
 <context>
@@ -72,7 +108,7 @@
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">Fil</translation>
+        <translation>Fil</translation>
     </message>
     <message>
         <source>&amp;Edit</source>
@@ -80,7 +116,7 @@
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Rediger</translation>
+        <translation>Rediger</translation>
     </message>
     <message>
         <source>Vie&amp;ws</source>
@@ -96,15 +132,15 @@
     </message>
     <message>
         <source>Focus on &amp;Command Line</source>
-        <translation>Brug &amp;komandolinie</translation>
+        <translation>Brug &amp;Kommandolinje</translation>
     </message>
     <message>
         <source>&amp;View</source>
-        <translation>V&amp;is</translation>
+        <translation>&amp;View</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Vis</translation>
+        <translation>View</translation>
     </message>
     <message>
         <source>&amp;Select</source>
@@ -116,11 +152,11 @@
     </message>
     <message>
         <source>&amp;Line</source>
-        <translation>&amp;Linie</translation>
+        <translation>&amp;Linje</translation>
     </message>
     <message>
         <source>&amp;Arc</source>
-        <translation>&amp;Bue</translation>
+        <translation>&amp;Cirkelbue</translation>
     </message>
     <message>
         <source>&amp;Circle</source>
@@ -164,7 +200,7 @@
     </message>
     <message>
         <source>Tool Options</source>
-        <translation type="unfinished">Vælg Værktøj</translation>
+        <translation>Vælg Værktøj</translation>
     </message>
     <message>
         <source>About</source>
@@ -228,7 +264,7 @@
     </message>
     <message>
         <source>Loaded document: </source>
-        <translation>Henter dokument:</translation>
+        <translation>Hentet dokument:</translation>
     </message>
     <message>
         <source>Opening aborted</source>
@@ -388,50 +424,50 @@ Du kan gemme dit arbejde nu.</translation>
     </message>
     <message>
         <source>Running script &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Udfører script &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Inserting block &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>Indsætter blok &apos;%1&apos;</translation>
     </message>
     <message>
         <source>&amp;Polyline</source>
-        <translation type="unfinished">&amp;Polylinie</translation>
+        <translation>&amp;Polylinje</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Indsæt billede </translation>
     </message>
     <message>
         <source>Auto-saving drawing...</source>
-        <translation type="unfinished"></translation>
+        <translation>Tegning gemmes automatisk...</translation>
     </message>
     <message>
         <source>Auto-saved drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisk gemt tegning</translation>
     </message>
     <message>
         <source>Cannot auto-save the file
 %1
 Please check the permissions.
 Auto-save disabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arkivering nægtet. Kontroller venligst rettigheder</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished"></translation>
+        <translation>Hjælp</translation>
     </message>
     <message>
         <source>Bugger, I couldn&apos;t find the helpfiles on the filesystem.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pokkers, kan ikke finde hjælpefilerne på filsystemet.</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>Import</translation>
     </message>
     <message>
         <source>&amp;Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Værktøjslinjer</translation>
     </message>
     <message>
         <source>Compiled on: %1</source>
@@ -439,15 +475,15 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Program Icons Supplied by</source>
-        <translation type="unfinished"></translation>
+        <translation>Programikoner leveret af</translation>
     </message>
     <message>
         <source>Splash and Logo supplied by</source>
-        <translation type="unfinished"></translation>
+        <translation>Startbillede og logo leveret af</translation>
     </message>
     <message>
         <source>Main Website : </source>
-        <translation type="unfinished"></translation>
+        <translation>Hjemmeside:</translation>
     </message>
     <message>
         <source>Version: %1</source>
@@ -455,27 +491,27 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>SCM Revision: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>SCM Revision: %1</translation>
     </message>
     <message>
         <source>&amp;%1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;%1 %2</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
-        <translation type="unfinished"></translation>
+        <translation>Advarsel: filen er allerede åben :</translation>
     </message>
     <message>
         <source>Cannot save the file </source>
-        <translation type="unfinished"></translation>
+        <translation>Kan ikke gemme filen</translation>
     </message>
     <message>
         <source> , please check the filename and permissions.</source>
-        <translation type="unfinished"></translation>
+        <translation> Kontroller venligst filnavnet og rettigheder</translation>
     </message>
     <message>
         <source>Please consider donating to LibreCAD to help maintain the source code and website.</source>
-        <translation type="unfinished"></translation>
+        <translation>Overvej venligst pengegave til LibreCAD til hjælp med vedligeholdelse af kildekode og hjemmeside.</translation>
     </message>
     <message>
         <source>Su&amp;b-Window mode</source>
@@ -495,19 +531,19 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>New document from template: </source>
-        <translation type="unfinished"></translation>
+        <translation>Nyt dokument fra skabelon:</translation>
     </message>
     <message>
         <source>Select Template aborted</source>
-        <translation type="unfinished"></translation>
+        <translation>Valg af skabelon afbrudt</translation>
     </message>
     <message>
         <source>Auto-saving failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Sikkerhedskopiering mislykkedes</translation>
     </message>
     <message>
         <source>Pen Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Stregtykkelse</translation>
     </message>
     <message>
         <source>Snap Selection</source>
@@ -515,11 +551,11 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>CAD Tools</source>
-        <translation type="unfinished">CAD værktøjer</translation>
+        <translation>CAD værktøjer</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksporter som</translation>
     </message>
     <message>
         <source>Compiler: Clang %1.%2.%3</source>
@@ -539,7 +575,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Help files not found</source>
-        <translation type="unfinished"></translation>
+        <translation>Hjælpefil ikke fundet</translation>
     </message>
 </context>
 <context>
@@ -1043,7 +1079,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Draft</source>
-        <translation>S&amp;kitse</translation>
+        <translation>&amp;Skitse</translation>
     </message>
     <message>
         <source>Enables/disables the draft mode</source>
@@ -1095,10 +1131,33 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>CTRL-G</source>
-        <translation type="unfinished"></translation>
+        <translation>CTRL-G</translation>
     </message>
     <message>
         <source>&amp;Selection pointer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>QG_ActiveLayerName</name>
+    <message>
+        <source>Selection</source>
+        <translation type="unfinished">Valgte</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current Layer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1118,14 +1177,14 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Mod uret</translation>
     </message>
 </context>
 <context>
     <name>QG_ArcTangentialOptions</name>
     <message>
         <source>Tangential Arc Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangerende graf</translation>
     </message>
     <message>
         <source>Radius:</source>
@@ -1133,7 +1192,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Radius of the tangential arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Grafens radius i tangentpunktet</translation>
     </message>
     <message>
         <source>Total subtending angle of the tangential arc</source>
@@ -1142,12 +1201,12 @@ Auto-save disabled.</source>
     <message>
         <source>Radius</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Radius</translation>
     </message>
     <message>
         <source>Angle</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished">Vinkel</translation>
+        <translation>Vinkel</translation>
     </message>
 </context>
 <context>
@@ -1282,15 +1341,15 @@ i et nyt vindue</translation>
     </message>
     <message>
         <source>Create Block</source>
-        <translation type="unfinished">Lav blok</translation>
+        <translation>Lav en blok</translation>
     </message>
     <message>
         <source>Add an empty block</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilføj en tom blok</translation>
     </message>
     <message>
         <source>save the active block to a file</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem den aktive blok i en fil</translation>
     </message>
 </context>
 <context>
@@ -1397,6 +1456,10 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CadToolBarDim</name>
@@ -1426,7 +1489,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linear Dimension</source>
-        <translation>Målsæt liniært</translation>
+        <translation>Målsæt lineært</translation>
     </message>
     <message>
         <source>Aligned Dimension</source>
@@ -1555,7 +1618,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Bisectors</source>
-        <translation>Vinkledelinger</translation>
+        <translation>Vinkeldelinger</translation>
     </message>
     <message>
         <source>Parallels with distance</source>
@@ -1698,7 +1761,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Insert Image</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Indsæt billede </translation>
     </message>
     <message>
         <source>Show toolbar &quot;Modify&quot;</source>
@@ -1757,7 +1820,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim by amount</source>
-        <translation>Trim udfra given størrelse</translation>
+        <translation type="obsolete">Trim udfra given størrelse</translation>
     </message>
     <message>
         <source>Trim / Extend two</source>
@@ -1818,6 +1881,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Revert direction</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lengthen</source>
+        <translation type="unfinished">Forlænger</translation>
     </message>
 </context>
 <context>
@@ -1934,7 +2001,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Continue action</source>
-        <translation>Forsæt opgaven</translation>
+        <translation>Fortsæt opgaven</translation>
     </message>
 </context>
 <context>
@@ -2169,6 +2236,14 @@ p, li { white-space: pre-wrap; }
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation type="unfinished">&amp;Kopier</translation>
+    </message>
+    <message>
+        <source>select&amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CoordinateWidget</name>
@@ -2181,7 +2256,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_DimLinearOptions</name>
     <message>
         <source>Linear Dimension Options</source>
-        <translation>Valg for liniær målsætning</translation>
+        <translation>Valg for lineær målsætning</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -2200,7 +2275,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø</source>
-        <translation>ø</translation>
+        <translation type="obsolete">ø</translation>
     </message>
     <message utf8="true">
         <source>°</source>
@@ -2212,7 +2287,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶</source>
-        <translation>¶</translation>
+        <translation type="obsolete">¶</translation>
     </message>
     <message utf8="true">
         <source>×</source>
@@ -2224,6 +2299,14 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>⌀</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2247,7 +2330,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>ø (Diameter)</source>
-        <translation>ø (Diameter)</translation>
+        <translation type="obsolete">ø (Diameter)</translation>
     </message>
     <message utf8="true">
         <source>° (Degree)</source>
@@ -2259,7 +2342,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>¶ (Pi)</source>
-        <translation>¶ (Pi)</translation>
+        <translation type="obsolete">¶ (Pi)</translation>
     </message>
     <message utf8="true">
         <source>× (Times)</source>
@@ -2268,6 +2351,14 @@ p, li { white-space: pre-wrap; }
     <message utf8="true">
         <source>÷ (Division)</source>
         <translation>÷ (Division)</translation>
+    </message>
+    <message utf8="true">
+        <source>⌀ (Diameter)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>π (Pi)</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2399,7 +2490,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_DlgDimLinear</name>
     <message>
         <source>Linear Dimension</source>
-        <translation>Målsæt liniært</translation>
+        <translation>Målsæt lineært</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -2891,7 +2982,7 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation type="unfinished">Diameter (ø)</translation>
+        <translation type="obsolete">Diameter (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -3389,6 +3480,10 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
         <translation type="unfinished">[100000-10FFFD] Supplementary Private Use Area-B</translation>
     </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_DlgMirror</name>
@@ -3567,7 +3662,7 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
     </message>
     <message>
         <source>linear</source>
-        <translation>Liniær</translation>
+        <translation>Lineær</translation>
     </message>
     <message>
         <source>Angle</source>
@@ -4650,7 +4745,7 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
     </message>
     <message utf8="true">
         <source>Diameter (ø)</source>
-        <translation>Diameter (ø)</translation>
+        <translation type="obsolete">Diameter (ø)</translation>
     </message>
     <message utf8="true">
         <source>Degree (°)</source>
@@ -5228,6 +5323,10 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
         <source>Middle</source>
         <translation type="unfinished">Midte</translation>
     </message>
+    <message utf8="true">
+        <source>Diameter (⌀)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ExitDialog</name>
@@ -5620,12 +5719,12 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
         <translation type="obsolete">Esc</translation>
     </message>
     <message>
-        <source>A Help Layer has entities of infinite straight lines intended to be used for geometric construction.
-The contents of a Help Layer should not appear in printout.</source>
+        <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
+The contents of a Construction Layer should not appear in printout.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Help Layer</source>
+        <source>Construction Layer</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6942,6 +7041,10 @@ Vil du overskrive den?</translation>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionBlocksAdd</name>
@@ -7308,7 +7411,7 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>&amp;Linear</source>
-        <translation>&amp;Liniær</translation>
+        <translation>&amp;Lineær</translation>
     </message>
     <message>
         <source>Linear Dimension</source>
@@ -7682,6 +7785,10 @@ Vil du overskrive den?</translation>
         <source>Back</source>
         <translation>Tilbage</translation>
     </message>
+    <message>
+        <source>radius=%1 is invalid</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleInscribe</name>
@@ -8018,6 +8125,10 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>Specify the fourth line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can not determine uniquely an ellipse</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9113,11 +9224,11 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>Lines are parallel</source>
-        <translation>Linierne er parallele</translation>
+        <translation>Linjerne er parallelle</translation>
     </message>
     <message>
         <source>Specify first line</source>
-        <translation>Angiv første linie</translation>
+        <translation>Angiv første linje</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9125,7 +9236,7 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>Specify second line</source>
-        <translation>Angiv den anden linie</translation>
+        <translation>Angiv den anden linje</translation>
     </message>
     <message>
         <source>Back</source>
@@ -9152,7 +9263,7 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>Circumference: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Omkreds: %1</translation>
     </message>
     <message>
         <source>Point: %1/%2</source>
@@ -9160,15 +9271,15 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>Specify first point of polygon</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiv første punkt af polygon</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Afbryd</translation>
+        <translation>Afbryd</translation>
     </message>
     <message>
         <source>Specify next point of polygon</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiv næste polygonpunkt</translation>
     </message>
     <message>
         <source>Polygonal &amp;Area</source>
@@ -9486,7 +9597,7 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>&amp;Attributes</source>
-        <translation>&amp;Atributer</translation>
+        <translation>&amp;Attributter</translation>
     </message>
     <message>
         <source>Modify Entity Attributes</source>
@@ -10621,7 +10732,7 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>Deselect Intersected Entities</source>
-        <translation>Fra vælg krydsede enheder</translation>
+        <translation>Fravælg krydsede enheder</translation>
     </message>
     <message>
         <source>Deselect Inte&amp;rsected Entities</source>
@@ -11884,6 +11995,42 @@ Vil du overskrive den?</translation>
         <source>re</source>
         <comment>modify - revert direction</comment>
         <translation type="unfinished">re</translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <comment>restrict - nothing</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <comment>restrict - orthogonal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rr</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <comment>restrict - horizontal</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rh</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <comment>restrict - vertical</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rv</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>

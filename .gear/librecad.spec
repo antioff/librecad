@@ -1,5 +1,5 @@
 Name:     librecad
-Version:  2.0.3
+Version:  2.0.4
 Release:  alt0.M70P.1
 
 Summary:  Computer-aided design (CAD) system
@@ -124,6 +124,12 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
+* Mon Jun 09 2014 Andrey Cherepanov <cas@altlinux.org> 2.0.4-alt0.M70P.1
+- Backport new version to p7 branch
+
+* Sun Jun 08 2014 Andrey Cherepanov <cas@altlinux.org> 2.0.4-alt1
+- New version
+
 * Mon Mar 24 2014 Andrey Cherepanov <cas@altlinux.org> 2.0.3-alt0.M70P.1
 - Backport to p7 branch new version
 
