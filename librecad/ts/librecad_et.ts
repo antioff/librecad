@@ -68,6 +68,41 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished">Määra esimene punkt</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Loobu</translation>
+    </message>
+    <message>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished">Määra järgmine juhtpunkt või [%1]</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Tagasi</translation>
+    </message>
+    <message>
+        <source>Specify next control point</source>
+        <translation type="unfinished">Määra järgmine juhtpunkt</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished">Ei saa tühistada: elemente pole veel piisavalt.</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -424,7 +459,7 @@ Salvesta nüüd oma töö.</translation>
     </message>
     <message>
         <source>&amp;Spline</source>
-        <translation type="obsolete">&amp;Kõver</translation>
+        <translation>&amp;Kõver</translation>
     </message>
     <message>
         <source>Running script &apos;%1&apos;</source>
@@ -1128,6 +1163,10 @@ Auto-save disabled.</source>
         <source>&amp;Selection pointer</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -1818,7 +1857,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Ümarda</translation>
+        <translation type="obsolete">Ümarda</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -1883,6 +1922,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Lengthen</source>
         <translation type="unfinished">Pikenda</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2086,6 +2129,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Spline</source>
         <translation>Kõver</translation>
+    </message>
+    <message>
+        <source>Interpolation Spline</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4335,6 +4382,14 @@ Neid sätteid saab hiljem muuta QCad-i dialoogis Sätted.</translation>
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8173,6 +8228,10 @@ Määra alguspunkt või [keskpunkt]</translation>
         <source>Hatch Error: Undefined Error!</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Total hatch area = %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawImage</name>
@@ -9721,7 +9780,7 @@ Määra alguspunkt või [keskpunkt]</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Entity must be a line, arc, circle or ellipse.</source>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10065,7 +10124,7 @@ Määra alguspunkt või [keskpunkt]</translation>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>Ü&amp;marda</translation>
+        <translation type="obsolete">Ü&amp;marda</translation>
     </message>
     <message>
         <source>Round Entities</source>
@@ -10094,6 +10153,10 @@ Määra alguspunkt või [keskpunkt]</translation>
     <message>
         <source>Cancel</source>
         <translation>Loobu</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12060,6 +12123,19 @@ Määra alguspunkt või [keskpunkt]</translation>
     </message>
     <message>
         <source>rv</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

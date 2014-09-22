@@ -108,8 +108,7 @@ public:
                              double angle1, double angle2,
                              bool reversed) = 0;
         virtual void drawImg(QImage& img, const RS_Vector& pos,
-            double angle, const RS_Vector& factor,
-            int sx, int sy, int sw, int sh) = 0;
+            double angle, const RS_Vector& factor) = 0;
 
     virtual void drawTextH(int x1, int y1, int x2, int y2,
                            const QString& text) = 0;
@@ -127,12 +126,14 @@ public:
     virtual void drawPath ( const QPainterPath & path ) = 0;
     virtual void drawHandle(const RS_Vector& p, const RS_Color& c, int size=-1);
 
-    virtual RS_Pen getPen() = 0;
+    virtual RS_Pen getPen() const = 0;
     virtual void setPen(const RS_Pen& pen) = 0;
     virtual void setPen(const RS_Color& color) = 0;
     virtual void setPen(int r, int g, int b) = 0;
     virtual void disablePen() = 0;
+    virtual const QBrush& brush() const = 0;
     virtual void setBrush(const RS_Color& color) = 0;
+    virtual void setBrush(const QBrush& color) = 0;
     virtual void drawPolygon(const QPolygon& a, Qt::FillRule rule=Qt::WindingFill) = 0;
     virtual void erase() = 0;
     virtual int getWidth() = 0;

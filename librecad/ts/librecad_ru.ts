@@ -35,35 +35,71 @@
     <name>LC_ActionDrawCircle2PR</name>
     <message>
         <source>2 Points, Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>По двум точкам и радиусу</translation>
     </message>
     <message>
         <source>radius=%1 is too small for points selected
 distance between points=%2 is larger than diameter=%3</source>
-        <translation type="unfinished"></translation>
+        <translation>радиус %1 слишком мал для выбранных точек
+расстояние между точками %2 больше диаметра %3</translation>
     </message>
     <message>
         <source>Select from two possible circle centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите из двух возможных центров</translation>
     </message>
     <message>
         <source>Specify first point</source>
-        <translation type="unfinished">Укажите первую точку</translation>
+        <translation>Укажите первую точку</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Укажите вторую точку</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation>Укажите центр окружности</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished">Укажите первую контрольную точку</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation type="unfinished">Отмена</translation>
     </message>
     <message>
-        <source>Specify second point</source>
-        <translation type="unfinished">Укажите вторую точку</translation>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished">Укажите следующую контрольную точку или [%1]</translation>
     </message>
     <message>
         <source>Back</source>
         <translation type="unfinished">Назад</translation>
     </message>
     <message>
-        <source>Select circle center</source>
+        <source>Specify next control point</source>
+        <translation type="unfinished">Укажите следующую контрольную точку</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -587,6 +623,10 @@ Auto-save disabled.</source>
     <message>
         <source>Help files not found</source>
         <translation>Не найдены файлы справки</translation>
+    </message>
+    <message>
+        <source>&amp;Spline</source>
+        <translation type="unfinished">&amp;Кривая</translation>
     </message>
 </context>
 <context>
@@ -2112,6 +2152,10 @@ Auto-save disabled.</source>
         <source>&amp;OnEntity</source>
         <translation type="obsolete">На к&amp;ривой</translation>
     </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -2125,7 +2169,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Current Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Текущий слой</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2227,7 +2271,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
-        <translation>Переимнование блока невозможно. Блок с именем &quot;%1&quot; уже существует.</translation>
+        <translation>Переименование блока невозможно. Блок «%1» уже существует.</translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -2764,7 +2808,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Polylines&quot;</source>
-        <translation>Показать панель &quot;Полилинии&quot;</translation>
+        <translation>Показать панель «Ломаные»</translation>
     </message>
     <message>
         <source>Draw Splines</source>
@@ -2851,7 +2895,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Скругление</translation>
+        <translation type="obsolete">Скругление</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -2915,7 +2959,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Lengthen</source>
-        <translation type="unfinished">Удлиннить</translation>
+        <translation>Удлинить</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2937,7 +2985,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_CadToolBarPolylines</name>
     <message>
         <source>Polylines</source>
-        <translation>Полилинии</translation>
+        <translation>Ломаные</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2945,7 +2993,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Create Polyline</source>
-        <translation>Создать полилинию</translation>
+        <translation>Создать ломаную</translation>
     </message>
     <message>
         <source>Delete between two nodes</source>
@@ -3120,6 +3168,10 @@ p, li { white-space: pre-wrap; }
         <source>Spline</source>
         <translation>Сплайн</translation>
     </message>
+    <message>
+        <source>Interpolation Spline</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CircleOptions</name>
@@ -3269,11 +3321,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;Copy</source>
-        <translation type="unfinished">&amp;Копировать</translation>
+        <translation>&amp;Копировать</translation>
     </message>
     <message>
         <source>select&amp;All</source>
-        <translation type="unfinished"></translation>
+        <translation>Выбрать &amp;все</translation>
     </message>
 </context>
 <context>
@@ -3334,11 +3386,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>⌀</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀</translation>
     </message>
     <message utf8="true">
         <source>π</source>
-        <translation type="unfinished"></translation>
+        <translation>π</translation>
     </message>
 </context>
 <context>
@@ -3385,11 +3437,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>⌀ (Diameter)</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀ (диаметр)</translation>
     </message>
     <message utf8="true">
         <source>π (Pi)</source>
-        <translation type="unfinished"></translation>
+        <translation>π («пи»)</translation>
     </message>
 </context>
 <context>
@@ -4513,7 +4565,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀ (диаметр)</translation>
     </message>
 </context>
 <context>
@@ -5057,7 +5109,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выравнивание текста.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Выравнивание текста.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -5356,30 +5408,38 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>#00FFFF</source>
-        <translation type="unfinished"></translation>
+        <translation>#00FFFF</translation>
     </message>
     <message>
         <source>#0000FF</source>
-        <translation type="unfinished"></translation>
+        <translation>#0000FF</translation>
     </message>
     <message>
         <source>#FFFF00</source>
-        <translation type="unfinished"></translation>
+        <translation>#FFFF00</translation>
     </message>
     <message>
         <source>#FF00FF</source>
-        <translation type="unfinished"></translation>
+        <translation>#FF00FF</translation>
     </message>
     <message>
         <source>St&amp;art Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Цвет маркера &amp;начала:</translation>
     </message>
     <message>
         <source>&amp;Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Цвет маркера &amp;продолжения:</translation>
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
+        <translation>Цвет маркера &amp;конца:</translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5824,7 +5884,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Pi (π)</source>
-        <translation>Число Пи (π)</translation>
+        <translation>π («пи»)</translation>
     </message>
     <message utf8="true">
         <source>Pound (£)</source>
@@ -6368,7 +6428,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀ (диаметр)</translation>
     </message>
 </context>
 <context>
@@ -6488,7 +6548,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Untitled</source>
-        <translation type="unfinished"></translation>
+        <translation>Безымянный</translation>
     </message>
 </context>
 <context>
@@ -6774,11 +6834,12 @@ The contents of a Help Layer should not appear in printout.</source>
     <message>
         <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Construction Layer should not appear in printout.</source>
-        <translation type="unfinished"></translation>
+        <translation>Вспомогательный слой содержит бесконечные прямые, предназначенные для геометрических построений.
+Содержимое вспомогательного слоя не выводится на печать.</translation>
     </message>
     <message>
         <source>Construction Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Вспомогательный слой</translation>
     </message>
 </context>
 <context>
@@ -7240,7 +7301,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Distance from original polyline</source>
-        <translation>Расстояние от базовой полилинии</translation>
+        <translation>Расстояние от базовой ломаной</translation>
     </message>
     <message>
         <source>Copies:</source>
@@ -7747,11 +7808,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer &quot;%1&quot; and all entities on it will be removed.</source>
-        <translation>Слой &quot;%1&quot; и все объекты на нем будут удалены.</translation>
+        <translation>Слой «%1» и все объекты на нём будут удалены.</translation>
     </message>
     <message>
         <source>Layer &quot;%1&quot; can never be removed.</source>
-        <translation>Слой &quot;%1&quot; никогда удалить нельзя.</translation>
+        <translation>Слой «%1» никогда нельзя удалить.</translation>
     </message>
     <message>
         <source>Layer Dialog</source>
@@ -7763,7 +7824,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Block &quot;%1&quot; and all its entities will be removed.</source>
-        <translation>Блок &quot;%1&quot; и все его объекты будут удалены.</translation>
+        <translation>Блок «%1» и все его объекты будут удалены.</translation>
     </message>
     <message>
         <source>Layer Properties</source>
@@ -7771,7 +7832,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Layer with a name &quot;%1&quot; already exists. Please specify a different name.</source>
-        <translation>Слой с именем &quot;%1&quot; уже существует. Укажите, пожалуйста, другое имя.</translation>
+        <translation>Слой «%1» уже существует. Укажите другое имя.</translation>
     </message>
 </context>
 <context>
@@ -8052,7 +8113,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Old Drawing Exchange %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Старый DXF %1</translation>
     </message>
     <message>
         <source>Opened dwg file version %1.</source>
@@ -8100,11 +8161,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Изменён файл на диске. Для избежания потери данных сохраните в файл с другим именем! Файл изменён: %1</translation>
     </message>
     <message>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка штриховки из-за расстояния %1 между (%2; %3) и (%4; %5)</translation>
     </message>
 </context>
 <context>
@@ -8149,7 +8210,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>&amp;Create Block</source>
-        <translation>&amp;Создать блок</translation>
+        <translation>Созда&amp;ть блок</translation>
     </message>
 </context>
 <context>
@@ -8669,7 +8730,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify startpoint or [center]</source>
-        <translation type="unfinished"></translation>
+        <translation>Укажите начальную точку или [центр]</translation>
     </message>
 </context>
 <context>
@@ -8848,14 +8909,14 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>radius=%1 is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>радиус %1 не действителен</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleInscribe</name>
     <message>
         <source>Circle &amp;Inscribed</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Вписанная</translation>
     </message>
     <message>
         <source>Specify the first line</source>
@@ -9030,7 +9091,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Точки не обеспечивают однозначности построения эллипса</translation>
     </message>
 </context>
 <context>
@@ -9190,7 +9251,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation type="unfinished"></translation>
+        <translation>Точки не обеспечивают однозначности построения эллипса</translation>
     </message>
 </context>
 <context>
@@ -9217,22 +9278,26 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Hatch Error: Invalid contour found!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка штриховки: неверный контур!</translation>
     </message>
     <message>
         <source>Hatch Error: Pattern not found!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка штриховки: вид штриховки не найден!</translation>
     </message>
     <message>
         <source>Hatch Error: Contour or pattern too small!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка штриховки: контур или вид штриховки слишком мал!</translation>
     </message>
     <message>
         <source>Hatch Error: Contour too big!</source>
-        <translation type="unfinished"></translation>
+        <translation>Ошибка штриховки: контур слишком велик!</translation>
     </message>
     <message>
         <source>Hatch Error: Undefined Error!</source>
+        <translation>Ошибка штриховки: непредусмотренная ошибка!</translation>
+    </message>
+    <message>
+        <source>Total hatch area = %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9327,7 +9392,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Cannot redo: Not previous line segment defined.</source>
-        <translation type="unfinished"></translation>
+        <translation>Невозможно повторить: не определен предыдущий сегмент линии.</translation>
     </message>
 </context>
 <context>
@@ -9502,7 +9567,7 @@ Do you want to replace it?</source>
     <name>RS_ActionDrawLineOrthTan</name>
     <message>
         <source>Tangent &amp;Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Перпендикулярно касательной</translation>
     </message>
     <message>
         <source>Select a line</source>
@@ -9537,7 +9602,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Not a valid number. Try 1..99</source>
-        <translation>Недопустимое число. Попробуйте 1..99</translation>
+        <translation>Недопустимое число. Попробуйте от 1 до 99</translation>
     </message>
     <message>
         <source>Specify Distance &lt;%1&gt; or select entity or [%2]</source>
@@ -9592,7 +9657,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Not a valid number. Try 1..99</source>
-        <translation>Недопустимое число. Попробуйте 1..99</translation>
+        <translation>Недопустимое число. Попробуйте от 1 до 99</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -9705,11 +9770,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Enter number:</source>
-        <translation type="unfinished">Введите число:</translation>
+        <translation>Введите число:</translation>
     </message>
     <message>
         <source>Not a valid number. Try 1..9999</source>
-        <translation type="unfinished">Недопустимое число. Попробуйте 1..9999</translation>
+        <translation>Недопустимое число. Попробуйте от 1 до 9999</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -9740,11 +9805,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Number:</source>
-        <translation type="unfinished"></translation>
+        <translation>Количество:</translation>
     </message>
     <message>
         <source>Not a valid number. Try 1..9999</source>
-        <translation type="unfinished">Недопустимое число. Попробуйте 1..9999</translation>
+        <translation>Недопустимое число. Попробуйте от 1 до 9999</translation>
     </message>
     <message>
         <source>Not a valid expression.</source>
@@ -10309,7 +10374,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source> or %1%2</source>
-        <translation type="unfinished"></translation>
+        <translation> или %1%2</translation>
     </message>
 </context>
 <context>
@@ -10635,7 +10700,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>(Un-)&amp;Lock Relative Zero</source>
-        <translation>Вкл./В&amp;ыкл. относительный ноль</translation>
+        <translation>Вкл. / в&amp;ыкл. относительный ноль</translation>
     </message>
     <message>
         <source>(Un-)Lock relative Zero</source>
@@ -10760,7 +10825,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Entity must be a line, arc, circle or ellipse.</source>
-        <translation>Объект может быть линией, дугой, окружностью или эллипсом.</translation>
+        <translation type="obsolete">Объект может быть линией, дугой, окружностью или эллипсом.</translation>
+    </message>
+    <message>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10965,7 +11034,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Invalid number of copies, use %1 </source>
-        <translation type="unfinished"></translation>
+        <translation>Неверное количество копий, используйте %1 </translation>
     </message>
 </context>
 <context>
@@ -11127,11 +11196,15 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>&amp;Скругление</translation>
+        <translation type="obsolete">&amp;Скругление</translation>
     </message>
     <message>
         <source>Round Entities</source>
         <translation type="obsolete">Элементы скругления</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11279,7 +11352,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>&amp;Lengthen</source>
-        <translation>У&amp;длиннить</translation>
+        <translation>У&amp;длинить</translation>
     </message>
     <message>
         <source>Lengthen by a given amount</source>
@@ -11329,7 +11402,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>set to top</source>
-        <translation type="unfinished"></translation>
+        <translation>на верх</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11337,7 +11410,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Choose entity for order</source>
-        <translation type="unfinished"></translation>
+        <translation>Укажите объект для упорядочивания</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11403,7 +11476,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Объект не найден.</translation>
+        <translation>Объект не найден.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
@@ -11419,7 +11492,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify next point or [%1]</source>
-        <translation type="unfinished">Укажите следующую точку или [%1]</translation>
+        <translation>Укажите следующую точку или [%1]</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11427,7 +11500,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify next point</source>
-        <translation type="unfinished">Укажите следующую точку</translation>
+        <translation>Укажите следующую точку</translation>
     </message>
     <message>
         <source>Can not append nodes in a closed polyline.</source>
@@ -11442,7 +11515,7 @@ Do you want to replace it?</source>
     <name>RS_ActionPolylineDel</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11458,7 +11531,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Объект не найден.</translation>
+        <translation>Объект не найден.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
@@ -11478,18 +11551,18 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Deleting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Некорректная удаляемая точка.</translation>
     </message>
     <message>
         <source>Deleting point is not on entity.</source>
-        <translation type="unfinished">Удаляемая точка не принадлежит объекту.</translation>
+        <translation>Удаляемая точка не принадлежит объекту.</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionPolylineDelBetween</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11505,7 +11578,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Объект не найден.</translation>
+        <translation>Объект не найден.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
@@ -11513,7 +11586,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Deletinging point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Некорректная удаляемая точка.</translation>
     </message>
     <message>
         <source>Deleting point is not on entity.</source>
@@ -11537,7 +11610,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Deleting point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Некорректная удаляемая точка.</translation>
     </message>
 </context>
 <context>
@@ -11552,7 +11625,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Объект не найден.</translation>
+        <translation>Объект не найден.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
@@ -11564,7 +11637,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
 </context>
 <context>
@@ -11575,11 +11648,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation type="unfinished">Создать ломаную из существующих отрезков</translation>
+        <translation>Создать ломаную из существующих отрезков</translation>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Объект не найден.</translation>
+        <translation>Объект не найден.</translation>
     </message>
     <message>
         <source>Choose one of the segments on the original polyline</source>
@@ -11587,7 +11660,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Entity must be a line, arc or polyline.</source>
@@ -11602,7 +11675,7 @@ Do you want to replace it?</source>
     <name>RS_ActionPolylineTrim</name>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Back</source>
@@ -11618,7 +11691,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>No Entity found.</source>
-        <translation type="unfinished">Объект не найден.</translation>
+        <translation>Объект не найден.</translation>
     </message>
     <message>
         <source>Entity must be a polyline.</source>
@@ -11626,7 +11699,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specifying point is invalid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Указанная точка недопустима.</translation>
     </message>
     <message>
         <source>No Segment found on entity.</source>
@@ -11634,7 +11707,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify polyline to trim</source>
-        <translation>Укажите полилинию для подгона</translation>
+        <translation>Укажите ломаную для подгона</translation>
     </message>
     <message>
         <source>Specify first segment</source>
@@ -11668,11 +11741,11 @@ Do you want to replace it?</source>
     <name>RS_ActionSelect</name>
     <message>
         <source>Select to modify attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите для изменения атрибутов</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Select to delete</source>
@@ -11684,7 +11757,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to move</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите для перемещения</translation>
     </message>
     <message>
         <source>Select to rotate</source>
@@ -11692,7 +11765,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to scale</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите для масштабирования</translation>
     </message>
     <message>
         <source>Select to mirror</source>
@@ -11704,11 +11777,11 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select for two axis rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите для двухосного вращения</translation>
     </message>
     <message>
         <source>Select to explode text</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите для разрушения текста</translation>
     </message>
     <message>
         <source>Select to create block</source>
@@ -11720,7 +11793,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите объекты для вырезки</translation>
     </message>
     <message>
         <source>No entity selected!</source>
@@ -11728,15 +11801,15 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Select to create offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите для смещения</translation>
     </message>
     <message>
         <source>Select entities to order</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите объекты для упорядочивания</translation>
     </message>
     <message>
         <source>Select to explode block</source>
-        <translation type="unfinished"></translation>
+        <translation>Выберите блок для разрушения</translation>
     </message>
     <message>
         <source>Select to revert direction</source>
@@ -11925,7 +11998,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Click and drag for the selection window</source>
-        <translation type="unfinished"></translation>
+        <translation>Нажмите и растяните рамку для выбора</translation>
     </message>
 </context>
 <context>
@@ -11952,7 +12025,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Set &amp;Relative Zero</source>
-        <translation type="unfinished"></translation>
+        <translation>Установить &amp;относительный ноль</translation>
     </message>
 </context>
 <context>
@@ -12071,7 +12144,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Отмена</translation>
+        <translation>Отмена</translation>
     </message>
     <message>
         <source>Zoom panning</source>
@@ -12925,6 +12998,19 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>rv</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

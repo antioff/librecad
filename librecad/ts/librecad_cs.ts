@@ -35,35 +35,71 @@
     <name>LC_ActionDrawCircle2PR</name>
     <message>
         <source>2 Points, Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>2 body, poloměr</translation>
     </message>
     <message>
         <source>radius=%1 is too small for points selected
 distance between points=%2 is larger than diameter=%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Pro vybrané body je poloměr=%1 příliš malý
+Vzdálenost mezi body=%2 je větší než průměr=%3</translation>
     </message>
     <message>
         <source>Select from two possible circle centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Vyberte mezi dvěma možnými umístěními středu kružnice</translation>
     </message>
     <message>
         <source>Specify first point</source>
+        <translation>Zadejte první bod</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Zadejte druhý bod</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Zpět</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation>Zadejte střed kružnice</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished">Zadejte první řídicí bod</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation type="unfinished">Zrušit</translation>
     </message>
     <message>
-        <source>Specify second point</source>
-        <translation type="unfinished">Zadejte druhý bod</translation>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished">Zadejte další řídicí bod nebo [%1]</translation>
     </message>
     <message>
         <source>Back</source>
         <translation type="unfinished">Zpět</translation>
     </message>
     <message>
-        <source>Select circle center</source>
+        <source>Specify next control point</source>
+        <translation type="unfinished">Zadejte další řídicí bod</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -579,6 +615,10 @@ Automatické ukládání bylo vypnuto.</translation>
     <message>
         <source>Help files not found</source>
         <translation>Soubory nápovědy nenalezeny</translation>
+    </message>
+    <message>
+        <source>&amp;Spline</source>
+        <translation type="unfinished">S&amp;plajna</translation>
     </message>
 </context>
 <context>
@@ -2104,20 +2144,24 @@ Automatické ukládání bylo vypnuto.</translation>
         <source>&amp;Selection pointer</source>
         <translation>&amp;Ukazatel výběru</translation>
     </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
     <message>
         <source>Selection</source>
-        <translation type="unfinished">Výběr</translation>
+        <translation>Výběr</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Current Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktuální hladina</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2125,7 +2169,11 @@ Automatické ukládání bylo vypnuto.</translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Název aktuální aktivní hladiny&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2445,7 +2493,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Kružnice zadaná dvěma body a poloměrem&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2815,7 +2863,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Zaoblit</translation>
+        <translation type="obsolete">Zaoblit</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -2879,7 +2927,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Lengthen</source>
-        <translation type="unfinished">Prodloužit</translation>
+        <translation>Prodloužit</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3084,6 +3136,10 @@ p, li { white-space: pre-wrap; }
         <source>Spline</source>
         <translation>Splajna</translation>
     </message>
+    <message>
+        <source>Interpolation Spline</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_CircleOptions</name>
@@ -3233,11 +3289,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;Copy</source>
-        <translation type="unfinished">&amp;Kopírovat</translation>
+        <translation>&amp;Kopírovat</translation>
     </message>
     <message>
         <source>select&amp;All</source>
-        <translation type="unfinished"></translation>
+        <translation>Vybrat &amp;vše</translation>
     </message>
 </context>
 <context>
@@ -3298,11 +3354,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>⌀</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀</translation>
     </message>
     <message utf8="true">
         <source>π</source>
-        <translation type="unfinished"></translation>
+        <translation>π</translation>
     </message>
 </context>
 <context>
@@ -3349,11 +3405,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>⌀ (Diameter)</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀ (průměr)</translation>
     </message>
     <message utf8="true">
         <source>π (Pi)</source>
-        <translation type="unfinished"></translation>
+        <translation>π (pí)</translation>
     </message>
 </context>
 <context>
@@ -4477,7 +4533,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměr (⌀)</translation>
     </message>
 </context>
 <context>
@@ -5349,6 +5405,14 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     <message>
         <source>&amp;End Handle Color:</source>
         <translation>Barva &amp;koncového úchytu:</translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation>Spouštěcí okno</translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
+        <translation>Zobrazit spouštěcí okno</translation>
     </message>
 </context>
 <context>
@@ -6336,7 +6400,7 @@ Toto nastavení můžete později změnit v dialogu Nastavení programu.</transl
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation>Průměr (⌀)</translation>
     </message>
 </context>
 <context>
@@ -6742,11 +6806,12 @@ Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     <message>
         <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Construction Layer should not appear in printout.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pomocná hladina obsahuje pomocné přímky pro geometrické konstrukce.
+Obsah pomocné hladiny se nezobrazí ve výstupu.</translation>
     </message>
     <message>
         <source>Construction Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Pomocná hladina</translation>
     </message>
 </context>
 <context>
@@ -8072,7 +8137,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
-        <translation type="unfinished"></translation>
+        <translation>Šrafy nebyly vytvořeny kvůli rozestupu=%1 mezi (%2, %3) a (%4, %5)</translation>
     </message>
 </context>
 <context>
@@ -8816,7 +8881,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>radius=%1 is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>poloměr=%1 je neplatný</translation>
     </message>
 </context>
 <context>
@@ -9158,7 +9223,7 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation type="unfinished">Elipsu nelze jednoznačně určit</translation>
+        <translation>Elipsu nelze jednoznačně určit</translation>
     </message>
 </context>
 <context>
@@ -9202,6 +9267,10 @@ Přejete si ho přepsat?</translation>
     <message>
         <source>Hatch Error: Undefined Error!</source>
         <translation>Chyba šraf: Neznámá chyba!</translation>
+    </message>
+    <message>
+        <source>Total hatch area = %1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10744,7 +10813,11 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>Entity must be a line, arc, circle or ellipse.</source>
-        <translation>Prvkem musí být úsečka, oblouk nebo kružnice.</translation>
+        <translation type="obsolete">Prvkem musí být úsečka, oblouk nebo kružnice.</translation>
+    </message>
+    <message>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11111,11 +11184,15 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>Z&amp;aoblit</translation>
+        <translation type="obsolete">Z&amp;aoblit</translation>
     </message>
     <message>
         <source>Round Entities</source>
         <translation type="obsolete">Vytvoří zaoblení mezi prvky</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13054,47 +13131,60 @@ Přejete si ho přepsat?</translation>
     </message>
     <message>
         <source>re</source>
-        <translation>obd</translation>
+        <translation>os</translation>
     </message>
     <message>
         <source>re</source>
         <comment>modify - revert direction</comment>
-        <translation>obd</translation>
+        <translation>os</translation>
     </message>
     <message>
         <source>rn</source>
         <comment>restrict - nothing</comment>
-        <translation type="unfinished"></translation>
+        <translation>bom</translation>
     </message>
     <message>
         <source>rn</source>
-        <translation type="unfinished"></translation>
+        <translation>bom</translation>
     </message>
     <message>
         <source>rr</source>
         <comment>restrict - orthogonal</comment>
-        <translation type="unfinished"></translation>
+        <translation>pk</translation>
     </message>
     <message>
         <source>rr</source>
-        <translation type="unfinished"></translation>
+        <translation>pk</translation>
     </message>
     <message>
         <source>rh</source>
         <comment>restrict - horizontal</comment>
-        <translation type="unfinished"></translation>
+        <translation>pv</translation>
     </message>
     <message>
         <source>rh</source>
-        <translation type="unfinished"></translation>
+        <translation>pv</translation>
     </message>
     <message>
         <source>rv</source>
         <comment>restrict - vertical</comment>
-        <translation type="unfinished"></translation>
+        <translation>ps</translation>
     </message>
     <message>
         <source>rv</source>
+        <translation>ps</translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

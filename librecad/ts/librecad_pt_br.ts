@@ -5,35 +5,71 @@
     <name>LC_ActionDrawCircle2PR</name>
     <message>
         <source>2 Points, Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>2 Pontos, Raio</translation>
     </message>
     <message>
         <source>radius=%1 is too small for points selected
 distance between points=%2 is larger than diameter=%3</source>
-        <translation type="unfinished"></translation>
+        <translation>raio=%1 é muito pequeno para os pontos selecionados
+distância entre pontos=%2 maior que o diâmetro=%3</translation>
     </message>
     <message>
         <source>Select from two possible circle centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecione à partir dos dois possíveis centros dos círculos</translation>
     </message>
     <message>
         <source>Specify first point</source>
+        <translation>Especifique o primeiro ponto</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Specify second point</source>
+        <translation>Especifique o segundo ponto</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation>Desfazer</translation>
+    </message>
+    <message>
+        <source>Select circle center</source>
+        <translation>Selecione o centro do círculo</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished">Especifique o primeiro ponto de controle</translation>
     </message>
     <message>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Specify second point</source>
-        <translation type="unfinished">Especifique o segundo ponto</translation>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished">Especifique o próximo ponto de controle ou [%1]</translation>
     </message>
     <message>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Select circle center</source>
+        <source>Specify next control point</source>
+        <translation type="unfinished">Especificar próximo ponto de controle</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished">Não foi possível desfazer: Ainda não há entidades suficientes definidas.</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -238,7 +274,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Spline</source>
-        <translation type="obsolete">&amp;Linha suave</translation>
+        <translation>&amp;Linha suave</translation>
     </message>
     <message>
         <source>Order QCAD Professional from the RibbonSoft web site</source>
@@ -669,20 +705,24 @@ Salvamento automático desabilitado.</translation>
         <source>Restrict &amp;Vertically</source>
         <translation type="obsolete">Restrinja &amp;Vertical</translation>
     </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
     <message>
         <source>Selection</source>
-        <translation type="unfinished">Seleção</translation>
+        <translation>Seleção</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Current Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Camada atual</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -690,7 +730,11 @@ Salvamento automático desabilitado.</translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Nome da camada ativa atual&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -749,7 +793,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_BevelOptions</name>
     <message>
         <source>Trim</source>
-        <translation>Aparar</translation>
+        <translation>Aparar linha no limite</translation>
     </message>
     <message>
         <source>Length 1:</source>
@@ -1026,7 +1070,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Círculo com 2 pontos e raio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1360,7 +1404,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Arredondar</translation>
+        <translation type="obsolete">Arredondar</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -1372,7 +1416,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim / Extend</source>
-        <translation>Aparar / Estender</translation>
+        <translation>Aparar linha no limite</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -1400,7 +1444,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim / Extend two</source>
-        <translation>Aparar / Estender duas</translation>
+        <translation>Manter aparado</translation>
     </message>
     <message>
         <source>Divide</source>
@@ -1440,6 +1484,10 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Lengthen</source>
+        <translation>Estender</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1592,6 +1640,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Splines</source>
         <translation>Linhas suaves</translation>
+    </message>
+    <message>
+        <source>Interpolation Spline</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -1750,11 +1802,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&amp;Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Copiar</translation>
     </message>
     <message>
         <source>select&amp;All</source>
-        <translation type="unfinished"></translation>
+        <translation>selecione&amp;Todos</translation>
     </message>
 </context>
 <context>
@@ -1878,11 +1930,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>⌀</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀</translation>
     </message>
     <message utf8="true">
         <source>π</source>
-        <translation type="unfinished"></translation>
+        <translation>π</translation>
     </message>
 </context>
 <context>
@@ -1929,11 +1981,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message utf8="true">
         <source>⌀ (Diameter)</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀ (Diâmetro)</translation>
     </message>
     <message utf8="true">
         <source>π (Pi)</source>
-        <translation type="unfinished"></translation>
+        <translation>π (Pi)</translation>
     </message>
 </context>
 <context>
@@ -3263,7 +3315,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation>Diâmetro (⌀)</translation>
     </message>
 </context>
 <context>
@@ -4434,6 +4486,14 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     <message>
         <source>&amp;End Handle Color:</source>
         <translation>&amp;Finalizar manipulação de cor:</translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6089,7 +6149,7 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation>Diâmetro (⌀)</translation>
     </message>
 </context>
 <context>
@@ -6561,11 +6621,12 @@ O conteúdo de uma camada de ajuda não aparecerá na impressão.</translation>
     <message>
         <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Construction Layer should not appear in printout.</source>
-        <translation type="unfinished"></translation>
+        <translation>A nova camada tinha entidades de retas ao infinito a serem utilizadas na criação de um polígono.
+ O conteúdo da nova camada não será visualizada na impressão.</translation>
     </message>
     <message>
         <source>Construction Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Nova camada</translation>
     </message>
 </context>
 <context>
@@ -7639,7 +7700,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Restrict Nothing</source>
-        <translation>Nenhuma restrição</translation>
+        <translation>Sem restrição</translation>
     </message>
     <message>
         <source>Set relative zero position</source>
@@ -8757,7 +8818,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
-        <translation type="unfinished"></translation>
+        <translation>A hachura falhou no intervalo=%1 entre (%2, %3) e (%4, %5)</translation>
     </message>
 </context>
 <context>
@@ -9561,7 +9622,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>radius=%1 is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>raio=%1inválido</translation>
     </message>
 </context>
 <context>
@@ -9913,7 +9974,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation type="unfinished">Não é possível determinar uma elipse única</translation>
+        <translation>Não é possível determinar uma única elipse</translation>
     </message>
 </context>
 <context>
@@ -9957,6 +10018,10 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Hatch Error: Undefined Error!</source>
         <translation>Erro de Hachura: Erro indefinido!</translation>
+    </message>
+    <message>
+        <source>Total hatch area = %1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11482,7 +11547,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Entity must be a line, arc, circle or ellipse.</source>
-        <translation>A entidade deve ser uma linha, arco, círculo ou elipse.</translation>
+        <translation type="obsolete">A entidade deve ser uma linha, arco, círculo ou elipse.</translation>
     </message>
     <message>
         <source>Cutting point is invalid.</source>
@@ -11507,6 +11572,10 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Back</source>
         <translation>Retornar</translation>
+    </message>
+    <message>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11944,7 +12013,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>&amp;Arredondar</translation>
+        <translation type="obsolete">&amp;Arredondar</translation>
     </message>
     <message>
         <source>Enter radius:</source>
@@ -11961,6 +12030,10 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Specify first entity</source>
         <translation>Especifique a primeira entidade</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12097,7 +12170,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>&amp;Trim Two</source>
-        <translation>&amp;Aparar duas</translation>
+        <translation>&amp;Manter aparado</translation>
     </message>
 </context>
 <context>
@@ -14089,37 +14162,50 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>rn</source>
         <comment>restrict - nothing</comment>
-        <translation type="unfinished"></translation>
+        <translation>rn</translation>
     </message>
     <message>
         <source>rn</source>
-        <translation type="unfinished"></translation>
+        <translation>rn</translation>
     </message>
     <message>
         <source>rr</source>
         <comment>restrict - orthogonal</comment>
-        <translation type="unfinished"></translation>
+        <translation>rr</translation>
     </message>
     <message>
         <source>rr</source>
-        <translation type="unfinished"></translation>
+        <translation>rr</translation>
     </message>
     <message>
         <source>rh</source>
         <comment>restrict - horizontal</comment>
-        <translation type="unfinished"></translation>
+        <translation>rh</translation>
     </message>
     <message>
         <source>rh</source>
-        <translation type="unfinished"></translation>
+        <translation>rh</translation>
     </message>
     <message>
         <source>rv</source>
         <comment>restrict - vertical</comment>
-        <translation type="unfinished"></translation>
+        <translation>rv</translation>
     </message>
     <message>
         <source>rv</source>
+        <translation>rv</translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

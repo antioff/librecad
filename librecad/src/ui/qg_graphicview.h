@@ -98,6 +98,8 @@ protected:
     virtual void keyPressEvent(QKeyEvent* e);
     virtual void keyReleaseEvent(QKeyEvent* e);
 
+    virtual bool event(QEvent * e);
+
     void paintEvent(QPaintEvent *);
     virtual void resizeEvent(QResizeEvent* e);
 
@@ -131,7 +133,14 @@ protected:
 	QPixmap *PixmapLayer3;  // USed for crosshair and actionitems
 	
 	RS2::RedrawMethod redrawMethod;
+    /**
+     * @brief m_bUpdateLayer
+     * if true, update selected entities, when a layer is selected in the layerwidget
+     */
+    bool m_bUpdateLayer;
 		
+    //! Keep tracks of if we are currently doing a high-resolution scrolling
+    bool isSmoothScrolling;
 };
 
 #endif

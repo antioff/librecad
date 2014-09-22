@@ -155,6 +155,7 @@ public:
         EntityHatch,        /**< Hatch */
         EntityImage,        /**< Image */
         EntitySpline,       /**< Spline */
+        EntitySplinePoints,       /**< SplinePoints */
         EntityOverlayBox,    /**< OverlayBox */
         EntityPreview    /**< Preview Container */
     };
@@ -186,6 +187,7 @@ public:
         ActionFileExport,
         ActionFileClose,
         ActionFilePrint,
+        ActionFilePrintPDF,
         ActionFilePrintPreview,
         ActionFileQuit,
 
@@ -288,6 +290,7 @@ public:
         ActionDrawMText,
         ActionDrawPoint,
         ActionDrawSpline,
+        ActionDrawSplinePoints, //interpolation spline
         ActionDrawPolyline,
         ActionDrawText,
 
