@@ -68,6 +68,41 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished">Adja meg az első irányító pontot</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished">Mégsem</translation>
+    </message>
+    <message>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished">Adja meg a következő pontot, vagy [%1]</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Vissza</translation>
+    </message>
+    <message>
+        <source>Specify next control point</source>
+        <translation type="unfinished">Adja meg a következő irányító pontot</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished">Nem lehet visszavonni: Nincs elég elem.</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -427,7 +462,7 @@ Most elmentheti a munkáját.</translation>
     </message>
     <message>
         <source>&amp;Spline</source>
-        <translation type="obsolete">Görbék</translation>
+        <translation>Görbék</translation>
     </message>
     <message>
         <source>Running script &apos;%1&apos;</source>
@@ -2142,6 +2177,10 @@ Az automatikus mentés kikapcsolva.</translation>
         <source>&amp;OnEntity</source>
         <translation type="obsolete">&amp;Elemen</translation>
     </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -2865,7 +2904,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Lekerekítés</translation>
+        <translation type="obsolete">Lekerekítés</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -2938,6 +2977,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Lengthen</source>
         <translation type="unfinished">Hosszabbítás</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3141,6 +3184,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Spline</source>
         <translation>Görbék</translation>
+    </message>
+    <message>
+        <source>Interpolation Spline</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5588,6 +5635,14 @@ Ezeken később is változtathat a beállítások ablakban.</translation>
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9577,6 +9632,10 @@ Lecseréli?</translation>
         <source>Hatch Error: Undefined Error!</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Total hatch area = %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawImage</name>
@@ -11138,7 +11197,11 @@ Lecseréli?</translation>
     </message>
     <message>
         <source>Entity must be a line, arc, circle or ellipse.</source>
-        <translation>Az elemnek vonalnak, ívnek, körnek, vagy ellipszisnek kell lennie</translation>
+        <translation type="obsolete">Az elemnek vonalnak, ívnek, körnek, vagy ellipszisnek kell lennie</translation>
+    </message>
+    <message>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11513,11 +11576,15 @@ Lecseréli?</translation>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>Le&amp;kerekítés</translation>
+        <translation type="obsolete">Le&amp;kerekítés</translation>
     </message>
     <message>
         <source>Round Entities</source>
         <translation type="obsolete">Elemek lekerekítése</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -13497,6 +13564,19 @@ Lecseréli?</translation>
     </message>
     <message>
         <source>rv</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

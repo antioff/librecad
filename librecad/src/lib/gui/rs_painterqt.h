@@ -69,8 +69,7 @@ public:
                              double a1, double a2,
                              bool reversed);
         virtual void drawImg(QImage& img, const RS_Vector& pos,
-            double angle, const RS_Vector& factor,
-            int sx, int sy, int sw, int sh);
+            double angle, const RS_Vector& factor);
     virtual void drawTextH(int x1, int y1, int x2, int y2,
                            const QString& text);
     virtual void drawTextV(int x1, int y1, int x2, int y2,
@@ -93,13 +92,16 @@ public:
     virtual double getDpmm();
     virtual int getHeight();
 
-    virtual RS_Pen getPen();
+
+    virtual RS_Pen getPen() const;
     virtual void setPen(const RS_Pen& pen);
     virtual void setPen(const RS_Color& color);
     virtual void setPen(int r, int g, int b);
     virtual void disablePen();
     //virtual void setColor(const QColor& color);
+    virtual const QBrush& brush() const;
     virtual void setBrush(const RS_Color& color);
+    virtual void setBrush(const QBrush& color);
 
     virtual void setClipRect(int x, int y, int w, int h);
     virtual void resetClipping();

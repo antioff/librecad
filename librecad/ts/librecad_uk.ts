@@ -38,6 +38,41 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
 </context>
 <context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished">Вкажіть першу контрольну точку</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished">Вкажіть наступну контрольну точку чи [%1]</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Назад</translation>
+    </message>
+    <message>
+        <source>Specify next control point</source>
+        <translation type="unfinished">Вкажіть наступну контрольну точку</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -126,7 +161,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Spline</source>
-        <translation type="obsolete">&amp;Сплайн</translation>
+        <translation>&amp;Сплайн</translation>
     </message>
     <message>
         <source>&amp;Polyline</source>
@@ -2018,6 +2053,10 @@ Auto-save disabled.</source>
         <source>&amp;OnEntity</source>
         <translation type="obsolete">На к&amp;ривій</translation>
     </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_ActiveLayerName</name>
@@ -2770,7 +2809,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Округлення</translation>
+        <translation type="obsolete">Округлення</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -2835,6 +2874,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Lengthen</source>
         <translation type="unfinished">Подовжити</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -3041,6 +3084,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Spline</source>
         <translation>Сплайн</translation>
+    </message>
+    <message>
+        <source>Interpolation Spline</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5329,6 +5376,14 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <source>&amp;End Handle Color:</source>
         <translation>&amp;Колір кінця вибраного: </translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9000,6 +9055,10 @@ Do you want to replace it?</source>
         <source>Hatch Error: Undefined Error!</source>
         <translation>Зловлена помилка: на жаль, не визначена помилка!</translation>
     </message>
+    <message>
+        <source>Total hatch area = %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawImage</name>
@@ -10104,7 +10163,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Entity must be a line, arc, circle or ellipse.</source>
-        <translation>Об’єкт повинен бути лінією, дугою, колом чи еліпсом.</translation>
+        <translation type="obsolete">Об’єкт повинен бути лінією, дугою, колом чи еліпсом.</translation>
     </message>
     <message>
         <source>Cutting point is invalid.</source>
@@ -10129,6 +10188,10 @@ Do you want to replace it?</source>
     <message>
         <source>Back</source>
         <translation>Назад</translation>
+    </message>
+    <message>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10379,7 +10442,7 @@ Do you want to replace it?</source>
     <name>RS_ActionModifyRound</name>
     <message>
         <source>&amp;Round</source>
-        <translation>&amp;Округлення</translation>
+        <translation type="obsolete">&amp;Округлення</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -10404,6 +10467,10 @@ Do you want to replace it?</source>
     <message>
         <source>Cancel</source>
         <translation>Відміна</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12032,6 +12099,19 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>rv</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

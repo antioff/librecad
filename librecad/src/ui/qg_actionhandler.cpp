@@ -83,6 +83,7 @@
 #include "rs_actiondrawmtext.h"
 #include "rs_actiondrawpoint.h"
 #include "rs_actiondrawspline.h"
+#include "lc_actiondrawsplinepoints.h"
 #include "rs_actiondrawtext.h"
 #include "rs_actioneditcopy.h"
 #include "rs_actioneditpaste.h"
@@ -557,6 +558,9 @@ RS_ActionInterface* QG_ActionHandler::setCurrentAction(RS2::ActionType id) {
     case RS2::ActionDrawSpline:
         a = new RS_ActionDrawSpline(*doc, *gv);
         break;
+    case RS2::ActionDrawSplinePoints:
+        a = new LC_ActionDrawSplinePoints(*doc, *gv);
+        break;
     case RS2::ActionDrawMText:
         a = new RS_ActionDrawMText(*doc, *gv);
         break;
@@ -567,7 +571,11 @@ RS_ActionInterface* QG_ActionHandler::setCurrentAction(RS2::ActionType id) {
         a = new RS_ActionSelect(*doc, *gv, RS2::ActionDrawHatchNoSelect);
         break;
     case RS2::ActionDrawHatchNoSelect:
-        a = new RS_ActionDrawHatch(*doc, *gv);
+    {
+        auto p = new RS_ActionDrawHatch(*doc, *gv);
+        p->setShowArea(true);
+        a=p;
+    }
         break;
     case RS2::ActionDrawImage:
         a = new RS_ActionDrawImage(*doc, *gv);
@@ -1443,6 +1451,10 @@ void QG_ActionHandler::slotDrawEllipseInscribe() {
 
 void QG_ActionHandler::slotDrawSpline() {
     setCurrentAction(RS2::ActionDrawSpline);
+}
+
+void QG_ActionHandler::slotDrawSplinePoints() {
+    setCurrentAction(RS2::ActionDrawSplinePoints);
 }
 
 void QG_ActionHandler::slotDrawMText() {

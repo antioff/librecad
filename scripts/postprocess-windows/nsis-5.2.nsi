@@ -150,6 +150,16 @@ Section "Install Section" SecInstall
   SetOutPath "$INSTDIR\resources\qm"
   File "${TRANSLATIONS_DIR}\qt_??.qm"
   File "${TRANSLATIONS_DIR}\qt_??_??.qm"
+  File "${TRANSLATIONS_DIR}\qtbase_??.qm"
+  File /NONFATAL "${TRANSLATIONS_DIR}\qtbase_??_??.qm"
+  File "${TRANSLATIONS_DIR}\qtmultimedia_??.qm"
+  File /NONFATAL "${TRANSLATIONS_DIR}\qtmultimedia_??_??.qm"
+  File "${TRANSLATIONS_DIR}\qtquick1_??.qm"
+  File /NONFATAL "${TRANSLATIONS_DIR}\qtquick1_??_??.qm"
+  File "${TRANSLATIONS_DIR}\qtscript_??.qm"
+  File /NONFATAL "${TRANSLATIONS_DIR}\qtscript_??_??.qm"
+  File "${TRANSLATIONS_DIR}\qtxmlpatterns_??.qm"
+  File /NONFATAL "${TRANSLATIONS_DIR}\qtxmlpatterns_??_??.qm"
   SetOutPath "$INSTDIR"
 
   ;Store installation folder
@@ -169,7 +179,7 @@ Section "Install Section" SecInstall
   ; create add/remove software entries
   WriteRegStr HKLM "${UNINSTKEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKLM "${UNINSTKEY}" "DisplayIcon" "$INSTDIR\LibreCAD.exe"
-  WriteRegStr HKLM "${UNINSTKEY}" "DisplayVersion" "2.0.4"
+  WriteRegStr HKLM "${UNINSTKEY}" "DisplayVersion" "2.0.5"
   WriteRegStr HKLM "${UNINSTKEY}" "Publisher" "LibreCAD Team"
   WriteRegStr HKLM "${UNINSTKEY}" "Version" "2.0"
   WriteRegStr HKLM "${UNINSTKEY}" "HelpLink" "http://librecad.org/cms/home/get-help/forum.html"

@@ -52,11 +52,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Afbryd</translation>
+        <translation>Annuller</translation>
     </message>
     <message>
         <source>Specify second point</source>
-        <translation type="unfinished">Angiv det andet punkt</translation>
+        <translation>Udpeg det andet punkt</translation>
     </message>
     <message>
         <source>Back</source>
@@ -64,6 +64,41 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Select circle center</source>
+        <translation>Udpeg cirklens centrum</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionDrawSplinePoints</name>
+    <message>
+        <source>&amp;Spline through points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify first control point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specify next control point or [%1]</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <translation type="unfinished">Tilbage</translation>
+    </message>
+    <message>
+        <source>Specify next control point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot undo: Not enough entities defined yet.</source>
+        <translation type="unfinished">Kan ikke fortryde: der er ikke defineret nok enheder endnu.</translation>
+    </message>
+    <message>
+        <source>Cannot undo: Nothing could be redone.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -71,29 +106,29 @@ distance between points=%2 is larger than diameter=%3</source>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
-        <translation>Vælg objekt:</translation>
+        <translation>Udpeg objekt:</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Afbryd</translation>
+        <translation>Annuller</translation>
     </message>
 </context>
 <context>
     <name>QC_ActionGetPoint</name>
     <message>
         <source>Specify a point</source>
-        <translation>Angiv et punkt</translation>
+        <translation>Udpeg et punkt</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Afbryd</translation>
+        <translation>Annuller</translation>
     </message>
 </context>
 <context>
     <name>QC_ActionGetSelect</name>
     <message>
         <source>Select objects:</source>
-        <translation>Vælg objekter:</translation>
+        <translation>Udpeg objekter:</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -577,18 +612,22 @@ Auto-save disabled.</source>
         <source>Help files not found</source>
         <translation>Hjælpefil ikke fundet</translation>
     </message>
+    <message>
+        <source>&amp;Spline</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QC_MDIWindow</name>
     <message>
         <source>Do you really want to close the file
 %1?</source>
-        <translation>Vil du virklig lukke denne fil
+        <translation>Vil du virkelig lukke denne fil
 %1?</translation>
     </message>
     <message>
         <source>Do you really want to close the drawing?</source>
-        <translation>Vil du virklig lukke denne tegning?</translation>
+        <translation>Vil du virkelig lukke denne tegning?</translation>
     </message>
     <message>
         <source>Closing Drawing</source>
@@ -1135,6 +1174,10 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Selection pointer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export as PDF</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1812,7 +1855,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Round</source>
-        <translation>Afrund</translation>
+        <translation type="obsolete">Afrund</translation>
     </message>
     <message>
         <source>Bevel</source>
@@ -1885,6 +1928,10 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Lengthen</source>
         <translation type="unfinished">Forlænger</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2087,6 +2134,10 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Spline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Interpolation Spline</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4337,6 +4388,14 @@ De kan altid ændre disse valg senere i dialogen &quot;Rediger&quot; i QCad.</tr
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Splash Window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display Splash</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8174,6 +8233,10 @@ Vil du overskrive den?</translation>
         <source>Hatch Error: Undefined Error!</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Total hatch area = %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawImage</name>
@@ -9698,7 +9761,7 @@ Vil du overskrive den?</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Entity must be a line, arc, circle or ellipse.</source>
+        <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10030,7 +10093,7 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>&amp;Round</source>
-        <translation>Afr&amp;und</translation>
+        <translation type="obsolete">Afr&amp;und</translation>
     </message>
     <message>
         <source>Round Entities</source>
@@ -10059,6 +10122,10 @@ Vil du overskrive den?</translation>
     <message>
         <source>Cancel</source>
         <translation>Afbryd</translation>
+    </message>
+    <message>
+        <source>&amp;Fillet</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -12030,6 +12097,19 @@ Vil du overskrive den?</translation>
     </message>
     <message>
         <source>rv</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>setrelativezero</source>
+        <comment>snap - set relative zero position</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

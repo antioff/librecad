@@ -67,7 +67,7 @@
     <message>
         <location filename="../list/list.cpp" line="61"/>
         <source>Empty Entity</source>
-        <translation>Пустой объект</translation>
+        <translation>Пусто</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="68"/>
@@ -212,7 +212,7 @@
     <message>
         <location filename="../list/list.cpp" line="169"/>
         <source>SOLID</source>
-        <translation type="unfinished"></translation>
+        <translation>СПЛОШНОЙ</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="173"/>
@@ -428,7 +428,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="263"/>
         <source>Point Elevation</source>
-        <translation type="unfinished"></translation>
+        <translation>Отметка выосты</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="263"/>
