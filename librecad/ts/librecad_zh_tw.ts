@@ -137,42 +137,42 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">外掛程式(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="421"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="422"/>
         <source>Running script &apos;%1&apos;</source>
         <translation>執行腳本 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="463"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="464"/>
         <source>Inserting block &apos;%1&apos;</source>
         <translation>插入圖塊 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="628"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="632"/>
         <source>&amp;File</source>
         <translation>檔案(&amp;F)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="652"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="643"/>
         <source>Import</source>
         <translation>匯入</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="694"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="669"/>
         <source>&amp;Edit</source>
         <translation>編輯(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="765"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="711"/>
         <source>&amp;View</source>
         <translation>檢視(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="834"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="748"/>
         <source>&amp;Toolbars</source>
         <translation>工具列(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="866"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="769"/>
         <source>Focus on &amp;Command Line</source>
         <translation>進入指令列(&amp;C)</translation>
     </message>
@@ -181,12 +181,12 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">CTRL+M</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="884"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="786"/>
         <source>&amp;Select</source>
         <translation>選取(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="921"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="802"/>
         <source>&amp;Draw</source>
         <translation>繪圖(&amp;D)</translation>
     </message>
@@ -196,69 +196,68 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">點(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="932"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="811"/>
         <source>&amp;Line</source>
         <translation>線(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1005"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="832"/>
         <source>&amp;Arc</source>
         <translation>弧(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1021"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="840"/>
         <source>&amp;Circle</source>
         <translation>圓(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1057"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="855"/>
         <source>&amp;Ellipse</source>
         <translation>橢圓(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1085"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="865"/>
         <source>&amp;Spline</source>
         <translation>雲形線(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1095"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="871"/>
         <source>&amp;Polyline</source>
         <translation>聚合線(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1160"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1162"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="896"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="898"/>
         <source>&amp;Dimension</source>
         <translation>標註(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1192"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="912"/>
         <source>&amp;Modify</source>
         <translation>修改(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1279"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="937"/>
         <source>&amp;Snap</source>
         <translation>貼齊(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1290"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="948"/>
         <source>&amp;Info</source>
         <translation>資訊(&amp;I)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1318"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="961"/>
         <source>&amp;Layer</source>
         <translation>圖層(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="662"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1349"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="973"/>
         <source>&amp;Block</source>
         <translation>圖塊(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1400"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="996"/>
         <source>&amp;Scripts</source>
         <translation>腳本(&amp;S)</translation>
     </message>
@@ -267,158 +266,163 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">&amp;CAM</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1417"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1013"/>
         <source>About</source>
         <translation>關於</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1424"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1020"/>
         <source>&amp;Manual</source>
         <translation>手冊(&amp;M)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1472"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1068"/>
         <source>Insert Image</source>
         <translation>插入影像</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1561"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1157"/>
         <source>&amp;Window</source>
         <translation>視窗(&amp;W)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1568"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1164"/>
         <source>&amp;Help</source>
         <translation>說明(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1576"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1172"/>
         <source>De&amp;bugging</source>
         <translation>除錯(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1621"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1217"/>
         <source>Pen Selection</source>
         <translation>選擇繪圖筆</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1629"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1225"/>
         <source>Snap Selection</source>
         <translation>選擇捕捉</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1639"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1235"/>
         <source>Tool Options</source>
         <translation>工具選項</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1650"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1246"/>
         <source>CAD Tools</source>
         <translation>CAD 工具</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1819"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1415"/>
         <source>Layer List</source>
         <translation>圖層清單</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1840"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1436"/>
         <source>Block List</source>
         <translation>圖塊清單</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1861"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1457"/>
         <source>Library Browser</source>
         <translation>資料庫瀏覽器</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1870"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1466"/>
         <source>Command line</source>
         <translation>指令列</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1939"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1535"/>
         <source>&amp;%1 %2</source>
         <translation>&amp;%1 %2</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2183"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1780"/>
         <source>Su&amp;b-Window mode</source>
         <translation>子視窗模式(&amp;b)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2186"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1783"/>
         <source>&amp;Cascade</source>
         <translation>重疊顯示(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2188"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1785"/>
         <source>&amp;Tile</source>
         <translation>並排(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2189"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1786"/>
         <source>Tile &amp;Vertically</source>
         <translation>垂直並排(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2190"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1787"/>
         <source>Tile &amp;Horizontally</source>
         <translation>水平並排(&amp;H)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2191"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1788"/>
         <source>Ta&amp;b mode</source>
         <translation>分頁模式(&amp;b)</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2486"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2083"/>
         <source>Creating new file...</source>
         <translation>新建圖檔...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2495"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2092"/>
         <source>Block &apos;%1&apos;</source>
         <translation>圖塊 &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2497"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2094"/>
         <source>unnamed document %1</source>
         <translation>未命名文件 %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2571"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2171"/>
         <source>New Drawing created.</source>
         <translation>新繪圖已建立。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2626"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2226"/>
         <source>New document from template: </source>
         <translation>從模版新建檔案</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2674"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2274"/>
         <source>Select Template aborted</source>
         <translation>選擇模板中止</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2748"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2348"/>
         <source>Opening recent file...</source>
         <translation>開啟最近的檔案...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2824"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2424"/>
         <source>Warning: File already opened : </source>
         <translation>警告：檔案已開啟：</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3969"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3000"/>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3625"/>
         <source>Help files not found</source>
         <translation>未找到幫助資料檔案</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2690"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2857"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2290"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2457"/>
         <source>Cannot open the file
 %1
 Please check the permissions.</source>
@@ -427,38 +431,38 @@ Please check the permissions.</source>
 請檢查檔案權限。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2919"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2520"/>
         <source>Loaded document: </source>
         <translation>載入的文件：</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2926"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2527"/>
         <source>Opening aborted</source>
         <translation>已中止開啟</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2940"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2541"/>
         <source>Saving drawing...</source>
         <translation>繪圖儲存中...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2952"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3011"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2553"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2615"/>
         <source>Saved drawing: %1</source>
         <translation>已儲存繪圖: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2955"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2556"/>
         <source>Cannot save the file </source>
         <translation>無法儲存檔案</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2957"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2558"/>
         <source> , please check the filename and permissions.</source>
         <translation>，請檢查檔案名和權限。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3003"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2607"/>
         <source>Cannot save the file
 %1
 Please check the permissions.</source>
@@ -467,67 +471,77 @@ Please check the permissions.</source>
 請檢查檔案權限。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3877"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3533"/>
         <source>Compiler: Clang %1.%2.%3</source>
         <translation>編譯器: Clang %1.%2.%3</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3879"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3535"/>
         <source>Compiler: GNU GCC %1.%2.%3</source>
         <translation>編譯器: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3881"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3537"/>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
         <translation>編譯器: 微软 MSVC++</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3883"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3539"/>
         <source>Qt Version: %1</source>
         <translation>Qt版本: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3896"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3552"/>
         <source>Please consider donating to LibreCAD to help maintain the source code and website.</source>
         <translation>請考慮捐贈給LibreCAD以幫助保持源代碼和網站。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2983"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2584"/>
         <source>Saving drawing under new filename...</source>
         <translation>以新檔名儲存繪圖...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="631"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="143"/>
+        <source>Draft Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="634"/>
         <source>File</source>
         <translation>檔案</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="697"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="671"/>
         <source>Edit</source>
         <translation>編輯</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="733"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="690"/>
         <source>Draw &amp;Order</source>
         <translation>同層物件次序</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="768"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="713"/>
         <source>View</source>
         <translation>視圖</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3024"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="883"/>
+        <source>&amp;Text</source>
+        <translation type="unfinished">文字(&amp;T)</translation>
+    </message>
+    <message>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2628"/>
         <source>Auto-saving drawing...</source>
         <translation>繪圖自動儲存中...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3032"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2636"/>
         <source>Auto-saved drawing</source>
         <translation>繪圖已自動儲存</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3037"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2641"/>
         <source>Cannot auto-save the file
 %1
 Please check the permissions.
@@ -538,77 +552,77 @@ Auto-save disabled.</source>
 無法自動儲存。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3042"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2646"/>
         <source>Auto-saving failed</source>
         <translation>自動保存失敗</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3055"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2659"/>
         <source>Exporting drawing...</source>
         <translation>正在匯出繪圖...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3093"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2697"/>
         <source>Export as</source>
         <translation>導出為</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3157"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2761"/>
         <source>Exported: %1</source>
         <translation>已匯出: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3197"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2801"/>
         <source>Exporting...</source>
         <translation>匯出...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3285"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2889"/>
         <source>Export complete</source>
         <translation>匯出完成</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3287"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2891"/>
         <source>Export failed!</source>
         <translation>匯出失敗！</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3368"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2972"/>
         <source>Printing...</source>
         <translation>列印...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3464"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3096"/>
         <source>Printing complete</source>
         <translation>列印完成</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3554"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3186"/>
         <source>Print preview for %1</source>
         <translation>預覽列印 %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3621"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3253"/>
         <source>Exiting application...</source>
         <translation>退出程式...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3858"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3514"/>
         <source>None</source>
         <translation>無</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3864"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3520"/>
         <source>About...</source>
         <translation>關於...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3872"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3528"/>
         <source>Version: %1</source>
         <translation>版本: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3874"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3530"/>
         <source>SCM Revision: %1</source>
         <translation>SCM 版本: %1</translation>
     </message>
@@ -621,17 +635,17 @@ Auto-save disabled.</source>
         <translation type="obsolete">SVN 修訂: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3884"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3540"/>
         <source>Compiled on: %1</source>
         <translation>編譯: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3886"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3542"/>
         <source>Program Icons Supplied by</source>
         <translation>程式圖示提供</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3887"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3543"/>
         <source>Splash and Logo supplied by</source>
         <translation>登入畫面與標誌提供</translation>
     </message>
@@ -640,12 +654,12 @@ Auto-save disabled.</source>
         <translation type="obsolete">日期: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3889"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3545"/>
         <source>Modules: %1</source>
         <translation>模組: %1</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3891"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3547"/>
         <source>Main Website : </source>
         <translation>主網站：</translation>
     </message>
@@ -654,12 +668,12 @@ Auto-save disabled.</source>
         <translation type="obsolete">請捐贈 LibreCAD，以幫助維持源碼與其網站。</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3961"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3617"/>
         <source>Help</source>
         <translation>求助</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3969"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="3625"/>
         <source>Bugger, I couldn&apos;t find the helpfiles on the filesystem.</source>
         <translation>報錯，我在檔案系統上無法找到說明文件。</translation>
     </message>
@@ -687,49 +701,54 @@ Auto-save disabled.</source>
 <context>
     <name>QG_ActionFactory</name>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="257"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="259"/>
         <source>&amp;Export...</source>
         <translation>匯出(&amp;E)...</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="266"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="268"/>
         <source>&amp;Close</source>
         <translation>關閉(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="277"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="279"/>
         <source>&amp;Print...</source>
         <translation>列印(&amp;P)...</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="292"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="294"/>
         <source>Export as PDF</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="315"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="311"/>
         <source>&amp;Quit</source>
         <translation>&amp;離開</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="331"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="327"/>
         <source>&amp;Grid</source>
         <translation>格點(&amp;G)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="333"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="329"/>
         <source>CTRL-G</source>
         <translation>CTRL-G</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="341"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="337"/>
         <source>&amp;Draft</source>
         <translation>草圖(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="350"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="346"/>
         <source>&amp;Statusbar</source>
         <translation>狀態列(&amp;S)</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1382"/>
+        <source>&amp;Block</source>
+        <translation type="unfinished">圖塊(&amp;B)</translation>
     </message>
     <message>
         <source>&amp;Endpoint</source>
@@ -748,7 +767,7 @@ Auto-save disabled.</source>
         <translation type="obsolete">返回(&amp;b)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="433"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="429"/>
         <source>&amp;Selection pointer</source>
         <translation>選擇指向</translation>
     </message>
@@ -797,24 +816,33 @@ Auto-save disabled.</source>
         <translation type="obsolete">垂直限制(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1400"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1401"/>
         <source>&amp;Preferences</source>
         <translation>偏好設定(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1402"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1403"/>
         <source>&amp;Application Preferences</source>
         <translation>應用程式偏好設定(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1425"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1426"/>
         <source>Open IDE</source>
         <translation>開啟 IDE</translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_actionfactory.cpp" line="1435"/>
+        <location filename="../src/ui/qg_actionfactory.cpp" line="1436"/>
         <source>Run Script..</source>
         <translation>執行腳本..</translation>
+    </message>
+</context>
+<context>
+    <name>QG_ActionHandler</name>
+    <message>
+        <location filename="../src/ui/qg_actionhandler.cpp" line="1082"/>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -852,12 +880,12 @@ p, li { white-space: pre-wrap; }
         <translation>弧選項</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_arcoptions.ui" line="62"/>
+        <location filename="../src/ui/forms/qg_arcoptions.ui" line="122"/>
         <source>Clockwise</source>
         <translation>順時針</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_arcoptions.ui" line="85"/>
+        <location filename="../src/ui/forms/qg_arcoptions.ui" line="77"/>
         <source>Counterclockwise</source>
         <translation>逆時針</translation>
     </message>
@@ -2143,7 +2171,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="88"/>
-        <location filename="../src/ui/forms/qg_commandwidget.cpp" line="92"/>
+        <location filename="../src/ui/forms/qg_commandwidget.cpp" line="104"/>
         <source>Command:</source>
         <translation>指令：</translation>
     </message>
@@ -2168,9 +2196,15 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_commandwidget.cpp" line="117"/>
+        <location filename="../src/ui/forms/qg_commandwidget.cpp" line="129"/>
         <source>Unknown command: %1</source>
         <translation>未知指令： %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ui/forms/qg_commandwidget.cpp" line="168"/>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4566,72 +4600,72 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation>終點標誌，顏色 (&amp;E)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="685"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="697"/>
         <source>Splash Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="697"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="703"/>
         <source>Display Splash</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="709"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="717"/>
         <source>&amp;Paths</source>
         <translation>路徑(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="715"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="723"/>
         <source>Translations:</source>
         <translation>翻譯：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="725"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="733"/>
         <source>Hatch Patterns:</source>
         <translation>剖面線樣式：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="735"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="743"/>
         <source>Fonts:</source>
         <translation>字型：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="745"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="753"/>
         <source>Scripts:</source>
         <translation>腳本：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="755"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="763"/>
         <source>Part Libraries:</source>
         <translation>構件函式庫：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="765"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="773"/>
         <source>Template:</source>
         <translation>模板:</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="834"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="842"/>
         <source>&amp;Defaults</source>
         <translation>預設值(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="852"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="860"/>
         <source>Defaults for new drawings</source>
         <translation>預設為新圖</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="864"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="872"/>
         <source>&amp;Unit:</source>
         <translation>單位(&amp;U)：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="877"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="885"/>
         <source>Drawing unit.</source>
         <translation>繪圖單位</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="928"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="936"/>
         <source>Program Defaults</source>
         <translation>程式預設值</translation>
     </message>
@@ -4640,22 +4674,22 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="obsolete">自動存檔間隔分鐘數。</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="936"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="944"/>
         <source>Auto save time:</source>
         <translation>自動存檔時間：</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="943"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="951"/>
         <source>Time between automatic saving of the document in minutes.</source>
         <translation>以分鐘為單位的文件自動保存時間間隔。</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="958"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="966"/>
         <source>When set, LibreCAD will automatically generate a backup of your current drawing.</source>
         <translation>如果設置，LibreCAD會自動生成當前繪圖的備份。</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="961"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="969"/>
         <source>Auto backup</source>
         <translation>自動備份</translation>
     </message>
@@ -7508,10 +7542,10 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>QMessageBox</name>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2693"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="2861"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3002"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="3036"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2293"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2461"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2606"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="2640"/>
         <location filename="../src/ui/qg_dialogfactory.cpp" line="169"/>
         <source>Warning</source>
         <translation>警告</translation>
@@ -8147,12 +8181,12 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionDefault</name>
     <message>
-        <location filename="../src/actions/rs_actiondefault.cpp" line="351"/>
+        <location filename="../src/actions/rs_actiondefault.cpp" line="354"/>
         <source>Choose second edge</source>
         <translation>選擇第二個邊</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondefault.cpp" line="352"/>
+        <location filename="../src/actions/rs_actiondefault.cpp" line="355"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -8404,50 +8438,50 @@ Do you want to replace it?</source>
         <translation>中心, 點, 角度(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="276"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="290"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="309"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="324"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="345"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="277"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="292"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="312"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="328"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="350"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="340"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="344"/>
         <source>Not a valid chord length</source>
         <translation>不正確的弦長</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="369"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="374"/>
         <source>Specify center</source>
         <translation>指定中心</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="369"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="374"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="372"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="377"/>
         <source>Specify radius</source>
         <translation>指定半徑</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="372"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="376"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="377"/>
         <location filename="../src/actions/rs_actiondrawarc.cpp" line="381"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="385"/>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="389"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="386"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="390"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="394"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="376"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="381"/>
         <source>Specify start angle:</source>
         <translation>指定起始角度：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="380"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="385"/>
         <source>Specify end angle or [angle/chord length]</source>
         <translation>指定終止角度或[角度/弦長]</translation>
     </message>
@@ -8456,12 +8490,12 @@ Do you want to replace it?</source>
         <translation type="obsolete">指定結束角度或[角度 / 弦長]</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="384"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="389"/>
         <source>Specify included angle:</source>
         <translation>指定夾角：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarc.cpp" line="388"/>
+        <location filename="../src/actions/rs_actiondrawarc.cpp" line="393"/>
         <source>Specify chord length:</source>
         <translation>指定弦長：</translation>
     </message>
@@ -8555,7 +8589,7 @@ Do you want to replace it?</source>
         <translation>中心, 點(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircle.cpp" line="188"/>
+        <location filename="../src/actions/rs_actiondrawcircle.cpp" line="190"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
@@ -8665,27 +8699,27 @@ Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="179"/>
+        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="181"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="210"/>
+        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="211"/>
         <source>Specify circle center</source>
         <translation>指定圓心</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="211"/>
+        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="212"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="214"/>
+        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="215"/>
         <source>Specify circle radius</source>
         <translation>指定半徑</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="215"/>
+        <location filename="../src/actions/rs_actiondrawcirclecr.cpp" line="216"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -8727,39 +8761,43 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionDrawCircleTan1_2P</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="60"/>
         <source>Circle Tangential 2 P&amp;oints</source>
-        <translation>切圓，通過兩點 (&amp;o)</translation>
+        <translation type="obsolete">切圓，通過兩點 (&amp;o)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="430"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="60"/>
+        <source>Tangential, 2 P&amp;oints</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="445"/>
         <source>Specify a line/arc/circle</source>
         <translation>指定直線/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="431"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="446"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="435"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="450"/>
         <source>Specify the first point on the tangent circle</source>
         <translation>指定切圓上第一點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="436"/>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="441"/>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="445"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="451"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="456"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="460"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="440"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="455"/>
         <source>Specify the second point on the tangent circle</source>
         <translation>指定切圓上第二點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="444"/>
+        <location filename="../src/actions/rs_actiondrawcircletan1_2p.cpp" line="459"/>
         <source>Select the center of the tangent circle</source>
         <translation>選擇切圓的中心</translation>
     </message>
@@ -8767,33 +8805,38 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionDrawCircleTan2</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="56"/>
         <source>Circle Tangential &amp;2</source>
-        <translation>切圓2 (&amp;2)</translation>
+        <translation type="obsolete">切圓2 (&amp;2)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="338"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="56"/>
+        <source>Tangential 2 Circles, Radius</source>
+        <comment>circle tangential to two give circles and with radius</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="327"/>
         <source>Specify the first line/arc/circle</source>
         <translation>指定的第一行/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="339"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="328"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="343"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="332"/>
         <source>Specify the second line/arc/circle</source>
         <translation>第二行指定/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="344"/>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="349"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="333"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="338"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="348"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2.cpp" line="337"/>
         <source>Select the center of the tangent circle</source>
         <translation>選擇切圓的中心</translation>
     </message>
@@ -8801,39 +8844,43 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionDrawCircleTan2_1P</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="60"/>
         <source>Common Tangential Circle 1 Point</source>
-        <translation>兩個圓共同的切圓,切圓上一個點點</translation>
+        <translation type="obsolete">兩個圓共同的切圓,切圓上一個點點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="398"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="60"/>
+        <source>Tangential 2 Circles, 1 Point</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="388"/>
         <source>Specify a line/arc/circle</source>
         <translation>指定直線/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="399"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="389"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="403"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="393"/>
         <source>Specify the another arc/circle</source>
         <translation>指定另一個圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="404"/>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="409"/>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="413"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="394"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="399"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="403"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="408"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="398"/>
         <source>Specify a point on the tangent circle</source>
         <translation>指定切圓的上的一個點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="412"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="402"/>
         <source>Select the center of the tangent circle</source>
         <translation>選擇切圓的中心</translation>
     </message>
@@ -8841,39 +8888,43 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionDrawCircleTan3</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="59"/>
         <source>Circle Tangential &amp;3</source>
-        <translation>切圓3 (&amp;3)</translation>
+        <translation type="obsolete">切圓3 (&amp;3)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="397"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="392"/>
         <source>Specify the first line/arc/circle</source>
         <translation>指定第一線/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="402"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="397"/>
         <source>Specify the second line/arc/circle</source>
         <translation>指定第二條線/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="406"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="401"/>
         <source>Specify the third line/arc/circle</source>
         <translation>指定第三條線/圓弧/圓</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="398"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="393"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="403"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="59"/>
+        <source>Tangential &amp;3 Circles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="398"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="402"/>
         <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="407"/>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="412"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="411"/>
+        <location filename="../src/actions/rs_actiondrawcircletan3.cpp" line="406"/>
         <source>Select the center of the tangent circle</source>
         <translation>選擇切圓的中心</translation>
     </message>
@@ -8940,47 +8991,47 @@ Do you want to replace it?</source>
         <translation>橢圓形 (長短軸)(&amp;E)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="319"/>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="333"/>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="347"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="320"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="335"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="350"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="371"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="374"/>
         <source>Specify ellipse center</source>
         <translation>指定橢圓中心</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="372"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="375"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="376"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="379"/>
         <source>Specify endpoint of major axis</source>
         <translation>指定長軸端點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="377"/>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="383"/>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="388"/>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="393"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="380"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="386"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="391"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="396"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="382"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="385"/>
         <source>Specify endpoint or length of minor axis:</source>
         <translation>指定短軸長度或端點：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="387"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="390"/>
         <source>Specify start angle</source>
         <translation>指定起始角度</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="392"/>
+        <location filename="../src/actions/rs_actiondrawellipseaxis.cpp" line="395"/>
         <source>Specify end angle</source>
         <translation>指定結束角度</translation>
     </message>
@@ -9272,34 +9323,34 @@ Do you want to replace it?</source>
         <translation>垂直</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="226"/>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="239"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="227"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="241"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="274"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="276"/>
         <source>Specify position</source>
         <translation>指定位置</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="275"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="277"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="279"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="281"/>
         <source>Enter angle:</source>
         <translation>輸入角度：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="279"/>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="283"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="281"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="285"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="283"/>
+        <location filename="../src/actions/rs_actiondrawlineangle.cpp" line="285"/>
         <source>Enter length:</source>
         <translation>輸入長度：</translation>
     </message>
@@ -9312,40 +9363,46 @@ Do you want to replace it?</source>
         <translation>角平分線</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="202"/>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="215"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="203"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="220"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="250"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="218"/>
+        <source>Number sector lines not in range: </source>
+        <comment>number of bisector to create must be in [1, 200]</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="255"/>
         <source>Select first line</source>
         <translation>選擇第一條線</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="251"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="256"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="254"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="259"/>
         <source>Select second line</source>
         <translation>選擇第二條線</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="255"/>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="259"/>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="263"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="260"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="264"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="268"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="258"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="263"/>
         <source>Enter bisector length:</source>
         <translation>輸入角平分線長度：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="262"/>
+        <location filename="../src/actions/rs_actiondrawlinebisector.cpp" line="267"/>
         <source>Enter number of bisectors:</source>
         <translation>輸入角平分線數目：</translation>
     </message>
@@ -9461,13 +9518,13 @@ Do you want to replace it?</source>
         <translation>輸入數字：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="203"/>
-        <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="229"/>
+        <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="204"/>
+        <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="231"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="223"/>
+        <location filename="../src/actions/rs_actiondrawlineparallel.cpp" line="225"/>
         <source>Not a valid number. Try 1..99</source>
         <translation>無效的數值。請輸入 1..99</translation>
     </message>
@@ -9506,12 +9563,12 @@ Do you want to replace it?</source>
         <translation>數字：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="237"/>
+        <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="238"/>
         <source>Not a valid number. Try 1..99</source>
         <translation>無效的數值。請輸入 1..99</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="241"/>
+        <location filename="../src/actions/rs_actiondrawlineparallelthrough.cpp" line="242"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
@@ -9601,12 +9658,12 @@ Do you want to replace it?</source>
         <translation>輸入數字：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="213"/>
+        <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="214"/>
         <source>Not a valid number. Try 1..9999</source>
         <translation>無效的數值。請輸入 1..9999</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="219"/>
+        <location filename="../src/actions/rs_actiondrawlinepolygon.cpp" line="220"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
@@ -9645,12 +9702,12 @@ Do you want to replace it?</source>
         <translation>數字：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="214"/>
+        <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="215"/>
         <source>Not a valid number. Try 1..9999</source>
         <translation>無效的數值。請輸入 1..9999</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="220"/>
+        <location filename="../src/actions/rs_actiondrawlinepolygon2.cpp" line="221"/>
         <source>Not a valid expression.</source>
         <translation>不正確的表示式。</translation>
     </message>
@@ -9696,28 +9753,28 @@ Do you want to replace it?</source>
         <translation>正交</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="258"/>
-        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="275"/>
+        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="259"/>
+        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="276"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="315"/>
+        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="316"/>
         <source>Select base entity</source>
         <translation>選擇基本物件</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="316"/>
+        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="317"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="319"/>
+        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="320"/>
         <source>Specify position</source>
         <translation>指定位置</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="320"/>
+        <location filename="../src/actions/rs_actiondrawlinerelangle.cpp" line="321"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -10433,40 +10490,40 @@ Do you want to replace it?</source>
         <translation>倒角(&amp;B)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="178"/>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="191"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="179"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="192"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="255"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="256"/>
         <source>Select first entity</source>
         <translation>選擇第一個物件</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="256"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="257"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="259"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="260"/>
         <source>Select second entity</source>
         <translation>選擇第二個物件</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="260"/>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="264"/>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="268"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="261"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="265"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="269"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="263"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="264"/>
         <source>Enter length 1:</source>
         <translation>輸入長度 1：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="267"/>
+        <location filename="../src/actions/rs_actionmodifybevel.cpp" line="268"/>
         <source>Enter length 2:</source>
         <translation>輸入長度 2：</translation>
     </message>
@@ -10479,8 +10536,8 @@ Do you want to replace it?</source>
         <translation>等分(&amp;D)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="107"/>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="126"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="108"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="121"/>
         <source>No Entity found.</source>
         <translation>找不到物件。</translation>
     </message>
@@ -10494,32 +10551,32 @@ Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="128"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="123"/>
         <source>Cutting point is invalid.</source>
         <translation>剪切點無效。</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="131"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="126"/>
         <source>Cutting point is not on entity.</source>
         <translation>剪切點不在物件上。</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="154"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="150"/>
         <source>Specify entity to cut</source>
         <translation>指定要剪切的物件</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="155"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="151"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="158"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="154"/>
         <source>Specify cutting point</source>
         <translation>指定剪切點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifycut.cpp" line="159"/>
+        <location filename="../src/actions/rs_actionmodifycut.cpp" line="155"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -10703,33 +10760,33 @@ Do you want to replace it?</source>
         <translation>移動和旋轉(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="174"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="175"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="225"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="226"/>
         <source>Specify reference point</source>
         <translation>指定參考點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="226"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="227"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="229"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="230"/>
         <source>Specify target point</source>
         <translation>指定目標點</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="230"/>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="234"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="231"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="235"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="233"/>
+        <location filename="../src/actions/rs_actionmodifymoverotate.cpp" line="234"/>
         <source>Enter rotation angle:</source>
         <translation>輸入旋轉角度：</translation>
     </message>
@@ -10835,33 +10892,33 @@ Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="227"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="228"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="298"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="299"/>
         <source>Specify first entity</source>
         <translation>指定第一個物件</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="299"/>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="303"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="300"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="304"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="302"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="303"/>
         <source>Specify second entity</source>
         <translation>指定第二個物件</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="306"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="307"/>
         <source>Enter radius:</source>
         <translation>輸入半徑：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="307"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="308"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -10992,17 +11049,17 @@ Do you want to replace it?</source>
         <translation>所選物件非原態物件或無法被修剪。</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="144"/>
+        <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="145"/>
         <source>Not a valid expression</source>
         <translation>不正確的表示式</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="191"/>
+        <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="192"/>
         <source>Select entity to trim or enter distance:</source>
         <translation>選擇要修剪的物件或輸入距離：</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="192"/>
+        <location filename="../src/actions/rs_actionmodifytrimamount.cpp" line="193"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -11461,12 +11518,47 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionPrintPreview</name>
     <message>
-        <location filename="../src/actions/rs_actionprintpreview.cpp" line="53"/>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="56"/>
         <source>Print Pre&amp;view</source>
         <translation>預覽列印(&amp;V)</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionprintpreview.cpp" line="210"/>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="137"/>
+        <source>Printout offset in paper coordinates by (%1, %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="140"/>
+        <source>Printout offset in graph coordinates by (%1, %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="154"/>
+        <source>Printout offset in graph coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="159"/>
+        <source>Printout offset in paper coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="164"/>
+        <source>: select printout offset coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="165"/>
+        <source>type in offset from command line to offset printout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="173"/>
+        <source>Printout offset ignores relative zero. Ignoring &apos;@&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/actions/rs_actionprintpreview.cpp" line="269"/>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
         <translation>RS_ActionPrintPreview::fit（）：無效的紙張尺寸</translation>
     </message>
@@ -11691,22 +11783,22 @@ Do you want to replace it?</source>
         <translation type="obsolete">選擇第一個邊</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselectwindow.cpp" line="173"/>
+        <location filename="../src/actions/rs_actionselectwindow.cpp" line="171"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselectwindow.cpp" line="173"/>
+        <location filename="../src/actions/rs_actionselectwindow.cpp" line="171"/>
         <source>Click and drag for the selection window</source>
         <translation>單擊並拖動選擇窗口</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselectwindow.cpp" line="176"/>
+        <location filename="../src/actions/rs_actionselectwindow.cpp" line="174"/>
         <source>Choose second edge</source>
         <translation>選擇第二個邊</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionselectwindow.cpp" line="176"/>
+        <location filename="../src/actions/rs_actionselectwindow.cpp" line="174"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
@@ -11973,7 +12065,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="92"/>
         <location filename="../src/cmd/rs_commands.cpp" line="93"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="367"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="375"/>
         <source>text</source>
         <translation>文字</translation>
     </message>
@@ -12035,13 +12127,13 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="123"/>
         <location filename="../src/cmd/rs_commands.cpp" line="124"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="373"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="381"/>
         <source>undo</source>
         <translation>復原</translation>
     </message>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="126"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="374"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="382"/>
         <source>u</source>
         <comment>undo</comment>
         <translation>u</translation>
@@ -12049,7 +12141,7 @@ Do you want to replace it?</source>
     <message>
         <location filename="../src/cmd/rs_commands.cpp" line="128"/>
         <location filename="../src/cmd/rs_commands.cpp" line="129"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="376"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="384"/>
         <source>redo</source>
         <translatorcomment>重作~~沿用自AutoCAD中文版</translatorcomment>
         <translation>重作</translation>
@@ -12187,98 +12279,98 @@ Do you want to replace it?</source>
         <translation>ch</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="198"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="206"/>
         <source>mi</source>
         <comment>modify - mirror</comment>
         <translation>mi</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="197"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="199"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="205"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="207"/>
         <source>mi</source>
         <translation>mi</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="206"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="214"/>
         <source>ro</source>
         <comment>modify - rotate</comment>
         <translation>ro</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="205"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="207"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="213"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="215"/>
         <source>ro</source>
         <translation>ro</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="210"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="218"/>
         <source>sz</source>
         <comment>modify - scale</comment>
         <translation>sz</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="209"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="211"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="217"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="219"/>
         <source>sz</source>
         <translation>sz</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="214"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="222"/>
         <source>ss</source>
         <comment>modify - stretch</comment>
         <translation>ss</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="213"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="215"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="221"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="223"/>
         <source>ss</source>
         <translation>ss</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="218"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="226"/>
         <source>er</source>
         <comment>modify - delete (erase)</comment>
         <translation>er</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="217"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="219"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="225"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="227"/>
         <source>er</source>
         <translation>er</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="222"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="230"/>
         <source>oo</source>
         <comment>modify - undo (oops)</comment>
         <translation>oo</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="221"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="223"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="229"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="231"/>
         <source>oo</source>
         <translation>oo</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="226"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="234"/>
         <source>uu</source>
         <comment>modify - redo</comment>
         <translation>uu</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="225"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="227"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="233"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="235"/>
         <source>uu</source>
         <translation>uu</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="230"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="238"/>
         <source>xp</source>
         <comment>modify - explode</comment>
         <translation>xp</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="229"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="231"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="237"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="239"/>
         <source>xp</source>
         <translation>xp</translation>
     </message>
@@ -12288,43 +12380,43 @@ Do you want to replace it?</source>
         <translation type="obsolete">os</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="236"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="244"/>
         <source>os</source>
         <translation>os</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="255"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="263"/>
         <source>sg</source>
         <comment>snap - grid</comment>
         <translation>sg</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="254"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="256"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="262"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="264"/>
         <source>sg</source>
         <translation>sg</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="247"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="255"/>
         <source>se</source>
         <comment>snap - end</comment>
         <translation>se</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="246"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="248"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="254"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="256"/>
         <source>se</source>
         <translation>se</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="259"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="267"/>
         <source>si</source>
         <comment>snap - intersection</comment>
         <translation>si</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="258"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="260"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="266"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="268"/>
         <source>si</source>
         <translation>si</translation>
     </message>
@@ -12334,55 +12426,55 @@ Do you want to replace it?</source>
         <translation type="obsolete">sn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="266"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="268"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="274"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="276"/>
         <source>sn</source>
         <translation>sn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="263"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="271"/>
         <source>sm</source>
         <comment>snap - middle</comment>
         <translation>sm</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="262"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="264"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="270"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="272"/>
         <source>sm</source>
         <translation>sm</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="267"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="275"/>
         <source>sn</source>
         <comment>snap - nearest</comment>
         <translation>sn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="271"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="279"/>
         <source>np</source>
         <comment>snap - nearest point</comment>
         <translation>np</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="270"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="272"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="278"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="280"/>
         <source>np</source>
         <translation>np</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="285"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="293"/>
         <source>tn</source>
         <comment>Deselect all</comment>
         <translation>tn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="284"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="286"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="292"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="294"/>
         <source>tn</source>
         <translation>tn</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="516"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="528"/>
         <source>Command: %1</source>
         <translation>指令: %1</translation>
     </message>
@@ -12488,130 +12580,130 @@ Do you want to replace it?</source>
         <translation type="obsolete">ex</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="288"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="308"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="296"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="316"/>
         <source>angle</source>
         <translation>角度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="290"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="320"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="298"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="328"/>
         <source>close</source>
         <translation>關閉</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="291"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="316"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="299"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="324"/>
         <source>chord length</source>
         <translation>弦長</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="292"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="323"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="300"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="331"/>
         <source>columns</source>
         <translation>欄</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="293"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="301"/>
         <source>columnspacing</source>
         <translatorcomment>欄寬~~沿用Excel稱呼</translatorcomment>
         <translation>欄寬</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="294"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="331"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="302"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="339"/>
         <source>factor</source>
         <translation>係數</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="295"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="303"/>
         <source>length</source>
         <translation>長度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="296"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="304"/>
         <source>length1</source>
         <translation>長度1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="297"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="305"/>
         <source>length2</source>
         <translation>長度2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="298"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="306"/>
         <source>number</source>
         <translation>數字</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="299"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="354"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="307"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="362"/>
         <source>radius</source>
         <translation>半徑</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="300"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="308"/>
         <source>rows</source>
         <translation>列</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="301"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="309"/>
         <source>rowspacing</source>
         <translation>列高</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="302"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="370"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="310"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="378"/>
         <source>through</source>
         <translation>通過</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="303"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="311"/>
         <source>trim</source>
         <translation>修剪</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="357"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="365"/>
         <source>reversed</source>
         <comment>reversed</comment>
         <translation>反轉</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="358"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="366"/>
         <source>rev</source>
         <comment>reversed</comment>
         <translation>rev</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="359"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="367"/>
         <source>r</source>
         <comment>reversed</comment>
         <translation>r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="361"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="369"/>
         <source>row</source>
         <translation>行</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="362"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="370"/>
         <source>r</source>
         <comment>row</comment>
         <translation>r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="377"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="385"/>
         <source>r</source>
         <comment>redo</comment>
         <translation>r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="379"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="387"/>
         <source>back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="309"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="317"/>
         <source>ang</source>
         <comment>angle</comment>
         <translation>ang</translation>
@@ -12736,262 +12828,289 @@ Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="196"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="197"/>
+        <source>fillet</source>
+        <comment>modify - fillet</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="199"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="200"/>
+        <source>divide</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <location filename="../src/cmd/rs_commands.cpp" line="201"/>
+        <source>div</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="202"/>
         <location filename="../src/cmd/rs_commands.cpp" line="203"/>
+        <source>cut</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="209"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="211"/>
         <source>re</source>
         <translation>re</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="202"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="210"/>
         <source>re</source>
         <comment>modify - revert direction</comment>
         <translation>re</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="234"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="235"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="242"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="243"/>
         <source>os</source>
         <comment>snap - free</comment>
         <translation>os</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="238"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="240"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="246"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="248"/>
         <source>sc</source>
         <translation>sc</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="239"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="247"/>
         <source>sc</source>
         <comment>snap - center</comment>
         <translation>sc</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="242"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="244"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="250"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="252"/>
         <source>sd</source>
         <translation>sd</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="243"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="251"/>
         <source>sd</source>
         <comment>snap - distance</comment>
         <translation>sd</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="250"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="252"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="258"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="260"/>
         <source>sf</source>
         <translation>sf</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="251"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="259"/>
         <source>sf</source>
         <comment>snap - free</comment>
         <translation>sf</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="274"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="282"/>
         <source>setrelativezero</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="275"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="283"/>
         <source>setrelativezero</source>
         <comment>snap - set relative zero position</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="276"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="277"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="284"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="285"/>
         <source>rz</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="280"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="282"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="288"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="290"/>
         <source>sa</source>
         <translation>sa</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="281"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="289"/>
         <source>sa</source>
         <comment>Select all</comment>
         <translation>sa</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="289"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="297"/>
         <source>dpi</source>
         <translation>dpi</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="310"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="318"/>
         <source>a</source>
         <comment>angle</comment>
         <translation>a</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="312"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="320"/>
         <source>center</source>
         <translation>中心</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="313"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="321"/>
         <source>cen</source>
         <comment>center</comment>
         <translation>cen</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="314"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="322"/>
         <source>c</source>
         <comment>center</comment>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="317"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="325"/>
         <source>length</source>
         <comment>chord length</comment>
         <translation>長度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="318"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="326"/>
         <source>l</source>
         <comment>chord length</comment>
         <translation>l</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="321"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="329"/>
         <source>c</source>
         <comment>close</comment>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="324"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="332"/>
         <source>cols</source>
         <comment>columns</comment>
         <translation>cols</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="325"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="333"/>
         <source>c</source>
         <comment>columns</comment>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="327"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="335"/>
         <source>columnspacing</source>
         <comment>columnspacing for inserts</comment>
         <translation>欄寬</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="328"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="336"/>
         <source>colspacing</source>
         <comment>columnspacing for inserts</comment>
         <translation>欄寬</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="329"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="337"/>
         <source>cs</source>
         <comment>columnspacing for inserts</comment>
         <translation>cs</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="332"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="340"/>
         <source>fact</source>
         <comment>factor</comment>
         <translation>fact</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="333"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="341"/>
         <source>f</source>
         <comment>factor</comment>
         <translation>f</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="335"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="343"/>
         <source>help</source>
         <translation>說明</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="336"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="344"/>
         <source>?</source>
         <comment>help</comment>
         <translation>?</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="338"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="346"/>
         <source>length</source>
         <comment>length</comment>
         <translation>長度</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="339"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="347"/>
         <source>len</source>
         <comment>length</comment>
         <translation>len</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="340"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="348"/>
         <source>l</source>
         <comment>length</comment>
         <translation>l</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="342"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="350"/>
         <source>length1</source>
         <comment>length1</comment>
         <translation>長度1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="343"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="351"/>
         <source>len1</source>
         <comment>length1</comment>
         <translation>len1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="344"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="352"/>
         <source>l1</source>
         <comment>length1</comment>
         <translation>l1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="346"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="354"/>
         <source>length2</source>
         <comment>length2</comment>
         <translation>長度2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="347"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="355"/>
         <source>len2</source>
         <comment>length2</comment>
         <translation>len2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="348"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="356"/>
         <source>l2</source>
         <comment>length2</comment>
         <translation>l2</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="350"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="358"/>
         <source>number</source>
         <comment>number</comment>
         <translation>數字</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="351"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="359"/>
         <source>num</source>
         <comment>number</comment>
         <translation>num</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="352"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="360"/>
         <source>n</source>
         <comment>number</comment>
         <translation>n</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="355"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="363"/>
         <source>r</source>
         <comment>radius</comment>
         <translation>r</translation>
@@ -13017,48 +13136,58 @@ Do you want to replace it?</source>
         <translation type="obsolete">r</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="364"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="372"/>
         <source>rowspacing</source>
         <comment>rowspacing for inserts</comment>
         <translation>列高</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="365"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="373"/>
         <source>rs</source>
         <comment>rowspacing for inserts</comment>
         <translation>rs</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="368"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="376"/>
         <source>t</source>
         <comment>text</comment>
         <translation>t</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="371"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="379"/>
         <source>t</source>
         <comment>through</comment>
         <translation>t</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="380"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="388"/>
         <source>b</source>
         <comment>back</comment>
         <translation>b</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="566"/>
-        <location filename="../src/cmd/rs_commands.cpp" line="589"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="390"/>
+        <source>paperoffset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="391"/>
+        <source>graphoffset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/cmd/rs_commands.cpp" line="578"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="601"/>
         <source>Command not found: %1</source>
         <translation>命令未找到: %1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="573"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="585"/>
         <source>Accepted keycode: %1</source>
         <translation>接受鍵碼: %1</translation>
     </message>
     <message>
-        <location filename="../src/cmd/rs_commands.cpp" line="742"/>
+        <location filename="../src/cmd/rs_commands.cpp" line="754"/>
         <source>Available commands:</source>
         <translation>可用的指令：</translation>
     </message>

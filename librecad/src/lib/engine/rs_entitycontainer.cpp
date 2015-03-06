@@ -701,7 +701,9 @@ void RS_EntityContainer::updateDimensions(bool autoText) {
         if (RS_Information::isDimension(e->rtti())) {
             // update and reposition label:
             ((RS_Dimension*)e)->updateDim(autoText);
-        } else if (e->isContainer()) {
+        } else if(e->rtti()==RS2::EntityDimLeader)
+            e->update();
+        else if (e->isContainer()) {
             ((RS_EntityContainer*)e)->updateDimensions(autoText);
         }
     }
@@ -1935,6 +1937,26 @@ double RS_EntityContainer::areaLineIntegral() const
     }
     return fabs(contourArea)+closedArea;
 }
+
+bool RS_EntityContainer::ignoredOnModification() const
+{
+    switch(rtti()){
+    case RS2::EntityInsert:         /**Insert*/
+    case RS2::EntitySpline:
+    case RS2::EntityMText:        /**< Text 15*/
+    case RS2::EntityText:         /**< Text 15*/
+    case RS2::EntityDimAligned:   /**< Aligned Dimension */
+    case RS2::EntityDimLinear:    /**< Linear Dimension */
+    case RS2::EntityDimRadial:    /**< Radial Dimension */
+    case RS2::EntityDimDiametric: /**< Diametric Dimension */
+    case RS2::EntityDimAngular:   /**< Angular Dimension */
+    case RS2::EntityDimLeader:    /**< Leader Dimension */
+        return true;
+    default:
+        return false;
+    }
+}
+
 
 /**
  * Dumps the entities to stdout.

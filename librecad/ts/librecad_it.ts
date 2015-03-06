@@ -35,71 +35,72 @@
     <name>LC_ActionDrawCircle2PR</name>
     <message>
         <source>2 Points, Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>2 Punti, Raggio</translation>
     </message>
     <message>
         <source>radius=%1 is too small for points selected
 distance between points=%2 is larger than diameter=%3</source>
-        <translation type="unfinished"></translation>
+        <translation>il raggio=%1 è troppo piccolo per i punti selezionati
+la distanza fra i punti=%2 è maggiore del diametro=%3</translation>
     </message>
     <message>
         <source>Select from two possible circle centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Scegliere fra i due possibili centri della circonferenza</translation>
     </message>
     <message>
         <source>Specify first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Specificare il primo punto</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annulla</translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <source>Specify second point</source>
-        <translation type="unfinished">Specificare secondo punto</translation>
+        <translation>Specificare il secondo punto</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Indietro</translation>
+        <translation>Indietro</translation>
     </message>
     <message>
         <source>Select circle center</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezionare il centro della circonferenza</translation>
     </message>
 </context>
 <context>
     <name>LC_ActionDrawSplinePoints</name>
     <message>
         <source>&amp;Spline through points</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Spline per punti</translation>
     </message>
     <message>
         <source>Specify first control point</source>
-        <translation type="unfinished">Primo punto</translation>
+        <translation>Specificare il primo punto di controllo</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished">Annulla</translation>
+        <translation>Annulla</translation>
     </message>
     <message>
         <source>Specify next control point or [%1]</source>
-        <translation type="unfinished">Punto successivo o [%1]</translation>
+        <translation>Specificare il punto di controllo successivo o [%1]</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished">Indietro</translation>
+        <translation>Indietro</translation>
     </message>
     <message>
         <source>Specify next control point</source>
-        <translation type="unfinished">Punto successivo</translation>
+        <translation>Specificare il punto di controllo successivo</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile annullare: non sono state definite abbastanza entità</translation>
     </message>
     <message>
         <source>Cannot undo: Nothing could be redone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile annullare: niente da ripristinare.</translation>
     </message>
 </context>
 <context>
@@ -155,11 +156,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;View</source>
-        <translation type="unfinished">&amp;Vista</translation>
+        <translation>&amp;Visualizza</translation>
     </message>
     <message>
         <source>&amp;Select</source>
-        <translation>&amp;Selezionare</translation>
+        <translation>&amp;Seleziona</translation>
     </message>
     <message>
         <source>&amp;Point</source>
@@ -175,7 +176,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Circle</source>
-        <translation type="unfinished">&amp;Circonferenza</translation>
+        <translation>&amp;Circonferenza</translation>
     </message>
     <message>
         <source>&amp;Ellipse</source>
@@ -195,11 +196,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Snap</source>
-        <translation>&amp;Aggancia</translation>
+        <translation>&amp;Snap</translation>
     </message>
     <message>
         <source>&amp;Info</source>
-        <translation>&amp;Info</translation>
+        <translation>&amp;Informazioni</translation>
     </message>
     <message>
         <source>&amp;Layer</source>
@@ -235,7 +236,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>De&amp;bugging</source>
-        <translation>De&amp;bugging</translation>
+        <translation>De&amp;bug</translation>
     </message>
     <message>
         <source>&amp;Cascade</source>
@@ -243,7 +244,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Tile</source>
-        <translation>Affianca &amp;verticalmente</translation>
+        <translation>&amp;Affianca</translation>
     </message>
     <message>
         <source>Tile &amp;Horizontally</source>
@@ -251,7 +252,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Creating new file...</source>
-        <translation>Crea un nuovo file...</translation>
+        <translation>Creazione nuovo file...</translation>
     </message>
     <message>
         <source>unnamed document %1</source>
@@ -259,7 +260,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Opening recent file...</source>
-        <translation>Apri un file recente...</translation>
+        <translation>Apertura file recente...</translation>
     </message>
     <message>
         <source>Loaded document: </source>
@@ -267,11 +268,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Opening aborted</source>
-        <translation>Apertura non riuscita</translation>
+        <translation>Apertura interrotta</translation>
     </message>
     <message>
         <source>Printing...</source>
-        <translation type="unfinished">Stampa...</translation>
+        <translation>Stampa...</translation>
     </message>
     <message>
         <source>Exiting application...</source>
@@ -287,11 +288,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">File</translation>
+        <translation>File</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Modifica</translation>
+        <translation>Modifica</translation>
     </message>
     <message>
         <source>Vie&amp;ws</source>
@@ -303,7 +304,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished">Visualizza</translation>
+        <translation>Visualizza</translation>
     </message>
     <message>
         <source>Pen</source>
@@ -311,15 +312,15 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Tool Options</source>
-        <translation type="unfinished">Opzioni Strumento</translation>
+        <translation type="unfinished">Opzioni Strumenti</translation>
     </message>
     <message>
         <source>Layer List</source>
-        <translation>Lista livelli</translation>
+        <translation>Elenco livelli</translation>
     </message>
     <message>
         <source>Block List</source>
-        <translation>Lista blocchi</translation>
+        <translation>Elenco blocchi</translation>
     </message>
     <message>
         <source>Console</source>
@@ -333,7 +334,7 @@ Data: %1</translation>
     </message>
     <message>
         <source>Library Browser</source>
-        <translation>Lista librerie</translation>
+        <translation>Visualizzatore di librerie</translation>
     </message>
     <message>
         <source>Print preview for %1</source>
@@ -341,7 +342,7 @@ Data: %1</translation>
     </message>
     <message>
         <source>New Drawing created.</source>
-        <translation>Nuovo disegno creato</translation>
+        <translation>Nuovo disegno creato.</translation>
     </message>
     <message>
         <source>Saving drawing...</source>
@@ -425,7 +426,7 @@ Verificare i permessi</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">Niente</translation>
+        <translation type="unfinished">Nessuno</translation>
     </message>
     <message>
         <source>Version: %1 %2</source>
@@ -471,7 +472,7 @@ Puoi salvare il tuo lavoro adesso.</translation>
     </message>
     <message>
         <source>&amp;Polyline</source>
-        <translation>Polilinea</translation>
+        <translation>&amp;Polilinea</translation>
     </message>
     <message>
         <source>Insert Image</source>
@@ -490,22 +491,22 @@ Puoi salvare il tuo lavoro adesso.</translation>
 %1
 Please check the permissions.
 Auto-save disabled.</source>
-        <translation>Impossibile salvare il file automaticamente
+        <translation>Impossibile salvare automaticamente il file
 %1
-Verificare i permessi
-Salvataggio automatico disattivato</translation>
+Verificare i permessi.
+Salvataggio automatico disabilitato.</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished">Aiuto</translation>
+        <translation>Aiuto</translation>
     </message>
     <message>
         <source>Bugger, I couldn&apos;t find the helpfiles on the filesystem.</source>
-        <translation>Errore, file di aiuto non trovati</translation>
+        <translation>Errore, file di aiuto non trovati.</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation>Importa...</translation>
+        <translation>Importa</translation>
     </message>
     <message>
         <source>&amp;Toolbars</source>
@@ -513,7 +514,7 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>Compiled on: %1</source>
-        <translation>Compilato in data %1</translation>
+        <translation>Compilato in data: %1</translation>
     </message>
     <message>
         <source>Program Icons Supplied by</source>
@@ -533,15 +534,15 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>SCM Revision: %1</source>
-        <translation type="unfinished">Revisione SCM: %1</translation>
+        <translation>Revisione SCM: %1</translation>
     </message>
     <message>
         <source>&amp;%1 %2</source>
-        <translation>&amp;%1 %2</translation>
+        <translation type="unfinished">&amp;%1 %2</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
-        <translation>Attenzione, file già aperto: </translation>
+        <translation>Attenzione: file già aperto: </translation>
     </message>
     <message>
         <source>Cannot save the file </source>
@@ -549,79 +550,91 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source> , please check the filename and permissions.</source>
-        <translation type="unfinished"> , verificare il nome e i permessi del file</translation>
+        <translation> , verificare il nome ed i permessi del file.</translation>
     </message>
     <message>
         <source>Please consider donating to LibreCAD to help maintain the source code and website.</source>
-        <translation>Effettuate una donazione a LibreCAD per il mantenimento del codice sorgente e del sito web</translation>
+        <translation>Considerate di effettuate una donazione a LibreCAD per il mantenimento del codice sorgente e del sito web.</translation>
     </message>
     <message>
         <source>Su&amp;b-Window mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Modalità &amp;Sottofinestre</translation>
     </message>
     <message>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>Affianca &amp;Verticalmente</translation>
     </message>
     <message>
         <source>Ta&amp;b mode</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Modalità &amp;Schede</translation>
     </message>
     <message>
         <source>Draw &amp;Order</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ordine di disegno</translation>
     </message>
     <message>
         <source>New document from template: </source>
-        <translation type="unfinished"></translation>
+        <translation>Nuovo documendo da modello: </translation>
     </message>
     <message>
         <source>Select Template aborted</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione modello annullata</translation>
     </message>
     <message>
         <source>Auto-saving failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvataggio automatico fallito</translation>
     </message>
     <message>
         <source>Pen Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione penna</translation>
     </message>
     <message>
         <source>Snap Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selezione snap</translation>
     </message>
     <message>
         <source>CAD Tools</source>
-        <translation type="unfinished">Strumenti CAD</translation>
+        <translation>Strumenti CAD</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>Esporta come</translation>
     </message>
     <message>
         <source>Compiler: Clang %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilatore: Clang %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: GNU GCC %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilatore: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilatore: Microsoft Visual C++&lt;br&gt;</translation>
     </message>
     <message>
         <source>Qt Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Versione Qt: %1</translation>
     </message>
     <message>
         <source>Help files not found</source>
-        <translation type="unfinished"></translation>
+        <translation>File guida non trovati</translation>
     </message>
     <message>
         <source>&amp;Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Spline</translation>
+    </message>
+    <message>
+        <source>Draft Mode</source>
+        <translation>Modalità bozza</translation>
+    </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation>Esporta come PDF</translation>
+    </message>
+    <message>
+        <source>&amp;Text</source>
+        <translation type="unfinished">&amp;Testo</translation>
     </message>
 </context>
 <context>
@@ -642,7 +655,7 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>Closing Drawing</source>
-        <translation>Chiusura del disegno</translation>
+        <translation>Chiusura disegno</translation>
     </message>
 </context>
 <context>
@@ -2030,7 +2043,7 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>&amp;Application Preferences</source>
-        <translation>Impostazioni &amp;applicazione</translation>
+        <translation>Preferenze &amp;applicazione</translation>
     </message>
     <message>
         <source>Current &amp;Drawing Preferences</source>
@@ -2070,7 +2083,7 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>&amp;Statusbar</source>
-        <translation>&amp;Barra di stato</translation>
+        <translation>Barra di &amp;stato</translation>
     </message>
     <message>
         <source>Enables/disables the statusbar</source>
@@ -2090,7 +2103,7 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>&amp;Preferences</source>
-        <translation>&amp;Impostazioni</translation>
+        <translation>&amp;Preferenze</translation>
     </message>
     <message>
         <source>Open IDE</source>
@@ -2106,7 +2119,7 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>Run Script..</source>
-        <translation type="unfinished">Esegui script..</translation>
+        <translation>Esegui script..</translation>
     </message>
     <message>
         <source>&amp;Run Script..</source>
@@ -2134,11 +2147,11 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>CTRL-G</source>
-        <translation>Ctrl+G</translation>
+        <translation>CTRL-G</translation>
     </message>
     <message>
         <source>&amp;Selection pointer</source>
-        <translation>&amp;Selezione puntatore</translation>
+        <translation>Puntatore di &amp;Selezione</translation>
     </message>
     <message>
         <source>&amp;Endpoint</source>
@@ -2150,6 +2163,18 @@ Salvataggio automatico disattivato</translation>
     </message>
     <message>
         <source>Export as PDF</source>
+        <translation>Esporta come PDF</translation>
+    </message>
+    <message>
+        <source>&amp;Block</source>
+        <translation type="unfinished">&amp;Blocco</translation>
+    </message>
+</context>
+<context>
+    <name>QG_ActionHandler</name>
+    <message>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2157,15 +2182,15 @@ Salvataggio automatico disattivato</translation>
     <name>QG_ActiveLayerName</name>
     <message>
         <source>Selection</source>
-        <translation type="unfinished">Selezione</translation>
+        <translation>Selezione</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Current Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Livello attuale</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2173,7 +2198,11 @@ Salvataggio automatico disattivato</translation>
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Nome Livello Attuale&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2211,7 +2240,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Total subtending angle of the tangential arc</source>
-        <translation type="unfinished">Ampiezza angolo arco tangente</translation>
+        <translation>Angolo totale sotteso dell&apos;arco tangente</translation>
     </message>
     <message>
         <source>Radius</source>
@@ -2221,7 +2250,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Angle</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished">Angolo</translation>
+        <translation>Angolo</translation>
     </message>
 </context>
 <context>
@@ -2232,19 +2261,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim</source>
-        <translation>Pulisci</translation>
+        <translation>Taglia</translation>
     </message>
     <message>
         <source>Check to trim both entities to the bevel</source>
-        <translation>Cancella i segmenti eccedenti lo smusso</translation>
+        <translation>Selezionare per tagliare entrambi gli oggetti alla smussatura</translation>
     </message>
     <message>
         <source>Length 1:</source>
-        <translation>Distanza 1:</translation>
+        <translation>Lunghezza 1:</translation>
     </message>
     <message>
         <source>Length 2:</source>
-        <translation>Distanza 2:</translation>
+        <translation>Lunghezza 2:</translation>
     </message>
 </context>
 <context>
@@ -2267,7 +2296,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
-        <translation>Nome &quot;%1&quot; già in uso, impossibile rinominare il blocco</translation>
+        <translation>Impossibile rinominare il blocco. Esiste già un blocco chiamato &quot;%1&quot;. </translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -2312,11 +2341,11 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>&amp;Defreeze all Blocks</source>
-        <translation type="unfinished">&amp;Scongela tutti i blocchi</translation>
+        <translation>&amp;Scongela tutti i blocchi</translation>
     </message>
     <message>
         <source>&amp;Freeze all Blocks</source>
-        <translation type="unfinished">&amp;Congela tutti i blocchi</translation>
+        <translation>&amp;Congela tutti i blocchi</translation>
     </message>
     <message>
         <source>&amp;Add Block</source>
@@ -2356,15 +2385,15 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>Create Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Crea Blocco</translation>
     </message>
     <message>
         <source>Add an empty block</source>
-        <translation type="unfinished"></translation>
+        <translation>Aggiungi un blocco vuoto</translation>
     </message>
     <message>
         <source>save the active block to a file</source>
-        <translation type="unfinished"></translation>
+        <translation>salva il blocco attivo in un file</translation>
     </message>
 </context>
 <context>
@@ -2382,7 +2411,7 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>Arc with three points</source>
-        <translation>Arco tre punti</translation>
+        <translation>Arco con tre punti</translation>
     </message>
     <message>
         <source>Parallel</source>
@@ -2390,7 +2419,7 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>Arc with Center, Point, Angles</source>
-        <translation>Arco centro punto angoli</translation>
+        <translation>Arco con centro, punto, angoli</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2398,11 +2427,11 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Arco concentrico</translation>
+        <translation>Concentrico</translation>
     </message>
     <message>
         <source>Arc tangential to base entity with radius</source>
-        <translation>Arco tangente ad oggetto con raggio</translation>
+        <translation>Arco tangente ad oggetto base con raggio</translation>
     </message>
 </context>
 <context>
@@ -2417,19 +2446,19 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>Circle with two opposite points</source>
-        <translation>Circonferenza due punti</translation>
+        <translation>Circonferenza con due punti opposti</translation>
     </message>
     <message>
         <source>Circle with center and radius</source>
-        <translation>Circonferenza centro raggio</translation>
+        <translation>Circonferenza con centro e raggio</translation>
     </message>
     <message>
         <source>Circle with center and point</source>
-        <translation>Circonferenza centro punto</translation>
+        <translation>Circonferenza con centro e punto</translation>
     </message>
     <message>
         <source>Circle with three points</source>
-        <translation>Circonferenza tre punti</translation>
+        <translation>Circonferenza con tre punti</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2437,7 +2466,7 @@ in una finestra separata</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Circonferenza concentrica</translation>
+        <translation>Concentrico</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2457,7 +2486,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Disegna circonferenza tangente a due circonferenze, dato il raggio&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2465,7 +2498,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of a circle, passing two given points&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Disegna circonferenza tangente ad una circonferenza, passante per due punti&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2473,7 +2510,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, passing a given point&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Disegna una circonferenza tangente a due circonferenze, passante per un punto&lt;span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2481,7 +2522,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Disegna una circonferenza tangente a tre linee/archi/circonferenze&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2489,11 +2534,15 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Disegna circonferenza inscritta in un triangolo, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;cioè&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangente a 3 linee. Si prega di usare invece la nuova funzione &amp;quot;Circonferenza Tangente 3&amp;quot;.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circonferenza con 2 punti e raggio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2547,15 +2596,15 @@ p, li { white-space: pre-wrap; }
     <name>QG_CadToolBarEllipses</name>
     <message>
         <source>Ellipses</source>
-        <translation>Ellisse</translation>
+        <translation>Ellissi</translation>
     </message>
     <message>
         <source>Ellipse arc with center, two points and angles</source>
-        <translation>Arco ellisse centro due punti angoli</translation>
+        <translation>Arco di ellisse con centro, due punti e angoli</translation>
     </message>
     <message>
         <source>Ellipse with Center and two points</source>
-        <translation>Ellisse centro due punti</translation>
+        <translation>Ellisse con centro e due punti</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2563,11 +2612,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Draw Ellipse by foci and a point on ellipse</source>
-        <translation>Ellisse fuochi punto</translation>
+        <translation>Disegna ellisse da fuochi e punto su ellisse</translation>
     </message>
     <message>
         <source>Draw Ellipse with axes in x-/y-directions by four points on ellipse</source>
-        <translation>Ellisse assi x/y quattro punti</translation>
+        <translation>Disegna ellisse con assi in direzione x/y da quattro punti sull&apos;ellisse</translation>
     </message>
     <message>
         <source>Draw Ellipse with by center and 3 points on ellipse</source>
@@ -2583,22 +2632,22 @@ p, li { white-space: pre-wrap; }
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;Ellisse tangente quattro linee&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Disegna ellisse inscritta in quadrilatero, &lt;span style=&quot; font-style:italic;&quot;&gt;cioè&lt;/span&gt;, tangente a quattro linee&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ellisse concentrica</translation>
+        <translation>Concentrica</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Disegna ellisse da centro e 3 punti sull&apos;ellisse&lt;p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarInfo</name>
     <message>
         <source>Info</source>
-        <translation>Misure</translation>
+        <translation>Informazioni</translation>
     </message>
     <message>
         <source>Back to main menu</source>
@@ -2606,15 +2655,15 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Distance (Point, Point)</source>
-        <translation>Distanza punto punto</translation>
+        <translation>Distanza (punto, punto)</translation>
     </message>
     <message>
         <source>Distance (Entity, Point)</source>
-        <translation>Distanza oggetto punto</translation>
+        <translation>Distanza (oggetto, punto)</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation>Ampiezza angolo</translation>
+        <translation>Angolo</translation>
     </message>
     <message>
         <source>Total length of selected entities</source>
@@ -2626,7 +2675,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation type="unfinished">Concentrico</translation>
+        <translation>Concentrico</translation>
     </message>
 </context>
 <context>
@@ -2649,27 +2698,27 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Bisectors</source>
-        <translation>Linee bisettrici</translation>
+        <translation>Bisettrici</translation>
     </message>
     <message>
         <source>Tangents from circle to circle</source>
-        <translation>Linee tangenti cerchio cerchio</translation>
+        <translation>Tangenti da circonferenza a circonferenza</translation>
     </message>
     <message>
         <source>Tangents from point to circle</source>
-        <translation>Linee tangenti punto cerchio</translation>
+        <translation>Tangenti da punto a circonferenza</translation>
     </message>
     <message>
         <source>Line with two points</source>
-        <translation>Linea due punti</translation>
+        <translation>Linea con due punti</translation>
     </message>
     <message>
         <source>Lines with relative angles</source>
-        <translation>Linee angoli relativi</translation>
+        <translation>Linee con angoli relativi</translation>
     </message>
     <message>
         <source>Line with given angle</source>
-        <translation>Linea angolo dato</translation>
+        <translation>Linea con angolo dato</translation>
     </message>
     <message>
         <source>Horizontal lines</source>
@@ -2685,23 +2734,23 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Polygons with Center and Corner</source>
-        <translation>Poligoni centro angolo</translation>
+        <translation>Poligoni con centro e vertice</translation>
     </message>
     <message>
         <source>Polygons with two Corners</source>
-        <translation>Poligoni due angoli</translation>
+        <translation>Poligoni con due vertici</translation>
     </message>
     <message>
         <source>Parallels with distance</source>
-        <translation>Linee parallele distanza</translation>
+        <translation>Linee parallele con distanza</translation>
     </message>
     <message>
         <source>Parallels through point</source>
-        <translation>Linee parallele punto</translation>
+        <translation>Linee parallele per un punto</translation>
     </message>
     <message>
         <source>Tangents to a circle, orthogonal to a line</source>
-        <translation>Linee tangenti a cerchio ortogonali a linea</translation>
+        <translation>Tangenti a circonferenza, ortogonali a una linea</translation>
     </message>
 </context>
 <context>
@@ -2772,31 +2821,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Lines&quot;</source>
-        <translation>Linee</translation>
+        <translation>Mostra barra strumenti &quot;Linee&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Arcs&quot;</source>
-        <translation>Archi</translation>
+        <translation>Mostra barra strumenti &quot;Archi&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Circles&quot;</source>
-        <translation>Circonferenze</translation>
+        <translation>Mostra barra strumenti &quot;Circonferenze&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Ellipses&quot;</source>
-        <translation>Ellissi</translation>
+        <translation>Mostra barra strumenti &quot;Ellissi&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Polylines&quot;</source>
-        <translation>Polilinee</translation>
+        <translation>Mostra barra strumenti &quot;Polilinee&quot;</translation>
     </message>
     <message>
         <source>Draw Splines</source>
-        <translation>Curvilinee</translation>
+        <translation>Disegna Spline</translation>
     </message>
     <message>
         <source>Draw Points</source>
-        <translation>Punti</translation>
+        <translation>Disegna Punti</translation>
     </message>
     <message>
         <source>Insert Text</source>
@@ -2804,11 +2853,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Dimensions&quot;</source>
-        <translation>Quote</translation>
+        <translation>Mostra barra strumenti &quot;Quote&quot;</translation>
     </message>
     <message>
         <source>Create Hatch</source>
-        <translation>Riempimenti</translation>
+        <translation>Crea Riempimento</translation>
     </message>
     <message>
         <source>Insert Image</source>
@@ -2816,19 +2865,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Modify&quot;</source>
-        <translation>Modifica</translation>
+        <translation>Mostra barra strumenti &quot;Modifica&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Info&quot;</source>
-        <translation>Misure</translation>
+        <translation>Mostra barra strumenti &quot;Informazioni&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Select&quot;</source>
-        <translation>Selezioni</translation>
+        <translation>Mostra barra strumenti &quot;Seleziona&quot;</translation>
     </message>
     <message>
         <source>Insert Multi-line Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Inserisci Testo Multilinea</translation>
     </message>
 </context>
 <context>
@@ -2887,11 +2936,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim / Extend two</source>
-        <translation>Raccorda estendi doppio</translation>
+        <translation>Taglia / Estendi due</translation>
     </message>
     <message>
         <source>Trim / Extend</source>
-        <translation>Raccorda estendi</translation>
+        <translation>Taglia / Estendi</translation>
     </message>
     <message>
         <source>Rotate around two centers</source>
@@ -2923,7 +2972,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Move / Copy</source>
-        <translation>Sposta copia</translation>
+        <translation>Sposta / Copia</translation>
     </message>
     <message>
         <source>Rotate Two</source>
@@ -2931,19 +2980,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Offset (Experimental Feature, work in progress)</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset (funzione sperimentale, lavoro in corso)</translation>
     </message>
     <message>
         <source>Revert direction</source>
-        <translation type="unfinished"></translation>
+        <translation>Inverti direzione</translation>
     </message>
     <message>
         <source>Lengthen</source>
-        <translation type="unfinished">Allunga</translation>
+        <translation>Allunga</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Raccorda, arrotonda angolo interno o esterno&lt;p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -2989,23 +3038,23 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim segments</source>
-        <translation>Raccorda segmenti</translation>
+        <translation>Taglia segmenti</translation>
     </message>
     <message>
         <source>Append node</source>
-        <translation>Connetti nodo</translation>
+        <translation>Aggiungi nodo</translation>
     </message>
     <message>
         <source>Polyline equidistant</source>
-        <translation>Polilinee parallele</translation>
+        <translation>Polilinea equidistante</translation>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>Crea polilinea con segmenti esistenti</translation>
+        <translation>Crea polilinea da segmenti esistenti</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation type="unfinished">Concentrico</translation>
+        <translation>Concentrico</translation>
     </message>
 </context>
 <context>
@@ -3305,6 +3354,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>select&amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4009,7 +4063,7 @@ Potrete cambiare in seguito queste impostazioni accedendo alle preferenze di Lib
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Angolo</translation>
     </message>
     <message>
         <source>Text:</source>
@@ -8931,10 +8985,6 @@ Do you want to replace it?</source>
 <context>
     <name>RS_ActionDrawCircleTan1_2P</name>
     <message>
-        <source>Circle Tangential 2 P&amp;oints</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Cancel</source>
         <translation type="unfinished">Annulla</translation>
     </message>
@@ -8958,13 +9008,13 @@ Do you want to replace it?</source>
         <source>Specify a line/arc/circle</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Tangential, 2 P&amp;oints</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan2</name>
-    <message>
-        <source>Circle Tangential &amp;2</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message>
         <source>Specify the first line/arc/circle</source>
         <translation type="unfinished"></translation>
@@ -8985,13 +9035,14 @@ Do you want to replace it?</source>
         <source>Select the center of the tangent circle</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Tangential 2 Circles, Radius</source>
+        <comment>circle tangential to two give circles and with radius</comment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan2_1P</name>
-    <message>
-        <source>Common Tangential Circle 1 Point</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message>
         <source>Specify a line/arc/circle</source>
         <translation type="unfinished"></translation>
@@ -9016,13 +9067,13 @@ Do you want to replace it?</source>
         <source>Select the center of the tangent circle</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Tangential 2 Circles, 1 Point</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan3</name>
-    <message>
-        <source>Circle Tangential &amp;3</source>
-        <translation type="unfinished"></translation>
-    </message>
     <message>
         <source>Cancel</source>
         <translation type="unfinished">Annulla</translation>
@@ -9045,6 +9096,10 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Specify the third line/arc/circle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tangential &amp;3 Circles</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -9496,6 +9551,11 @@ Do you want to replace it?</source>
     <message>
         <source>Draw bisectors</source>
         <translation type="obsolete">Disegna bisettrici</translation>
+    </message>
+    <message>
+        <source>Number sector lines not in range: </source>
+        <comment>number of bisector to create must be in [1, 200]</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10105,7 +10165,7 @@ Do you want to replace it?</source>
     <name>RS_ActionDrawSpline</name>
     <message>
         <source>&amp;Spline</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Spline</translation>
     </message>
     <message>
         <source>Specify first control point</source>
@@ -11749,6 +11809,34 @@ Do you want to replace it?</source>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Printout offset in paper coordinates by (%1, %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset in graph coordinates by (%1, %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset in graph coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset in paper coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>: select printout offset coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>type in offset from command line to offset printout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset ignores relative zero. Ignoring &apos;@&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionSelect</name>
@@ -13210,6 +13298,34 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>rz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>paperoffset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>graphoffset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>fillet</source>
+        <comment>modify - fillet</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>divide</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>div</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cut</source>
+        <comment>modify - divide</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>

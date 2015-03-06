@@ -1,8 +1,15 @@
 call set-windows-env.bat
 
-cd ..
+pushd ..
 qmake.exe librecad.pro -r -spec win32-g++
-mingw32-make.exe clean
+if not _%1==_NoClean (
+	mingw32-make.exe clean
+)
 mingw32-make.exe -j4
-cd .\scripts
+if NOT exist windows\LibreCAD.exe (
+	echo "Building windows\LibreCAD.exe failed!"
+	exit /b /1
+)
+windeployqt.exe windows\LibreCAD.exe
+popd
 call build-win-setup.bat
