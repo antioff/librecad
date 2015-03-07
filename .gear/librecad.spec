@@ -11,7 +11,7 @@ Group:    Graphics
 
 Source:   librecad-%version.tar
 Patch:    0001-Adding-DXF-.desktop-file.patch
-Patch1:   librecad-1.0.0-mdv-desktop.patch
+Patch1:   librecad-fix-desktop.patch
 
 Requires: librecad-data
 #Suggests:	librecad-doc

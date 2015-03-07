@@ -1,0 +1,18 @@
+diff --git a/desktop/librecad.desktop b/desktop/librecad.desktop
+index a8d1694..7860c5e 100644
+--- a/desktop/librecad.desktop
++++ b/desktop/librecad.desktop
+@@ -37,6 +37,7 @@ Comment[pt]=Um sistema CAD profissional
+ Comment[pl]=Profesjonalny system CAD
+ Comment[oc]=Un sistèma de CAO professional
+ Comment[ro]=Un sistem profesional CAD
++Comment[ru]=Система автоматизированного проектирования
+ Comment[tg]=Системаи касбии CAD
+ Comment[sv]=Professionellt CAD-system
+ Comment[sl]=Profesionalni sistem CAD
+@@ -46,4 +47,4 @@ TryExec=librecad
+ Exec=librecad %F
+ Icon=librecad
+ Categories=Graphics;Engineering;
+-MimeType=image/vnd.dxf
++MimeType=image/vnd.dxf;
