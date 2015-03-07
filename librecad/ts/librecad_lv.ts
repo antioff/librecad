@@ -505,6 +505,18 @@ Automātiskā saglabāšana ir deaktivēta.</translation>
         <source>&amp;Spline</source>
         <translation type="unfinished">&amp;Splains</translation>
     </message>
+    <message>
+        <source>Draft Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Text</source>
+        <translation type="unfinished">&amp;Teksts</translation>
+    </message>
 </context>
 <context>
     <name>QC_MDIWindow</name>
@@ -579,6 +591,18 @@ Automātiskā saglabāšana ir deaktivēta.</translation>
     </message>
     <message>
         <source>Export as PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&amp;Block</source>
+        <translation type="unfinished">&amp;Bloks</translation>
+    </message>
+</context>
+<context>
+    <name>QG_ActionHandler</name>
+    <message>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1571,6 +1595,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>select&amp;All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -6481,7 +6510,7 @@ Vai vēlaties to aizvietot?</translation>
     <name>RS_ActionDrawCircleTan1_2P</name>
     <message>
         <source>Circle Tangential 2 P&amp;oints</source>
-        <translation>Riņķa pieskares 2 p&amp;unkti</translation>
+        <translation type="obsolete">Riņķa pieskares 2 p&amp;unkti</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -6507,12 +6536,16 @@ Vai vēlaties to aizvietot?</translation>
         <source>Specify a line/arc/circle</source>
         <translation>Norādiet līniju/loku/riņķi</translation>
     </message>
+    <message>
+        <source>Tangential, 2 P&amp;oints</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan2</name>
     <message>
         <source>Circle Tangential &amp;2</source>
-        <translation>Riņķa pieskares &amp;2</translation>
+        <translation type="obsolete">Riņķa pieskares &amp;2</translation>
     </message>
     <message>
         <source>Specify the first line/arc/circle</source>
@@ -6534,12 +6567,17 @@ Vai vēlaties to aizvietot?</translation>
         <source>Select the center of the tangent circle</source>
         <translation>Izvelieties pieskares riņķa centru</translation>
     </message>
+    <message>
+        <source>Tangential 2 Circles, Radius</source>
+        <comment>circle tangential to two give circles and with radius</comment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan2_1P</name>
     <message>
         <source>Common Tangential Circle 1 Point</source>
-        <translation>Kopīgais pieskares riņķa 1 punkts</translation>
+        <translation type="obsolete">Kopīgais pieskares riņķa 1 punkts</translation>
     </message>
     <message>
         <source>Specify a line/arc/circle</source>
@@ -6565,12 +6603,16 @@ Vai vēlaties to aizvietot?</translation>
         <source>Select the center of the tangent circle</source>
         <translation>Izvelieties pieskares riņķa centru</translation>
     </message>
+    <message>
+        <source>Tangential 2 Circles, 1 Point</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan3</name>
     <message>
         <source>Circle Tangential &amp;3</source>
-        <translation>Riņķa pieskares &amp;3</translation>
+        <translation type="obsolete">Riņķa pieskares &amp;3</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -6595,6 +6637,10 @@ Vai vēlaties to aizvietot?</translation>
     <message>
         <source>Specify the third line/arc/circle</source>
         <translation>Norādiet trešo līniju/loku/riņķi</translation>
+    </message>
+    <message>
+        <source>Tangential &amp;3 Circles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -6953,6 +6999,11 @@ Vai vēlaties to aizvietot?</translation>
     <message>
         <source>Enter number of bisectors:</source>
         <translation>Ievadiet bisektrišu skaitu:</translation>
+    </message>
+    <message>
+        <source>Number sector lines not in range: </source>
+        <comment>number of bisector to create must be in [1, 200]</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8553,6 +8604,34 @@ Vai vēlaties to aizvietot?</translation>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
         <translation>RS_ActionPrintPreview::fit(): Nederīgs papīra izmērs</translation>
     </message>
+    <message>
+        <source>Printout offset in paper coordinates by (%1, %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset in graph coordinates by (%1, %2)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset in graph coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset in paper coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>: select printout offset coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>type in offset from command line to offset printout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printout offset ignores relative zero. Ignoring &apos;@&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionSelect</name>
@@ -9656,6 +9735,34 @@ Vai vēlaties to aizvietot?</translation>
     </message>
     <message>
         <source>rz</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>paperoffset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>graphoffset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>fillet</source>
+        <comment>modify - fillet</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>divide</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>div</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cut</source>
+        <comment>modify - divide</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>

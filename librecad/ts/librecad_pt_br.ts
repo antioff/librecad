@@ -42,35 +42,35 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
     <name>LC_ActionDrawSplinePoints</name>
     <message>
         <source>&amp;Spline through points</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Linha suave através dos pontos</translation>
     </message>
     <message>
         <source>Specify first control point</source>
-        <translation type="unfinished">Especifique o primeiro ponto de controle</translation>
+        <translation>Especifique o primeiro ponto de controle</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify next control point or [%1]</source>
-        <translation type="unfinished">Especifique o próximo ponto de controle ou [%1]</translation>
+        <translation>Especifique o próximo ponto de controle ou [%1]</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Voltar</translation>
     </message>
     <message>
         <source>Specify next control point</source>
-        <translation type="unfinished">Especificar próximo ponto de controle</translation>
+        <translation>Especifique o próximo ponto de controle</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished">Não foi possível desfazer: Ainda não há entidades suficientes definidas.</translation>
+        <translation>Não foi possível desfazer: Ainda não há entidades suficientes definidas.</translation>
     </message>
     <message>
         <source>Cannot undo: Nothing could be redone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Não foi possível desfazer: Não há nada a ser refeito.</translation>
     </message>
 </context>
 <context>
@@ -574,6 +574,18 @@ Salvamento automático desabilitado.</translation>
         <source>Help files not found</source>
         <translation>Arquivos de ajuda não encontrados</translation>
     </message>
+    <message>
+        <source>Draft Mode</source>
+        <translation>Modo rascunho</translation>
+    </message>
+    <message>
+        <source>Export as PDF</source>
+        <translation>Exportar como PDF</translation>
+    </message>
+    <message>
+        <source>&amp;Text</source>
+        <translation type="unfinished">&amp;Texto</translation>
+    </message>
 </context>
 <context>
     <name>QC_MDIWindow</name>
@@ -707,6 +719,18 @@ Salvamento automático desabilitado.</translation>
     </message>
     <message>
         <source>Export as PDF</source>
+        <translation>Exportar como PDF</translation>
+    </message>
+    <message>
+        <source>&amp;Block</source>
+        <translation type="unfinished">&amp;Bloco</translation>
+    </message>
+</context>
+<context>
+    <name>QG_ActionHandler</name>
+    <message>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1488,7 +1512,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encontrar linhas no canto com um determinado raio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1643,7 +1667,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Interpolation Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Interpolar linhas suaves</translation>
     </message>
 </context>
 <context>
@@ -1807,6 +1831,11 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>select&amp;All</source>
         <translation>selecione&amp;Todos</translation>
+    </message>
+    <message>
+        <source>escape</source>
+        <comment>escape, go back from action steps</comment>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4489,11 +4518,11 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
     <message>
         <source>Splash Window</source>
-        <translation type="unfinished"></translation>
+        <translation>Tela de abertura</translation>
     </message>
     <message>
         <source>Display Splash</source>
-        <translation type="unfinished"></translation>
+        <translation>Exibir tela de abertura</translation>
     </message>
 </context>
 <context>
@@ -9667,7 +9696,7 @@ Deseja substituí-lo?</translation>
     <name>RS_ActionDrawCircleTan1_2P</name>
     <message>
         <source>Circle Tangential 2 P&amp;oints</source>
-        <translation>Círculo tangente 2 p&amp;ontos</translation>
+        <translation type="obsolete">Círculo tangente 2 p&amp;ontos</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9693,12 +9722,16 @@ Deseja substituí-lo?</translation>
         <source>Specify a line/arc/circle</source>
         <translation>Especifique uma linha/arco/círculo</translation>
     </message>
+    <message>
+        <source>Tangential, 2 P&amp;oints</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan2</name>
     <message>
         <source>Circle Tangential &amp;2</source>
-        <translation>Círculo tangente &amp;2</translation>
+        <translation type="obsolete">Círculo tangente &amp;2</translation>
     </message>
     <message>
         <source>Specify the first line/arc/circle</source>
@@ -9720,12 +9753,17 @@ Deseja substituí-lo?</translation>
         <source>Select the center of the tangent circle</source>
         <translation>Selecione o centro do círculo tangente</translation>
     </message>
+    <message>
+        <source>Tangential 2 Circles, Radius</source>
+        <comment>circle tangential to two give circles and with radius</comment>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan2_1P</name>
     <message>
         <source>Common Tangential Circle 1 Point</source>
-        <translation>Círculo tangente comum 1 ponto</translation>
+        <translation type="obsolete">Círculo tangente comum 1 ponto</translation>
     </message>
     <message>
         <source>Specify a line/arc/circle</source>
@@ -9751,12 +9789,16 @@ Deseja substituí-lo?</translation>
         <source>Select the center of the tangent circle</source>
         <translation>Selecione o centro do círculo tangente</translation>
     </message>
+    <message>
+        <source>Tangential 2 Circles, 1 Point</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>RS_ActionDrawCircleTan3</name>
     <message>
         <source>Circle Tangential &amp;3</source>
-        <translation>Círculo tangente &amp;3</translation>
+        <translation type="obsolete">Círculo tangente &amp;3</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9781,6 +9823,10 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Specify the third line/arc/circle</source>
         <translation>Especifique a terceira linha/arco/círculo</translation>
+    </message>
+    <message>
+        <source>Tangential &amp;3 Circles</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -10021,7 +10067,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Total hatch area = %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Área total hachurada = %1</translation>
     </message>
 </context>
 <context>
@@ -10198,6 +10244,11 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Select second line</source>
         <translation>Selecione a segunda linha</translation>
+    </message>
+    <message>
+        <source>Number sector lines not in range: </source>
+        <comment>number of bisector to create must be in [1, 200]</comment>
+        <translation>Quantidade de linhas fora do intervalo:</translation>
     </message>
 </context>
 <context>
@@ -11575,7 +11626,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Entity must be a line, arc, circle, ellipse or interpolation spline.</source>
-        <translation type="unfinished"></translation>
+        <translation>A entidade precisa ser uma linha, arco, elipse ou linha suave interpolada.</translation>
     </message>
 </context>
 <context>
@@ -12033,7 +12084,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>&amp;Fillet</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Encontrar linhas</translation>
     </message>
 </context>
 <context>
@@ -12729,6 +12780,34 @@ Deseja substituí-lo?</translation>
     <message>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
         <translation>RS_ActionPrintPreview::fit(): Tamanho do papel é inválido</translation>
+    </message>
+    <message>
+        <source>Printout offset in paper coordinates by (%1, %2)</source>
+        <translation>Impressão offset nas coordenadas de papel em (%1, %2)</translation>
+    </message>
+    <message>
+        <source>Printout offset in graph coordinates by (%1, %2)</source>
+        <translation>Impressão offset nas coordenadas gráficas em (%1, %2)</translation>
+    </message>
+    <message>
+        <source>Printout offset in graph coordinates</source>
+        <translation>Impressão offset nas coordenadas gráficas</translation>
+    </message>
+    <message>
+        <source>Printout offset in paper coordinates</source>
+        <translation>Impressão offset nas coordenadas de papel</translation>
+    </message>
+    <message>
+        <source>: select printout offset coordinates</source>
+        <translation>: selecionar impressão offset nas coordenadas</translation>
+    </message>
+    <message>
+        <source>type in offset from command line to offset printout</source>
+        <translation>digite offset à partir da linha de comando para a impressão offset</translation>
+    </message>
+    <message>
+        <source>Printout offset ignores relative zero. Ignoring &apos;@&apos;</source>
+        <translation>Impressão offset ignora o zero relativo. Ignorando &apos;@&apos;</translation>
     </message>
 </context>
 <context>
@@ -14197,15 +14276,43 @@ não são exibidas para melhorar a performance de exibição.</translation>
     </message>
     <message>
         <source>setrelativezero</source>
-        <translation type="unfinished"></translation>
+        <translation>setrelativezero</translation>
     </message>
     <message>
         <source>setrelativezero</source>
         <comment>snap - set relative zero position</comment>
-        <translation type="unfinished"></translation>
+        <translation>setrelativezero</translation>
     </message>
     <message>
         <source>rz</source>
+        <translation>rz</translation>
+    </message>
+    <message>
+        <source>paperoffset</source>
+        <translation>paperoffset</translation>
+    </message>
+    <message>
+        <source>graphoffset</source>
+        <translation>graphoffset</translation>
+    </message>
+    <message>
+        <source>fillet</source>
+        <comment>modify - fillet</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>divide</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>div</source>
+        <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cut</source>
+        <comment>modify - divide</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -13,7 +13,7 @@ DEFINES += HAS_BOOST=1
 DEFINES -= DWGSUPPORT
 DEFINES -= JWW_WRITE_SUPPORT
 
-SCMREVISION="2.0.5"
+SCMREVISION="2.0.7"
 
 # Store intermedia stuff somewhere else
 GENERATED_DIR = ../../generated/librecad
@@ -30,9 +30,11 @@ CONFIG += qt \
      link_prl \
      verbose
 
+
 greaterThan( QT_MAJOR_VERSION, 4 ) {
     # in Qt5 help is deprecated in CONFIG
     QT += widgets printsupport help
+    CONFIG += c++11
 } else {
     CONFIG += help 
 } 
@@ -77,7 +79,7 @@ win32 {
     }
 
     RC_FILE = ../res/main/librecad.rc
-    QMAKE_POST_LINK = $$_PRO_FILE_PWD_\\..\\..\\scripts\\postprocess-win.bat
+    QMAKE_POST_LINK = "$$_PRO_FILE_PWD_/../../scripts/postprocess-win.bat" $$SCMREVISION
 }
 
 # Additional libraries to load
@@ -951,6 +953,7 @@ TRANSLATIONS = ../ts/librecad_ca.ts \
     ../ts/librecad_es_ve.ts \
     ../ts/librecad_fi.ts \
     ../ts/librecad_fr.ts \
+    ../ts/librecad_gl.ts \
     ../ts/librecad_hi.ts \
     ../ts/librecad_hu.ts \
     ../ts/librecad_id_ID.ts \
@@ -970,6 +973,7 @@ TRANSLATIONS = ../ts/librecad_ca.ts \
     ../ts/librecad_sl.ts \
     ../ts/librecad_sq_al.ts \
     ../ts/librecad_sv.ts \
+    ../ts/librecad_ta.ts \
     ../ts/librecad_tr.ts \
     ../ts/librecad_uk.ts \
     ../ts/librecad_zh_cn.ts \

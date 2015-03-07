@@ -79,6 +79,34 @@ bool QG_CommandWidget::checkFocus() {
     return leCommand->hasFocus();
 }
 
+bool QG_CommandWidget::eventFilter(QObject */*obj*/, QEvent *event)
+{
+    if (event->type() == QEvent::KeyPress) {
+        QKeyEvent* e=static_cast<QKeyEvent*>(event);
+        switch(e->key()){
+        case Qt::Key_Return:
+        case Qt::Key_Enter:
+        case Qt::Key_Escape:
+            return false;
+        default:
+        {
+            //detect Ctl- Alt- modifier, but not Shift
+            //This should avoid filtering shortcuts, such as Ctl-C
+            if(e->modifiers() & (Qt::KeyboardModifierMask ^ Qt::ShiftModifier)) return false;
+//            DEBUG_HEADER();
+            leCommand->setFocus(Qt::OtherFocusReason);
+            event->accept();
+            QKeyEvent * newEvent = new QKeyEvent(*static_cast<QKeyEvent*>(event));
+            QApplication::postEvent(leCommand, newEvent);
+            return true;
+        }
+        }
+
+    }
+    return false;
+}
+
+
 void QG_CommandWidget::setFocus() {
     //setCommandMode();
     leCommand->setFocus();
@@ -152,8 +180,10 @@ void QG_CommandWidget::escape() {
     //leCommand->clearFocus();
 
     if (actionHandler!=NULL) {
-                actionHandler->slotFocusNormal();
-        }
+        actionHandler->slotFocusNormal();
+        actionHandler->command(QString(tr("escape", "escape, go back from action steps")));
+
+    }
 }
 
 /*void QG_CommandWidget::cmdChanged(const QString& text) {
