@@ -1,5 +1,5 @@
 Name:     librecad
-Version:  2.0.7
+Version:  2.0.8
 Release:  alt1
 
 Summary:  Computer-aided design (CAD) system
@@ -124,6 +124,9 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
+* Thu Aug 27 2015 Andrey Cherepanov <cas@altlinux.org> 2.0.8-alt1
+- New version
+
 * Fri Mar 06 2015 Andrey Cherepanov <cas@altlinux.org> 2.0.7-alt1
 - New vesion
 
