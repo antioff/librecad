@@ -24,20 +24,23 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actionpolylinedelbetween.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_modification.h"
 #include "rs_polyline.h"
+#include "rs_atomicentity.h"
 
 
 
 RS_ActionPolylineDelBetween::RS_ActionPolylineDelBetween(RS_EntityContainer& container,
                 RS_GraphicView& graphicView)
                 :RS_PreviewActionInterface("Delete between two nodes",
-                                                   container, graphicView) {}
+												   container, graphicView) {
+	actionType=RS2::ActionPolylineDelBetween;
+}
 
 
 QAction* RS_ActionPolylineDelBetween::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -50,7 +53,8 @@ QAction* RS_ActionPolylineDelBetween::createGUIAction(RS2::ActionType /*type*/, 
 
 void RS_ActionPolylineDelBetween::init(int status) {
         RS_ActionInterface::init(status);
-        delEntity = delSegment = NULL;
+		delEntity = nullptr;
+		delSegment = NULL;
         nodePoint1 = nodePoint2 = RS_Vector(false);
 }
 
@@ -60,7 +64,7 @@ void RS_ActionPolylineDelBetween::trigger() {
 
         RS_DEBUG->print("RS_ActionPolylineDelBetween::trigger()");
 
-        if (delEntity!=NULL && delSegment->isAtomic() && nodePoint1.valid && nodePoint2.valid) {
+        if (delEntity && delSegment->isAtomic() && nodePoint1.valid && nodePoint2.valid) {
 
                 delEntity->setHighlighted(false);
                 graphicView->drawEntity(delEntity);
@@ -116,7 +120,7 @@ void RS_ActionPolylineDelBetween::mouseReleaseEvent(QMouseEvent* e) {
                                 RS_DIALOGFACTORY->commandMessage(
                                         tr("Entity must be a polyline."));
                         } else {
-                                RS_Vector clickCoord = snapPoint(e);
+							snapPoint(e);
                                 delSegment = NULL;
                                 double dist = graphicView->toGraphDX(snapRange)*0.9;
                                 delSegment =  (RS_AtomicEntity*)((RS_Polyline*)delEntity)->getNearestEntity( RS_Vector(graphicView->toGraphX(e->x()),
@@ -165,7 +169,7 @@ void RS_ActionPolylineDelBetween::mouseReleaseEvent(QMouseEvent* e) {
                 }
         } else if (e->button()==Qt::RightButton) {
                 deleteSnapper();
-                if (delEntity!=NULL) {
+                if (delEntity) {
                         delEntity->setHighlighted(false);
                         graphicView->drawEntity(delEntity);
 ////////////////////////////////////////2006/06/15
@@ -192,7 +196,7 @@ void RS_ActionPolylineDelBetween::updateMouseButtonHints() {
                                                                                         tr("Back"));
                 break;
         default:
-                RS_DIALOGFACTORY->updateMouseWidget("", "");
+                RS_DIALOGFACTORY->updateMouseWidget();
                 break;
         }
 }
@@ -202,16 +206,5 @@ void RS_ActionPolylineDelBetween::updateMouseButtonHints() {
 void RS_ActionPolylineDelBetween::updateMouseCursor() {
         graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionPolylineDelBetween::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
 
 // EOF

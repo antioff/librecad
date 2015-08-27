@@ -74,6 +74,35 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
     </message>
 </context>
 <context>
+    <name>LC_ActionFileExportMakerCam</name>
+    <message>
+        <source>Export as &amp;MakerCAM SVG...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export as</source>
+        <translation type="unfinished">Exportar como</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayersToggleConstruction</name>
+    <message>
+        <source>Toggle &amp;Construction Layer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LC_SimpleTests</name>
+    <message>
+        <source>De&amp;bugging</source>
+        <translation type="unfinished">De&amp;purando</translation>
+    </message>
+    <message>
+        <source>Insert Image</source>
+        <translation type="unfinished">Inserir imagem</translation>
+    </message>
+</context>
+<context>
     <name>QC_ActionGetEnt</name>
     <message>
         <source>Select object:</source>
@@ -314,7 +343,7 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation>Inserir imagem</translation>
+        <translation type="obsolete">Inserir imagem</translation>
     </message>
     <message>
         <source>&amp;Window</source>
@@ -322,7 +351,7 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
     </message>
     <message>
         <source>De&amp;bugging</source>
-        <translation>De&amp;purando</translation>
+        <translation type="obsolete">De&amp;purando</translation>
     </message>
     <message>
         <source>Command line</source>
@@ -358,7 +387,7 @@ distância entre pontos=%2 maior que o diâmetro=%3</translation>
     </message>
     <message>
         <source>Opening recent file...</source>
-        <translation>Abrindo arquivo recente...</translation>
+        <translation type="obsolete">Abrindo arquivo recente...</translation>
     </message>
     <message>
         <source>Cannot open the file
@@ -492,7 +521,7 @@ Salvamento automático desabilitado.</translation>
     </message>
     <message>
         <source>&amp;%1 %2</source>
-        <translation>&amp;%1 %2</translation>
+        <translation type="obsolete">&amp;%1 %2</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
@@ -584,7 +613,21 @@ Salvamento automático desabilitado.</translation>
     </message>
     <message>
         <source>&amp;Text</source>
-        <translation type="unfinished">&amp;Texto</translation>
+        <translation>&amp;Texto</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open the file
+%1
+Please check its existence and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File &apos;%1&apos; does not exist. Opening aborted</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -623,7 +666,7 @@ Salvamento automático desabilitado.</translation>
     <name>QG_ActionFactory</name>
     <message>
         <source>&amp;Export...</source>
-        <translation>&amp;Exportar...</translation>
+        <translation type="obsolete">&amp;Exportar...</translation>
     </message>
     <message>
         <source>&amp;Close</source>
@@ -723,7 +766,11 @@ Salvamento automático desabilitado.</translation>
     </message>
     <message>
         <source>&amp;Block</source>
-        <translation type="unfinished">&amp;Bloco</translation>
+        <translation>&amp;Bloco</translation>
+    </message>
+    <message>
+        <source>&amp;Export as image</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -731,7 +778,7 @@ Salvamento automático desabilitado.</translation>
     <message>
         <source>escape</source>
         <comment>escape, go back from action steps</comment>
-        <translation type="unfinished"></translation>
+        <translation>abortar</translation>
     </message>
 </context>
 <context>
@@ -967,58 +1014,58 @@ em uma janela separada</translation>
     <name>QG_CadToolBarArcs</name>
     <message>
         <source>Arcs</source>
-        <translation>Arcos</translation>
+        <translation type="obsolete">Arcos</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Concêntrico</translation>
+        <translation type="obsolete">Concêntrico</translation>
     </message>
     <message>
         <source>Arc with Center, Point, Angles</source>
-        <translation>Arco com centro, ponto, ângulos</translation>
+        <translation type="obsolete">Arco com centro, ponto, ângulos</translation>
     </message>
     <message>
         <source>Arc with three points</source>
-        <translation>Arco com três pontos</translation>
+        <translation type="obsolete">Arco com três pontos</translation>
     </message>
     <message>
         <source>Arc tangential to base entity with radius</source>
-        <translation>Arco tangente para a entidade base com raio</translation>
+        <translation type="obsolete">Arco tangente para a entidade base com raio</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarCircles</name>
     <message>
         <source>Circles</source>
-        <translation>Círculos</translation>
+        <translation type="obsolete">Círculos</translation>
     </message>
     <message>
         <source>Circle with two opposite points</source>
-        <translation>Círculo com dois pontos opostos</translation>
+        <translation type="obsolete">Círculo com dois pontos opostos</translation>
     </message>
     <message>
         <source>Circle with center and radius</source>
-        <translation>Círculo com centro e raio</translation>
+        <translation type="obsolete">Círculo com centro e raio</translation>
     </message>
     <message>
         <source>Circle with center and point</source>
-        <translation>Círculo com centro e ponto</translation>
+        <translation type="obsolete">Círculo com centro e ponto</translation>
     </message>
     <message>
         <source>Circle with three points</source>
-        <translation>Círculo com três pontos</translation>
+        <translation type="obsolete">Círculo com três pontos</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Concêntrico</translation>
+        <translation type="obsolete">Concêntrico</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -1038,7 +1085,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -1050,7 +1097,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of a circle, passing two given points&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -1062,7 +1109,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, passing a given point&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -1074,7 +1121,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -1086,7 +1133,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -1094,7 +1141,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Círculo com 2 pontos e raio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Círculo com 2 pontos e raio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -1105,74 +1152,74 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Dimensions</source>
-        <translation>Cotas</translation>
+        <translation type="obsolete">Cotas</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Aligned Dimension</source>
-        <translation>Cota alinhada</translation>
+        <translation type="obsolete">Cota alinhada</translation>
     </message>
     <message>
         <source>Linear Dimension</source>
-        <translation>Cota linear</translation>
+        <translation type="obsolete">Cota linear</translation>
     </message>
     <message>
         <source>Horizontal Dimension</source>
-        <translation>Cota horizontal</translation>
+        <translation type="obsolete">Cota horizontal</translation>
     </message>
     <message>
         <source>Vertical Dimension</source>
-        <translation>Cota vertical</translation>
+        <translation type="obsolete">Cota vertical</translation>
     </message>
     <message>
         <source>Radial Dimension</source>
-        <translation>Cota do raio</translation>
+        <translation type="obsolete">Cota do raio</translation>
     </message>
     <message>
         <source>Diametric Dimension</source>
-        <translation>Cota do diâmetro</translation>
+        <translation type="obsolete">Cota do diâmetro</translation>
     </message>
     <message>
         <source>Angular Dimension</source>
-        <translation>Cota angular</translation>
+        <translation type="obsolete">Cota angular</translation>
     </message>
     <message>
         <source>Leader</source>
-        <translation>Guia</translation>
+        <translation type="obsolete">Guia</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Concêntrico</translation>
+        <translation type="obsolete">Concêntrico</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarEllipses</name>
     <message>
         <source>Ellipses</source>
-        <translation>Elipses</translation>
+        <translation type="obsolete">Elipses</translation>
     </message>
     <message>
         <source>Ellipse arc with center, two points and angles</source>
-        <translation>Arco elíptico com centro, dois pontos e ângulos</translation>
+        <translation type="obsolete">Arco elíptico com centro, dois pontos e ângulos</translation>
     </message>
     <message>
         <source>Ellipse with Center and two points</source>
-        <translation>Elipse com centro e dois pontos</translation>
+        <translation type="obsolete">Elipse com centro e dois pontos</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Draw Ellipse by foci and a point on ellipse</source>
-        <translation>Desenhar elipse por foco e um ponto na elipse</translation>
+        <translation type="obsolete">Desenhar elipse por foco e um ponto na elipse</translation>
     </message>
     <message>
         <source>Draw Ellipse with axes in x-/y-directions by four points on ellipse</source>
-        <translation>Desenhar elipse com eixos nas direções x-/y- por quatro pontos na elipse</translation>
+        <translation type="obsolete">Desenhar elipse com eixos nas direções x-/y- por quatro pontos na elipse</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -1180,7 +1227,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Ellipse inscribed in a quadrilateral, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to four lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -1188,121 +1235,121 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Concêntrico</translation>
+        <translation type="obsolete">Concêntrico</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desenhar elipse pelo centro e 3 pontos na elipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Desenhar elipse pelo centro e 3 pontos na elipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarInfo</name>
     <message>
         <source>Info</source>
-        <translation>Medidas e Dimensões</translation>
+        <translation type="obsolete">Medidas e Dimensões</translation>
     </message>
     <message>
         <source>Distance (Point, Point)</source>
-        <translation>Distância (Ponto, Ponto)</translation>
+        <translation type="obsolete">Distância (Ponto, Ponto)</translation>
     </message>
     <message>
         <source>Distance (Entity, Point)</source>
-        <translation>Distância (Entidade, Ponto)</translation>
+        <translation type="obsolete">Distância (Entidade, Ponto)</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation>Ângulo</translation>
+        <translation type="obsolete">Ângulo</translation>
     </message>
     <message>
         <source>Total length of selected entities</source>
-        <translation>Comprimento total das entidades selecionadas</translation>
+        <translation type="obsolete">Comprimento total das entidades selecionadas</translation>
     </message>
     <message>
         <source>Area of polygon</source>
-        <translation>Área do polígono</translation>
+        <translation type="obsolete">Área do polígono</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Concêntrico</translation>
+        <translation type="obsolete">Concêntrico</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarLines</name>
     <message>
         <source>Lines</source>
-        <translation>Linhas</translation>
+        <translation type="obsolete">Linhas</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Line with two points</source>
-        <translation>Linha com dois pontos</translation>
+        <translation type="obsolete">Linha com dois pontos</translation>
     </message>
     <message>
         <source>Line with given angle</source>
-        <translation>Linha com ângulo fornecido</translation>
+        <translation type="obsolete">Linha com ângulo fornecido</translation>
     </message>
     <message>
         <source>Horizontal lines</source>
-        <translation>Linhas horizontais</translation>
+        <translation type="obsolete">Linhas horizontais</translation>
     </message>
     <message>
         <source>Vertical lines</source>
-        <translation>Linhas verticais</translation>
+        <translation type="obsolete">Linhas verticais</translation>
     </message>
     <message>
         <source>Rectangles</source>
-        <translation>Retângulos</translation>
+        <translation type="obsolete">Retângulos</translation>
     </message>
     <message>
         <source>Bisectors</source>
-        <translation>Bissetrizes</translation>
+        <translation type="obsolete">Bissetrizes</translation>
     </message>
     <message>
         <source>Parallels with distance</source>
-        <translation>Paralelas com distância</translation>
+        <translation type="obsolete">Paralelas com distância</translation>
     </message>
     <message>
         <source>Tangents from point to circle</source>
-        <translation>Tangentes à partir de um ponto ao círculo</translation>
+        <translation type="obsolete">Tangentes à partir de um ponto ao círculo</translation>
     </message>
     <message>
         <source>Tangents from circle to circle</source>
-        <translation>Tangentes à partir de um círculo ao círculo</translation>
+        <translation type="obsolete">Tangentes à partir de um círculo ao círculo</translation>
     </message>
     <message>
         <source>Orthogonal lines</source>
-        <translation>Linhas ortogonais</translation>
+        <translation type="obsolete">Linhas ortogonais</translation>
     </message>
     <message>
         <source>Lines with relative angles</source>
-        <translation>Linhas com ângulos relativos</translation>
+        <translation type="obsolete">Linhas com ângulos relativos</translation>
     </message>
     <message>
         <source>Polygons with Center and Corner</source>
-        <translation>Polígonos com centro e cantos</translation>
+        <translation type="obsolete">Polígonos com centro e cantos</translation>
     </message>
     <message>
         <source>Polygons with two Corners</source>
-        <translation>Polígonos com dois cantos</translation>
+        <translation type="obsolete">Polígonos com dois cantos</translation>
     </message>
     <message>
         <source>Freehand lines</source>
-        <translation>Linhas à mão-livre</translation>
+        <translation type="obsolete">Linhas à mão-livre</translation>
     </message>
     <message>
         <source>Parallels through point</source>
-        <translation>Paralelas através do ponto</translation>
+        <translation type="obsolete">Paralelas através do ponto</translation>
     </message>
     <message>
         <source>Tangents to a circle, orthogonal to a line</source>
-        <translation>Tangentes a um círculo, ortogonal a uma linha</translation>
+        <translation type="obsolete">Tangentes a um círculo, ortogonal a uma linha</translation>
     </message>
 </context>
 <context>
@@ -1321,7 +1368,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Create Block</source>
-        <translation>Criar bloco</translation>
+        <translation type="obsolete">Criar bloco</translation>
     </message>
     <message>
         <source>Show dimensioning tools</source>
@@ -1349,7 +1396,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Main</source>
-        <translation>Principal</translation>
+        <translation type="obsolete">Principal</translation>
     </message>
     <message>
         <source>Polylines</source>
@@ -1357,74 +1404,74 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Lines&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Linhas&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Linhas&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Arcs&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Arcos&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Arcos&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Circles&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Círculos&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Círculos&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Ellipses&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Elipses&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Elipses&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Polylines&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Polilinhas&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Polilinhas&quot;</translation>
     </message>
     <message>
         <source>Draw Splines</source>
-        <translation>Desenhar linhas suaves</translation>
+        <translation type="obsolete">Desenhar linhas suaves</translation>
     </message>
     <message>
         <source>Draw Points</source>
-        <translation>Desenhar pontos</translation>
+        <translation type="obsolete">Desenhar pontos</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Dimensions&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Cotas&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Cotas&quot;</translation>
     </message>
     <message>
         <source>Create Hatch</source>
-        <translation>Criar hachura</translation>
+        <translation type="obsolete">Criar hachura</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation>Inserir imagem</translation>
+        <translation type="obsolete">Inserir imagem</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Modify&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Modificar&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Modificar&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Info&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Medidas e Dimensões&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Medidas e Dimensões&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Select&quot;</source>
-        <translation>Mostrar barra de ferramenta &quot;Selecionar&quot;</translation>
+        <translation type="obsolete">Mostrar barra de ferramenta &quot;Selecionar&quot;</translation>
     </message>
     <message>
         <source>Insert Multi-line Text</source>
-        <translation>Inserir texto na polilinha</translation>
+        <translation type="obsolete">Inserir texto na polilinha</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarModify</name>
     <message>
         <source>Modify</source>
-        <translation>Modificar</translation>
+        <translation type="obsolete">Modificar</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Stretch</source>
-        <translation>Esticar</translation>
+        <translation type="obsolete">Esticar</translation>
     </message>
     <message>
         <source>Round</source>
@@ -1432,7 +1479,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Bevel</source>
-        <translation>Chanfrar</translation>
+        <translation type="obsolete">Chanfrar</translation>
     </message>
     <message>
         <source>Trim by amount</source>
@@ -1440,196 +1487,196 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim / Extend</source>
-        <translation>Aparar linha no limite</translation>
+        <translation type="obsolete">Aparar linha no limite</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>Apagar</translation>
+        <translation type="obsolete">Apagar</translation>
     </message>
     <message>
         <source>Edit Entity Attributes</source>
-        <translation>Editar atributos da entidade</translation>
+        <translation type="obsolete">Editar atributos da entidade</translation>
     </message>
     <message>
         <source>Mirror</source>
-        <translation>Espelhar</translation>
+        <translation type="obsolete">Espelhar</translation>
     </message>
     <message>
         <source>Scale</source>
-        <translation>Escalonar</translation>
+        <translation type="obsolete">Escalonar</translation>
     </message>
     <message>
         <source>Rotate</source>
-        <translation>Rotacionar</translation>
+        <translation type="obsolete">Rotacionar</translation>
     </message>
     <message>
         <source>Move and Rotate</source>
-        <translation>Mover e Rotacionar</translation>
+        <translation type="obsolete">Mover e Rotacionar</translation>
     </message>
     <message>
         <source>Trim / Extend two</source>
-        <translation>Manter aparado</translation>
+        <translation type="obsolete">Manter aparado</translation>
     </message>
     <message>
         <source>Divide</source>
-        <translation>Dividir</translation>
+        <translation type="obsolete">Dividir</translation>
     </message>
     <message>
         <source>Explode</source>
-        <translation>Explodir</translation>
+        <translation type="obsolete">Explodir</translation>
     </message>
     <message>
         <source>Explode Text into Letters</source>
-        <translation>Explodir texto em letras</translation>
+        <translation type="obsolete">Explodir texto em letras</translation>
     </message>
     <message>
         <source>Edit Entity Geometry</source>
-        <translation>Editar geometria da entidade</translation>
+        <translation type="obsolete">Editar geometria da entidade</translation>
     </message>
     <message>
         <source>Edit Text</source>
-        <translation>Editar texto</translation>
+        <translation type="obsolete">Editar texto</translation>
     </message>
     <message>
         <source>Move / Copy</source>
-        <translation>Mover / Copiar</translation>
+        <translation type="obsolete">Mover / Copiar</translation>
     </message>
     <message>
         <source>Rotate Two</source>
-        <translation>Rotacionar dois</translation>
+        <translation type="obsolete">Rotacionar dois</translation>
     </message>
     <message>
         <source>Offset (Experimental Feature, work in progress)</source>
-        <translation>Linhas paralelas (Característica experimental, trabalho em progresso)</translation>
+        <translation type="obsolete">Linhas paralelas (Característica experimental, trabalho em progresso)</translation>
     </message>
     <message>
         <source>Revert direction</source>
-        <translation>Inverter seleção da entidade</translation>
+        <translation type="obsolete">Inverter seleção da entidade</translation>
     </message>
     <message>
         <source>Lengthen</source>
-        <translation>Estender</translation>
+        <translation type="obsolete">Estender</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encontrar linhas no canto com um determinado raio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Encontrar linhas no canto com um determinado raio&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarPoints</name>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Single points</source>
-        <translation>Pontos únicos</translation>
+        <translation type="obsolete">Pontos únicos</translation>
     </message>
     <message>
         <source>Points</source>
-        <translation>Pontos</translation>
+        <translation type="obsolete">Pontos</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarPolylines</name>
     <message>
         <source>Polylines</source>
-        <translation>Polilinhas</translation>
+        <translation type="obsolete">Polilinhas</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Create Polyline</source>
-        <translation>Criar polilinha</translation>
+        <translation type="obsolete">Criar polilinha</translation>
     </message>
     <message>
         <source>Trim segments</source>
-        <translation>Aparar segmentos</translation>
+        <translation type="obsolete">Aparar segmentos</translation>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation>Apagar entre dois nós</translation>
+        <translation type="obsolete">Apagar entre dois nós</translation>
     </message>
     <message>
         <source>Delete node</source>
-        <translation>Apagar nó</translation>
+        <translation type="obsolete">Apagar nó</translation>
     </message>
     <message>
         <source>Add node</source>
-        <translation>Adicionar nó</translation>
+        <translation type="obsolete">Adicionar nó</translation>
     </message>
     <message>
         <source>Append node</source>
-        <translation>Acrescentar nó</translation>
+        <translation type="obsolete">Acrescentar nó</translation>
     </message>
     <message>
         <source>Polyline equidistant</source>
-        <translation>Polilinha equidistante</translation>
+        <translation type="obsolete">Polilinha equidistante</translation>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>Criar polilinha à partir de segmentos existentes</translation>
+        <translation type="obsolete">Criar polilinha à partir de segmentos existentes</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Concêntrico</translation>
+        <translation type="obsolete">Concêntrico</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarSelect</name>
     <message>
         <source>Select</source>
-        <translation>Selecionar</translation>
+        <translation type="obsolete">Selecionar</translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation>Selecionar todos</translation>
+        <translation type="obsolete">Selecionar todos</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Select intersected entities</source>
-        <translation>Selecionar entidades intercedidas</translation>
+        <translation type="obsolete">Selecionar entidades intercedidas</translation>
     </message>
     <message>
         <source>Deselect intersected entities</source>
-        <translation>Deselecionar entidades intercedidas</translation>
+        <translation type="obsolete">Deselecionar entidades intercedidas</translation>
     </message>
     <message>
         <source>Deselect all</source>
-        <translation>Deselecionar tudo</translation>
+        <translation type="obsolete">Deselecionar tudo</translation>
     </message>
     <message>
         <source>Invert Selection</source>
-        <translation>Inverter seleção</translation>
+        <translation type="obsolete">Inverter seleção</translation>
     </message>
     <message>
         <source>Select layer</source>
-        <translation>Selecionar camada</translation>
+        <translation type="obsolete">Selecionar camada</translation>
     </message>
     <message>
         <source>(De-)Select contour</source>
-        <translation>(De-)Selecionar contorno</translation>
+        <translation type="obsolete">(De-)Selecionar contorno</translation>
     </message>
     <message>
         <source>(De-)Select entity</source>
-        <translation>(De-)Selecionar entidade</translation>
+        <translation type="obsolete">(De-)Selecionar entidade</translation>
     </message>
     <message>
         <source>Deselect Window</source>
-        <translation>Deselecionar janela</translation>
+        <translation type="obsolete">Deselecionar janela</translation>
     </message>
     <message>
         <source>Select Window</source>
-        <translation>Selecionar janela</translation>
+        <translation type="obsolete">Selecionar janela</translation>
     </message>
     <message>
         <source>Continue action</source>
-        <translation>Continuar ação</translation>
+        <translation type="obsolete">Continuar ação</translation>
     </message>
 </context>
 <context>
@@ -1655,19 +1702,19 @@ p, li { white-space: pre-wrap; }
     <name>QG_CadToolBarSplines</name>
     <message>
         <source>Spline</source>
-        <translation>Linhas suaves</translation>
+        <translation type="obsolete">Linhas suaves</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Retornar ao menu principal</translation>
+        <translation type="obsolete">Retornar ao menu principal</translation>
     </message>
     <message>
         <source>Splines</source>
-        <translation>Linhas suaves</translation>
+        <translation type="obsolete">Linhas suaves</translation>
     </message>
     <message>
         <source>Interpolation Spline</source>
-        <translation>Interpolar linhas suaves</translation>
+        <translation type="obsolete">Interpolar linhas suaves</translation>
     </message>
 </context>
 <context>
@@ -1835,7 +1882,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>escape</source>
         <comment>escape, go back from action steps</comment>
-        <translation type="unfinished"></translation>
+        <translation>abortar</translation>
     </message>
 </context>
 <context>
@@ -4526,6 +4573,53 @@ Você poderá alterar estas configurações posteriormente em Opções de diálo
     </message>
 </context>
 <context>
+    <name>QG_DlgOptionsMakerCam</name>
+    <message>
+        <source>Export as MakerCAM SVG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MakerCAM as of November 2014 does not hide SVG content that has been set invisibe (&quot;display: none;&quot; or &quot;visibility: hidden;&quot;).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export invisible layers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export visible construction layers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Blocks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MakerCAM as of November 2014 cannot correctly deal with blocks, because it does not take into account the reference point in the &lt;use&gt;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Convert blocks to safe inline SVG content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ellipses / Ellipse arcs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MakerCAM as of March 2015 cannot display ellipses and ellipse arcs correctly, when they are created using the &lt;ellipse&gt; tag  with a rotation in the &quot;transform&quot; attribute or as &lt;path&gt; using elliptic arc segments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>Approximate ellipses and ellipse arcs with cubic béziers</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QG_DlgOptionsVariables</name>
     <message>
         <source>&amp;OK</source>
@@ -6702,15 +6796,31 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>&amp;Edit Layer</source>
-        <translation>&amp;Editar camada</translation>
+        <translation type="obsolete">&amp;Editar camada</translation>
     </message>
     <message>
         <source>&amp;Toggle Visibility</source>
-        <translation>&amp;Alternar visibilidade</translation>
+        <translation type="obsolete">&amp;Alternar visibilidade</translation>
     </message>
     <message>
         <source>Looking for matching layer names</source>
         <translation>Procurando por nomes de camadas semelhantes</translation>
+    </message>
+    <message>
+        <source>Edit Layer &amp;Attributes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle Layer &amp;Visibility</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle Layer &amp;Printing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle &amp;Construction Layer</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7045,6 +7155,30 @@ The contents of a Construction Layer should not appear in printout.</source>
         <source>Dot (small)</source>
         <translation>Ponto (pequeno)</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation>Ponto (pequeno)</translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation>Tracejado (pequeno)</translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation>Tracejado e pontilhado (pequeno)</translation>
+    </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation>Segmento (pequeno)</translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation>Centro (pequeno)</translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation>Borda (pequena)</translation>
+    </message>
 </context>
 <context>
     <name>QG_MTextOptions</name>
@@ -7294,7 +7428,15 @@ Você deseja manter suas modificações, ou as descartar?</translation>
     </message>
     <message>
         <source>...</source>
-        <translation>...</translation>
+        <translation type="obsolete">...</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Ubuntu&apos;; font-size:11pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Helvetica&apos;; font-size:9pt;&quot;&gt;Hint about left/right mouse button actions&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7457,6 +7599,17 @@ Você deseja manter suas modificações, ou as descartar?</translation>
     <message>
         <source>mixed</source>
         <translation type="obsolete">misto</translation>
+    </message>
+</context>
+<context>
+    <name>QG_RecentFiles</name>
+    <message>
+        <source>&amp;%1 %2</source>
+        <translation type="unfinished">&amp;%1 %2</translation>
+    </message>
+    <message>
+        <source>Opening recent file...</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -8069,7 +8222,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>All Image Files (%1)</source>
-        <translation type="obsolete">Todos os Arquivos de Imagem (%1)</translation>
+        <translation type="unfinished">Todos os Arquivos de Imagem (%1)</translation>
     </message>
     <message>
         <source>Windows Bitmap</source>
@@ -8743,7 +8896,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>All Image Files (%1) </source>
-        <translation>Todos os arquivos de imagem (%1)</translation>
+        <translation type="obsolete">Todos os arquivos de imagem (%1)</translation>
     </message>
     <message>
         <source>Scalable Vector Graphics</source>
@@ -8848,6 +9001,27 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
         <translation>A hachura falhou no intervalo=%1 entre (%2, %3) e (%4, %5)</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished">Atenção</translation>
+    </message>
+    <message>
+        <source>experimental, save your work first.
+Continue?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading file matadata in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading blocks in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading objects in dwg file</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -9724,7 +9898,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Tangential, 2 P&amp;oints</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangencial, 2 P&amp;ontos</translation>
     </message>
 </context>
 <context>
@@ -9756,7 +9930,7 @@ Deseja substituí-lo?</translation>
     <message>
         <source>Tangential 2 Circles, Radius</source>
         <comment>circle tangential to two give circles and with radius</comment>
-        <translation type="unfinished"></translation>
+        <translation>Tangencial 2 Círculos, Raio</translation>
     </message>
 </context>
 <context>
@@ -9791,7 +9965,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Tangential 2 Circles, 1 Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangencial 2 Círculos, 1 Ponto</translation>
     </message>
 </context>
 <context>
@@ -9826,7 +10000,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source>Tangential &amp;3 Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Tangencial &amp;3 Círculos</translation>
     </message>
 </context>
 <context>
@@ -11198,7 +11372,7 @@ Deseja substituí-lo?</translation>
     </message>
     <message>
         <source> or %1%2</source>
-        <translation> ou %1%2</translation>
+        <translation type="obsolete"> ou %1%2</translation>
     </message>
 </context>
 <context>
@@ -13553,7 +13727,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>a</source>
         <comment>angle</comment>
-        <translation>a</translation>
+        <translation type="obsolete">a</translation>
     </message>
     <message>
         <source>fact</source>
@@ -13573,7 +13747,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>c</source>
         <comment>columns</comment>
-        <translation>c</translation>
+        <translation type="obsolete">c</translation>
     </message>
     <message>
         <source>columnspacing</source>
@@ -13612,7 +13786,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>c</source>
         <comment>center</comment>
-        <translation>c</translation>
+        <translation type="obsolete">c</translation>
     </message>
     <message>
         <source>point</source>
@@ -13740,7 +13914,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>r</source>
         <comment>radius</comment>
-        <translation>r</translation>
+        <translation type="obsolete">r</translation>
     </message>
     <message>
         <source>t</source>
@@ -13754,12 +13928,12 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>length</source>
         <comment>chord length</comment>
-        <translation>length</translation>
+        <translation type="obsolete">length</translation>
     </message>
     <message>
         <source>l</source>
         <comment>chord length</comment>
-        <translation>l</translation>
+        <translation type="obsolete">l</translation>
     </message>
     <message>
         <source>Command: %1</source>
@@ -14197,16 +14371,16 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>r</source>
         <comment>reversed</comment>
-        <translation>r</translation>
+        <translation type="obsolete">r</translation>
     </message>
     <message>
         <source>row</source>
-        <translation>row</translation>
+        <translation type="obsolete">row</translation>
     </message>
     <message>
         <source>r</source>
         <comment>row</comment>
-        <translation>r</translation>
+        <translation type="obsolete">r</translation>
     </message>
     <message>
         <source>r</source>
@@ -14298,22 +14472,62 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <message>
         <source>fillet</source>
         <comment>modify - fillet</comment>
-        <translation type="unfinished"></translation>
+        <translation>fillet</translation>
     </message>
     <message>
         <source>divide</source>
         <comment>modify - divide</comment>
-        <translation type="unfinished"></translation>
+        <translation>divide</translation>
     </message>
     <message>
         <source>div</source>
         <comment>modify - divide</comment>
-        <translation type="unfinished"></translation>
+        <translation>div</translation>
     </message>
     <message>
         <source>cut</source>
         <comment>modify - divide</comment>
-        <translation type="unfinished"></translation>
+        <translation>cut</translation>
+    </message>
+    <message>
+        <source>an</source>
+        <comment>angle</comment>
+        <translation>an</translation>
+    </message>
+    <message>
+        <source>ce</source>
+        <comment>center</comment>
+        <translation>ce</translation>
+    </message>
+    <message>
+        <source>cl</source>
+        <comment>chord length</comment>
+        <translation>cl</translation>
+    </message>
+    <message>
+        <source>co</source>
+        <comment>columns</comment>
+        <translation>co</translation>
+    </message>
+    <message>
+        <source>ra</source>
+        <comment>radius</comment>
+        <translation>ra</translation>
+    </message>
+    <message>
+        <source>row</source>
+        <comment>row</comment>
+        <translation>row</translation>
+    </message>
+    <message>
+        <source>cal</source>
+        <comment>command to trigger cli calculator</comment>
+        <translation>cal</translation>
+    </message>
+    <message>
+        <source>calculate</source>
+        <comment>command to trigger cli calculator</comment>
+        <translation>calculate</translation>
     </message>
 </context>
 </TS>

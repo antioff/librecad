@@ -28,8 +28,10 @@
 #define RS_ACTIONDRAWPOLYLINE_H
 
 #include "rs_previewactioninterface.h"
-#include "rs_polyline.h"
 
+struct RS_PolylineData;
+struct RS_ArcData;
+class RS_Polyline;
 
 /**
  * This action class can handle user events to draw 
@@ -64,10 +66,6 @@ public:
                       RS_GraphicView& graphicView);
     virtual ~RS_ActionDrawPolyline();
 
-	virtual RS2::ActionType rtti() {
-		return RS2::ActionDrawPolyline;
-	}
-
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 	
     void reset();
@@ -87,48 +85,25 @@ public:
 	
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-//    virtual void updateToolBar();
 
 	void close();
 	void undo();
 
-    void setMode(SegmentMode m) {
-		Mode=m;
-	}
+	void setMode(SegmentMode m);
 
-	int getMode() {
-		return Mode;
-	}
+	int getMode() const;
 
-	void setRadius(double r) {
-        	Radius=r;
-	}
+	void setRadius(double r) ;
 
-        double getRadius() {
-		return Radius;
-        }
+	double getRadius() const;
 
-        void setAngle(double a) {
-        	Angle=a;
-	}
+	void setAngle(double a);
 
-        double getAngle() {
-        	return Angle;
-	}
+	double getAngle() const;
 
-	void setReversed( bool c) {
-		if (c)
-			Reversed = -1;
-		else
-			Reversed = 1;
-	}
+	void setReversed( bool c);
 
-	bool isReversed() {
-		if(Reversed==-1)
-		  return true;
-		else
-		  return false;
-	}
+	bool isReversed() const;
 
 	double solveBulge(RS_Vector mouse);
 
@@ -136,14 +111,14 @@ protected:
     double Radius;
     double Angle;
     SegmentMode Mode;
-    int Reversed;
+	int m_Reversed;
     bool calculatedSegment;
 
     /**
      * Line data defined so far.
      */
-    RS_PolylineData data;
-    RS_ArcData arc_data;	
+	std::unique_ptr<RS_PolylineData> data;
+	std::unique_ptr<RS_ArcData> arc_data;
     /**
      * Polyline entity we're working on.
      */

@@ -37,7 +37,9 @@
 RS_ActionPolylineDel::RS_ActionPolylineDel(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Delete node",
-                           container, graphicView) {}
+						   container, graphicView) {
+	actionType=RS2::ActionPolylineDel;
+}
 
 
 QAction* RS_ActionPolylineDel::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -60,7 +62,7 @@ void RS_ActionPolylineDel::trigger() {
 
     RS_DEBUG->print("RS_ActionPolylineDel::trigger()");
 
-        if (delEntity!=NULL && delPoint.valid &&
+        if (delEntity && delPoint.valid &&
             delEntity->isPointOnEntity(delPoint)) {
 
                 delEntity->setHighlighted(false);
@@ -113,7 +115,7 @@ void RS_ActionPolylineDel::mouseReleaseEvent(QMouseEvent* e) {
                         RS_DIALOGFACTORY->commandMessage(
                             tr("Entity must be a polyline."));
                     } else {
-                            RS_Vector clickCoord = snapPoint(e);
+							snapPoint(e);
                                 delEntity->setHighlighted(true);
                                 graphicView->drawEntity(delEntity);
                                 setStatus(SetDelPoint);
@@ -143,7 +145,7 @@ void RS_ActionPolylineDel::mouseReleaseEvent(QMouseEvent* e) {
                 }
     } else if (e->button()==Qt::RightButton) {
                 deleteSnapper();
-                if (delEntity!=NULL) {
+                if (delEntity) {
                 delEntity->setHighlighted(false);
                 graphicView->drawEntity(delEntity);
 ////////////////////////////////////////2006/06/15
@@ -165,7 +167,7 @@ void RS_ActionPolylineDel::updateMouseButtonHints() {
                                             tr("Back"));
                 break;
     default:
-                RS_DIALOGFACTORY->updateMouseWidget("", "");
+                RS_DIALOGFACTORY->updateMouseWidget();
                 break;
     }
 }
@@ -175,16 +177,5 @@ void RS_ActionPolylineDel::updateMouseButtonHints() {
 void RS_ActionPolylineDel::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionPolylineDel::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
 
 // EOF

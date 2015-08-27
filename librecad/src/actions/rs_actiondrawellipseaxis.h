@@ -28,7 +28,6 @@
 #define RS_ACTIONDRAWELLIPSEAXIS_H
 
 #include "rs_previewactioninterface.h"
-#include "rs_ellipse.h"
 
 /**
  * This action class can handle user events to draw ellipses
@@ -43,7 +42,7 @@ public:
      * Action States.
      */
     enum Status {
-        SetCenter,   /**< Settinge the center.  */
+        SetCenter,   /**< Setting the center.  */
         SetMajor,    /**< Setting endpoint of major axis. */
         SetMinor,    /**< Setting minor/major ratio. */
         SetAngle1,   /**< Setting start angle. */
@@ -54,12 +53,9 @@ public:
     RS_ActionDrawEllipseAxis(RS_EntityContainer& container,
                              RS_GraphicView& graphicView,
                              bool isArc);
-    ~RS_ActionDrawEllipseAxis();
+	~RS_ActionDrawEllipseAxis()=default;
 	
     static QAction* createGUIAction(RS2::ActionType type, QObject* /*parent*/);
-    RS2::ActionType rtti(){
-        return actionType;
-    }
 
     virtual void init(int status=0);
 	
@@ -74,13 +70,12 @@ public:
 
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-//    virtual void updateToolBar();
 
 protected:
     /** Center of ellipse */
     RS_Vector center;
     /** Endpoint of major axis */
-    RS_Vector major;
+	RS_Vector m_vMajorP;
     /** Ratio major / minor */
     double ratio;
     /** Start angle */

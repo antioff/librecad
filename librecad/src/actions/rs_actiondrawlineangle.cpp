@@ -24,28 +24,33 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawlineangle.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
 #include "rs_settings.h"
+#include "rs_line.h"
+#include "rs_coordinateevent.h"
+#include "rs_math.h"
 
 RS_ActionDrawLineAngle::RS_ActionDrawLineAngle(RS_EntityContainer& container,
         RS_GraphicView& graphicView,
         double angle,
         bool fixedAngle, RS2::ActionType actionType)
         :RS_PreviewActionInterface("Draw lines with given angle",
-                           container, graphicView) {
+						   container, graphicView)
+		,data(new RS_LineData())
+		,pos(false)
+		,angle(angle)
+		,length(1.)
+		,fixedAngle(fixedAngle)
+		,snpPoint(0)
+{
 
-    this->angle = angle;
     this->actionType=actionType;
 
-    length = 1.0;
-    snpPoint = 0;
-    this->fixedAngle = fixedAngle;
-    pos = RS_Vector(false);
     RS_DIALOGFACTORY->requestOptions(this, true,false);
     reset();
 }
@@ -64,36 +69,20 @@ RS_ActionDrawLineAngle::~RS_ActionDrawLineAngle() {
 
 
 QAction* RS_ActionDrawLineAngle::createGUIAction(RS2::ActionType type, QObject* /*parent*/) {
-    QAction* action=NULL;
-
-        if (type==RS2::ActionDrawLineAngle) {
-                // tr("&Angle"),
-                // "Line: Angle"
-                action = new QAction(tr("&Angle"),  NULL);
-                action->setIcon(QIcon(":/extui/linesangle.png"));
-            //action->zetStatusTip(tr("Draw lines with a given angle"));
-        }
-        else if (type==RS2::ActionDrawLineHorizontal) {
-                    //  tr("Line: Horizontal"),
-            action = new QAction(tr("&Horizontal"),  NULL);
-                    action->setIcon(QIcon(":/extui/lineshor.png"));
-            //action->zetStatusTip(tr("Draw horizontal lines"));
-        }
-        else if (type==RS2::ActionDrawLineVertical) {
-                    // tr("H&orizontal / Vertical"),
-            action = new QAction(tr("Vertical"), NULL);
-                    action->setIcon(QIcon(":/extui/linesver.png"));
-            //action->zetStatusTip(tr("Draw vertical lines"));
-        }
-    return action;
+	switch (type){
+	default:
+	case RS2::ActionDrawLineAngle:
+		return new QAction(QIcon(":/extui/linesangle.png"), tr("&Angle"), nullptr);
+	case RS2::ActionDrawLineHorizontal:
+		return new QAction(QIcon(":/extui/lineshor.png"), tr("&Horizontal"), nullptr);
+	case RS2::ActionDrawLineVertical:
+		return new QAction(QIcon(":/extui/linesver.png"), tr("Vertical"), nullptr);
+	}
 }
 
 void RS_ActionDrawLineAngle::reset() {
-    data = RS_LineData(RS_Vector(false),
-                       RS_Vector(false));
+	data.reset(new RS_LineData(RS_Vector(false), RS_Vector(false)));
 }
-
-
 
 void RS_ActionDrawLineAngle::init(int status) {
     RS_PreviewActionInterface::init(status);
@@ -101,32 +90,27 @@ void RS_ActionDrawLineAngle::init(int status) {
     reset();
 }
 
-
-
 void RS_ActionDrawLineAngle::trigger() {
     RS_PreviewActionInterface::trigger();
 
     preparePreview();
-    RS_Line* line = new RS_Line(container,
-                                data);
+	RS_Line* line = new RS_Line(container, *data);
     line->setLayerToActive();
     line->setPenToActive();
     container->addEntity(line);
 
     // upd. undo list:
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
         document->addUndoable(line);
         document->endUndoCycle();
     }
 
-    graphicView->moveRelativeZero(data.startpoint);
+	graphicView->moveRelativeZero(data->startpoint);
         graphicView->redraw(RS2::RedrawDrawing);
     RS_DEBUG->print("RS_ActionDrawLineAngle::trigger(): line added: %d",
                     line->getId());
 }
-
-
 
 void RS_ActionDrawLineAngle::mouseMoveEvent(QMouseEvent* e) {
     RS_DEBUG->print("RS_ActionDrawLineAngle::mouseMoveEvent begin");
@@ -135,15 +119,13 @@ void RS_ActionDrawLineAngle::mouseMoveEvent(QMouseEvent* e) {
         pos = snapPoint(e);
         deletePreview();
         preparePreview();
-        preview->addEntity(new RS_Line(preview,
-                                       data));
+		preview->addEntity(new RS_Line(preview.get(),
+									   *data));
         drawPreview();
     }
 
     RS_DEBUG->print("RS_ActionDrawLineAngle::mouseMoveEvent end");
 }
-
-
 
 void RS_ActionDrawLineAngle::mouseReleaseEvent(QMouseEvent* e) {
     if (e->button()==Qt::LeftButton) {
@@ -175,12 +157,11 @@ void RS_ActionDrawLineAngle::preparePreview() {
     }
 
     p2 += p1;
-    data = RS_LineData(p1, p2);
+	data.reset(new RS_LineData(p1, p2));
 }
 
-
 void RS_ActionDrawLineAngle::coordinateEvent(RS_CoordinateEvent* e) {
-    if (e==NULL) {
+	if (!e) {
         return;
     }
 
@@ -194,8 +175,6 @@ void RS_ActionDrawLineAngle::coordinateEvent(RS_CoordinateEvent* e) {
         break;
     }
 }
-
-
 
 void RS_ActionDrawLineAngle::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
@@ -250,7 +229,39 @@ void RS_ActionDrawLineAngle::commandEvent(RS_CommandEvent* e) {
     }
 }
 
+void RS_ActionDrawLineAngle::setSnapPoint(int sp) {
+	snpPoint = sp;
+}
 
+int RS_ActionDrawLineAngle::getSnapPoint() const{
+	return snpPoint;
+}
+
+void RS_ActionDrawLineAngle::setAngle(double a) {
+	angle = a;
+}
+
+double RS_ActionDrawLineAngle::getAngle() const{
+	return angle;
+}
+
+void RS_ActionDrawLineAngle::setLength(double l) {
+	length = l;
+}
+
+double RS_ActionDrawLineAngle::getLength() const{
+	return length;
+}
+
+bool RS_ActionDrawLineAngle::hasFixedAngle() const{
+	switch(rtti()){
+	case RS2::ActionDrawLineHorizontal:
+	case RS2::ActionDrawLineVertical:
+		return true;
+	default:
+		return false;
+	}
+}
 
 QStringList RS_ActionDrawLineAngle::getAvailableCommands() {
     QStringList cmd;
@@ -290,15 +301,11 @@ void RS_ActionDrawLineAngle::updateMouseButtonHints() {
     }
 }
 
-
-
 void RS_ActionDrawLineAngle::showOptions() {
     RS_ActionInterface::showOptions();
 
     RS_DIALOGFACTORY->requestOptions(this, true,true);
 }
-
-
 
 void RS_ActionDrawLineAngle::hideOptions() {
     RS_ActionInterface::hideOptions();
@@ -306,20 +313,8 @@ void RS_ActionDrawLineAngle::hideOptions() {
     RS_DIALOGFACTORY->requestOptions(this, false);
 }
 
-
-
 void RS_ActionDrawLineAngle::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawLineAngle::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
 
 // EOF

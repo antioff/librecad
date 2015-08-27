@@ -40,13 +40,10 @@ class RS_ActionDrawPoint : public RS_PreviewActionInterface {
 public:
     RS_ActionDrawPoint(RS_EntityContainer& container,
                        RS_GraphicView& graphicView);
-    ~RS_ActionDrawPoint() {}
+    ~RS_ActionDrawPoint() = default;
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 
-    virtual RS2::ActionType rtti() {
-        return RS2::ActionDrawPoint;
-    }
     virtual void trigger();
 
     virtual void mouseMoveEvent(QMouseEvent* e);
@@ -58,7 +55,6 @@ public:
 
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-//    virtual void updateToolBar();
 
 private:
     RS_Vector pt;

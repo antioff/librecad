@@ -24,12 +24,12 @@
 **
 **********************************************************************/
 
-
+#include <QKeyEvent>
 #include "rs_actioninterface.h"
-
 #include "rs_graphicview.h"
 #include "rs_commands.h"
 #include "rs_dialogfactory.h"
+#include "rs_coordinateevent.h"
 
 /**
  * Constructor.
@@ -75,20 +75,12 @@ RS_Snapper(container, graphicView) {
 }
 
 /**
- * Destructor.
- */
-RS_ActionInterface::~RS_ActionInterface() {
-    // would be pure virtual now:
-    // hideOptions();
-}
-
-/**
  * Must be implemented to return the ID of this action.
 *
 * @todo no default implementation
  */
-RS2::ActionType RS_ActionInterface::rtti()  {
-    return RS2::ActionNone;
+RS2::ActionType RS_ActionInterface::rtti() const{
+	return actionType;
 }
 
 /**
@@ -241,13 +233,13 @@ void RS_ActionInterface::updateMouseCursor() {}
  * Should be overwritten to set the toolbar for this action.
  */
 void RS_ActionInterface::updateToolBar() {
-    if (RS_DIALOGFACTORY!=NULL) {
-        if (isFinished()) {
-            RS_DIALOGFACTORY->resetToolBar();
-        }else{
-            RS_DIALOGFACTORY->showCadToolBar(rtti());
-        }
-    }
+	if (RS_DIALOGFACTORY) {
+		if (isFinished()) {
+			RS_DIALOGFACTORY->resetToolBar();
+		}else{
+			RS_DIALOGFACTORY->showCadToolBar(rtti());
+		}
+	}
 }
 
 /**
@@ -270,20 +262,20 @@ void RS_ActionInterface::setFinished() {
  * Finishes this action.
  */
 void RS_ActionInterface::finish(bool updateTB) {
-    RS_DEBUG->print("RS_ActionInterface::finish");
-    //    if(rtti() != RS2::ActionDefault) {//refuse to quit the default action
-    if(!(rtti() == RS2::ActionDefault || rtti()==RS2::ActionFilePrintPreview) ) {//refuse to quit the default action
-        status = -1;
-        finished = true;
-        hideOptions();
-        if(updateTB) {
-            updateToolBar();
-        }
-        RS_Snapper::finish();
-    }
-    graphicView->setMouseCursor(RS2::ArrowCursor);
+	RS_DEBUG->print("RS_ActionInterface::finish");
+	//refuse to quit the default action
+	if(!(rtti() == RS2::ActionDefault || rtti()==RS2::ActionFilePrintPreview) ) {
+		status = -1;
+		finished = true;
+		hideOptions();
+		if(updateTB) {
+			updateToolBar();
+		}
+		RS_Snapper::finish();
+		graphicView->setMouseCursor(RS2::ArrowCursor);
+	}
 
-    RS_DEBUG->print("RS_ActionInterface::finish: OK");
+	RS_DEBUG->print("RS_ActionInterface::finish: OK");
 }
 
 /**
@@ -324,6 +316,10 @@ void RS_ActionInterface::hideOptions() {
  */
 void RS_ActionInterface::showOptions() {
     RS_Snapper::showOptions();
+}
+
+void RS_ActionInterface::setActionType(RS2::ActionType actionType){
+	this->actionType=actionType;
 }
 
 /**

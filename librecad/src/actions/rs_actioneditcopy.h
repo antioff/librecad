@@ -53,7 +53,7 @@ public:
 
 	static QAction* createGUIAction(RS2::ActionType type, QObject* parent);
 
-    virtual void init(int status=0);
+	virtual void init(int status);
 
     virtual void trigger();
 	
@@ -64,7 +64,6 @@ public:
 	
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-    virtual void updateToolBar();
 
 protected:
     /** Copy (true) or cut (false) */

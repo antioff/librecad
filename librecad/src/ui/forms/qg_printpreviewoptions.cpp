@@ -27,7 +27,8 @@
 #include "rs_settings.h"
 
 #include "rs_actionprintpreview.h"
-#include <QDebug>
+#include "rs_math.h"
+#include "rs_debug.h"
 
 /*
  *  Constructs a QG_PrintPreviewOptions as a child of 'parent', with the
@@ -125,11 +126,11 @@ void QG_PrintPreviewOptions::setScaleFixed(bool fixed)
 
 void QG_PrintPreviewOptions::setAction(RS_ActionInterface* a, bool update) {
 
-    if (a!=NULL && a->rtti()==RS2::ActionPrintPreview) {
+	if (a && a->rtti()==RS2::ActionFilePrintPreview) {
         action = static_cast<RS_ActionPrintPreview*>(a);
         /** fixed scale **/
         if(update){
-//                        std::cout<<__FILE__<<" : "<<__FUNCTION__<<" : line "<<__LINE__<<std::endl;
+//                        std::cout<<__FILE__<<" : "<<__func__<<" : line "<<__LINE__<<std::endl;
 //                        std::cout<<"update="<<update<<" : updateDisabled="<<updateDisabled <<std::endl;
 //                        std::cout<<"update="<<update<<" : action->getPaperScaleFixed()="<<action->getPaperScaleFixed() <<std::endl;
             if(updateDisabled||action->getPaperScaleFixed()){
@@ -177,7 +178,7 @@ void QG_PrintPreviewOptions::setAction(RS_ActionInterface* a, bool update) {
 }
 
 void QG_PrintPreviewOptions::updateData() {
-    if (action!=NULL) {
+    if (action) {
         /*
         action->setAngle(RS_Math::deg2rad(RS_Math::eval(leAngle->text())));
         action->setFactor(RS_Math::eval(leFactor->text()));
@@ -186,13 +187,13 @@ void QG_PrintPreviewOptions::updateData() {
 }
 
 void QG_PrintPreviewOptions::center() {
-    if (action!=NULL) {
+    if (action) {
         action->center();
     }
 }
 
 void QG_PrintPreviewOptions::setBlackWhite(bool on) {
-    if (action!=NULL) {
+    if (action) {
         if(bBlackWhite->isChecked() != on) {
             bBlackWhite->setChecked(on);
         }
@@ -203,7 +204,7 @@ void QG_PrintPreviewOptions::setBlackWhite(bool on) {
 
 void QG_PrintPreviewOptions::fit() {
     if(updateDisabled) return;
-    if (action!=NULL) {
+    if (action) {
         action->fit();
         updateScaleBox();
     }

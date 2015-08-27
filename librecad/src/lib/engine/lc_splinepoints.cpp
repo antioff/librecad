@@ -21,15 +21,30 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
-
+#include <QPolygonF>
 #include "lc_splinepoints.h"
 
+#include "rs_circle.h"
 #include "rs_debug.h"
+#include "rs_line.h"
 #include "rs_graphicview.h"
 #include "rs_painter.h"
 #include "rs_graphic.h"
 #include "rs_painterqt.h"
 #include "lc_quadratic.h"
+#include "rs_information.h"
+
+LC_SplinePointsData::LC_SplinePointsData(bool _closed, bool _cut):
+	closed(_closed)
+  ,cut(_cut)
+{
+}
+
+std::ostream& operator << (std::ostream& os, const LC_SplinePointsData& ld)
+{
+	os << "( closed: " << ld.closed << ")";
+	return os;
+}
 
 RS_Vector GetQuadPoint(const RS_Vector& x1,
 	const RS_Vector& c1, const RS_Vector& x2, double dt)
@@ -265,19 +280,14 @@ RS_Vector GetThreePointsControl(const RS_Vector& x1, const RS_Vector& x2, const 
  * Constructor.
  */
 LC_SplinePoints::LC_SplinePoints(RS_EntityContainer* parent,
-    const LC_SplinePointsData& d) : RS_AtomicEntity(parent), data(d)
+								 const LC_SplinePointsData& d) :
+	RS_AtomicEntity(parent)
+  ,data(d)
 {
 	calculateBorders();
 }
 
-/**
- * Destructor.
- */
-LC_SplinePoints::~LC_SplinePoints()
-{
-}
-
-RS_Entity* LC_SplinePoints::clone()
+RS_Entity* LC_SplinePoints::clone() const
 {
     LC_SplinePoints* l = new LC_SplinePoints(*this);
 	l->initId();
@@ -329,7 +339,7 @@ void LC_SplinePoints::calculateBorders()
 	minV = RS_Vector(false);
 	maxV = RS_Vector(false);
 
-	int n = data.controlPoints.count();
+	size_t const n = data.controlPoints.size();
 	if(n < 1) return;
 
 	RS_Vector vStart(false), vControl(false), vEnd(false);
@@ -343,7 +353,7 @@ void LC_SplinePoints::calculateBorders()
 		vEnd = (data.controlPoints.at(0) + data.controlPoints.at(1))/2.0;
 		UpdateQuadExtent(vStart, vControl, vEnd);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; ++i)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -385,7 +395,7 @@ void LC_SplinePoints::calculateBorders()
 		vEnd = (data.controlPoints.at(1) + data.controlPoints.at(2))/2.0;
 		UpdateQuadExtent(vStart, vControl, vEnd);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; ++i)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -401,38 +411,18 @@ void LC_SplinePoints::calculateBorders()
 	return;
 }
 
-RS_VectorSolutions LC_SplinePoints::getRefPoints()
+RS_VectorSolutions LC_SplinePoints::getRefPoints() const
 {
 	RS_VectorSolutions ret;
 
 	if(data.cut)
 	{
-		for(int i = 0; i < data.controlPoints.count(); i++)
-		{
-			ret.push_back(data.controlPoints.at(i));
-		}
-	}
-	else
-	{
-		for(int i = 0; i < data.splinePoints.count(); i++)
-		{
-			ret.push_back(data.splinePoints.at(i));
-		}
+		std::copy(data.controlPoints.begin(), data.controlPoints.end(), std::back_inserter(ret));
+	} else {
+		std::copy(data.splinePoints.begin(), data.splinePoints.end(), std::back_inserter(ret));
 	}
 
 	return ret;
-}
-
-RS_Vector LC_SplinePoints::getNearestRef(const RS_Vector& coord,
-	double* dist)
-{
-    return RS_Entity::getNearestRef(coord, dist);
-}
-
-RS_Vector LC_SplinePoints::getNearestSelectedRef(const RS_Vector& coord,
-	double* dist)
-{
-    return RS_Entity::getNearestSelectedRef(coord, dist);
 }
 
 /** @return Start point of the entity */
@@ -440,7 +430,7 @@ RS_Vector LC_SplinePoints::getStartPoint() const
 {
 	if(data.closed) return RS_Vector(false);
 
-	int iCount = data.splinePoints.count();
+	size_t iCount = data.splinePoints.size();
 	if(iCount < 1) return RS_Vector(false);
 
     return data.splinePoints.at(0);
@@ -451,7 +441,7 @@ RS_Vector LC_SplinePoints::getEndPoint() const
 {
 	if(data.closed) return RS_Vector(false);
 
-	int iCount = data.splinePoints.count();
+	size_t iCount = data.splinePoints.size();
 	if(iCount < 1) return RS_Vector(false);
 
     return data.splinePoints.at(iCount - 1);
@@ -631,21 +621,20 @@ double GetDistToQuadSquared(const RS_Vector& coord, const RS_Vector& x1,
 int LC_SplinePoints::GetQuadPoints(int iSeg, RS_Vector *pvStart, RS_Vector *pvControl,
 	RS_Vector *pvEnd) const
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
-	int i1 = iSeg - 1;
-	int i2 = iSeg; 
-	int i3 = iSeg + 1;
+	size_t i1 = iSeg - 1;
+	size_t i2 = iSeg;
+	size_t i3 = iSeg + 1;
 
 	if(data.closed)
 	{
 		if(n < 3) return 0;
 
-		i1--;
+
+		i1 = (i1+n-1)%n;
 		i2--;
-		i3--;
-		if(i1 < 0) i1 = n - 1;
-		if(i3 > n - 1) i3 = 0;
+		i3 = (i3+n-1)%n;
 
 		*pvStart = (data.controlPoints.at(i1) + data.controlPoints.at(i2))/2.0;
 		*pvControl = data.controlPoints.at(i2);
@@ -653,6 +642,7 @@ int LC_SplinePoints::GetQuadPoints(int iSeg, RS_Vector *pvStart, RS_Vector *pvCo
 	}
 	else
 	{
+		if(iSeg<1) return 0;
 		if(n < 1) return 0;
 
 		*pvStart = data.controlPoints.at(0);
@@ -687,7 +677,7 @@ int LC_SplinePoints::GetQuadPoints(int iSeg, RS_Vector *pvStart, RS_Vector *pvCo
 int LC_SplinePoints::GetNearestQuad(const RS_Vector& coord,
 	double* dist, double* dt) const
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	RS_Vector vStart(false), vControl(false), vEnd(false), vRes(false);
 
@@ -706,7 +696,7 @@ int LC_SplinePoints::GetNearestQuad(const RS_Vector& coord,
 		dRes = GetDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
 		iRes = 1;
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; ++i)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -759,7 +749,7 @@ int LC_SplinePoints::GetNearestQuad(const RS_Vector& coord,
 		dRes = GetDistToQuadSquared(coord, vStart, vControl, vEnd, &dDist);
 		iRes = 1;
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -812,16 +802,16 @@ double LC_SplinePoints::getDistanceToPoint(const RS_Vector& coord,
 	return dDist;
 }
 
-RS_Vector LC_SplinePoints::getNearestCenter(const RS_Vector& /*coord*/,
-	double* dist)
-{
-	if(dist != NULL)
-	{
-		*dist = RS_MAXDOUBLE;
-	}
+//RS_Vector LC_SplinePoints::getNearestCenter(const RS_Vector& /*coord*/,
+//	double* dist) const
+//{
+//	if(dist != NULL)
+//	{
+//		*dist = RS_MAXDOUBLE;
+//	}
 
-	return RS_Vector(false);
-}
+//	return RS_Vector(false);
+//}
 
 RS_Vector GetNearestMiddleLine(const RS_Vector& x1, const RS_Vector& x2,
 	const RS_Vector& coord, double* dist, int middlePoints)
@@ -857,8 +847,8 @@ RS_Vector LC_SplinePoints::GetSplinePointAtDist(double dDist, int iStartSeg,
 
 	RS_Vector vStart(false), vControl(false), vEnd(false);
 
-	int n = data.controlPoints.count();
-	int i = iStartSeg;
+	size_t n = data.controlPoints.size();
+	size_t i = iStartSeg;
 
 	GetQuadPoints(i, &vStart, &vControl, &vEnd);
 	double dQuadDist = GetQuadLength(vStart, vControl, vEnd, dStartT, 1.0);
@@ -904,7 +894,7 @@ RS_Vector LC_SplinePoints::getNearestMiddle(const RS_Vector& coord,
 	if(middlePoints < 1) return vRes;
 	if(data.closed) return vRes;
 
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(n < 1) return vRes;
 
@@ -916,7 +906,7 @@ RS_Vector LC_SplinePoints::getNearestMiddle(const RS_Vector& coord,
 		return vStart;
 	}
 
-	vEnd = data.splinePoints.at(1);
+    vEnd = data.controlPoints.at(1);
 
 	if(n < 3)
 	{
@@ -954,9 +944,9 @@ RS_Vector LC_SplinePoints::getNearestMiddle(const RS_Vector& coord,
 	}
 
 	int iNext;
-	vRes = GetSplinePointAtDist(dDist, 0, 0.0, &iNext, &dt);
+    vRes = GetSplinePointAtDist(dDist, 1, 0.0, &iNext, &dt);
 	if(vRes.valid) dMinDist = (vRes - coord).magnitude();
-	i = 1;
+    i = 2;
 	while(vRes.valid && i < middlePoints)
 	{
 		vNext = GetSplinePointAtDist(dDist, iNext, dt, &iNext, &dt);
@@ -975,7 +965,7 @@ RS_Vector LC_SplinePoints::getNearestMiddle(const RS_Vector& coord,
 }
 
 RS_Vector LC_SplinePoints::getNearestDist(double /*distance*/,
-	const RS_Vector& /*coord*/, double* dist)
+	const RS_Vector& /*coord*/, double* dist) const
 {
 printf("getNearestDist\n");
 	if(dist != NULL)
@@ -988,13 +978,11 @@ printf("getNearestDist\n");
 
 void LC_SplinePoints::move(const RS_Vector& offset)
 {
-	for(int i = 0; i < data.splinePoints.count(); i++)
-	{
-		data.splinePoints[i].move(offset);
+	for(auto & v: data.splinePoints){
+		v.move(offset);
 	}
-	for(int i = 0; i < data.controlPoints.count(); i++)
-	{
-		data.controlPoints[i].move(offset);
+	for(auto& v: data.controlPoints){
+		v.move(offset);
 	}
 	update();
 }
@@ -1006,57 +994,49 @@ void LC_SplinePoints::rotate(const RS_Vector& center, const double& angle)
 
 void LC_SplinePoints::rotate(const RS_Vector& center, const RS_Vector& angleVector)
 {
-	for(int i = 0; i < data.splinePoints.count(); i++)
-	{
-		data.splinePoints[i].rotate(center, angleVector);
+	for(auto & v: data.splinePoints){
+		v.rotate(center, angleVector);
 	}
-	for(int i = 0; i < data.controlPoints.count(); i++)
-	{
-		data.controlPoints[i].rotate(center, angleVector);
+	for(auto& v: data.controlPoints){
+		v.rotate(center, angleVector);
 	}
 	update();
 }
 
 void LC_SplinePoints::scale(const RS_Vector& center, const RS_Vector& factor)
 {
-	for(int i = 0; i < data.splinePoints.count(); i++)
-	{
-		data.splinePoints[i].scale(center, factor);
+	for(auto & v: data.splinePoints){
+		v.scale(center, factor);
 	}
-	for(int i = 0; i < data.controlPoints.count(); i++)
-	{
-		data.controlPoints[i].scale(center, factor);
+	for(auto& v: data.controlPoints){
+		v.scale(center, factor);
 	}
 	update();
 }
 
 void LC_SplinePoints::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
 {
-	for(int i = 0; i < data.splinePoints.count(); i++)
-	{
-		data.splinePoints[i].mirror(axisPoint1, axisPoint2);
+	for(auto & v: data.splinePoints){
+		v.mirror(axisPoint1, axisPoint2);
 	}
-	for(int i = 0; i < data.controlPoints.count(); i++)
-	{
-		data.controlPoints[i].mirror(axisPoint1, axisPoint2);
+	for(auto& v: data.controlPoints){
+		v.mirror(axisPoint1, axisPoint2);
 	}
 	update();
 }
 
 void LC_SplinePoints::moveRef(const RS_Vector& ref, const RS_Vector& offset)
 {
-	for(int i = 0; i < data.splinePoints.count(); i++)
-	{
-		if(ref.distanceTo(data.splinePoints.at(i)) < 1.0e-4)
+	for(auto & v: data.splinePoints){
+		if(ref.distanceTo(v) < 1.0e-4)
 		{
-			data.splinePoints[i].move(offset);
+			v.move(offset);
 		}
 	}
-	for(int i = 0; i < data.controlPoints.count(); i++)
-	{
-		if(ref.distanceTo(data.controlPoints.at(i)) < 1.0e-4)
+	for(auto & v: data.controlPoints){
+		if(ref.distanceTo(v) < 1.0e-4)
 		{
-			data.controlPoints[i].move(offset);
+			v.move(offset);
 		}
 	}
 	update();
@@ -1064,13 +1044,15 @@ void LC_SplinePoints::moveRef(const RS_Vector& ref, const RS_Vector& offset)
 
 void LC_SplinePoints::revertDirection()
 {
-	for(int k = 0; k < data.splinePoints.count() / 2; k++)
+	size_t j=data.splinePoints.size() - 1;
+	for(size_t k = 0; k < data.splinePoints.size() / 2; ++k)
 	{
-		data.splinePoints.swap(k, data.splinePoints.size() - 1 - k);
+		std::swap(data.splinePoints[k], data.splinePoints[j--]);
 	}
-	for(int k = 0; k < data.controlPoints.count() / 2; k++)
+	j=data.controlPoints.size() - 1;
+	for(size_t k = 0; k < data.controlPoints.size() / 2; ++k)
 	{
-		data.controlPoints.swap(k, data.splinePoints.size() - 1 - k);
+		std::swap(data.controlPoints[k], data.controlPoints[j--]);
 	}
 	update();
 }
@@ -1078,18 +1060,18 @@ void LC_SplinePoints::revertDirection()
 /**
  * @return The reference points of the spline.
  */
-QList<RS_Vector> LC_SplinePoints::getPoints()
+std::vector<RS_Vector> const& LC_SplinePoints::getPoints() const
 {
 	if(data.cut) return data.controlPoints;
 	return data.splinePoints;
 }
 
-QList<RS_Vector> LC_SplinePoints::getControlPoints()
+std::vector<RS_Vector> const& LC_SplinePoints::getControlPoints() const
 {
 	return data.controlPoints;
 }
 
-void StrokeQuad(QList<RS_Vector> *plist, RS_Vector vx1, RS_Vector vc1,
+void StrokeQuad(std::vector<RS_Vector> *plist, RS_Vector vx1, RS_Vector vc1,
 	RS_Vector vx2, int iSeg)
 {
 	if(iSeg < 1)
@@ -1108,16 +1090,16 @@ void StrokeQuad(QList<RS_Vector> *plist, RS_Vector vx1, RS_Vector vc1,
 	}
 }
 
-QList<RS_Vector> LC_SplinePoints::getStrokePoints()
+std::vector<RS_Vector> LC_SplinePoints::getStrokePoints() const
 {
-	QList<RS_Vector> ret;
+	std::vector<RS_Vector> ret;
     int p1 = getGraphicVariableInt("$SPLINESEGS", 8);
-	int iSplines = data.controlPoints.count();
+	size_t iSplines = data.controlPoints.size();
 	if(!data.closed) iSplines -= 2;
 
 	RS_Vector vStart(false), vControl(false), vEnd(false);
 	int iPts;
-	for(int i = 1; i <= iSplines; i++)
+	for(size_t i = 1; i <= iSplines; ++i)
 	{
 		iPts = GetQuadPoints(i, &vStart, &vControl, &vEnd);
 		if(iPts > 2) StrokeQuad(&ret, vStart, vControl, vEnd, p1);
@@ -1130,16 +1112,16 @@ QList<RS_Vector> LC_SplinePoints::getStrokePoints()
 
 
 /**
- * Appends the given point to the control points.
+ * push_backs the given point to the control points.
  */
 bool LC_SplinePoints::addPoint(const RS_Vector& v)
 {
 	if(data.cut) return false;
 
-	if(data.splinePoints.count() < 1 ||
-		(v - data.splinePoints.last()).squared() > RS_TOLERANCE2)
+	if(data.splinePoints.size() < 1 ||
+		(v - data.splinePoints.back()).squared() > RS_TOLERANCE2)
 	{
-		data.splinePoints.append(v);
+		data.splinePoints.push_back(v);
 		return true;
 	}
 	return false;
@@ -1155,7 +1137,7 @@ void LC_SplinePoints::removeLastPoint()
 
 void LC_SplinePoints::addControlPoint(const RS_Vector& v)
 {
-	data.controlPoints.append(v);
+	data.controlPoints.push_back(v);
 }
 
 double* GetMatrix(int iCount, bool bClosed, double *dt)
@@ -1272,25 +1254,25 @@ void LC_SplinePoints::UpdateControlPoints()
 
 	data.controlPoints.clear();
 
-	int n = data.splinePoints.count();
+	size_t n = data.splinePoints.size();
 
 	if(data.closed && n < 3)
 	{
-		if(n > 0) data.controlPoints.append(data.splinePoints.at(0));
-		if(n > 1) data.controlPoints.append(data.splinePoints.at(1));
+		if(n > 0) data.controlPoints.push_back(data.splinePoints.at(0));
+		if(n > 1) data.controlPoints.push_back(data.splinePoints.at(1));
 		return;
 	}
 
 	if(!data.closed && n < 4)
 	{
-		if(n > 0) data.controlPoints.append(data.splinePoints.at(0));
+		if(n > 0) data.controlPoints.push_back(data.splinePoints.at(0));
 		if(n > 2)
 		{
 			RS_Vector vControl = GetThreePointsControl(data.splinePoints.at(0),
 				data.splinePoints.at(1), data.splinePoints.at(2));
-			if(vControl.valid) data.controlPoints.append(vControl);
+			if(vControl.valid) data.controlPoints.push_back(vControl);
 		}
-		if(n > 1) data.controlPoints.append(data.splinePoints.at(n - 1));
+		if(n > 1) data.controlPoints.push_back(data.splinePoints.at(n - 1));
 		return;
 	}
 
@@ -1380,7 +1362,7 @@ void LC_SplinePoints::UpdateControlPoints()
 
 		for(int i = 0; i < iDim; i++)
 		{
-			data.controlPoints.append(RS_Vector(dx2[i], dy2[i]));
+			data.controlPoints.push_back(RS_Vector(dx2[i], dy2[i]));
 		}
 	}
 	else
@@ -1410,12 +1392,12 @@ void LC_SplinePoints::UpdateControlPoints()
 			dy2[i] = (dy[i] - pdDiag1[i]*dy2[i + 1])/pdDiag[i];
 		}
 
-		data.controlPoints.append(data.splinePoints.at(0));
+		data.controlPoints.push_back(data.splinePoints.at(0));
 		for(int i = 0; i < iDim; i++)
 		{
-			data.controlPoints.append(RS_Vector(dx2[i], dy2[i]));
+			data.controlPoints.push_back(RS_Vector(dx2[i], dy2[i]));
 		}
-		data.controlPoints.append(data.splinePoints.at(n - 1));
+		data.controlPoints.push_back(data.splinePoints.at(n - 1));
 	}
 
 	delete[] pdMatrix;
@@ -1611,12 +1593,12 @@ double DrawPatternQuad(double *pdPattern, int iPattern, double patternOffset,
 void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
     double& patternOffset, const RS_LineTypePattern* pat)
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return;
 
 	double dpmm = static_cast<RS_PainterQt*>(painter)->getDpmm();
-	double* ds = new double[pat->num];
-	for(int i = 0; i < pat->num; i++)
+	double ds[pat->num];
+	for(size_t i = 0; i < pat->num; i++)
 	{
 		ds[i] = dpmm*pat->pattern[i];
 		if(fabs(ds[i]) < 1.0) ds[i] = (ds[i] >= 0.0) ? 1.0 : -1.0;
@@ -1640,7 +1622,6 @@ void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
 			vx2 = view->toGui(vEnd);
 			DrawPatternLine(ds, pat->num, dCurOffset, qPath, vx1, vx2);
 			painter->drawPath(qPath);
-			delete[] ds;
 			return;
 		}
 
@@ -1654,7 +1635,7 @@ void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
 		vx2 = view->toGui(vEnd);
 		dCurOffset = DrawPatternQuad(ds, pat->num, dCurOffset, qPath, vx1, vc1, vx2);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vx1 = vx2;
 			vControl = data.controlPoints.at(i);
@@ -1680,7 +1661,6 @@ void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
 			vx2 = view->toGui(vEnd);
 			DrawPatternLine(ds, pat->num, dCurOffset, qPath, vx1, vx2);
 			painter->drawPath(qPath);
-			delete[] ds;
 			return;
 		}
 
@@ -1693,7 +1673,6 @@ void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
 			vc1 = view->toGui(vControl);
 			DrawPatternQuad(ds, pat->num, dCurOffset, qPath, vx1, vc1, vx2);
 			painter->drawPath(qPath);
-			delete[] ds;
 			return;
 		}
 
@@ -1702,7 +1681,7 @@ void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
 		vx2 = view->toGui(vEnd);
 		dCurOffset = DrawPatternQuad(ds, pat->num, dCurOffset, qPath, vx1, vc1, vx2);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vx1 = vx2;
 			vControl = data.controlPoints.at(i);
@@ -1721,12 +1700,11 @@ void LC_SplinePoints::drawPattern(RS_Painter* painter, RS_GraphicView* view,
 	}
 
 	painter->drawPath(qPath);
-	delete[] ds;
 }
 
 void LC_SplinePoints::drawSimple(RS_Painter* painter, RS_GraphicView* view)
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return;
 
 	RS_Vector vStart = view->toGui(data.controlPoints.at(0));
@@ -1755,7 +1733,7 @@ void LC_SplinePoints::drawSimple(RS_Painter* painter, RS_GraphicView* view)
 		vControl = view->toGui(vEnd);
 		qPath.quadTo(QPointF(vStart.x, vStart.y), QPointF(vControl.x, vControl.y));
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vControl = data.controlPoints.at(i);
 			vEnd = (data.controlPoints.at(i) + data.controlPoints.at(i + 1))/2.0;
@@ -1797,7 +1775,7 @@ void LC_SplinePoints::drawSimple(RS_Painter* painter, RS_GraphicView* view)
 		vControl = view->toGui(vEnd);
 		qPath.quadTo(QPointF(vStart.x, vStart.y), QPointF(vControl.x, vControl.y));
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vControl = data.controlPoints.at(i);
 			vEnd = (data.controlPoints.at(i) + data.controlPoints.at(i + 1))/2.0;
@@ -1861,7 +1839,7 @@ void LC_SplinePoints::draw(RS_Painter* painter, RS_GraphicView* view, double& pa
 
 double LC_SplinePoints::getLength() const
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(n < 2) return 0;
 
@@ -1881,7 +1859,7 @@ double LC_SplinePoints::getLength() const
 
 		dRes = GetQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -1916,7 +1894,7 @@ double LC_SplinePoints::getLength() const
 
 		dRes = GetQuadLength(vStart, vControl, vEnd, 0.0, 1.0);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -1937,7 +1915,7 @@ double LC_SplinePoints::getLength() const
 
 double LC_SplinePoints::getDirection1() const
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(n < 2) return 0.0;
 
@@ -1960,7 +1938,7 @@ double LC_SplinePoints::getDirection1() const
 
 double LC_SplinePoints::getDirection2() const
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(n < 2) return 0.0;
 
@@ -2022,7 +2000,7 @@ void AddQuadTangentPoints(RS_VectorSolutions *pVS, const RS_Vector& point,
 RS_VectorSolutions LC_SplinePoints::getTangentPoint(const RS_Vector& point) const
 {
     RS_VectorSolutions ret;
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(n < 3) return ret;
 
@@ -2036,7 +2014,7 @@ RS_VectorSolutions LC_SplinePoints::getTangentPoint(const RS_Vector& point) cons
 
 		AddQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -2066,7 +2044,7 @@ RS_VectorSolutions LC_SplinePoints::getTangentPoint(const RS_Vector& point) cons
 
 		AddQuadTangentPoints(&ret, point, vStart, vControl, vEnd);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -2087,7 +2065,7 @@ RS_VectorSolutions LC_SplinePoints::getTangentPoint(const RS_Vector& point) cons
 
 RS_Vector LC_SplinePoints::getTangentDirection(const RS_Vector& point) const
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	RS_Vector vStart(false), vControl(false), vEnd(false), vRes(false);
 
@@ -2117,14 +2095,14 @@ LC_SplinePointsData AddLineOffset(const RS_Vector& vx1,
 
 	dDist = distance/dDist;
 
-	ret.splinePoints.append(RS_Vector(vx1.x - dDist*(vx2.y - vx1.y), vx1.y + dDist*(vx2.x - vx1.x)));
-	ret.splinePoints.append(RS_Vector(vx2.x - dDist*(vx2.y - vx1.y), vx2.y + dDist*(vx2.x - vx1.x)));
+	ret.splinePoints.push_back(RS_Vector(vx1.x - dDist*(vx2.y - vx1.y), vx1.y + dDist*(vx2.x - vx1.x)));
+	ret.splinePoints.push_back(RS_Vector(vx2.x - dDist*(vx2.y - vx1.y), vx2.y + dDist*(vx2.x - vx1.x)));
 	return ret;
 }
 
 bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return false;
 
 	double dt;
@@ -2165,11 +2143,11 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 		vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = (data.controlPoints.at(i - 1) + data.controlPoints.at(i))/2.0;
 			vControl = data.controlPoints.at(i);
@@ -2179,7 +2157,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 			vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 					vPoint.y + dDist*vTan.x));
 			}
 		}
@@ -2188,7 +2166,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 		vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 	}
@@ -2200,7 +2178,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 		if(n < 3)
 		{
 			spd = AddLineOffset(vStart, vEnd, dDist);
-			bRes = spd.splinePoints.count() > 0;
+			bRes = spd.splinePoints.size() > 0;
 			if(bRes) 
 			{
 				data = spd;
@@ -2217,7 +2195,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 			vTan = GetQuadDir(vStart, vControl, vEnd, 0.0);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vStart.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vStart.x - dDist*vTan.y,
 					vStart.y + dDist*vTan.x));
 			}
 
@@ -2225,14 +2203,14 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 			vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 					vPoint.y + dDist*vTan.x));
 			}
 
 			vTan = GetQuadDir(vStart, vControl, vEnd, 1.0);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vEnd.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vEnd.x - dDist*vTan.y,
 					vEnd.y + dDist*vTan.x));
 			}
 
@@ -2247,7 +2225,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 		vTan = GetQuadDir(vStart, vControl, vEnd, 0.0);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vStart.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vStart.x - dDist*vTan.y,
 				vStart.y + dDist*vTan.x));
 		}
 
@@ -2255,11 +2233,11 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 		vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -2269,7 +2247,7 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 			vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 					vPoint.y + dDist*vTan.x));
 			}
 		}
@@ -2282,14 +2260,14 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 		vTan = GetQuadDir(vStart, vControl, vEnd, 0.5);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 
 		vTan = GetQuadDir(vStart, vControl, vEnd, 1.0);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vEnd.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vEnd.x - dDist*vTan.y,
 				vEnd.y + dDist*vTan.x));
 		}
 	}
@@ -2301,8 +2279,8 @@ bool LC_SplinePoints::offsetCut(const RS_Vector& coord, const double& distance)
 
 bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distance)
 {
-	int iPoints = data.splinePoints.count();
-	int n = data.controlPoints.count();
+	size_t iPoints = data.splinePoints.size();
+	size_t n = data.controlPoints.size();
 
 	if(iPoints < 2) return false;
 	if(n < 2) return false;
@@ -2351,11 +2329,11 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 		vTan = GetQuadDir(vStart, vControl, vEnd, dt);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vPoint = data.splinePoints.at(i);
 
@@ -2371,7 +2349,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 					vPoint.y + dDist*vTan.x));
 			}
 		}
@@ -2384,7 +2362,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 		vTan = GetQuadDir(vStart, vControl, vEnd, dt);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 	}
@@ -2396,7 +2374,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 		if(n < 3)
 		{
 			spd = AddLineOffset(vStart, vEnd, dDist);
-			bRes = spd.splinePoints.count() > 0;
+			bRes = spd.splinePoints.size() > 0;
 			if(bRes) data = spd;
 			return bRes;
 		}
@@ -2414,21 +2392,21 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 			vTan = GetQuadDir(vStart, vControl, vEnd, 0.0);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vStart.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vStart.x - dDist*vTan.y,
 					vStart.y + dDist*vTan.x));
 			}
 
 			vTan = GetQuadDir(vStart, vControl, vEnd, dt);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 					vPoint.y + dDist*vTan.x));
 			}
 
 			vTan = GetQuadDir(vStart, vControl, vEnd, 1.0);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vEnd.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vEnd.x - dDist*vTan.y,
 					vEnd.y + dDist*vTan.x));
 			}
 
@@ -2441,7 +2419,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 		vTan = GetQuadDir(vStart, vControl, vEnd, 0.0);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vStart.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vStart.x - dDist*vTan.y,
 				vStart.y + dDist*vTan.x));
 		}
 
@@ -2452,11 +2430,11 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 		vTan = GetQuadDir(vStart, vControl, vEnd, dt);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vPoint = data.splinePoints.at(i);
 
@@ -2471,7 +2449,7 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 			vTan = GetQuadDir(vStart, vControl, vEnd, dt);
 			if(vTan.valid)
 			{
-				spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+				spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 					vPoint.y + dDist*vTan.x));
 			}
 		}
@@ -2489,14 +2467,14 @@ bool LC_SplinePoints::offsetSpline(const RS_Vector& coord, const double& distanc
 		vTan = GetQuadDir(vStart, vControl, vEnd, dt);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vPoint.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vPoint.x - dDist*vTan.y,
 				vPoint.y + dDist*vTan.x));
 		}
 
 		vTan = GetQuadDir(vStart, vControl, vEnd, 1.0);
 		if(vTan.valid)
 		{
-			spd.splinePoints.append(RS_Vector(vEnd.x - dDist*vTan.y,
+			spd.splinePoints.push_back(RS_Vector(vEnd.x - dDist*vTan.y,
 				vEnd.y + dDist*vTan.x));
 		}
 	}
@@ -2510,16 +2488,16 @@ bool LC_SplinePoints::offset(const RS_Vector& coord, const double& distance)
 	return offsetSpline(coord, distance);
 }
 
-QVector<RS_Entity*> AddLineOffsets(const RS_Vector& vx1,
+std::vector<RS_Entity*> AddLineOffsets(const RS_Vector& vx1,
 	const RS_Vector& vx2, const double& distance)
 {
-    QVector<RS_Entity*> ret(0,NULL);
+	std::vector<RS_Entity*> ret(0,NULL);
 
 	double dDist = (vx2 - vx1).magnitude();
 
 	if(dDist < RS_TOLERANCE)
 	{
-		ret << new RS_Circle(NULL, RS_CircleData(vx1, distance));
+		ret.push_back(new RS_Circle(NULL, RS_CircleData(vx1, distance)));
 		return ret;
 	}
 
@@ -2537,17 +2515,17 @@ QVector<RS_Entity*> AddLineOffsets(const RS_Vector& vx1,
 	sp1->addPoint(RS_Vector(vx2.x - dDist*(vx2.y - vx1.y), vx2.y + dDist*(vx2.x - vx1.x)));
 	sp2->addPoint(RS_Vector(vx2.x + dDist*(vx2.y - vx1.y), vx2.y - dDist*(vx2.x - vx1.x)));
 
-	ret << sp1;
-	ret << sp2;
+	ret.push_back(sp1);
+	ret.push_back(sp2);
 	return ret;
 }
 
-QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance) const
+std::vector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance) const
 {
-    QVector<RS_Entity*> ret(0,NULL);
+	std::vector<RS_Entity*> ret(0,NULL);
 
-	int iPoints = data.splinePoints.count();
-	int n = data.controlPoints.count();
+	size_t iPoints = data.splinePoints.size();
+	size_t n = data.controlPoints.size();
 
 	if(iPoints < 1) return ret;
 	if(n < 1) return ret;
@@ -2588,7 +2566,7 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance
 				vPoint.y - distance*vTan.x));
 		}
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vPoint = data.splinePoints.at(i);
 
@@ -2630,7 +2608,7 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance
 		vStart = data.controlPoints.at(0);
 		if(n < 2)
 		{
-			ret << new RS_Circle(NULL, RS_CircleData(vStart, distance));
+			ret.push_back(new RS_Circle(NULL, RS_CircleData(vStart, distance)));
 			return ret;
 		}
 
@@ -2681,8 +2659,8 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance
 					vEnd.y - distance*vTan.x));
 			}
 
-			ret << sp1;
-			ret << sp2;
+			ret.push_back(sp1);
+			ret.push_back(sp2);
 			return ret;
 		}
 
@@ -2713,7 +2691,7 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance
 				vPoint.y - distance*vTan.x));
 		}
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vPoint = data.splinePoints.at(i);
 
@@ -2764,16 +2742,16 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesSpline(const double& distance
 		}
 	}
 
-    ret << sp1;
-    ret << sp2;
+	ret.push_back(sp1);
+	ret.push_back(sp2);
     return ret;
 }
 
-QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) const
+std::vector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) const
 {
-    QVector<RS_Entity*> ret(0,NULL);
+	std::vector<RS_Entity*> ret(0,NULL);
 
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(n < 1) return ret;
 
@@ -2806,7 +2784,7 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) c
 				vPoint.y - distance*vTan.x));
 		}
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = (data.controlPoints.at(i - 1) + data.controlPoints.at(i))/2.0;
 			vControl = data.controlPoints.at(i);
@@ -2838,7 +2816,7 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) c
 		vStart = data.controlPoints.at(0);
 		if(n < 2)
 		{
-			ret << new RS_Circle(NULL, RS_CircleData(vStart, distance));
+			ret.push_back(new RS_Circle(NULL, RS_CircleData(vStart, distance)));
 			return ret;
 		}
 
@@ -2896,8 +2874,8 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) c
 			sp2->update();
 			sp2->data.cut = true;
 
-			ret << sp1;
-			ret << sp2;
+			ret.push_back(sp1);
+			ret.push_back(sp2);
 			return ret;
 		}
 
@@ -2925,7 +2903,7 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) c
 				vPoint.y - distance*vTan.x));
 		}
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -2971,12 +2949,12 @@ QVector<RS_Entity*> LC_SplinePoints::offsetTwoSidesCut(const double& distance) c
 	sp2->update();
 	sp2->data.cut = true;
 
-    ret << sp1;
-    ret << sp2;
+	ret.push_back(sp1);
+	ret.push_back(sp2);
     return ret;
 }
 
-QVector<RS_Entity*> LC_SplinePoints::offsetTwoSides(const double& distance) const
+std::vector<RS_Entity*> LC_SplinePoints::offsetTwoSides(const double& distance) const
 {
 	if(data.cut) return offsetTwoSidesCut(distance);
 	return offsetTwoSidesSpline(distance);
@@ -3074,7 +3052,7 @@ RS_VectorSolutions LC_SplinePoints::getLineIntersect(const RS_Vector& x1, const 
 {
 	RS_VectorSolutions ret;
 
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return ret;
 
 	RS_Vector vStart(false), vEnd(false), vControl(false);
@@ -3089,7 +3067,7 @@ RS_VectorSolutions LC_SplinePoints::getLineIntersect(const RS_Vector& x1, const 
 
 		addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3124,7 +3102,7 @@ RS_VectorSolutions LC_SplinePoints::getLineIntersect(const RS_Vector& x1, const 
 		vEnd = (data.controlPoints.at(1) + data.controlPoints.at(2))/2.0;
 		addLineQuadIntersect(&ret, x1, x2, vStart, vControl, vEnd);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3147,7 +3125,34 @@ void addQuadQuadIntersect(RS_VectorSolutions *pVS,
 	const RS_Vector& vStart, const RS_Vector& vControl, const RS_Vector& vEnd,
 	const RS_Vector& vx1, const RS_Vector& vc1, const RS_Vector& vx2)
 {
-	RS_Vector va0 = vStart;
+
+    //avoid intersection if there's no intersection between lines
+    //TODO, avoid O(N^2) complexity
+    //tangential direction along (start, control, end)
+    std::vector<RS_Line> lines0{{RS_Line(nullptr, RS_LineData(vStart, vControl)),
+    RS_Line(nullptr, RS_LineData(vEnd, vControl))}};
+
+    //tangential direction along (start, control, end)
+    std::vector<RS_Line> lines1{{RS_Line(nullptr, RS_LineData(vx1, vc1)),
+                    RS_Line(nullptr, RS_LineData(vx2, vc1))}};
+
+    //if lines0, lines1 do not overlap, there's no intersection
+    bool overlap=false;
+    for(auto const& l0: lines0){
+        for(auto const& l1: lines1){
+            if(RS_Information::getIntersection(&l0, &l1, true).size()){
+                overlap=true;
+                break;
+            }
+        }
+        if(overlap) break;
+    }
+    if(!overlap) {
+        //if there's no overlap, return now
+        return;
+    }
+
+    RS_Vector va0 = vStart;
 	RS_Vector va1 = (vControl - vStart)*2.0;
 	RS_Vector va2 = vEnd - vControl*2.0 + vStart;
 
@@ -3175,7 +3180,7 @@ void addQuadQuadIntersect(RS_VectorSolutions *pVS,
 
     RS_VectorSolutions&& pvRes = RS_Math::simultaneousQuadraticSolverFull(m);
 
-    for(RS_Vector& vSol: pvRes.getVector())
+	for(RS_Vector vSol: pvRes)
     {
 		if(vSol.x > -RS_TOLERANCE && vSol.x < 1.0 + RS_TOLERANCE &&
 			vSol.y > -RS_TOLERANCE && vSol.y < 1.0 + RS_TOLERANCE)
@@ -3190,10 +3195,10 @@ void addQuadQuadIntersect(RS_VectorSolutions *pVS,
 void LC_SplinePoints::addQuadIntersect(RS_VectorSolutions *pVS, const RS_Vector& x1,
 	const RS_Vector& c1, const RS_Vector& x2)
 {
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return;
 
-	RS_Vector vStart(false), vEnd(false), vControl(false);
+    RS_Vector vStart(false), vEnd(false), vControl(false);
 
 	if(data.closed)
 	{
@@ -3203,9 +3208,10 @@ void LC_SplinePoints::addQuadIntersect(RS_VectorSolutions *pVS, const RS_Vector&
 		vControl = data.controlPoints.at(0);
 		vEnd = (data.controlPoints.at(0) + data.controlPoints.at(1))/2.0;
 
+
 		addQuadQuadIntersect(pVS, vStart, vControl, vEnd, x1, c1, x2);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3241,7 +3247,7 @@ void LC_SplinePoints::addQuadIntersect(RS_VectorSolutions *pVS, const RS_Vector&
 		vEnd = (data.controlPoints.at(1) + data.controlPoints.at(2))/2.0;
 		addQuadQuadIntersect(pVS, vStart, vControl, vEnd, x1, c1, x2);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3262,7 +3268,7 @@ RS_VectorSolutions LC_SplinePoints::getSplinePointsIntersect(LC_SplinePoints* l1
 {
 	RS_VectorSolutions ret;
 
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return ret;
 
 	RS_Vector vStart(false), vEnd(false), vControl(false);
@@ -3277,7 +3283,7 @@ RS_VectorSolutions LC_SplinePoints::getSplinePointsIntersect(LC_SplinePoints* l1
 
 		l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3312,7 +3318,7 @@ RS_VectorSolutions LC_SplinePoints::getSplinePointsIntersect(LC_SplinePoints* l1
 		vEnd = (data.controlPoints.at(1) + data.controlPoints.at(2))/2.0;
 		l1->addQuadIntersect(&ret, vStart, vControl, vEnd);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3461,11 +3467,11 @@ void addQuadraticQuadIntersect(RS_VectorSolutions *pVS, std::vector<double> dQua
 	}
 }
 
-RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(RS_Entity* e1)
+RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(RS_Entity const* e1)
 {
 	RS_VectorSolutions ret;
 
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 	if(n < 2) return ret;
 
 	LC_Quadratic lcQuad = e1->getQuadratic();
@@ -3483,7 +3489,7 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(RS_Entity* e1)
 
 		addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
 
-		for(int i = 1; i < n - 1; i++)
+		for(size_t i = 1; i < n - 1; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3518,7 +3524,7 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(RS_Entity* e1)
 		vEnd = (data.controlPoints.at(1) + data.controlPoints.at(2))/2.0;
 		addQuadraticQuadIntersect(&ret, dQuadCoefs, vStart, vControl, vEnd);
 
-		for(int i = 2; i < n - 2; i++)
+		for(size_t i = 2; i < n - 2; i++)
 		{
 			vStart = vEnd;
 			vControl = data.controlPoints.at(i);
@@ -3538,7 +3544,7 @@ RS_VectorSolutions LC_SplinePoints::getQuadraticIntersect(RS_Entity* e1)
 }
 
 
-RS_VectorSolutions LC_SplinePoints::getIntersection(RS_Entity* e1, RS_Entity* e2)
+RS_VectorSolutions LC_SplinePoints::getIntersection(RS_Entity const* e1, RS_Entity const* e2)
 {
 	RS_VectorSolutions ret;
 
@@ -3563,6 +3569,52 @@ RS_VectorSolutions LC_SplinePoints::getIntersection(RS_Entity* e1, RS_Entity* e2
 	return ret;
 }
 
+RS2::EntityType LC_SplinePoints::rtti() const
+{
+	return RS2::EntitySplinePoints;
+}
+
+/** @return false */
+bool LC_SplinePoints::isEdge() const
+{
+	return true;
+}
+
+/** @return Copy of data that defines the spline. */
+LC_SplinePointsData const& LC_SplinePoints::getData() const
+{
+	return data;
+}
+
+/** @return Copy of data that defines the spline. */
+LC_SplinePointsData& LC_SplinePoints::getData()
+{
+	return data;
+}
+
+/** @return Number of control points. */
+size_t LC_SplinePoints::getNumberOfControlPoints() const
+{
+	return data.controlPoints.size();
+}
+
+/**
+* @retval true if the spline is closed.
+* @retval false otherwise.
+*/
+bool LC_SplinePoints::isClosed() const
+{
+	return data.closed;
+}
+
+/**
+* Sets the closed flag of this spline.
+*/
+void LC_SplinePoints::setClosed(bool c)
+{
+	data.closed = c;
+	update();
+}
 /*void LC_SplinePoints::trimStartpoint(const RS_Vector& pos)
 {
 }
@@ -3588,7 +3640,7 @@ LC_SplinePoints* LC_SplinePoints::cut(const RS_Vector& pos)
 	if(iPts < 3) vPoint = vStart*(1.0 - dt) + vEnd*dt;
 	else vPoint = GetQuadPoint(vStart, vControl, vEnd, dt);
 
-	int n = data.controlPoints.count();
+	size_t n = data.controlPoints.size();
 
 	if(data.closed)
 	{
@@ -3597,21 +3649,21 @@ LC_SplinePoints* LC_SplinePoints::cut(const RS_Vector& pos)
 		// NULL since there will still be only one spline
 		for(int i = 0 ; i < iQuad - 1; i++)
 		{
-			vNewControl = data.controlPoints.first();
-			data.controlPoints.removeFirst();
-			data.controlPoints.append(vNewControl);
+			vNewControl = data.controlPoints.front();
+			data.controlPoints.erase(data.controlPoints.begin());
+			data.controlPoints.push_back(vNewControl);
 		}
 
 		if(iPts > 2)
 		{
 			vNewControl = GetSubQuadControlPoint(vStart, vControl, vEnd, 0.0, dt);
-			data.controlPoints.append(vNewControl);
+			data.controlPoints.push_back(vNewControl);
 
 			vNewControl = GetSubQuadControlPoint(vStart, vControl, vEnd, dt, 1.0);
-			data.controlPoints.replace(0, vNewControl);
+			data.controlPoints.front()=vNewControl;
 		}
-		data.controlPoints.append(vPoint);
-		data.controlPoints.insert(0, vPoint);
+		data.controlPoints.push_back(vPoint);
+		data.controlPoints.insert(data.controlPoints.begin(), vPoint);
 
 		data.closed = false;
 		data.cut = true;
@@ -3619,22 +3671,22 @@ LC_SplinePoints* LC_SplinePoints::cut(const RS_Vector& pos)
 	else
 	{
 		LC_SplinePointsData newData(false, true);
-		for(int i = iQuad + 1; i < n; i++)
+		for(size_t i = iQuad + 1; i < n; i++)
 		{
-			newData.controlPoints.append(data.controlPoints.at(iQuad + 1));
-			data.controlPoints.removeAt(iQuad + 1);
+			newData.controlPoints.push_back(data.controlPoints.at(iQuad + 1));
+			data.controlPoints.erase(data.controlPoints.begin()+iQuad + 1);
 		}
 
 		if(iPts > 2)
 		{
 			vNewControl = GetSubQuadControlPoint(vStart, vControl, vEnd, 0.0, dt);
-			data.controlPoints.replace(iQuad, vNewControl);
+			data.controlPoints[iQuad]= vNewControl;
 
 			vNewControl = GetSubQuadControlPoint(vStart, vControl, vEnd, dt, 1.0);
-			newData.controlPoints.insert(0, vNewControl);
+			newData.controlPoints.insert(newData.controlPoints.begin(), vNewControl);
 		}
-		data.controlPoints.append(vPoint);
-		newData.controlPoints.insert(0, vPoint);
+		data.controlPoints.push_back(vPoint);
+		newData.controlPoints.insert(newData.controlPoints.begin(), vPoint);
 
 		ret = new LC_SplinePoints(parent, newData);
 		ret->initId();
@@ -3643,5 +3695,33 @@ LC_SplinePoints* LC_SplinePoints::cut(const RS_Vector& pos)
 	}
 
 	return ret;
+}
+
+QPolygonF LC_SplinePoints::getBoundingRect(const RS_Vector& x1, const RS_Vector& c1, const RS_Vector& x2)
+{
+    QPolygonF ret;
+    ret << QPointF(x1.x, x1.y);
+    //find t for tangent in parallel with x2 - x1
+    RS_Vector const pt=(x1 - c1*2. + x2)*2.;
+    RS_Vector const pl=(x1 - x2);
+    double const determinant=pt.x*pl.y - pt.y*pl.x;
+    if(fabs(determinant)<RS_TOLERANCE15){
+        //bezier is a straight line
+        ret<<QPointF(x2.x, x2.y)<<ret.front();
+        return ret;
+    }
+    RS_Vector const pc=(x1 - c1)*2.;
+    double const t=(pc.x*pl.y - pc.y*pl.x)/determinant;
+    double const tr=1.-t;
+    //offset from x1 to the extreme point
+    RS_Vector const pext=x1*(tr*tr-1)+c1*(2.*t*tr)+x2*(t*t);
+    //perpendicular offset from x1 to the extreme point, the component of the offset perpendicular to x1-x2
+    RS_Vector const dp=pext - pl*(pext.dotP(pl)/pl.squared());
+    RS_Vector v1=x1 + dp;
+    ret<<QPointF(v1.x, v1.y);
+    v1=x2 + dp;
+    ret<<QPointF(v1.x, v1.y);
+    ret<<ret.front();
+    return ret;
 }
 

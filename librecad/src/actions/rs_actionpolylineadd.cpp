@@ -37,7 +37,9 @@
 RS_ActionPolylineAdd::RS_ActionPolylineAdd(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Add node",
-                           container, graphicView) {}
+						   container, graphicView) {
+	actionType=RS2::ActionPolylineAdd;
+}
 
 
 QAction* RS_ActionPolylineAdd::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -61,7 +63,7 @@ void RS_ActionPolylineAdd::trigger() {
         RS_PreviewActionInterface::trigger();
         RS_DEBUG->print("RS_ActionPolylineAdd::trigger()");
 
-        if (addEntity!=NULL && addSegment->isAtomic() && addCoord.valid &&
+        if (addEntity && addSegment->isAtomic() && addCoord.valid &&
                 addSegment->isPointOnEntity(addCoord)) {
 
                 addEntity->setHighlighted(false);
@@ -146,7 +148,7 @@ void RS_ActionPolylineAdd::mouseReleaseEvent(QMouseEvent* e) {
                 }
         } else if (e->button()==Qt::RightButton) {
                 deleteSnapper();
-                if (addEntity!=NULL) {
+                if (addEntity) {
                         addEntity->setHighlighted(false);
                         graphicView->drawEntity(addEntity);
 ////////////////////////////////////////2006/06/15
@@ -169,7 +171,7 @@ void RS_ActionPolylineAdd::updateMouseButtonHints() {
                                                 tr("Back"));
                 break;
         default:
-                RS_DIALOGFACTORY->updateMouseWidget("", "");
+                RS_DIALOGFACTORY->updateMouseWidget();
                 break;
         }
 }
@@ -179,16 +181,5 @@ void RS_ActionPolylineAdd::updateMouseButtonHints() {
 void RS_ActionPolylineAdd::updateMouseCursor() {
         graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionPolylineAdd::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
 
 // EOF

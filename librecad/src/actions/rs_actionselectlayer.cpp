@@ -34,9 +34,10 @@
 
 RS_ActionSelectLayer::RS_ActionSelectLayer(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
-        :RS_ActionInterface("Select Layers", container, graphicView) {
-
-    en = NULL;
+		:RS_ActionInterface("Select Layers", container, graphicView)
+		,en(nullptr)
+{
+	actionType=RS2::ActionSelectLayer;
 }
 
 
@@ -49,10 +50,10 @@ QAction* RS_ActionSelectLayer::createGUIAction(RS2::ActionType /*type*/, QObject
 
 
 void RS_ActionSelectLayer::trigger() {
-    if (en!=NULL) {
+    if (en) {
         RS_Selection s(*container, graphicView);
         s.selectLayer(en);
-        if (RS_DIALOGFACTORY!=NULL) {
+        if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->updateSelectionWidget(container->countSelected(),container->totalSelectedLength());
         }
     } else {

@@ -26,10 +26,13 @@
 
 #include "rs_modification.h"
 
+#include "rs_arc.h"
+#include "rs_circle.h"
+#include "rs_ellipse.h"
+#include "rs_line.h"
 #include "rs_graphicview.h"
 #include "rs_clipboard.h"
 #include "rs_creation.h"
-//#include "rs_entity.h"
 #include "rs_graphic.h"
 #include "rs_information.h"
 #include "rs_insert.h"
@@ -39,12 +42,26 @@
 #include "rs_text.h"
 #include "rs_layer.h"
 #include "lc_splinepoints.h"
+#include "rs_math.h"
 
 #include "rs_dialogfactory.h"
 
 #ifdef EMU_C99
 #include "emu_c99.h"
 #endif
+
+RS_PasteData::RS_PasteData(RS_Vector _insertionPoint,
+		double _factor,
+		double _angle,
+		bool _asInsert,
+		const QString& _blockName):
+		insertionPoint(_insertionPoint)
+		,factor(_factor)
+		,angle(_angle)
+		,asInsert(_asInsert)
+		,blockName(_blockName)
+{
+}
 
 /**
  * Default constructor.
@@ -78,24 +95,23 @@ void RS_Modification::remove() {
         return;
     }
 
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
     }
 
-    // not safe (?)
-    for (RS_Entity* e=container->firstEntity(); e!=NULL;
-            e=container->nextEntity()) {
+	// not safe (?)
+	for(auto e: *container){
 
-        if (e!=NULL && e->isSelected()) {
+        if (e && e->isSelected()) {
             e->setSelected(false);
             e->changeUndoState();
-            if (document!=NULL) {
+            if (document) {
                 document->addUndoable(e);
             }
         }
     }
 
-    if (document!=NULL) {
+    if (document) {
         document->endUndoCycle();
     }
 
@@ -113,26 +129,26 @@ void RS_Modification::revertDirection()
 		return;
 	}
 
-	if (document!=NULL && handleUndo) {
+	if (document && handleUndo) {
 		document->startUndoCycle();
 	}
 
-	QList<RS_Entity*> addList;
-	for (RS_Entity* e=container->firstEntity(); e!=NULL; e=container->nextEntity()) {
-		if (e!=NULL && e->isSelected()) {
+	std::vector<RS_Entity*> addList;
+	for(auto e: *container){
+		if (e && e->isSelected()) {
 			RS_Entity* ec = e->clone();
 			ec->revertDirection();
-			addList.append(ec);
+			addList.push_back(ec);
 		}
 	}
 	deselectOriginals(true);
 	addNewEntities(addList);
 
-	if (document!=NULL && handleUndo) {
+	if (document && handleUndo) {
 		document->endUndoCycle();
 	}
 
-	if (graphicView!=NULL) {
+	if (graphicView) {
 		graphicView->redraw(RS2::RedrawDrawing);
 	}
 }
@@ -148,17 +164,16 @@ bool RS_Modification::changeAttributes(RS_AttributesData& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
     }
 
-    for (RS_Entity* e=container->firstEntity(); e!=NULL;
-            e=container->nextEntity()) {
+	for(auto e: *container){
         //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
-        if (e!=NULL && e->isSelected()) {
+        if (e && e->isSelected()) {
             RS_Entity* ec = e->clone();
             ec->setSelected(false);
 
@@ -190,18 +205,18 @@ bool RS_Modification::changeAttributes(RS_AttributesData& data) {
             //    ((RS_Insert*)ec)->update();
             //}
             ec->update();
-            addList.append(ec);
+			addList.push_back(ec);
         }
     }
 
     deselectOriginals(true);
     addNewEntities(addList);
 
-    if (document!=NULL) {
+    if (document) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
 
@@ -227,29 +242,28 @@ void RS_Modification::copy(const RS_Vector& ref, const bool cut) {
     }
 
     RS_CLIPBOARD->clear();
-    if (graphic!=NULL) {
+    if (graphic) {
         RS_CLIPBOARD->getGraphic()->setUnit(graphic->getUnit());
     } else {
         RS_CLIPBOARD->getGraphic()->setUnit(RS2::None);
     }
 
     // start undo cycle for the container if we're cutting
-    if (cut && document!=NULL) {
+    if (cut && document) {
         document->startUndoCycle();
     }
 
-    // copy entities / layers / blocks
-    for (RS_Entity* e=container->firstEntity(); e!=NULL;
-            e=container->nextEntity()) {
+	// copy entities / layers / blocks
+	for(auto e: *container){
         //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
 
-        if (e!=NULL && e->isSelected()) {
+        if (e && e->isSelected()) {
             copyEntity(e, ref, cut);
         }
     }
 
-    if (cut && document!=NULL) {
+    if (cut && document) {
         document->endUndoCycle();
     }
 }
@@ -268,19 +282,19 @@ void RS_Modification::copy(const RS_Vector& ref, const bool cut) {
 void RS_Modification::copyEntity(RS_Entity* e, const RS_Vector& ref,
                                  const bool cut) {
 
-    if (e!=NULL && e->isSelected()) {
+    if (e && e->isSelected()) {
         // delete entity in graphic view:
         if (cut) {
-            if (graphicView!=NULL) {
+            if (graphicView) {
                 graphicView->deleteEntity(e);
             }
             e->setSelected(false);
         } else {
-            if (graphicView!=NULL) {
+            if (graphicView) {
                 graphicView->deleteEntity(e);
             }
             e->setSelected(false);
-            if (graphicView!=NULL) {
+            if (graphicView) {
                 graphicView->drawEntity(e);
             }
         }
@@ -298,13 +312,13 @@ void RS_Modification::copyEntity(RS_Entity* e, const RS_Vector& ref,
 
         // set layer to the layer clone:
         RS_Layer* l = e->getLayer();
-        if (l!=NULL) {
+        if (l) {
             c->setLayer(l->getName());
         }
 
         if (cut) {
             e->changeUndoState();
-            if (document!=NULL) {
+            if (document) {
                 document->addUndoable(e);
             }
         }
@@ -325,7 +339,7 @@ void RS_Modification::copyLayers(RS_Entity* e) {
 
     // add layer(s) of the entity insert can also be into any layer:
     RS_Layer* l = e->getLayer();
-    if (l!=NULL) {
+    if (l) {
         if (!RS_CLIPBOARD->hasLayer(l->getName())) {
             RS_CLIPBOARD->addLayer(l->clone());
         }
@@ -335,9 +349,8 @@ void RS_Modification::copyLayers(RS_Entity* e) {
     if (e->rtti()==RS2::EntityInsert) {
         // insert: add layer(s) of subentities:
         RS_Block* b = ((RS_Insert*)e)->getBlockForInsert();
-        if (b!=NULL) {
-            for (RS_Entity* e2=b->firstEntity(); e2!=NULL;
-                    e2=b->nextEntity()) {
+		if (b) {
+			for(auto e2: *b){
                 //for (unsigned i=0; i<b->count(); ++i) {
                 //RS_Entity* e2 = b->entityAt(i);
                 copyLayers(e2);
@@ -360,14 +373,13 @@ void RS_Modification::copyBlocks(RS_Entity* e) {
     // add block of the entity if it's an insert
     if (e->rtti()==RS2::EntityInsert) {
         RS_Block* b = ((RS_Insert*)e)->getBlockForInsert();
-        if (b!=NULL) {
+        if (b) {
             // add block of an insert:
             if (!RS_CLIPBOARD->hasBlock(b->getName())) {
                 RS_CLIPBOARD->addBlock((RS_Block*)b->clone());
             }
-            //find insert into insert
-            for (RS_Entity* e2=b->firstEntity(); e2!=NULL;
-                    e2=b->nextEntity()) {
+			//find insert into insert
+			for(auto e2: *b){
                 //call copyBlocks only if entity are insert
                 if (e->rtti()==RS2::EntityInsert) {
                     copyBlocks(e2);
@@ -407,17 +419,17 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
         factor = RS_Units::convert(1.0, sourceUnit, targetUnit);
     }
 
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
     }
 
 
     // insert layers:
-    if (graphic!=NULL) {
+    if (graphic) {
         RS_Layer* layer = graphic->getActiveLayer();
         for(unsigned i=0; i<source->countLayers(); ++i) {
             RS_Layer* l = source->layerAt(i);
-            if (l!=NULL) {
+            if (l) {
                 if (graphic->findLayer(l->getName())==NULL) {
                     graphic->addLayer(l->clone());
                 }
@@ -427,42 +439,31 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
     }
 
     //hash to store pairs af block name & newname even if it is the same
-    QHash<QString, QString>blocksDict;
+	QHash<QString, QString>blocksDict;
     // find block names and rename if it exist:
-    if (graphic!=NULL) {
-        for(unsigned i=0; i<source->countBlocks(); ++i) {
-            RS_Block* b = source->blockAt(i);
-            if (b!=NULL) {
-                QString newName = b->getName();
-                int i=0;
-                //find an unique name in graphic & source
-                while (graphic->findBlock(newName)!=NULL) {
-                    newName = QString("%1-%2").arg(b->getName()).arg(i);
-                    //if the new name already exist in source do not use
-                    if (source->findBlock(newName)!=NULL)
-                        newName = b->getName();
-                    i++;
-                }
-                blocksDict[b->getName()] = newName;
-                if (b->getName() !=newName) {
-                    RS_DIALOGFACTORY->commandMessage( QString(
-                           QObject::tr("Block %1 already exist, renamed to: %2")).arg(b->getName()).arg(newName));
-                    b->setName( newName );
-                }
-            }
-        }
+    if (graphic) {
+		RS_BlockList* blks=source->getBlockList();
+		for(RS_Block* b: *blks){
+			if(!b) continue;
+			QString name = b->getName();
+			while (graphic->findBlock(name)) {
+				name=blks->newName(name);
+			}
+			blocksDict[b->getName()] = name;
+			b->setName(name);
+		}
 
         //add new blocks with new names
         for(unsigned i=0; i<source->countBlocks(); ++i) {
             RS_Block* b = source->blockAt(i);
-            if (b!=NULL) {
+            if (b) {
                     RS_Block* bc = (RS_Block*)b->clone();
                     //bc->scale(bc->getBasePoint(), RS_Vector(factor, factor));
                     // scale block but don't scale inserts in block
                     //  (they already scale with their block)
                     for(unsigned i2=0; i2<bc->count(); ++i2) {
                         RS_Entity* e = bc->entityAt(i2);
-                        if (e!=NULL) {
+                        if (e) {
                             if (e->rtti()==RS2::EntityInsert) {
                                 RS_Insert *in = (RS_Insert*)e;
                                 QString bkName = in->getName();
@@ -492,10 +493,10 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
     QString blockName;
 
     // create new block:
-    if (graphic!=NULL) {
+    if (graphic) {
         if (data.asInsert==true) {
             RS_BlockList* blkList = graphic->getBlockList();
-            if (blkList!=NULL) {
+            if (blkList) {
                 blockName = blkList->newName(data.blockName);
 
                 RS_Block* blk =  new RS_Block(graphic, RS_BlockData(blockName,
@@ -509,15 +510,13 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
 
     int noBlockIndex = 0;
     // insert entities:
-    for (RS_Entity* e=((RS_EntityContainer*)source)->firstEntity();
-            e!=NULL;
-            e=((RS_EntityContainer*)source)->nextEntity()) {
+	for(auto e: * static_cast<RS_EntityContainer*>(source)){
 
-        if (e!=NULL) {
+		if (e) {
 
             QString layerName = "0";
             RS_Layer* layer = e->getLayer();
-            if (layer!=NULL) {
+            if (layer) {
                 layerName = layer->getName();
             }
             RS_Entity* e2 = e->clone();
@@ -560,18 +559,17 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
             if (e2->isContainer()) {
                 RS_EntityContainer* ec = (RS_EntityContainer*)e2;
 
-                for (RS_Entity* e3 = ec->firstEntity(RS2::ResolveAll); e3!=NULL;
-                        e3 = ec->nextEntity(RS2::ResolveAll)) {
+				for(auto e3: *ec){
 
                     //RS_Entity* e3 = ec->entityAt(i);
                     RS_Layer* l2 = e3->getLayer();
-                    if (l2!=NULL) {
+                    if (l2) {
                         e3->setLayer(l2->getName());
                     }
                 }
             }
 
-            if (document!=NULL && data.asInsert==false) {
+            if (document && data.asInsert==false) {
                 document->addUndoable(e2);
             }
         }
@@ -590,12 +588,12 @@ void RS_Modification::paste(const RS_PasteData& data, RS_Graphic* source) {
         ins->setLayerToActive();
         ins->setPenToActive();
 
-        if (document!=NULL) {
+        if (document) {
             document->addUndoable(ins);
         }
     }
 
-    if (document!=NULL) {
+    if (document) {
         document->endUndoCycle();
     }
 }
@@ -645,16 +643,14 @@ bool RS_Modification::splitPolyline(RS_Polyline& polyline,
     RS_Line* line = NULL;
     RS_Arc* arc = NULL;
 
-    if (polyline1!=NULL) {
+    if (polyline1) {
         *polyline1 = pl1;
     }
-    if (polyline2!=NULL) {
+    if (polyline2) {
         *polyline2 = pl2;
     }
 
-    for (RS_Entity* e = polyline.firstEntity();
-            e != NULL;
-            e = polyline.nextEntity()) {
+	for(auto e: polyline){
 
         if (e->rtti()==RS2::EntityLine) {
             line = (RS_Line*)e;
@@ -667,7 +663,7 @@ bool RS_Modification::splitPolyline(RS_Polyline& polyline,
             arc = NULL;
         }
 
-        if (line!=NULL /*|| arc!=NULL*/) {
+        if (line /*|| arc*/) {
 
             if (e==&e1 && e==&e2) {
                 // Trim within a single entity:
@@ -693,7 +689,7 @@ bool RS_Modification::splitPolyline(RS_Polyline& polyline,
                 }
             } else {
                 // Add entities to polylines
-                if (line!=NULL && pl!=NULL) {
+                if (line && pl) {
                     pl->addVertex(line->getEndpoint(), 0.0);
                 }
             }
@@ -744,8 +740,7 @@ RS_Polyline* RS_Modification::addPolylineNode(RS_Polyline& polyline,
     // copy polyline and add new node:
     bool first = true;
     RS_Entity* lastEntity = polyline.lastEntity();
-    for (RS_Entity* e=polyline.firstEntity(); e!=NULL;
-            e=polyline.nextEntity()) {
+	for(auto e: polyline){
 
         if (e->isAtomic()) {
             RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
@@ -804,12 +799,12 @@ RS_Polyline* RS_Modification::addPolylineNode(RS_Polyline& polyline,
 
     // add new polyline:
     container->addEntity(newPolyline);
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(&polyline);
         graphicView->drawEntity(newPolyline);
     }
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
 
         polyline.setUndoState(true);
@@ -853,16 +848,16 @@ RS_Polyline* RS_Modification::deletePolylineNode(RS_Polyline& polyline,
     // check if the polyline is no longer there after deleting the node:
     if (polyline.count()==1) {
         RS_Entity* e = polyline.firstEntity();
-        if (e!=NULL && e->isAtomic()) {
+        if (e && e->isAtomic()) {
             RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
             if (node.distanceTo(ae->getStartpoint())<1.0e-6 ||
                     node.distanceTo(ae->getEndpoint())<1.0e-6) {
 
-                if (graphicView!=NULL) {
+                if (graphicView) {
                     graphicView->deleteEntity(&polyline);
                 }
 
-                if (document!=NULL && handleUndo) {
+                if (document && handleUndo) {
                     document->startUndoCycle();
                     polyline.setUndoState(true);
                     document->addUndoable(&polyline);
@@ -883,8 +878,7 @@ RS_Polyline* RS_Modification::deletePolylineNode(RS_Polyline& polyline,
     bool first = true;
     bool lastDropped = false;
     RS_Entity* lastEntity = polyline.lastEntity();
-    for (RS_Entity* e=polyline.firstEntity(); e!=NULL;
-            e=polyline.nextEntity()) {
+	for(auto e: polyline){
 
         if (e->isAtomic()) {
             RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
@@ -946,13 +940,13 @@ RS_Polyline* RS_Modification::deletePolylineNode(RS_Polyline& polyline,
     // add new polyline:
     RS_DEBUG->print("RS_Modification::deletePolylineNode: adding new polyline");
     container->addEntity(newPolyline);
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(&polyline);
         graphicView->drawEntity(newPolyline);
     }
 
     RS_DEBUG->print("RS_Modification::deletePolylineNode: handling undo");
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
 
         polyline.setUndoState(true);
@@ -1001,8 +995,7 @@ RS_Polyline* RS_Modification::deletePolylineNodesBetween(RS_Polyline& polyline,
     }
 
     // check if there's nothing to delete:
-    for (RS_Entity* e=polyline.firstEntity(); e!=NULL;
-            e=polyline.nextEntity()) {
+	for(auto e: polyline){
 
         if (e->isAtomic()) {
             RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
@@ -1043,7 +1036,7 @@ RS_Polyline* RS_Modification::deletePolylineNodesBetween(RS_Polyline& polyline,
             }
             e = polyline.nextEntity();
         }
-        for (; e!=NULL; e=polyline.nextEntity()) {
+        for (; e; e=polyline.nextEntity()) {
 
             if (e->isAtomic()) {
                 RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
@@ -1086,9 +1079,8 @@ RS_Polyline* RS_Modification::deletePolylineNodesBetween(RS_Polyline& polyline,
     bool nextIsStraight = false;
     RS_Entity* lastEntity = polyline.lastEntity();
     int i=0;
-    double bulge = 0.0;
-    for (RS_Entity* e=polyline.firstEntity(); e!=NULL;
-            e=polyline.nextEntity()) {
+	double bulge = 0.0;
+	for(auto e: polyline){
 
         RS_DEBUG->print("RS_Modification::deletePolylineNodesBetween: entity: %d", i++);
         RS_DEBUG->print("RS_Modification::deletePolylineNodesBetween: removing: %d", (int)removing);
@@ -1181,13 +1173,13 @@ RS_Polyline* RS_Modification::deletePolylineNodesBetween(RS_Polyline& polyline,
     // add new polyline:
     RS_DEBUG->print("RS_Modification::deletePolylineNodesBetween: adding new polyline");
     container->addEntity(newPolyline);
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(&polyline);
         graphicView->drawEntity(newPolyline);
     }
 
     RS_DEBUG->print("RS_Modification::deletePolylineNodesBetween: handling undo");
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
 
         polyline.setUndoState(true);
@@ -1258,9 +1250,9 @@ RS_Polyline* RS_Modification::polylineTrim(RS_Polyline& polyline,
     // find out if we need to trim towards the open part of the polyline
     bool reverseTrim;
     reverseTrim = !RS_Math::isSameDirection(firstSegment->getDirection1(),
-                                            firstSegment->getStartpoint().angleTo(sol.get(0)), M_PI/2.0);
+											firstSegment->getStartpoint().angleTo(sol.get(0)), M_PI_2);
     //reverseTrim = reverseTrim || !RS_Math::isSameDirection(segment2.getDirection1(),
-    //	segment2.getStartpoint().angleTo(sol.get(0)), M_PI/2.0);
+	//	segment2.getStartpoint().angleTo(sol.get(0)), M_PI_2);
 
     RS_Polyline* newPolyline = new RS_Polyline(container);
     newPolyline->setClosed(polyline.isClosed());
@@ -1274,9 +1266,8 @@ RS_Polyline* RS_Modification::polylineTrim(RS_Polyline& polyline,
         bool first = true;
         bool removing = false;
         bool nextIsStraight = false;
-        RS_Entity* lastEntity = polyline.lastEntity();
-        for (RS_Entity* e=polyline.firstEntity(); e!=NULL;
-                e=polyline.nextEntity()) {
+		RS_Entity* lastEntity = polyline.lastEntity();
+		for(auto e: polyline){
 
             if (e->isAtomic()) {
                 RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
@@ -1349,9 +1340,8 @@ RS_Polyline* RS_Modification::polylineTrim(RS_Polyline& polyline,
         //bool first = true;
         bool removing = true;
         bool nextIsStraight = false;
-        RS_Entity* lastEntity = polyline.lastEntity();
-        for (RS_Entity* e=polyline.firstEntity(); e!=NULL;
-                e=polyline.nextEntity()) {
+		RS_Entity* lastEntity = polyline.lastEntity();
+		for(auto e: polyline){
 
             if (e->isAtomic()) {
                 RS_AtomicEntity* ae = (RS_AtomicEntity*)e;
@@ -1419,13 +1409,13 @@ RS_Polyline* RS_Modification::polylineTrim(RS_Polyline& polyline,
     // add new polyline:
     RS_DEBUG->print("RS_Modification::polylineTrim: adding new polyline");
     container->addEntity(newPolyline);
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(&polyline);
         graphicView->drawEntity(newPolyline);
     }
 
     RS_DEBUG->print("RS_Modification::polylineTrim: handling undo");
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
 
         polyline.setUndoState(true);
@@ -1452,9 +1442,9 @@ bool RS_Modification::move(RS_MoveData& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
@@ -1464,11 +1454,9 @@ bool RS_Modification::move(RS_MoveData& data) {
             num++) {
         // too slow:
         //for (unsigned i=0; i<container->count(); ++i) {
-        //RS_Entity* e = container->entityAt(i);
-        for (RS_Entity* e=container->firstEntity();
-                e!=NULL;
-                e=container->nextEntity()) {
-            if (e!=NULL && e->isSelected()) {
+		//RS_Entity* e = container->entityAt(i);
+		for(auto e: *container){
+			if (e && e->isSelected()) {
                 RS_Entity* ec = e->clone();
 
                 ec->move(data.offset*num);
@@ -1483,7 +1471,7 @@ bool RS_Modification::move(RS_MoveData& data) {
                 }
                 // since 2.0.4.0: keep selection
                 ec->setSelected(true);
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1491,11 +1479,11 @@ bool RS_Modification::move(RS_MoveData& data) {
     deselectOriginals(data.number==0);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;
@@ -1514,9 +1502,9 @@ bool RS_Modification::offset(const RS_OffsetData& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
@@ -1527,10 +1515,8 @@ bool RS_Modification::offset(const RS_OffsetData& data) {
         // too slow:
         //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
-        for (RS_Entity* e=container->firstEntity();
-                e!=NULL;
-                e=container->nextEntity()) {
-            if (e!=NULL && e->isSelected()) {
+		for(auto e: *container){
+			if (e && e->isSelected()) {
                 RS_Entity* ec = e->clone();
 
                 if(! ec->offset(data.coord,num*data.distance)){
@@ -1548,7 +1534,7 @@ bool RS_Modification::offset(const RS_OffsetData& data) {
                 }
                 // since 2.0.4.0: keep selection
                 ec->setSelected(true);
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1556,11 +1542,11 @@ bool RS_Modification::offset(const RS_OffsetData& data) {
     deselectOriginals(data.number==0);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;
@@ -1579,23 +1565,21 @@ bool RS_Modification::rotate(RS_RotateData& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
     // Create new entites
     for (int num=1;
             num<=data.number || (data.number==0 && num<=1);
-            num++) {
-        for (RS_Entity* e=container->firstEntity();
-                e!=NULL;
-                e=container->nextEntity()) {
+			num++) {
+		for(auto e: *container){
             //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
-            if (e!=NULL && e->isSelected()) {
+            if (e && e->isSelected()) {
                 RS_Entity* ec = e->clone();
                 ec->setSelected(false);
 
@@ -1609,7 +1593,7 @@ bool RS_Modification::rotate(RS_RotateData& data) {
                 if (ec->rtti()==RS2::EntityInsert) {
                     ((RS_Insert*)ec)->update();
                 }
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1617,10 +1601,10 @@ bool RS_Modification::rotate(RS_RotateData& data) {
     deselectOriginals(data.number==0);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
 
@@ -1640,14 +1624,12 @@ bool RS_Modification::scale(RS_ScaleData& data) {
         return false;
     }
 
-    QList<RS_Entity*> selectedList,addList;
+	std::vector<RS_Entity*> selectedList,addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
-    }
-    for (RS_Entity* ec=container->firstEntity();
-            ec!=NULL;
-            ec=container->nextEntity()) {
+	}
+	for(auto ec: *container){
         if (ec->isSelected() ) {
             if ( fabs(data.factor.x - data.factor.y) > RS_TOLERANCE ) {
                     if ( ec->rtti() == RS2::EntityCircle ) {
@@ -1674,7 +1656,7 @@ bool RS_Modification::scale(RS_ScaleData& data) {
                 ec= new RS_Ellipse(container,d);
             }
             }
-            selectedList.append(ec);
+			selectedList.push_back(ec);
 
         }
     }
@@ -1685,16 +1667,13 @@ bool RS_Modification::scale(RS_ScaleData& data) {
             num<=data.number || (data.number==0 && num<=1);
             num++) {
 
-        for(QList<RS_Entity*>::iterator pe=selectedList.begin();
-                pe != selectedList.end();
-                pe++ ) {
-            RS_Entity* e= *pe;
+		for(RS_Entity* e: selectedList) {
             //for (RS_Entity* e=container->firstEntity();
-            //        e!=NULL;
+            //        e;
             //        e=container->nextEntity()) {
             //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
-            if (e!=NULL ) {
+			if (e) {
                 RS_Entity* ec = e->clone();
                 ec->setSelected(false);
 
@@ -1708,7 +1687,7 @@ bool RS_Modification::scale(RS_ScaleData& data) {
                 if (ec->rtti()==RS2::EntityInsert) {
                     ((RS_Insert*)ec)->update();
                 }
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1716,11 +1695,11 @@ bool RS_Modification::scale(RS_ScaleData& data) {
     deselectOriginals(data.number==0);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;
@@ -1739,23 +1718,21 @@ bool RS_Modification::mirror(RS_MirrorData& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
     // Create new entites
     for (int num=1;
             num<=(int)data.copy || (data.copy==false && num<=1);
-            num++) {
-        for (RS_Entity* e=container->firstEntity();
-                e!=NULL;
-                e=container->nextEntity()) {
+			++num) {
+		for(auto e: *container){
             //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
-            if (e!=NULL && e->isSelected()) {
+            if (e && e->isSelected()) {
                 RS_Entity* ec = e->clone();
                 ec->setSelected(false);
 
@@ -1769,7 +1746,7 @@ bool RS_Modification::mirror(RS_MirrorData& data) {
                 if (ec->rtti()==RS2::EntityInsert) {
                     ((RS_Insert*)ec)->update();
                 }
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1777,11 +1754,11 @@ bool RS_Modification::mirror(RS_MirrorData& data) {
     deselectOriginals(data.copy==false);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;
@@ -1799,9 +1776,9 @@ bool RS_Modification::rotate2(RS_Rotate2Data& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
@@ -1810,13 +1787,11 @@ bool RS_Modification::rotate2(RS_Rotate2Data& data) {
             num<=data.number || (data.number==0 && num<=1);
             num++) {
 
-        for (RS_Entity* e=container->firstEntity();
-                e!=NULL;
-                e=container->nextEntity()) {
+		for(auto e: *container){
             //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
-            if (e!=NULL && e->isSelected()) {
+            if (e && e->isSelected()) {
                 RS_Entity* ec = e->clone();
                 ec->setSelected(false);
 
@@ -1834,7 +1809,7 @@ bool RS_Modification::rotate2(RS_Rotate2Data& data) {
                 if (ec->rtti()==RS2::EntityInsert) {
                     ((RS_Insert*)ec)->update();
                 }
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1842,11 +1817,11 @@ bool RS_Modification::rotate2(RS_Rotate2Data& data) {
     deselectOriginals(data.number==0);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;
@@ -1864,23 +1839,21 @@ bool RS_Modification::moveRotate(RS_MoveRotateData& data) {
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+	if (document && handleUndo) {
         document->startUndoCycle();
     }
 
     // Create new entites
     for (int num=1;
             num<=data.number || (data.number==0 && num<=1);
-            num++) {
-        for (RS_Entity* e=container->firstEntity();
-                e!=NULL;
-                e=container->nextEntity()) {
+			++num) {
+		for(auto e: *container){
             //for (unsigned i=0; i<container->count(); ++i) {
             //RS_Entity* e = container->entityAt(i);
 
-            if (e!=NULL && e->isSelected()) {
+            if (e && e->isSelected()) {
                 RS_Entity* ec = e->clone();
                 ec->setSelected(false);
 
@@ -1896,7 +1869,7 @@ bool RS_Modification::moveRotate(RS_MoveRotateData& data) {
                 if (ec->rtti()==RS2::EntityInsert) {
                     ((RS_Insert*)ec)->update();
                 }
-                addList.append(ec);
+				addList.push_back(ec);
             }
         }
     }
@@ -1904,10 +1877,10 @@ bool RS_Modification::moveRotate(RS_MoveRotateData& data) {
     deselectOriginals(data.number==0);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
 
@@ -1922,15 +1895,13 @@ bool RS_Modification::moveRotate(RS_MoveRotateData& data) {
  * @param remove true: Remove entites.
  */
 void RS_Modification::deselectOriginals(bool remove
-                                       ) {
-    for (RS_Entity* e=container->firstEntity();
-            e!=NULL;
-            e=container->nextEntity()) {
+									   ) {
+	for(auto e: *container){
 
         //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
 
-        if (e!=NULL) {
+        if (e) {
             bool selected = false;
 
             /*
@@ -1952,15 +1923,15 @@ void RS_Modification::deselectOriginals(bool remove
                 e->setSelected(false);
                 if (remove
                    ) {
-                    //if (graphicView!=NULL) {
+                    //if (graphicView) {
                     //    graphicView->deleteEntity(e);
                     //}
                     e->changeUndoState();
-                    if (document!=NULL && handleUndo) {
+                    if (document && handleUndo) {
                         document->addUndoable(e);
                     }
                 } else {
-                    //if (graphicView!=NULL) {
+                    //if (graphicView) {
                     //    graphicView->drawEntity(e);
                     //}
                 }
@@ -1977,14 +1948,14 @@ void RS_Modification::deselectOriginals(bool remove
  *
  * @param addList Entities to add.
  */
-void RS_Modification::addNewEntities(QList<RS_Entity*>& addList) {
-    for (int i = 0; i < addList.size(); ++i) {
-        if (addList.at(i) != NULL) {
-            container->addEntity(addList.at(i));
-            if (document!=NULL && handleUndo) {
-                document->addUndoable(addList.at(i));
+void RS_Modification::addNewEntities(std::vector<RS_Entity*>& addList) {
+	for(RS_Entity* e: addList){
+		if (e) {
+			container->addEntity(e);
+            if (document && handleUndo) {
+				document->addUndoable(e);
             }
-            //if (graphicView!=NULL) {
+            //if (graphicView) {
             //    graphicView->drawEntity(e);
             //}
         }
@@ -2032,21 +2003,21 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
 
         //sol.alloc(128);
 
-        for (RS_Entity* e=ec->firstEntity(RS2::ResolveAll); e!=NULL;
+        for (RS_Entity* e=ec->firstEntity(RS2::ResolveAll); e;
                 e=ec->nextEntity(RS2::ResolveAll)) {
             //for (int i=0; i<container->count(); ++i) {
             //    RS_Entity* e = container->entityAt(i);
 
-            if (e!=NULL) {
+            if (e) {
 
                 RS_VectorSolutions s2 = RS_Information::getIntersection(trimEntity,
                                         e, false);
 
                 if (s2.hasValid()) {
-                    for (int k=0; k<s2.getNumber(); ++k) {
-                        if (s2.get(k).valid) {
-                            if (e->isPointOnEntity(s2.get(k), 1.0e-4)) {
-                                sol.push_back(s2.get(k));
+					for (const RS_Vector& vp: s2){
+						if (vp.valid) {
+							if (e->isPointOnEntity(vp, 1.0e-4)) {
+								sol.push_back(vp);
                             }
                         }
                     }
@@ -2089,15 +2060,15 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
         default:
         case 2:
             //trim according to intersections
-            QVector<double> angles;
+			std::vector<double> angles;
             const auto& center0=c->getCenter();
-            for(RS_Vector& vp : sol.getVector()){
-                angles<< center0.angleTo(vp);
+			for(const RS_Vector& vp : sol){
+				angles.push_back(center0.angleTo(vp));
             }
             //sort intersections by angle to circle center
             std::sort(angles.begin(), angles.end());
             const double a0=center0.angleTo(trimCoord);
-            for(int i=0; i<angles.size(); ++i){
+			for(size_t i=0; i<angles.size(); ++i){
                 aStart=angles.at(i);
                 aEnd=angles.at( (i+1)%angles.size());
                 if(RS_Math::isAngleBetween(a0, aStart, aEnd, false))
@@ -2117,7 +2088,7 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
     }
 
     // trim trim entity
-    int ind = 0;
+	size_t ind = 0;
     RS_Vector is, is2;
 
     //RS2::Ending ending = trimmed1->getTrimPoint(trimCoord, is);
@@ -2137,7 +2108,7 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
     }
 
     // remove trim entity from view:
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(trimEntity);
     }
 
@@ -2146,7 +2117,7 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
     if (trimBoth) {
         trimmed2 = (RS_AtomicEntity*)limitEntity->clone();
         trimmed2->setHighlighted(false);
-        if (graphicView!=NULL) {
+        if (graphicView) {
             graphicView->deleteEntity(limitEntity);
         }
     }
@@ -2186,19 +2157,19 @@ bool RS_Modification::trim(const RS_Vector& trimCoord,
 
     // add new trimmed trim entity:
     container->addEntity(trimmed1);
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->drawEntity(trimmed1);
     }
 
     // add new trimmed limit entity:
     if (trimBoth) {
         container->addEntity(trimmed2);
-        if (graphicView!=NULL) {
+        if (graphicView) {
             graphicView->drawEntity(trimmed2);
         }
     }
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
         document->addUndoable(trimmed1);
         trimEntity->setUndoState(true);
@@ -2239,7 +2210,7 @@ bool RS_Modification::trimAmount(const RS_Vector& trimCoord,
 
     // remove trim entity:
     trimmed = (RS_AtomicEntity*)trimEntity->clone();
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(trimEntity);
     }
 
@@ -2255,11 +2226,11 @@ bool RS_Modification::trimAmount(const RS_Vector& trimCoord,
     // add new trimmed trim entity:
     container->addEntity(trimmed);
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->drawEntity(trimmed);
     }
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
         document->addUndoable(trimmed);
         trimEntity->setUndoState(true);
@@ -2304,7 +2275,7 @@ bool RS_Modification::cut(const RS_Vector& cutCoord,
     }
 
     // delete cut entity on the screen:
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->deleteEntity(cutEntity);
     }
 
@@ -2377,21 +2348,21 @@ bool RS_Modification::cut(const RS_Vector& cutCoord,
     }
     // add new cut entity:
     container->addEntity(cut1);
-    if (cut2!=NULL) {
+    if (cut2) {
         container->addEntity(cut2);
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->drawEntity(cut1);
-        if (cut2!=NULL) {
+        if (cut2) {
             graphicView->drawEntity(cut2);
         }
     }
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
         document->addUndoable(cut1);
-        if (cut2!=NULL) {
+        if (cut2) {
             document->addUndoable(cut2);
         }
         cutEntity->setUndoState(true);
@@ -2417,17 +2388,15 @@ bool RS_Modification::stretch(const RS_Vector& firstCorner,
         return false;
     }
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
-    // Create new entites
-    for (RS_Entity* e=container->firstEntity();
-            e!=NULL;
-            e=container->nextEntity()) {
-        if (e!=NULL &&
+	// Create new entites
+	for(auto e: *container){
+		if (e &&
                 e->isVisible() &&
                 !e->isLocked() ) {
 //            &&
@@ -2436,7 +2405,7 @@ bool RS_Modification::stretch(const RS_Vector& firstCorner,
 
                 RS_Entity* ec = e->clone();
                 ec->stretch(firstCorner, secondCorner, offset);
-                addList.append(ec);
+				addList.push_back(ec);
                 e->setSelected(true);
             }
         }
@@ -2445,11 +2414,11 @@ bool RS_Modification::stretch(const RS_Vector& firstCorner,
     deselectOriginals(true);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;
@@ -2482,14 +2451,14 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
 
     RS_EntityContainer* baseContainer = container;
     bool isPolyline = false;
-    bool isClosedPolyline = false;
+//    bool isClosedPolyline = false;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
     // find out whether we're bevelling within a polyline:
-    if (entity1->getParent()!=NULL && entity1->getParent()->rtti()==RS2::EntityPolyline) {
+    if (entity1->getParent() && entity1->getParent()->rtti()==RS2::EntityPolyline) {
         RS_DEBUG->print("RS_Modification::bevel: trimming polyline segments");
         if (entity1->getParent()!=entity2->getParent()) {
             RS_DEBUG->print(RS_Debug::D_WARNING,
@@ -2497,7 +2466,7 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
             return false;
         }
         // clone polyline for undo
-        if (document!=NULL && handleUndo) {
+        if (document && handleUndo) {
             RS_EntityContainer* cl =
                 (RS_EntityContainer*)entity1->getParent()->clone();
             container->addEntity(cl);
@@ -2515,7 +2484,7 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
 
         //baseContainer = entity1->getParent();
         isPolyline = true;
-        isClosedPolyline = ((RS_Polyline*)entity1)->isClosed();
+//        isClosedPolyline = ((RS_Polyline*)entity1)->isClosed();
     }
 
     RS_DEBUG->print("RS_Modification::bevel: getting intersection");
@@ -2534,6 +2503,9 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
     if (isPolyline) {
         trimmed1 = entity1;
         trimmed2 = entity2;
+        //Always trim if are working with a polyline, to work with trim==false
+        //bevel can't be part of the polyline
+        data.trim = true;
     } else {
         trimmed1 = (RS_AtomicEntity*)entity1->clone();
         trimmed2 = (RS_AtomicEntity*)entity2->clone();
@@ -2541,7 +2513,7 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
 
     // remove trim entity (on screen):
     if (data.trim==true || isPolyline) {
-        if (graphicView!=NULL) {
+        if (graphicView) {
             if (isPolyline) {
                 graphicView->deleteEntity(baseContainer);
             } else {
@@ -2623,7 +2595,7 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
             container->addEntity(trimmed1);
             container->addEntity(trimmed2);
         }
-        if (graphicView!=NULL) {
+        if (graphicView) {
             if (!isPolyline) {
                 graphicView->drawEntity(trimmed1);
                 graphicView->drawEntity(trimmed2);
@@ -2646,14 +2618,8 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
         bevel->setLayer(baseContainer->getLayer());
         bevel->setPen(baseContainer->getPen());
 
-        bool insertAfter1 = false;
-        if (!isClosedPolyline) {
-            insertAfter1 = (idx1<idx2);
-        }
-        else {
-            insertAfter1 = ((idx1<idx2 && idx1!=0) ||
+        bool insertAfter1 = ((idx1<idx2 && idx1!=0) ||
                             (idx2==0 && idx1==(int)baseContainer->count()-1));
-        }
 
         // insert bevel at the right position:
         //if ((idx1<idx2 && idx1!=0) ||
@@ -2675,7 +2641,7 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
         ((RS_Polyline*)baseContainer)->updateEndpoints();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         if (isPolyline) {
             graphicView->drawEntity(baseContainer);
         } else {
@@ -2685,7 +2651,7 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
 
     RS_DEBUG->print("RS_Modification::bevel: handling undo");
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         //document->startUndoCycle();
 
         if (isPolyline==false && data.trim==true) {
@@ -2704,8 +2670,8 @@ bool RS_Modification::bevel(const RS_Vector& coord1, RS_AtomicEntity* entity1,
 
         document->endUndoCycle();
     }
-
-    if (data.trim==false) {
+//Do not delete trimmed* if are part of a polyline
+    if (data.trim==false && isPolyline==false) {
         RS_DEBUG->print("RS_Modification::bevel: delete trimmed elements");
         delete trimmed1;
         delete trimmed2;
@@ -2743,28 +2709,28 @@ bool RS_Modification::round(const RS_Vector& coord,
 
     RS_EntityContainer* baseContainer = container;
     bool isPolyline = false;
-    bool isClosedPolyline = false;
+//    bool isClosedPolyline = false;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
     // find out whether we're rounding within a polyline:
-    if (entity1->getParent()!=NULL &&
+    if (entity1->getParent() &&
             entity1->getParent()->rtti()==RS2::EntityPolyline) {
 
         if (entity1->getParent()!=entity2->getParent()) {
             RS_DEBUG->print(RS_Debug::D_WARNING,
                             "RS_Modification::round: entities not in "
                             "the same polyline");
-            if (document!=NULL && handleUndo) {
+            if (document && handleUndo) {
                 document->endUndoCycle();
             }
             return false;
         }
 
         // clone polyline for undo
-        if (document!=NULL && handleUndo) {
+        if (document && handleUndo) {
             RS_EntityContainer* cl =
                 (RS_EntityContainer*)entity1->getParent()->clone();
             container->addEntity(cl);
@@ -2780,7 +2746,7 @@ bool RS_Modification::round(const RS_Vector& coord,
         entity2 = (RS_AtomicEntity*)baseContainer->entityAt(entity2->getParent()->findEntity(entity2));
 
         isPolyline = true;
-        isClosedPolyline = ((RS_Polyline*)entity1->getParent())->isClosed();
+//        isClosedPolyline = ((RS_Polyline*)entity1->getParent())->isClosed();
     }
 
     // create 2 tmp parallels
@@ -2795,7 +2761,7 @@ bool RS_Modification::round(const RS_Vector& coord,
         RS_Information::getIntersection(par1, par2, false);
 
     if (sol.getNumber()==0) {
-        if (document!=NULL && handleUndo) {
+        if (document && handleUndo) {
             document->endUndoCycle();
         }
         return false;
@@ -2829,7 +2795,7 @@ bool RS_Modification::round(const RS_Vector& coord,
         }
 
         // remove trim entity:
-        if (graphicView!=NULL) {
+        if (graphicView) {
             if (isPolyline) {
                 graphicView->deleteEntity(baseContainer);
             } else {
@@ -2870,7 +2836,7 @@ bool RS_Modification::round(const RS_Vector& coord,
             container->addEntity(trimmed1);
             container->addEntity(trimmed2);
         }
-        if (graphicView!=NULL) {
+        if (graphicView) {
             if (!isPolyline) {
                 graphicView->drawEntity(trimmed1);
                 graphicView->drawEntity(trimmed2);
@@ -2896,14 +2862,8 @@ bool RS_Modification::round(const RS_Vector& coord,
         RS_DEBUG->print("RS_Modification::round: idx1==(int)baseContainer->count()-1: %d",
                         (int)(idx1==(int)baseContainer->count()-1));
 
-        bool insertAfter1 = false;
-        if (!isClosedPolyline) {
-            insertAfter1 = (idx1<idx2);
-        }
-        else {
-            insertAfter1 = ((idx1<idx2 && idx1!=0) ||(idx1==0 && idx2==1) ||
+        bool insertAfter1 = ((idx1<idx2 && idx1!=0) ||(idx1==0 && idx2==1) ||
                             (idx2==0 && idx1==(int)baseContainer->count()-1));
-        }
 
         // insert rounding at the right position:
         //if ((idx1<idx2 && idx1!=0) ||
@@ -2926,7 +2886,7 @@ bool RS_Modification::round(const RS_Vector& coord,
         ((RS_Polyline*)baseContainer)->updateEndpoints();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         if (isPolyline) {
             graphicView->drawEntity(baseContainer);
         } else {
@@ -2934,7 +2894,7 @@ bool RS_Modification::round(const RS_Vector& coord,
         }
     }
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         if (isPolyline==false && data.trim==true) {
             document->addUndoable(trimmed1);
             entity1->setUndoState(true);
@@ -2973,19 +2933,17 @@ bool RS_Modification::explode() {
     }
     if(container->isLocked() || ! container->isVisible()) return false;
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
-    for (RS_Entity* e=container->firstEntity();
-            e!=NULL;
-            e=container->nextEntity()) {
+	for(auto e: *container){
         //for (unsigned i=0; i<container->count(); ++i) {
         //RS_Entity* e = container->entityAt(i);
 
-        if (e!=NULL && e->isSelected()) {
+        if (e && e->isSelected()) {
             if (e->isContainer()) {
 
                 // add entities from container:
@@ -3033,10 +2991,10 @@ bool RS_Modification::explode() {
                     break;
                 }
 
-                for (RS_Entity* e2 = ec->firstEntity(rl); e2!=NULL;
+                for (RS_Entity* e2 = ec->firstEntity(rl); e2;
                         e2 = ec->nextEntity(rl)) {
 
-                    if (e2!=NULL) {
+                    if (e2) {
                         RS_Entity* clone = e2->clone();
                         clone->setSelected(false);
                         clone->reparent(container);
@@ -3049,7 +3007,7 @@ bool RS_Modification::explode() {
 
                         clone->setPen(ec->getPen(resolvePen));
 
-                        addList.append(clone);
+						addList.push_back(clone);
 
                         clone->update();
                     }
@@ -3063,11 +3021,11 @@ bool RS_Modification::explode() {
     deselectOriginals(true);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
 
@@ -3084,15 +3042,13 @@ bool RS_Modification::explodeTextIntoLetters() {
     }
     if(container->isLocked() || ! container->isVisible()) return false;
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
-    }
-    for (RS_Entity* e=container->firstEntity();
-            e!=NULL;
-            e=container->nextEntity()) {
-        if (e!=NULL && e->isSelected()) {
+	}
+	for(auto e: *container){
+        if (e && e->isSelected()) {
             if (e->rtti()==RS2::EntityMText) {
                 // add letters of text:
                 RS_MText* text = (RS_MText*)e;
@@ -3110,11 +3066,11 @@ bool RS_Modification::explodeTextIntoLetters() {
     deselectOriginals(true);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
 
@@ -3122,7 +3078,7 @@ bool RS_Modification::explodeTextIntoLetters() {
 }
 
 
-bool RS_Modification::explodeTextIntoLetters(RS_MText* text, QList<RS_Entity*>& addList) {
+bool RS_Modification::explodeTextIntoLetters(RS_MText* text, std::vector<RS_Entity*>& addList) {
 
     if (text==NULL) {
         return false;
@@ -3131,8 +3087,7 @@ bool RS_Modification::explodeTextIntoLetters(RS_MText* text, QList<RS_Entity*>& 
     if(text->isLocked() || ! text->isVisible()) return false;
 
     // iterate though lines:
-    for (RS_Entity* e2 = text->firstEntity(); e2!=NULL;
-            e2 = text->nextEntity()) {
+	for(auto e2: *text){
 
         if (e2==NULL) {
             break;
@@ -3145,8 +3100,7 @@ bool RS_Modification::explodeTextIntoLetters(RS_MText* text, QList<RS_Entity*>& 
             RS_EntityContainer* line = (RS_EntityContainer*)e2;
 
             // iterate though letters:
-            for (RS_Entity* e3 = line->firstEntity(); e3!=NULL;
-                    e3 = line->nextEntity()) {
+			for(auto e3: *line){
 
                 if (e3==NULL) {
                     break;
@@ -3178,7 +3132,7 @@ bool RS_Modification::explodeTextIntoLetters(RS_MText* text, QList<RS_Entity*>& 
                     tl->setLayer(text->getLayer());
                     tl->setPen(text->getPen());
 
-                    addList.append(tl);
+					addList.push_back(tl);
                     tl->update();
                 }
             }
@@ -3188,7 +3142,7 @@ bool RS_Modification::explodeTextIntoLetters(RS_MText* text, QList<RS_Entity*>& 
     return true;
 }
 
-bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& addList) {
+bool RS_Modification::explodeTextIntoLetters(RS_Text* text, std::vector<RS_Entity*>& addList) {
 
     if (text==NULL) {
         return false;
@@ -3197,8 +3151,7 @@ bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& a
     if(text->isLocked() || ! text->isVisible()) return false;
 
     // iterate though letters:
-    for (RS_Entity* e2 = text->firstEntity(); e2!=NULL;
-            e2 = text->nextEntity()) {
+	for(auto e2: *text){
 
         if (e2==NULL) {
             break;
@@ -3223,7 +3176,7 @@ bool RS_Modification::explodeTextIntoLetters(RS_Text* text, QList<RS_Entity*>& a
             tl->setLayer(text->getLayer());
             tl->setPen(text->getPen());
 
-            addList.append(tl);
+			addList.push_back(tl);
             tl->update();
         }
     }
@@ -3243,34 +3196,32 @@ bool RS_Modification::moveRef(RS_MoveRefData& data) {
     }
     if(container->isLocked() || ! container->isVisible()) return false;
 
-    QList<RS_Entity*> addList;
+	std::vector<RS_Entity*> addList;
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->startUndoCycle();
     }
 
     // Create new entites
-    for (RS_Entity* e=container->firstEntity();
-            e!=NULL;
-            e=container->nextEntity()) {
-        if (e!=NULL && e->isSelected()) {
+	for(auto e: *container){
+		if (e && e->isSelected()) {
             RS_Entity* ec = e->clone();
 
             ec->moveRef(data.ref, data.offset);
             // since 2.0.4.0: keep it selected
             ec->setSelected(true);
-            addList.append(ec);
+			addList.push_back(ec);
         }
     }
 
     deselectOriginals(true);
     addNewEntities(addList);
 
-    if (document!=NULL && handleUndo) {
+    if (document && handleUndo) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+    if (graphicView) {
         graphicView->redraw(RS2::RedrawDrawing);
     }
     return true;

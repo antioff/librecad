@@ -29,20 +29,22 @@
 #include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
-
-
+#include "rs_coordinateevent.h"
+#include "rs_modification.h"
 
 RS_ActionModifyScale::RS_ActionModifyScale(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Scale Entities",
-                           container, graphicView) {}
+						   container, graphicView)
+		,data(new RS_ScaleData())
+{
+	actionType=RS2::ActionModifyScale;
+}
 
+RS_ActionModifyScale::~RS_ActionModifyScale(){}
 
 QAction* RS_ActionModifyScale::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
-        // "Scale"
-    QAction* action = new QAction(tr("&Scale"),  NULL);
-        action->setIcon(QIcon(":/extui/modifyscale.png"));
-    //action->zetStatusTip(tr("Scale Entities"));
+	QAction* action = new QAction(QIcon(":/extui/modifyscale.png"), tr("&Scale"),  NULL);
     return action;
 }
 
@@ -51,14 +53,12 @@ void RS_ActionModifyScale::init(int status) {
 
 }
 
-
-
 void RS_ActionModifyScale::trigger() {
 
     RS_DEBUG->print("RS_ActionModifyScale::trigger()");
-    if(data.factor.valid){
+	if(data->factor.valid){
         RS_Modification m(*container, graphicView);
-        m.scale(data);
+		m.scale(*data);
 
         RS_DIALOGFACTORY->updateSelectionWidget(container->countSelected(),container->totalSelectedLength());
     }
@@ -107,8 +107,8 @@ void RS_ActionModifyScale::coordinateEvent(RS_CoordinateEvent* e) {
 
     RS_Vector mouse = e->getCoordinate();
     setStatus(ShowDialog);
-    if (RS_DIALOGFACTORY->requestScaleDialog(data)) {
-        data.referencePoint = mouse;
+	if (RS_DIALOGFACTORY->requestScaleDialog(*data)) {
+		data->referencePoint = mouse;
         trigger();
         finish();
     }
@@ -125,7 +125,7 @@ void RS_ActionModifyScale::updateMouseButtonHints() {
                                             tr("Cancel"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -135,24 +135,5 @@ void RS_ActionModifyScale::updateMouseButtonHints() {
 void RS_ActionModifyScale::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionModifyScale::updateToolBar() {
-//    //not needed any more with new snap
-//    return;
-//    switch (getStatus()) {
-//        /*case Select:
-//            RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSelect);
-//            break;*/
-//    case SetReferencePoint:
-//        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-//        break;
-//    default:
-//        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarModify);
-//        break;
-//    }
-//}
-
 
 // EOF

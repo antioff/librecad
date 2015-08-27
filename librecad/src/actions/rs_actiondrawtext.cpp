@@ -24,47 +24,50 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawtext.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
-
-
+#include "rs_line.h"
+#include "rs_text.h"
+#include "rs_coordinateevent.h"
 
 RS_ActionDrawText::RS_ActionDrawText(RS_EntityContainer& container,
                                      RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Draw Text",
-                           container, graphicView) {
-
-    //text = NULL;
-    pos = RS_Vector(false);
-    secPos = RS_Vector(false);
-    textChanged = true;
+						   container, graphicView)
+		,pos(false)
+		,secPos(false)
+		,textChanged(true)
+{
+	actionType=RS2::ActionDrawText;
 }
+
+RS_ActionDrawText::~RS_ActionDrawText(){}
 
 
 QAction* RS_ActionDrawText::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
-        // tr("Text")
-    QAction* action = new QAction(tr("&Text"),  NULL);
-        action->setIcon(QIcon(":/extui/menutext.png"));
-    //action->zetStatusTip(tr("Draw Text Entities"));
-    return action;
+	// tr("Text")
+	QAction* action = new QAction(tr("&Text"),  NULL);
+	action->setIcon(QIcon(":/extui/menutext.png"));
+	action->setData(RS2::ActionDrawText);
+	return action;
 }
 
 
 void RS_ActionDrawText::init(int status) {
     RS_ActionInterface::init(status);
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
 
         switch (status) {
         case ShowDialog: {
                 reset();
 
-                RS_Text tmp(NULL, data);
+				RS_Text tmp(NULL, *data);
                 if (RS_DIALOGFACTORY->requestTextDialog(&tmp)) {
-                    data = tmp.getData();
+					data.reset(new RS_TextData(tmp.getData()));
                     setStatus(SetPos);
                     showOptions();
                 } else {
@@ -90,15 +93,16 @@ void RS_ActionDrawText::init(int status) {
 
 
 void RS_ActionDrawText::reset() {
-    data = RS_TextData(RS_Vector(0.0,0.0), RS_Vector(0.0,0.0),
+	const QString text=data.get()?data->text:"";
+	data.reset(new RS_TextData(RS_Vector(0.0,0.0), RS_Vector(0.0,0.0),
                        1.0, 1.0,
                        RS_TextData::VABaseline,
                        RS_TextData::HALeft,
                        RS_TextData::None,
-                       data.text,
+					   text,
                        "standard",
                        0.0,
-                       RS2::Update);
+					   RS2::Update));
 }
 
 
@@ -110,7 +114,7 @@ void RS_ActionDrawText::trigger() {
     if (pos.valid) {
         deletePreview();
 
-        RS_Text* text = new RS_Text(container, data);
+		RS_Text* text = new RS_Text(container, *data);
         text->update();
         container->addEntity(text);
 
@@ -130,14 +134,14 @@ void RS_ActionDrawText::trigger() {
 
 
 void RS_ActionDrawText::preparePreview() {
-    if (data.halign == RS_TextData::HAFit || data.halign == RS_TextData::HAAligned) {
+	if (data->halign == RS_TextData::HAFit || data->halign == RS_TextData::HAAligned) {
         if (secPos.valid) {
             RS_Line* text = new RS_Line(pos, secPos);
             preview->addEntity(text);
         }
     } else {
-        data.insertionPoint = pos;
-        RS_Text* text = new RS_Text(preview, data);
+		data->insertionPoint = pos;
+		RS_Text* text = new RS_Text(preview.get(), *data);
         text->update();
         preview->addEntity(text);
     }
@@ -197,15 +201,15 @@ void RS_ActionDrawText::coordinateEvent(RS_CoordinateEvent* e) {
         break;
 
     case SetPos:
-        data.insertionPoint = mouse;
-        if (data.halign == RS_TextData::HAFit || data.halign == RS_TextData::HAAligned)
+		data->insertionPoint = mouse;
+		if (data->halign == RS_TextData::HAFit || data->halign == RS_TextData::HAAligned)
             setStatus(SetSecPos);
         else
             trigger();
         break;
 
     case SetSecPos:
-        data.secondPoint = mouse;
+		data->secondPoint = mouse;
         trigger();
         break;
 
@@ -220,7 +224,7 @@ void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
     if (checkCommand("help", c)) {
-        if (RS_DIALOGFACTORY!=NULL) {
+        if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                              + getAvailableCommands().join(", "));
         }
@@ -238,7 +242,7 @@ void RS_ActionDrawText::commandEvent(RS_CommandEvent* e) {
 
     case SetText: {
             setText(e->getCommand());
-            if (RS_DIALOGFACTORY!=NULL) {
+            if (RS_DIALOGFACTORY) {
                 RS_DIALOGFACTORY->requestOptions(this, true, true);
             }
             graphicView->enableCoordinateInput();
@@ -266,7 +270,7 @@ QStringList RS_ActionDrawText::getAvailableCommands() {
 void RS_ActionDrawText::showOptions() {
     RS_ActionInterface::showOptions();
 
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         RS_DIALOGFACTORY->requestOptions(this, true, true);
     }
 }
@@ -276,7 +280,7 @@ void RS_ActionDrawText::showOptions() {
 void RS_ActionDrawText::hideOptions() {
     RS_ActionInterface::hideOptions();
 
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         RS_DIALOGFACTORY->requestOptions(this, false);
     }
 }
@@ -284,7 +288,7 @@ void RS_ActionDrawText::hideOptions() {
 
 
 void RS_ActionDrawText::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetPos:
             RS_DIALOGFACTORY->updateMouseWidget(tr("Specify insertion point"),
@@ -300,7 +304,7 @@ void RS_ActionDrawText::updateMouseButtonHints() {
                                                 tr("Back"));
             break;
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+            RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
@@ -312,49 +316,25 @@ void RS_ActionDrawText::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
 
-//void RS_ActionDrawText::updateToolBar() {
-//    if(isFinished()) {
-//        if (RS_DIALOGFACTORY!=NULL) {
-//            RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarMain);
-//        }
-//    }
-//    /*
-//    //not needed any more with new snap
-//    return;
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        switch (getStatus()) {
-//        case SetPos:
-//            RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-//            break;
-//        default:
-//            RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarMain);
-//            break;
-//        }
-//    }
-//    */
-//}
-
-
-
 void RS_ActionDrawText::setText(const QString& t) {
-    data.text = t;
+	data->text = t;
     textChanged = true;
 }
 
 
 
-QString RS_ActionDrawText::getText() {
-    return data.text;
+const QString&  RS_ActionDrawText::getText() const{
+	return data->text;
 }
 
 
 void RS_ActionDrawText::setAngle(double a) {
-    data.angle = a;
+	data->angle = a;
     textChanged = true;
 }
 
-double RS_ActionDrawText::getAngle() {
-    return data.angle;
+double RS_ActionDrawText::getAngle() const{
+	return data->angle;
 }
 
 

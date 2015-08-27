@@ -24,39 +24,39 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawcircle3p.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
-
+#include "rs_circle.h"
+#include "rs_coordinateevent.h"
 
 
 RS_ActionDrawCircle3P::RS_ActionDrawCircle3P(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Draw circles",
-                           container, graphicView) {
+						   container, graphicView)
+		,data(new RS_CircleData())
+{
+	actionType=RS2::ActionDrawCircle3P;
     reset();
 }
-
-
 
 RS_ActionDrawCircle3P::~RS_ActionDrawCircle3P() {}
 
 
 QAction* RS_ActionDrawCircle3P::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
         // "Circle: 3 Points"
-    QAction* action = new QAction(tr("3 Points"), NULL);
-        action->setIcon(QIcon(":/extui/circles3p.png"));
-    //action->zetStatusTip(tr("Draw circles with 3 points"));
+	QAction* action = new QAction(QIcon(":/extui/circles3p.png"), tr("3 Points"), NULL);
     return action;
 }
 
 
 
 void RS_ActionDrawCircle3P::reset() {
-    data.reset();
+	data->reset();
     point1 = RS_Vector(false);
     point2 = RS_Vector(false);
     point3 = RS_Vector(false);
@@ -76,15 +76,15 @@ void RS_ActionDrawCircle3P::trigger() {
     RS_PreviewActionInterface::trigger();
 
     preparePreview();
-    if (data.isValid()) {
+	if (data->isValid()) {
         RS_Circle* circle = new RS_Circle(container,
-                                          data);
+										  *data);
         circle->setLayerToActive();
         circle->setPenToActive();
         container->addEntity(circle);
 
         // upd. undo list:
-        if (document!=NULL) {
+        if (document) {
             document->startUndoCycle();
             document->addUndoable(circle);
             document->endUndoCycle();
@@ -103,12 +103,12 @@ void RS_ActionDrawCircle3P::trigger() {
 
 
 void RS_ActionDrawCircle3P::preparePreview() {
-    data.reset();
+	data->reset();
     if (point1.valid && point2.valid && point3.valid) {
-        RS_Circle circle(NULL, data);
+		RS_Circle circle(NULL, *data);
         bool suc = circle.createFrom3P(point1, point2, point3);
         if (suc) {
-            data = circle.getData();
+			data.reset(new RS_CircleData(circle.getData()));
         }
     }
 }
@@ -130,8 +130,8 @@ void RS_ActionDrawCircle3P::mouseMoveEvent(QMouseEvent* e) {
     case SetPoint3:
         point3 = mouse;
         preparePreview();
-        if (data.isValid()) {
-            RS_Circle* circle = new RS_Circle(preview, data);
+		if (data->isValid()) {
+			RS_Circle* circle = new RS_Circle(preview.get(), *data);
 
             deletePreview();
             preview->addEntity(circle);
@@ -219,7 +219,7 @@ void RS_ActionDrawCircle3P::updateMouseButtonHints() {
                                             tr("Back"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -229,17 +229,6 @@ void RS_ActionDrawCircle3P::updateMouseButtonHints() {
 void RS_ActionDrawCircle3P::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawCircle3P::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
 
 // EOF
 

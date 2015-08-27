@@ -47,13 +47,9 @@ private:
 public:
     RS_ActionDrawLinePolygonCenCor(RS_EntityContainer& container,
                               RS_GraphicView& graphicView);
-    ~RS_ActionDrawLinePolygonCenCor() {}
+    ~RS_ActionDrawLinePolygonCenCor() = default;
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
-	
-	virtual RS2::ActionType rtti() {
-                return RS2::ActionDrawLinePolygonCenCor;
-	}
 
     virtual void trigger();
 	
@@ -69,9 +65,8 @@ public:
     virtual void showOptions();
 
     virtual void updateMouseCursor();
-//    virtual void updateToolBar();
 
-	int getNumber() {
+	int getNumber() const{
 		return number;
 	}
 

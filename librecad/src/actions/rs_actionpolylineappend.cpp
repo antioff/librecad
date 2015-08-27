@@ -24,17 +24,21 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actionpolylineappend.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commands.h"
+#include "rs_polyline.h"
+#include "rs_coordinateevent.h"
 
 
 RS_ActionPolylineAppend::RS_ActionPolylineAppend(RS_EntityContainer& container,
 	RS_GraphicView& graphicView)
-	:RS_ActionDrawPolyline(container, graphicView) {}
+	:RS_ActionDrawPolyline(container, graphicView) {
+	actionType=RS2::ActionPolylineAppend;
+}
 
 QAction* RS_ActionPolylineAppend::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
 	QAction* action = new QAction(tr("A&ppend node"), NULL);
@@ -60,7 +64,7 @@ void RS_ActionPolylineAppend::trigger() {
 	polyline->setPenToActive();
 
 	// upd. undo list:
-	if (document!=NULL) {
+	if (document) {
 		document->startUndoCycle();
                 // RVT_PORT need to decide on how to handle undo cycles
                 originalPolyline->setUndoState(true);
@@ -99,7 +103,7 @@ void RS_ActionPolylineAppend::mouseReleaseEvent(QMouseEvent* e) {
                                     tr("Can not append nodes in a closed polyline."));
                             return;
                         } else {
-				RS_Vector clickCoord = snapPoint(e);
+				snapPoint(e);
 				RS_Entity* entFirst = ((RS_Polyline*)originalPolyline)->firstEntity();
 				RS_Entity* entLast = ((RS_Polyline*)originalPolyline)->lastEntity();
 				double dist = graphicView->toGraphDX(snapRange)*0.9;
@@ -157,10 +161,10 @@ void RS_ActionPolylineAppend::coordinateEvent(RS_CoordinateEvent* e) {
                 history.append(mouse);
                 bHistory.append(0.0);
                 if (polyline==NULL) {
-			polyline = new RS_Polyline(container, data);
+			polyline = new RS_Polyline(container, *data);
 			polyline->addVertex(start, 0.0, prepend);
 		}
-		if (polyline!=NULL) {
+		if (polyline) {
 			polyline->addVertex(mouse, 0.0, prepend);
 //			polyline->setEndpoint(mouse);
 			if (polyline->count()==1) {
@@ -213,7 +217,7 @@ void RS_ActionPolylineAppend::updateMouseButtonHints() {
 		}
 		break;
 	default:
-		RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
 		break;
 	}
 }

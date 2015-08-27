@@ -25,11 +25,12 @@
 **********************************************************************/
 #include "qg_dlgoptionsdrawing.h"
 
-#include <qmessagebox.h>
+#include <QMessageBox>
 #include "rs_filterdxfrw.h"
 #include "rs_graphic.h"
 #include "rs_settings.h"
-//#include "rs_units.h"
+#include "rs_math.h"
+#include "rs_font.h"
 
 /*
  *  Constructs a QG_DlgOptionsDrawing as a child of 'parent', with the
@@ -38,12 +39,15 @@
  *  The dialog will by default be modeless, unless you set 'modal' to
  *  true to construct a modal dialog.
  */
+
+int QG_DlgOptionsDrawing::current_tab = 0;
+
 QG_DlgOptionsDrawing::QG_DlgOptionsDrawing(QWidget* parent, bool modal, Qt::WindowFlags fl)
     : QDialog(parent, fl)
 {
     setModal(modal);
     setupUi(this);
-
+    tabWidget->setCurrentIndex(current_tab);
     init();
 }
 
@@ -102,6 +106,7 @@ void QG_DlgOptionsDrawing::init() {
              << tr("Architectural")
              << tr("Fractional");
     cbLengthFormat->insertItems(0, unitList);
+    cbDimLUnit->insertItems(0, unitList);
 
     // init angle units combobox:
     QStringList aunitList;
@@ -111,60 +116,13 @@ void QG_DlgOptionsDrawing::init() {
               << tr("Radians")
               << tr("Surveyor's units");
     cbAngleFormat->insertItems(0, aunitList);
+    cbDimAUnit->insertItems(0, aunitList);
 
     // Paper format:
     for (int i=RS2::Custom; i<=RS2::NPageSize; i++) {
         cbPaperFormat->addItem(RS_Units::paperFormatToString((RS2::PaperFormat)i));
     }
-
-    // Encodings:
-    /*
-    QStringList encodingList;
-    encodingList << "Latin1"
-    << "Big5"
-    << "Big5-HKSCS"
-    << "eucJP"
-    << "eucKR"
-    << "GB2312"
-    << "GBK"
-    << "GB18030"
-    << "JIS7"
-    << "Shift-JIS"
-    << "TSCII"
-    << "utf88-bit "
-    << "utf16"
-    << "KOI8-R"
-    << "KOI8-U"
-    << "ISO8859-1"
-    << "ISO8859-2"
-    << "ISO8859-3"
-    << "ISO8859-4"
-    << "ISO8859-5"
-    << "ISO8859-6"
-    << "ISO8859-7"
-    << "ISO8859-8"
-    << "ISO8859-8-i"
-    << "ISO8859-9"
-    << "ISO8859-10 "
-    << "ISO8859-13 "
-    << "ISO8859-14 "
-    << "ISO8859-15"
-    << "IBM 850 "
-    << "IBM 866 "
-    << "CP874 "
-    << "CP1250"
-    << "CP1251"
-    << "CP1252"
-    << "CP1253"
-    << "CP1254"
-    << "CP1255"
-    << "CP1256"
-    << "CP1257"
-    << "CP1258 "
-    << "Apple Roman "
-    << "TIS-620";
-    cbEncoding->insertItems(0, encodingList);
-    */
+    cbDimTxSty->init();
 }
 
 
@@ -190,7 +148,7 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
 
     // units length precision:
     int luprec = graphic->getVariableInt("$LUPREC", 4);
-    updateLengthPrecision();
+    updateCBLengthPrecision(cbLengthFormat, cbLengthPrecision);
     cbLengthPrecision->setCurrentIndex(luprec);
 
     // units / angle format:
@@ -199,13 +157,13 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
 
     // units angle precision:
     int auprec = graphic->getVariableInt("$AUPREC", 2);
-    updateAnglePrecision();
+    updateCBAnglePrecision(cbAngleFormat, cbAnglePrecision);
     cbAnglePrecision->setCurrentIndex(auprec);
 
     // paper format:
     bool landscape;
     RS2::PaperFormat format = graphic->getPaperFormat(&landscape);
-    RS_DEBUG->print("QG_DlgOptionsDrawing::setGraphic: paper format is: %d", (int)format);
+	RS_DEBUG->print("QG_DlgOptionsDrawing::setGraphic: paper format is: %d", (int)format);
     cbPaperFormat->setCurrentIndex((int)format);
 
     // paper orientation:
@@ -214,6 +172,16 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     } else {
         rbPortrait->setChecked(true);
     }
+	if(format==RS2::Custom){
+		RS_Vector s=graphic->getPaperSize();
+		lePaperWidth->setText(QString("%1").setNum(s.x,'g',5));
+		lePaperHeight->setText(QString("%1").setNum(s.y,'g',5));
+		lePaperWidth->setEnabled(true);
+		lePaperHeight->setEnabled(true);
+	}else{
+		lePaperWidth->setEnabled(false);
+		lePaperHeight->setEnabled(false);
+	}
 
     // Grid:
     cbGridOn->setChecked(graphic->isGridOn());
@@ -312,6 +280,59 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     // dimension alignment:
     int dimtih = graphic->getVariableInt("$DIMTIH", 0);
     cbDimTih->setCurrentIndex(dimtih);
+//RLZ todo add more options for dimensions
+    cbDimClrT->init(true, false);
+    cbDimClrE->init(true, false);
+    cbDimClrD->init(true, false);
+    cbDimLwD->init(true, false);
+    cbDimLwE->init(true, false);
+    // fixed extension length:
+    double dimfxl = graphic->getVariableDouble("$DIMFXL",
+                                               RS_Units::convert(1.0, RS2::Millimeter, unit));
+    cbDimFxL->setValue(dimfxl);
+    int dimfxlon = graphic->getVariableInt("$DIMFXLON",0);
+    if (dimfxlon > 0){
+        cbDimFxL->setEnabled(true);
+        cbDimFxLon->setChecked(true);
+    } else {
+        cbDimFxL->setEnabled(false);
+        cbDimFxLon->setChecked(false);
+    }
+    int dimlwd = graphic->getVariableInt("$DIMLWD",-2); //default ByBlock
+    cbDimLwD->setWidth(RS2::intToLineWidth(dimlwd));
+    int dimlwe = graphic->getVariableInt("$DIMLWE",-2); //default ByBlock
+    cbDimLwE->setWidth(RS2::intToLineWidth(dimlwe));
+
+    // Dimensions / length format:
+    int dimlunit = graphic->getVariableInt("$DIMLUNIT", 2);
+    cbDimLUnit->setCurrentIndex(dimlunit-1);
+
+    // Dimensions length precision:
+    int dimdec = graphic->getVariableInt("$DIMDEC", 4);
+    updateCBLengthPrecision(cbDimLUnit, cbDimDec);
+    cbDimDec->setCurrentIndex(dimdec);
+
+    // Dimensions / angle format:
+    int dimaunit = graphic->getVariableInt("$DIMAUNIT", 0);
+    cbDimAUnit->setCurrentIndex(dimaunit);
+
+    // Dimensions angle precision:
+    int dimadec = graphic->getVariableInt("$DIMADEC", 2);
+    updateCBAnglePrecision(cbDimAUnit, cbDimADec);
+    cbDimADec->setCurrentIndex(dimadec);
+
+    int dimclrd = graphic->getVariableInt("$DIMCLRD", 0);
+    int dimclre = graphic->getVariableInt("$DIMCLRE", 0);
+    int dimclrt = graphic->getVariableInt("$DIMCLRT", 0);
+    cbDimClrD->setColor(RS_FilterDXFRW::numberToColor(dimclrd));
+    cbDimClrE->setColor(RS_FilterDXFRW::numberToColor(dimclre));
+    cbDimClrT->setColor(RS_FilterDXFRW::numberToColor(dimclrt));
+
+    QString dimtxsty = graphic->getVariableString("$DIMTXSTY", "standard");
+    cbDimTxSty->setFont(dimtxsty);
+    int dimdsep = graphic->getVariableInt("$DIMDSEP", 0);
+    (dimdsep == 44) ? cbDimDSep->setCurrentIndex(1) :  cbDimDSep->setCurrentIndex(0);
+
     // spline line segments per patch:
     int splinesegs = graphic->getVariableInt("$SPLINESEGS", 8);
     //RLZ    cbSplineSegs->setCurrentText(QString("%1").arg(splinesegs));
@@ -328,8 +349,7 @@ void QG_DlgOptionsDrawing::setGraphic(RS_Graphic* g) {
     cbEncoding->setEditText(encoding);
     */
 
-    updatePaperSize();
-    updatePreview();
+	updatePaperSize();
     updateUnitLabels();
 }
 
@@ -350,18 +370,14 @@ void QG_DlgOptionsDrawing::validate() {
         }
     }
 
-    if (graphic!=NULL) {
+	if (graphic) {
         // units:
         graphic->setUnit((RS2::Unit)cbUnit->currentIndex());
 
         graphic->addVariable("$LUNITS", cbLengthFormat->currentIndex()+1, 70);
-        graphic->addVariable("$DIMLUNIT", cbLengthFormat->currentIndex()+1, 70);
         graphic->addVariable("$LUPREC", cbLengthPrecision->currentIndex(), 70);
-
         graphic->addVariable("$AUNITS", cbAngleFormat->currentIndex(), 70);
-        graphic->addVariable("$DIMAUNIT", cbAngleFormat->currentIndex(), 70);
         graphic->addVariable("$AUPREC", cbAnglePrecision->currentIndex(), 70);
-        graphic->addVariable("$DIMADEC", cbAnglePrecision->currentIndex(), 70);
 
         // paper:
         graphic->setPaperFormat(
@@ -374,7 +390,11 @@ void QG_DlgOptionsDrawing::validate() {
                             RS_Vector(RS_Math::eval(lePaperWidth->text()),
                                       RS_Math::eval(lePaperHeight->text())),
                             (RS2::Unit) cbUnit->currentIndex(),
-                            RS2::Millimeter));
+							RS2::Millimeter)
+						);
+			bool landscape;
+			graphic->getPaperFormat(&landscape);
+			rbLandscape->setChecked(landscape);
         }
 
         // grid:
@@ -434,7 +454,12 @@ void QG_DlgOptionsDrawing::validate() {
         graphic->addVariable("$DIMTSZ",
                              RS_Math::eval(cbDimTsz->currentText()), 40);
         //DIMTIH, dimension text, horizontal or aligned
-        graphic->addVariable("$DIMTIH", cbDimTih->currentIndex(), 70);
+        int iOldIndex = graphic->getVariableInt("$DIMTIH",0);
+        int iNewIndex = cbDimTih->currentIndex();
+        if( iOldIndex != iNewIndex) {
+            ok1 = true;
+            graphic->addVariable("$DIMTIH", iNewIndex, 70);
+        }
         //DIMLFAC, general factor for linear dimensions
         double dimFactor = RS_Math::eval(cbDimFactor->currentText());
         if( RS_TOLERANCE > fabs(dimFactor)) {
@@ -446,6 +471,24 @@ void QG_DlgOptionsDrawing::validate() {
         if (dimScale<0 || dimScale == 0)
             dimScale = 1.0;
         graphic->addVariable("$DIMSCALE", dimScale, 40);
+        graphic->addVariable("$DIMLWD", cbDimLwD->getWidth(), 70);
+        graphic->addVariable("$DIMLWE", cbDimLwE->getWidth(), 70);
+        graphic->addVariable("$DIMFXL", cbDimFxL->value(), 40);
+        graphic->addVariable("$DIMFXLON", cbDimFxLon->isChecked()? 1:0, 70);
+        graphic->addVariable("$DIMLUNIT", cbDimLUnit->currentIndex()+1, 70);
+        graphic->addVariable("$DIMDEC", cbDimDec->currentIndex(), 70);
+        graphic->addVariable("$DIMAUNIT", cbDimAUnit->currentIndex(), 70);
+        graphic->addVariable("$DIMADEC", cbDimADec->currentIndex(), 70);
+        int colNum, colRGB;
+        colNum = RS_FilterDXFRW::colorToNumber(cbDimClrD->getColor(), &colRGB);
+        graphic->addVariable("$DIMCLRD", colNum, 70);
+        colNum = RS_FilterDXFRW::colorToNumber(cbDimClrE->getColor(), &colRGB);
+        graphic->addVariable("$DIMCLRE", colNum, 70);
+        colNum = RS_FilterDXFRW::colorToNumber(cbDimClrT->getColor(), &colRGB);
+        graphic->addVariable("$DIMCLRT", colNum, 70);
+        graphic->addVariable("$DIMTXSTY", cbDimTxSty->getFont()->getFileName() , 2);
+        graphic->addVariable("$DIMDSEP", (cbDimDSep->currentIndex()==1)? 44 : 0, 70);
+
         // splines:
         graphic->addVariable("$SPLINESEGS",
                              (int)RS_Math::eval(cbSplineSegs->currentText()), 70);
@@ -463,69 +506,81 @@ void QG_DlgOptionsDrawing::validate() {
     accept();
 }
 
-
 /**
  * Updates the length precision combobox
  */
 void QG_DlgOptionsDrawing::updateLengthPrecision() {
-    int index = cbLengthPrecision->currentIndex();
-    cbLengthPrecision->clear();
+    updateCBLengthPrecision(cbLengthFormat, cbLengthPrecision);
+}
 
-    switch (cbLengthFormat->currentIndex()) {
+/**
+ * Updates the Dimension length precision combobox
+ */
+void QG_DlgOptionsDrawing::updateDimLengthPrecision() {
+    updateCBLengthPrecision(cbDimLUnit, cbDimDec);
+}
+/**
+ * Updates the length precision combobox
+ */
+void QG_DlgOptionsDrawing::updateCBLengthPrecision(QComboBox* f, QComboBox* p) {
+    int index = p->currentIndex();
+    p->clear();
+
+    switch (f->currentIndex()) {
     // scientific
     case 0:
-        cbLengthPrecision->addItem("0E+01");
-        cbLengthPrecision->addItem("0.0E+01");
-        cbLengthPrecision->addItem("0.00E+01");
-        cbLengthPrecision->addItem("0.000E+01");
-        cbLengthPrecision->addItem("0.0000E+01");
-        cbLengthPrecision->addItem("0.00000E+01");
-        cbLengthPrecision->addItem("0.000000E+01");
-        cbLengthPrecision->addItem("0.0000000E+01");
-        cbLengthPrecision->addItem("0.00000000E+01");
+        p->addItem("0E+01");
+        p->addItem("0.0E+01");
+        p->addItem("0.00E+01");
+        p->addItem("0.000E+01");
+        p->addItem("0.0000E+01");
+        p->addItem("0.00000E+01");
+        p->addItem("0.000000E+01");
+        p->addItem("0.0000000E+01");
+        p->addItem("0.00000000E+01");
         break;
 
         // decimal
         //   (0, 0.1, 0.01, ...)
     case 1:
-        cbLengthPrecision->insertItems(0, listPrec1);
+        p->insertItems(0, listPrec1);
         break;
 
         // architectural:
     case 3:
-        cbLengthPrecision->addItem("0'-0\"");
-        cbLengthPrecision->addItem("0'-0 1/2\"");
-        cbLengthPrecision->addItem("0'-0 1/4\"");
-        cbLengthPrecision->addItem("0'-0 1/8\"");
-        cbLengthPrecision->addItem("0'-0 1/16\"");
-        cbLengthPrecision->addItem("0'-0 1/32\"");
-        cbLengthPrecision->addItem("0'-0 1/64\"");
-        cbLengthPrecision->addItem("0'-0 1/128\"");
+        p->addItem("0'-0\"");
+        p->addItem("0'-0 1/2\"");
+        p->addItem("0'-0 1/4\"");
+        p->addItem("0'-0 1/8\"");
+        p->addItem("0'-0 1/16\"");
+        p->addItem("0'-0 1/32\"");
+        p->addItem("0'-0 1/64\"");
+        p->addItem("0'-0 1/128\"");
         break;
 
         // engineering:
     case 2:
-        cbLengthPrecision->addItem("0'-0\"");
-        cbLengthPrecision->addItem("0'-0.0\"");
-        cbLengthPrecision->addItem("0'-0.00\"");
-        cbLengthPrecision->addItem("0'-0.000\"");
-        cbLengthPrecision->addItem("0'-0.0000\"");
-        cbLengthPrecision->addItem("0'-0.00000\"");
-        cbLengthPrecision->addItem("0'-0.000000\"");
-        cbLengthPrecision->addItem("0'-0.0000000\"");
-        cbLengthPrecision->addItem("0'-0.00000000\"");
+        p->addItem("0'-0\"");
+        p->addItem("0'-0.0\"");
+        p->addItem("0'-0.00\"");
+        p->addItem("0'-0.000\"");
+        p->addItem("0'-0.0000\"");
+        p->addItem("0'-0.00000\"");
+        p->addItem("0'-0.000000\"");
+        p->addItem("0'-0.0000000\"");
+        p->addItem("0'-0.00000000\"");
         break;
 
         // fractional
     case 4:
-        cbLengthPrecision->addItem("0");
-        cbLengthPrecision->addItem("0 1/2");
-        cbLengthPrecision->addItem("0 1/4");
-        cbLengthPrecision->addItem("0 1/8");
-        cbLengthPrecision->addItem("0 1/16");
-        cbLengthPrecision->addItem("0 1/32");
-        cbLengthPrecision->addItem("0 1/64");
-        cbLengthPrecision->addItem("0 1/128");
+        p->addItem("0");
+        p->addItem("0 1/2");
+        p->addItem("0 1/4");
+        p->addItem("0 1/8");
+        p->addItem("0 1/16");
+        p->addItem("0 1/32");
+        p->addItem("0 1/64");
+        p->addItem("0 1/128");
         break;
 
     default:
@@ -534,77 +589,90 @@ void QG_DlgOptionsDrawing::updateLengthPrecision() {
         break;
     }
 
-    cbLengthPrecision->setCurrentIndex(index);
+    p->setCurrentIndex(index);
 }
-
 
 
 /**
  * Updates the angle precision combobox
  */
 void QG_DlgOptionsDrawing::updateAnglePrecision() {
-    int index = cbAnglePrecision->currentIndex();
-    cbAnglePrecision->clear();
+    updateCBAnglePrecision(cbLengthFormat, cbLengthPrecision);
+}
 
-    switch (cbAngleFormat->currentIndex()) {
+/**
+ * Updates the dimension angle precision combobox
+ */
+void QG_DlgOptionsDrawing::updateDimAnglePrecision() {
+    updateCBAnglePrecision(cbDimAUnit, cbDimADec);
+}
+
+/**
+ * Updates the angle precision combobox
+ */
+void QG_DlgOptionsDrawing::updateCBAnglePrecision(QComboBox* u, QComboBox* p) {
+    int index = p->currentIndex();
+    p->clear();
+
+    switch (u->currentIndex()) {
     // decimal degrees:
     case 0:
-        cbAnglePrecision->insertItems(0, listPrec1);
+        p->insertItems(0, listPrec1);
         break;
 
         // deg/min/sec:
     case 1:
-        cbAnglePrecision->addItem(QString("0%1").arg(QChar(0xB0)));
-        cbAnglePrecision->addItem(QString("0%100'").arg(QChar(0xB0)));
-        cbAnglePrecision->addItem(QString("0%100'00\"").arg(QChar(0xB0)));
-        cbAnglePrecision->addItem(QString("0%100'00.0\"").arg(QChar(0xB0)));
-        cbAnglePrecision->addItem(QString("0%100'00.00\"").arg(QChar(0xB0)));
-        cbAnglePrecision->addItem(QString("0%100'00.000\"").arg(QChar(0xB0)));
-        cbAnglePrecision->addItem(QString("0%100'00.0000\"").arg(QChar(0xB0)));
+        p->addItem(QString("0%1").arg(QChar(0xB0)));
+        p->addItem(QString("0%100'").arg(QChar(0xB0)));
+        p->addItem(QString("0%100'00\"").arg(QChar(0xB0)));
+        p->addItem(QString("0%100'00.0\"").arg(QChar(0xB0)));
+        p->addItem(QString("0%100'00.00\"").arg(QChar(0xB0)));
+        p->addItem(QString("0%100'00.000\"").arg(QChar(0xB0)));
+        p->addItem(QString("0%100'00.0000\"").arg(QChar(0xB0)));
         break;
 
         // gradians:
     case 2:
-        cbAnglePrecision->addItem("0g");
-        cbAnglePrecision->addItem("0.0g");
-        cbAnglePrecision->addItem("0.00g");
-        cbAnglePrecision->addItem("0.000g");
-        cbAnglePrecision->addItem("0.0000g");
-        cbAnglePrecision->addItem("0.00000g");
-        cbAnglePrecision->addItem("0.000000g");
-        cbAnglePrecision->addItem("0.0000000g");
-        cbAnglePrecision->addItem("0.00000000g");
+        p->addItem("0g");
+        p->addItem("0.0g");
+        p->addItem("0.00g");
+        p->addItem("0.000g");
+        p->addItem("0.0000g");
+        p->addItem("0.00000g");
+        p->addItem("0.000000g");
+        p->addItem("0.0000000g");
+        p->addItem("0.00000000g");
         break;
 
         // radians:
     case 3:
-        cbAnglePrecision->addItem("0r");
-        cbAnglePrecision->addItem("0.0r");
-        cbAnglePrecision->addItem("0.00r");
-        cbAnglePrecision->addItem("0.000r");
-        cbAnglePrecision->addItem("0.0000r");
-        cbAnglePrecision->addItem("0.00000r");
-        cbAnglePrecision->addItem("0.000000r");
-        cbAnglePrecision->addItem("0.0000000r");
-        cbAnglePrecision->addItem("0.00000000r");
+        p->addItem("0r");
+        p->addItem("0.0r");
+        p->addItem("0.00r");
+        p->addItem("0.000r");
+        p->addItem("0.0000r");
+        p->addItem("0.00000r");
+        p->addItem("0.000000r");
+        p->addItem("0.0000000r");
+        p->addItem("0.00000000r");
         break;
 
         // surveyor's units:
     case 4:
-        cbAnglePrecision->addItem("N 0d E");
-        cbAnglePrecision->addItem("N 0d00' E");
-        cbAnglePrecision->addItem("N 0d00'00\" E");
-        cbAnglePrecision->addItem("N 0d00'00.0\" E");
-        cbAnglePrecision->addItem("N 0d00'00.00\" E");
-        cbAnglePrecision->addItem("N 0d00'00.000\" E");
-        cbAnglePrecision->addItem("N 0d00'00.0000\" E");
+        p->addItem("N 0d E");
+        p->addItem("N 0d00' E");
+        p->addItem("N 0d00'00\" E");
+        p->addItem("N 0d00'00.0\" E");
+        p->addItem("N 0d00'00.00\" E");
+        p->addItem("N 0d00'00.000\" E");
+        p->addItem("N 0d00'00.0000\" E");
         break;
 
     default:
         break;
     }
 
-    cbAnglePrecision->setCurrentIndex(index);
+    p->setCurrentIndex(index);
 }
 
 /**
@@ -633,27 +701,32 @@ void QG_DlgOptionsDrawing::updatePreview() {
 void  QG_DlgOptionsDrawing::updatePaperSize() {
     RS2::PaperFormat format = (RS2::PaperFormat)cbPaperFormat->currentIndex();
 
+	RS_Vector s; //paper size: width, height
     if (format==RS2::Custom) {
-        RS_Vector s = RS_Units::convert(
+		s = RS_Units::convert(
                     graphic->getPaperSize(),
                     RS2::Millimeter,
                     (RS2::Unit) cbUnit->currentIndex()
-                    );
+					);
         //RS_Vector plimmin = graphic->getVariableVector("$PLIMMIN", RS_Vector(0,0));
-        //RS_Vector plimmax = graphic->getVariableVector("$PLIMMAX", RS_Vector(100,100));
-        lePaperWidth->setText(QString("%1").arg(s.x));
-        lePaperHeight->setText(QString("%1").arg(s.y));
+		//RS_Vector plimmax = graphic->getVariableVector("$PLIMMAX", RS_Vector(100,100));
     }
     else {
         //display paper size according to current units
-        RS_Vector s = RS_Units::convert(
+		s = RS_Units::convert(
                     RS_Units::paperFormatToSize(format),
                     RS2::Millimeter,
                     (RS2::Unit) cbUnit->currentIndex()
-                    );
-        lePaperWidth->setText(QString("%1").setNum(s.x,'g',5));
-        lePaperHeight->setText(QString("%1").setNum(s.y,'g',5));
-    }
+					);
+	}
+
+	if (rbLandscape->isChecked() ^ (s.x > s.y)) {
+		std::swap(s.x, s.y);
+	}
+	graphic->setPaperSize(s);
+
+	lePaperWidth->setText(QString("%1").setNum(s.x,'g',5));
+	lePaperHeight->setText(QString("%1").setNum(s.y,'g',5));
 
     if (cbPaperFormat->currentIndex()==0) {
         lePaperWidth->setEnabled(true);
@@ -662,6 +735,7 @@ void  QG_DlgOptionsDrawing::updatePaperSize() {
         lePaperWidth->setEnabled(false);
         lePaperHeight->setEnabled(false);
     }
+	updatePreview();
 }
 
 
@@ -736,4 +810,26 @@ void QG_DlgOptionsDrawing::on_cbGridOn_toggled(bool checked)
     cbXSpacing->setEnabled(checked && rbOrthogonalGrid->isChecked());
     cbYSpacing->setEnabled(checked);
 }
+
+
+void QG_DlgOptionsDrawing::on_rbLandscape_toggled(bool /*checked*/)
+{
+	updatePaperSize();
+}
+
+void QG_DlgOptionsDrawing::on_cbDimFxLon_toggled(bool checked)
+{
+    if (checked > 0){
+        cbDimFxL->setEnabled(true);
+    } else {
+        cbDimFxL->setEnabled(false);
+    }
+}
+
+
+void QG_DlgOptionsDrawing::on_tabWidget_currentChanged(int index)
+{
+    current_tab = index;
+}
+
 //EOF

@@ -28,8 +28,10 @@
 #ifndef RS_SETTINGS_H
 #define RS_SETTINGS_H
 
-#include <QHash>
-#include <QSettings>
+#include <QString>
+#include <map>
+
+class QVariant;
 
 #define RS_SETTINGS RS_Settings::instance()
 
@@ -44,15 +46,11 @@
 class RS_Settings {
 
 public:
-    /**
+	~RS_Settings();
+	/**
      * @return Instance to the unique settings object.
      */
-    static RS_Settings* instance() {
-        if (uniqueInstance==NULL) {
-            uniqueInstance = new RS_Settings();
-        }
-        return uniqueInstance;
-    }
+	static RS_Settings* instance();
 
     /**
      * Initialize the system.
@@ -61,6 +59,17 @@ public:
      * @param appKey Application key
      */
     void init(const QString& companyKey, const QString& appKey);
+
+    enum GraphicColors {
+        BackgroundColor = 0,
+        GridColor,
+        MetaGridColor,
+        SelectedColor,
+        HighlightedColor,
+        StartHandleColor,
+        HandleColor,
+        EndHandleColor
+    };
 
     void beginGroup(const QString& group);
     void endGroup();
@@ -76,22 +85,20 @@ public:
                         const QString& def = QString::null,
                         bool* ok = 0);
     int readNumEntry(const QString& key, int def=0, bool* ok=0);
-	
-
-public:
-    ~RS_Settings();
+    QString readGraphicColor( const GraphicColors colIndex);
+    const char* defaultGraphicColor( const GraphicColors colIndex);
 
 private:
-
     RS_Settings();
-    RS_Settings(RS_Settings&) = delete;
-        QVariant readEntryCache(const QString& key);
-        void addToCache(const QString& key, const QVariant& value);
+	RS_Settings(RS_Settings const&) = delete;
+	RS_Settings& operator = (RS_Settings const&) = delete;
+	QVariant readEntryCache(const QString& key);
+	void addToCache(const QString& key, const QVariant& value);
 
 protected:
     static RS_Settings* uniqueInstance;
 
-    QHash<QString, QVariant*> cache;
+	std::map<QString, QVariant> cache;
     QString companyKey;
     QString appKey;
     QString group;

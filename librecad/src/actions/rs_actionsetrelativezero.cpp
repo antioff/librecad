@@ -29,13 +29,14 @@
 #include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
-
-
+#include "rs_coordinateevent.h"
 
 RS_ActionSetRelativeZero::RS_ActionSetRelativeZero(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Set the relative Zero",
-                           container, graphicView) {}
+						   container, graphicView) {
+	actionType=RS2::ActionSetRelativeZero;
+}
 
 
 QAction* RS_ActionSetRelativeZero::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -92,10 +93,10 @@ void RS_ActionSetRelativeZero::coordinateEvent(RS_CoordinateEvent* e) {
 void RS_ActionSetRelativeZero::updateMouseButtonHints() {
     switch (getStatus()) {
     case 0:
-        RS_DIALOGFACTORY->updateMouseWidget(tr("Set relative Zero"), tr("Cancel"),false);
+		RS_DIALOGFACTORY->updateMouseWidget(tr("Set relative Zero"), tr("Cancel"));
         break;
     default:
-        RS_DIALOGFACTORY->restoreMouseWidget();
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -104,19 +105,6 @@ void RS_ActionSetRelativeZero::updateMouseButtonHints() {
 
 void RS_ActionSetRelativeZero::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
-}
-
-
-
-void RS_ActionSetRelativeZero::updateToolBar() {
-    //not needed any more
-    /*
-    if (!isFinished()) {
-        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-    } else {
-        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-    }
-    */
 }
 
 // EOF

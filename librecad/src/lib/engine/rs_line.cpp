@@ -2,6 +2,7 @@
 **
 ** This file is part of the LibreCAD project, a 2D CAD program
 **
+** Copyright (C) 2015 A. Stebich (librecad@mail.lordofbikes.de)
 ** Copyright (C) 2010 R. van Twisk (librecad@rvt.dds.nl)
 ** Copyright (C) 2001-2003 RibbonSoft. All rights reserved.
 **
@@ -25,7 +26,6 @@
 **********************************************************************/
 
 
-#include <QtGui>
 #include "rs_line.h"
 
 #include "rs_debug.h"
@@ -36,11 +36,25 @@
 #include "rs_information.h"
 #include "lc_quadratic.h"
 #include "rs_painterqt.h"
-
+#include "rs_circle.h"
 
 #ifdef EMU_C99
 #include "emu_c99.h"
 #endif
+
+RS_LineData::RS_LineData(const RS_Vector& _startpoint,
+			const RS_Vector& _endpoint):
+	startpoint(_startpoint)
+	,endpoint(_endpoint)
+{
+}
+
+std::ostream& operator << (std::ostream& os, const RS_LineData& ld) {
+	os << "RS_LINE: ((" << ld.startpoint <<
+		  ")(" << ld.endpoint <<
+		  "))";
+	return os;
+}
 
 /**
  * Constructor.
@@ -64,18 +78,10 @@ RS_Line::RS_Line(const RS_Vector& pStart, const RS_Vector& pEnd)
 }
 
 
-/**
- * Destructor.
- */
-RS_Line::~RS_Line() {}
-
-
-
-
-RS_Entity* RS_Line::clone() {
-    RS_Line* l = new RS_Line(*this);
-    l->initId();
-    return l;
+RS_Entity* RS_Line::clone() const {
+	RS_Line* l = new RS_Line(*this);
+	l->initId();
+	return l;
 }
 
 
@@ -87,9 +93,9 @@ void RS_Line::calculateBorders() {
 
 
 
-RS_VectorSolutions RS_Line::getRefPoints() {
-    RS_VectorSolutions ret(data.startpoint, data.endpoint);
-    return ret;
+RS_VectorSolutions RS_Line::getRefPoints() const
+{
+	return RS_VectorSolutions({data.startpoint, data.endpoint});
 }
 
 
@@ -99,12 +105,12 @@ RS_Vector RS_Line::getNearestEndpoint(const RS_Vector& coord,
     double dist2((data.endpoint-coord).squared());
 
     if (dist2<dist1) {
-        if (dist!=NULL) {
+		if (dist) {
             *dist = sqrt(dist2);
         }
         return data.endpoint;
     } else {
-        if (dist!=NULL) {
+		if (dist) {
             *dist = sqrt(dist1);
         }
         return data.startpoint;
@@ -117,7 +123,7 @@ RS_Vector RS_Line::getNearestEndpoint(const RS_Vector& coord,
 RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
                                            bool onEntity, double* dist, RS_Entity** entity)const {
 
-    if (entity!=NULL) {
+	if (entity) {
         *entity = const_cast<RS_Line*>(this);
     }
     RS_Vector direction = data.endpoint-data.startpoint;
@@ -129,7 +135,7 @@ RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
     }else{
         //find projection on line
         const double t=RS_Vector::dotP(vpc,direction)/a;
-        if( !isConstructionLayer() && onEntity &&
+        if( !isConstruction() && onEntity &&
                 ( t<=-RS_TOLERANCE || t>=1.+RS_TOLERANCE )
                 ){
             //                !( vpc.x>= minV.x && vpc.x <= maxV.x && vpc.y>= minV.y && vpc.y<=maxV.y) ) {
@@ -140,7 +146,7 @@ RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
         vpc = data.startpoint + direction*t;
     }
 
-    if (dist!=NULL) {
+	if (dist) {
         *dist = vpc.distanceTo(coord);
     }
     return vpc;
@@ -169,7 +175,7 @@ RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
         if(i==counts) i--;
         vp0=getStartpoint() + dvp*(double(i)/double(counts));
 
-        if(dist != NULL) {
+		if(dist != NULL) {
             *dist=vp0.distanceTo(coord);
         }
 //        RS_DEBUG->print("RS_Line::getNearestMiddle(): end\n");
@@ -182,7 +188,7 @@ RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
 
 //    RS_Vector p = (data.startpoint + data.endpoint)*0.5;
 
-//    if (dist!=NULL) {
+//    if (dist) {
 //        *dist = p.distanceTo(coord);
 //    }
 
@@ -192,7 +198,7 @@ RS_Vector RS_Line::getNearestPointOnEntity(const RS_Vector& coord,
 
 RS_Vector RS_Line::getNearestDist(double distance,
                                   const RS_Vector& coord,
-                                  double* dist) {
+								  double* dist) const{
 
     RS_Vector dv;
     dv.setPolar(distance, getAngle1());
@@ -204,7 +210,7 @@ RS_Vector RS_Line::getNearestDist(double distance,
     }else{
         ret = getEndpoint() - dv;
     }
-    if(dist != NULL) {
+	if(dist != NULL) {
         *dist=coord.distanceTo(ret);
     }
 
@@ -214,7 +220,7 @@ RS_Vector RS_Line::getNearestDist(double distance,
 
 
 RS_Vector RS_Line::getNearestDist(double distance,
-                                  bool startp) {
+								  bool startp) const{
 
     double a1 = getAngle1();
 
@@ -249,7 +255,7 @@ RS_Vector RS_Line::getNearestDist(double distance,
         p = p2;
     }
 
-    if (dist!=NULL) {
+	if (dist) {
         *dist = d;
     }
 
@@ -370,7 +376,7 @@ bool RS_Line::offset(const RS_Vector& coord, const double& distance) {
     if(ds< RS_TOLERANCE) return false;
     direction /= ds;
     RS_Vector vp(coord-getStartpoint());
-    RS_Vector vp1(getStartpoint() + direction*(RS_Vector::dotP(direction,vp))); //projection
+//    RS_Vector vp1(getStartpoint() + direction*(RS_Vector::dotP(direction,vp))); //projection
     direction.set(-direction.y,direction.x); //rotate pi/2
     if(RS_Vector::dotP(direction,vp)<0.) {
         direction *= -1.;
@@ -380,10 +386,10 @@ bool RS_Line::offset(const RS_Vector& coord, const double& distance) {
     return true;
 }
 
-bool RS_Line::isTangent(const RS_CircleData&  circleData){
+bool RS_Line::isTangent(const RS_CircleData&  circleData) const{
     double d;
-    getNearestPointOnEntity(circleData.center,false,&d);
-    if(fabs(d-circleData.radius)<RS_TOLERANCE) return true;
+	getNearestPointOnEntity(circleData.center,false,&d);
+	if(fabs(d-circleData.radius)<20.*RS_TOLERANCE) return true;
     return false;
 }
 
@@ -395,13 +401,13 @@ RS_Vector RS_Line::getNormalVector() const
     return RS_Vector(-vp.y,vp.x)/r;
 }
 
-  QVector<RS_Entity* > RS_Line::offsetTwoSides(const double& distance) const
+  std::vector<RS_Entity* > RS_Line::offsetTwoSides(const double& distance) const
 {
-      QVector<RS_Entity*> ret(0,NULL);
+	  std::vector<RS_Entity*> ret(0,NULL);
       RS_Vector&& vp=getNormalVector()*distance;
-      ret<< new RS_Line(NULL,RS_LineData(data.startpoint+vp,data.endpoint+vp));
-      ret<< new RS_Line(NULL,RS_LineData(data.startpoint-vp,data.endpoint-vp));
-      return ret;
+	  ret.push_back(new RS_Line(NULL,RS_LineData(data.startpoint+vp,data.endpoint+vp)));
+	  ret.push_back(new RS_Line(NULL,RS_LineData(data.startpoint-vp,data.endpoint-vp)));
+	  return ret;
 }
 /**
   * revert the direction of line
@@ -538,24 +544,24 @@ void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOff
     }
 
     //only draw the visible portion of line
-    QVector<RS_Vector> endPoints(0);
+	std::vector<RS_Vector> endPoints(0);
         RS_Vector vpMin(view->toGraph(0,view->getHeight()));
         RS_Vector vpMax(view->toGraph(view->getWidth(),0));
          QPolygonF visualBox(QRectF(vpMin.x,vpMin.y,vpMax.x-vpMin.x, vpMax.y-vpMin.y));
-    if( getStartpoint().isInWindowOrdered(vpMin, vpMax) ) endPoints<<getStartpoint();
-    if( getEndpoint().isInWindowOrdered(vpMin, vpMax) ) endPoints<<getEndpoint();
+	if( getStartpoint().isInWindowOrdered(vpMin, vpMax) ) endPoints.push_back(getStartpoint());
+	if( getEndpoint().isInWindowOrdered(vpMin, vpMax) ) endPoints.push_back(getEndpoint());
     if(endPoints.size()<2){
 
-         QVector<RS_Vector> vertex;
+		 std::vector<RS_Vector> vertex;
          for(unsigned short i=0;i<4;i++){
              const QPointF& vp(visualBox.at(i));
-             vertex<<RS_Vector(vp.x(),vp.y());
+			 vertex.push_back(RS_Vector(vp.x(),vp.y()));
          }
          for(unsigned short i=0;i<4;i++){
              RS_Line line(NULL,RS_LineData(vertex.at(i),vertex.at((i+1)%4)));
              auto&& vpIts=RS_Information::getIntersection(static_cast<RS_Entity*>(this), &line, true);
              if( vpIts.size()==0) continue;
-             endPoints<<vpIts.get(0);
+			 endPoints.push_back(vpIts.get(0));
          }
     }
     if(endPoints.size()<2) return;
@@ -566,14 +572,16 @@ void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOff
     RS_Vector pEnd(view->toGui(endPoints.at(1)));
     //    std::cout<<"draw line: "<<pStart<<" to "<<pEnd<<std::endl;
     RS_Vector direction=pEnd-pStart;
-    if(isConstructionLayer(true) && direction.squared() > RS_TOLERANCE){
+    if(isConstruction(true) && direction.squared() > RS_TOLERANCE){
         //extend line on a construction layer to fill the whole view
         RS_Vector lb(0,0);
         RS_Vector rt(view->getWidth(),view->getHeight());
-        QList<RS_Vector> rect;
-        rect<<lb<<RS_Vector(rt.x,lb.y);
-        rect<<rt<<RS_Vector(lb.x,rt.y);
-        rect<<lb;
+		std::vector<RS_Vector> rect;
+		rect.push_back(lb);
+		rect.push_back({rt.x,lb.y});
+		rect.push_back(rt);
+		rect.push_back({lb.x,rt.y});
+		rect.push_back(lb);
         RS_VectorSolutions sol;
         RS_Line dLine(pStart,pEnd);
         for(int i=0;i<4;i++){
@@ -638,14 +646,14 @@ void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOff
     painter->setPen(pen);
 
     // index counter
-    int i;
+	size_t i;
 
     // pattern segment length:
     double patternSegmentLength = pat->totalLength;
 
     // create pattern:
-    RS_Vector* dp=new RS_Vector[pat->num > 0?pat->num:0];
-    double* ds=new double[pat->num > 0?pat->num:0];
+	std::vector<RS_Vector> dp(pat->num > 0?pat->num:0);
+	double ds[pat->num > 0?pat->num:0];
     if (pat->num >0 ){
         double dpmm=static_cast<RS_PainterQt*>(painter)->getDpmm();
         for (i=0; i<pat->num; ++i) {
@@ -656,9 +664,7 @@ void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOff
             if( fabs(ds[i]) < 1. ) ds[i] = (ds[i]>=0.)?1.:-1.;
             dp[i] = direction*fabs(ds[i]);
         }
-    }else {
-        delete[] dp;
-        delete[] ds;
+	}else {
         RS_DEBUG->print(RS_Debug::D_WARNING,"invalid line pattern for line, draw solid line instread");
         painter->drawLine(view->toGui(getStartpoint()),
                           view->toGui(getEndpoint()));
@@ -684,9 +690,7 @@ void RS_Line::draw(RS_Painter* painter, RS_GraphicView* view, double& patternOff
         }
         total=t2;
         curP=p3;
-    }
-    delete[] dp;
-    delete[] ds;
+	}
 
 }
 

@@ -25,7 +25,8 @@
 **********************************************************************/
 #include "qg_dlgoptionsgeneral.h"
 
-#include <qmessagebox.h>
+#include <QMessageBox>
+#include <QColorDialog>
 #include "rs_system.h"
 #include "rs_settings.h"
 #include "rs_units.h"
@@ -38,13 +39,17 @@
  *  The dialog will by default be modeless, unless you set 'modal' to
  *  true to construct a modal dialog.
  */
+
+int QG_DlgOptionsGeneral::current_tab = 0;
+
 QG_DlgOptionsGeneral::QG_DlgOptionsGeneral(QWidget* parent, bool modal, Qt::WindowFlags fl)
     : QDialog(parent, fl)
 {
     setModal(modal);
     setupUi(this);
-
+    tabWidget->setCurrentIndex(current_tab);
     init();
+
 }
 
 /*
@@ -74,18 +79,16 @@ void QG_DlgOptionsGeneral::init() {
     QStringList languageList = RS_SYSTEM->getLanguageList();
     languageList.sort();
     languageList.prepend("en");
-    for (QStringList::Iterator it = languageList.begin();
-         it!=languageList.end();
-         it++) {
+	for(auto const& lang: languageList){
 
         RS_DEBUG->print("QG_DlgOptionsGeneral::init: adding %s to combobox",
-                        (*it).toLatin1().data());
+						lang.toLatin1().data());
 
-        QString l = RS_SYSTEM->symbolToLanguage(*it);
-        if (l.isEmpty()==false && cbLanguage->findData(*it)==-1) {
+		QString l = RS_SYSTEM->symbolToLanguage(lang);
+		if (l.isEmpty()==false && cbLanguage->findData(lang)==-1) {
             RS_DEBUG->print("QG_DlgOptionsGeneral::init: %s", l.toLatin1().data());
-            cbLanguage->addItem(l,*it);
-            cbLanguageCmd->addItem(l,*it);
+			cbLanguage->addItem(l,lang);
+			cbLanguageCmd->addItem(l, lang);
         }
     }
 
@@ -117,14 +120,15 @@ void QG_DlgOptionsGeneral::init() {
 	initComboBox(cbMaxPreview, RS_SETTINGS->readEntry("/MaxPreview", "100"));
 
     // colors:
-	initComboBox(cbBackgroundColor, RS_SETTINGS->readEntry("/BackgroundColor", "Black"));
-	initComboBox(cbGridColor, RS_SETTINGS->readEntry("/GridColor", "Gray"));
-	initComboBox(cbMetaGridColor, RS_SETTINGS->readEntry("/MetaGridColor", "#404040"));
-	initComboBox(cbSelectedColor, RS_SETTINGS->readEntry("/SelectedColor", "#a54747"));
-	initComboBox(cbHighlightedColor, RS_SETTINGS->readEntry("/HighlightedColor", "#739373"));
-	initComboBox(cbStartHandleColor, RS_SETTINGS->readEntry("/StartHandleColor", "#00FFFF"));
-	initComboBox(cbHandleColor, RS_SETTINGS->readEntry("/HandleColor", "#0000FF"));
-	initComboBox(cbEndHandleColor, RS_SETTINGS->readEntry("/EndHandleColor", "#0000FF"));
+    initComboBox( cbBackgroundColor,  RS_SETTINGS->readGraphicColor( RS_Settings::BackgroundColor));
+    initComboBox( cbGridColor,        RS_SETTINGS->readGraphicColor( RS_Settings::GridColor));
+    initComboBox( cbMetaGridColor,    RS_SETTINGS->readGraphicColor( RS_Settings::MetaGridColor));
+    initComboBox( cbSelectedColor,    RS_SETTINGS->readGraphicColor( RS_Settings::SelectedColor));
+    initComboBox( cbHighlightedColor, RS_SETTINGS->readGraphicColor( RS_Settings::HighlightedColor));
+    initComboBox( cbStartHandleColor, RS_SETTINGS->readGraphicColor( RS_Settings::StartHandleColor));
+    initComboBox( cbHandleColor,      RS_SETTINGS->readGraphicColor( RS_Settings::HandleColor));
+    initComboBox( cbEndHandleColor,   RS_SETTINGS->readGraphicColor( RS_Settings::EndHandleColor));
+    initComboBox(cb_layerselection, RS_SETTINGS->readEntry("/LayerSelectColor", "#CCFFCC"));
 
     // font size:
     QString sizeStatus = RS_SETTINGS->readEntry("/StatusBarFontSize", "9");
@@ -163,6 +167,13 @@ void QG_DlgOptionsGeneral::init() {
     cbAutoSaveTime->setValue(RS_SETTINGS->readNumEntry("/AutoSaveTime", 5));
     cbAutoBackup->setChecked(RS_SETTINGS->readNumEntry("/AutoBackupDocument", 1)?true:false);
     RS_SETTINGS->endGroup();
+
+	//update entities to selected entities to the current active layer
+	RS_SETTINGS->beginGroup("/Modify");
+	auto toActive=RS_SETTINGS->readNumEntry("/ModifyEntitiesToActiveLayer", 0);
+	cbToActiveLayer->setChecked(toActive==1);
+	RS_SETTINGS->writeEntry("/ModifyEntitiesToActiveLayer", cbToActiveLayer->isChecked()?1:0);
+	RS_SETTINGS->endGroup();
 
     restartNeeded = false;
 }
@@ -207,6 +218,7 @@ void QG_DlgOptionsGeneral::ok() {
 	RS_SETTINGS->writeEntry("/StartHandleColor", cbStartHandleColor->currentText());
 	RS_SETTINGS->writeEntry("/HandleColor", cbHandleColor->currentText());
 	RS_SETTINGS->writeEntry("/EndHandleColor", cbEndHandleColor->currentText());
+    RS_SETTINGS->writeEntry("/LayerSelectColor", cb_layerselection->currentText());
 	RS_SETTINGS->writeEntry("/StatusBarFontSize", cbSizeStatus->currentText());
     RS_SETTINGS->writeEntry("/ShowSplash", cbSplash->isChecked()?1:0);
     RS_SETTINGS->endGroup();
@@ -227,6 +239,11 @@ void QG_DlgOptionsGeneral::ok() {
     RS_SETTINGS->writeEntry("/AutoBackupDocument", cbAutoBackup->isChecked()?1:0 );
     RS_SETTINGS->endGroup();
 
+	//update entities to selected entities to the current active layer
+	RS_SETTINGS->beginGroup("/Modify");
+	RS_SETTINGS->writeEntry("/ModifyEntitiesToActiveLayer", cbToActiveLayer->isChecked()?1:0);
+	RS_SETTINGS->endGroup();
+
     if (restartNeeded==true) {
         QMessageBox::warning( this, tr("Preferences"),
                               tr("Please restart the application to apply all changes."),
@@ -236,3 +253,68 @@ void QG_DlgOptionsGeneral::ok() {
     accept();
 }
 
+
+void QG_DlgOptionsGeneral::on_tabWidget_currentChanged(int index)
+{
+    current_tab = index;
+}
+
+void QG_DlgOptionsGeneral::set_color(QComboBox* combo, QColor custom)
+{
+    QColor current;
+    current.setNamedColor(combo->lineEdit()->text());
+
+    QColorDialog dlg;
+	dlg.setCustomColor(0, custom.rgb());
+
+    QColor color = dlg.getColor(current, this, "Select Color", QColorDialog::DontUseNativeDialog);
+    if (color.isValid())
+    {
+        combo->lineEdit()->setText(color.name());
+    }
+}
+
+void QG_DlgOptionsGeneral::on_pb_background_clicked()
+{
+    set_color( cbBackgroundColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::BackgroundColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_grid_clicked()
+{
+    set_color( cbGridColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::GridColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_meta_clicked()
+{
+    set_color( cbMetaGridColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::MetaGridColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_selected_clicked()
+{
+    set_color( cbSelectedColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::SelectedColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_highlighted_clicked()
+{
+    set_color( cbHighlightedColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::HighlightedColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_start_clicked()
+{
+    set_color( cbStartHandleColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::StartHandleColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_handle_clicked()
+{
+    set_color( cbHandleColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::HandleColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_end_clicked()
+{
+    set_color( cbEndHandleColor, QColor( RS_SETTINGS->defaultGraphicColor(RS_Settings::EndHandleColor)));
+}
+
+void QG_DlgOptionsGeneral::on_pb_layerselection_clicked()
+{
+    set_color(cb_layerselection, QColor("#CCFFCC"));
+}

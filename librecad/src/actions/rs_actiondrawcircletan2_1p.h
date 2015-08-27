@@ -23,11 +23,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #ifndef RS_ACTIONDRAWCIRCLETAN2_1P_H
 #define RS_ACTIONDRAWCIRCLETAN2_1P_H
 
-#include <QVector>
 #include "rs_previewactioninterface.h"
-//#include "rs_ellipse.h"
 
-class RS_Circle;
+class RS_AtomicEntity;
+struct RS_CircleData;
 
 /**
  * Given two circles and a point, draw a common tangent circle passing the point
@@ -50,13 +49,10 @@ public:
 public:
     RS_ActionDrawCircleTan2_1P(RS_EntityContainer& container,
                                  RS_GraphicView& graphicView);
-    ~RS_ActionDrawCircleTan2_1P();
+	~RS_ActionDrawCircleTan2_1P();
 
     static QAction* createGUIAction(RS2::ActionType type, QObject* /*parent*/);
 
-    virtual RS2::ActionType rtti() {
-        return RS2::ActionDrawCircleTan2_1P;
-    }
     virtual void init(int status=0);
 
     virtual void trigger();
@@ -66,33 +62,24 @@ public:
     virtual void mouseMoveEvent(QMouseEvent* e);
     virtual void mouseReleaseEvent(QMouseEvent* e);
 
-            virtual void coordinateEvent(RS_CoordinateEvent* e);
+	virtual void coordinateEvent(RS_CoordinateEvent* e);
 //        virtual void commandEvent(RS_CommandEvent* e);
     virtual QStringList getAvailableCommands();
     virtual void finish(bool updateTB=true);
     virtual void updateMouseButtonHints();
-    virtual void updateMouseCursor();
-//    virtual void updateToolBar();
-
-//    virtual void showOptions();
-//    virtual void hideOptions();
-//    void setRadius(const double& r);
-    double getRadius(){
-        return cData.radius;
-    }
+	virtual void updateMouseCursor();
 
 
 protected:
     RS_Entity* catchCircle(QMouseEvent* e);
-    QVector<RS_AtomicEntity*> circles;
+	std::vector<RS_AtomicEntity*> circles;
     RS_Vector point;
     private:
-    RS_CircleData cData;
+	std::unique_ptr<RS_CircleData> cData;
     RS_Vector coord;
     double radius;
     bool valid;
-    QVector<RS2::EntityType> enTypeList;
-    //keep a list of centers found
+	//keep a list of centers found
     RS_VectorSolutions centers;
 
 };

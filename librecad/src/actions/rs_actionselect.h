@@ -27,6 +27,7 @@
 #ifndef RS_ACTIONSELECT_H
 #define RS_ACTIONSELECT_H
 
+#include <set>
 #include "rs_actioninterface.h"
 
 
@@ -42,13 +43,10 @@ public:
     RS_ActionSelect(RS_EntityContainer& container,
                     RS_GraphicView& graphicView,
                     RS2::ActionType nextAction,
-                    QVector<RS2::EntityType>* entityTypeList=NULL);
-    ~RS_ActionSelect() {}
+                    std::set<RS2::EntityType> const& entityTypeList=std::set<RS2::EntityType>());
+	~RS_ActionSelect()=default;
 
     virtual void init(int status);
-    virtual RS2::ActionType rtti(){
-            return RS2::ActionSelect;
-    }
     virtual void resume();
     //virtual void keyPressEvent(QKeyEvent* e);
     virtual void mouseReleaseEvent(QMouseEvent* e);
@@ -59,7 +57,7 @@ public:
     void requestFinish(bool keep=false);
 
 private:
-    QVector<RS2::EntityType>* entityTypeList;
+    std::set<RS2::EntityType> const entityTypeList;
     RS2::ActionType nextAction;
     bool selectSingle;
 };

@@ -28,8 +28,9 @@
 #define RS_ACTIONDRAWSPLINE_H
 
 #include "rs_previewactioninterface.h"
-#include "rs_spline.h"
 
+struct RS_SplineData;
+class RS_Spline;
 
 /**
  * This action class can handle user events to draw splines.
@@ -51,10 +52,6 @@ public:
     RS_ActionDrawSpline(RS_EntityContainer& container,
                       RS_GraphicView& graphicView);
     virtual ~RS_ActionDrawSpline();
-
-	virtual RS2::ActionType rtti() {
-		return RS2::ActionDrawSpline;
-	}
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 
@@ -88,7 +85,7 @@ protected:
     /**
      * Spline data defined so far.
      */
-    RS_SplineData data;
+	std::unique_ptr<RS_SplineData> data;
 	
     /**
      * Polyline entity we're working on.

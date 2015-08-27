@@ -46,10 +46,7 @@ public:
 public:
 	RS_ActionPolylineEquidistant(RS_EntityContainer& container,
 						RS_GraphicView& graphicView);
-	~RS_ActionPolylineEquidistant() {}
-	virtual RS2::ActionType rtti() {
-		return RS2::ActionPolylineEquidistant;
-	}
+	~RS_ActionPolylineEquidistant()=default;
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 
@@ -70,7 +67,7 @@ public:
 		dist = d;
 	}
 
-	double getDist() {
+	double getDist() const{
 		return dist;
 	}
 
@@ -78,7 +75,7 @@ public:
 		number = n;
 	}
 
-	int getNumber() {
+	int getNumber() const{
 		return number;
 	}
 

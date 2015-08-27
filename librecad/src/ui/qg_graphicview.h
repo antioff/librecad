@@ -54,8 +54,8 @@ public:
     QG_GraphicView(QWidget* parent=0, const char* name=0, Qt::WindowFlags f=0);
     virtual ~QG_GraphicView();
 
-    virtual int getWidth();
-    virtual int getHeight();
+	virtual int getWidth() const;
+	virtual int getHeight() const;
 	virtual void redraw(RS2::RedrawMethod method=RS2::RedrawAll);
     virtual void adjustOffsetControls();
     virtual void adjustZoomControls();
@@ -63,7 +63,7 @@ public:
     virtual void setMouseCursor(RS2::CursorType c);
         virtual void updateGridStatusWidget(const QString& text);
 
-		virtual	QPixmap* getPixmapForView(QPixmap *pm);
+	virtual	void getPixmapForView(std::unique_ptr<QPixmap>& pm);
 		
     // Methods from RS_LayerListListener Interface:
     virtual void layerEdited(RS_Layer*) {
@@ -82,6 +82,12 @@ public:
      * @param oy, offset Y
      */
     virtual void setOffset(int ox, int oy);
+    /**
+     * @brief getMousePosition() mouse position in widget coordinates
+     * @return the cursor position in widget coordinates
+     * returns the widget center, if cursor is not on the widget
+     */
+    virtual RS_Vector getMousePosition() const;
 
 protected:
     virtual void emulateMouseMoveEvent();
@@ -117,27 +123,22 @@ protected:
 	//! Label for grid spacing.
     QLabel* gridStatus;
     //! CAD mouse cursor
-    QCursor* curCad;
+    std::unique_ptr<QCursor> curCad;
     //! Delete mouse cursor
-    QCursor* curDel;
+    std::unique_ptr<QCursor> curDel;
     //! Select mouse cursor
-    QCursor* curSelect;
+    std::unique_ptr<QCursor> curSelect;
     //! Magnifying glass mouse cursor
-    QCursor* curMagnifier;
+    std::unique_ptr<QCursor> curMagnifier;
     //! Hand mouse cursor
-    QCursor* curHand;
+    std::unique_ptr<QCursor> curHand;
 		
 	// Used for buffering different paint layers
-	QPixmap *PixmapLayer1;  // Used for grids and absolute 0
-	QPixmap *PixmapLayer2;  // Used for teh actual CAD drawing
-	QPixmap *PixmapLayer3;  // USed for crosshair and actionitems
+	std::unique_ptr<QPixmap> PixmapLayer1;  // Used for grids and absolute 0
+	std::unique_ptr<QPixmap> PixmapLayer2;  // Used for teh actual CAD drawing
+	std::unique_ptr<QPixmap> PixmapLayer3;  // USed for crosshair and actionitems
 	
 	RS2::RedrawMethod redrawMethod;
-    /**
-     * @brief m_bUpdateLayer
-     * if true, update selected entities, when a layer is selected in the layerwidget
-     */
-    bool m_bUpdateLayer;
 		
     //! Keep tracks of if we are currently doing a high-resolution scrolling
     bool isSmoothScrolling;

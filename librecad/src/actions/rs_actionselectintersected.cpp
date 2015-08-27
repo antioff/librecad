@@ -24,12 +24,13 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actionselectintersected.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_selection.h"
+#include "rs_line.h"
 
 
 
@@ -43,9 +44,10 @@ RS_ActionSelectIntersected::RS_ActionSelectIntersected(
     RS_GraphicView& graphicView,
     bool select)
         : RS_PreviewActionInterface("Select Intersected",
-                            container, graphicView) {
-
-    this->select = select;
+							container, graphicView)
+		,select(select)
+{
+	actionType=RS2::ActionSelectIntersected;
 }
 
 
@@ -83,7 +85,7 @@ void RS_ActionSelectIntersected::trigger() {
             RS_Selection s(*container, graphicView);
             s.selectIntersected(v1, v2, select);
 
-            if (RS_DIALOGFACTORY!=NULL) {
+            if (RS_DIALOGFACTORY) {
                 RS_DIALOGFACTORY->updateSelectionWidget(container->countSelected(),container->totalSelectedLength());
             }
 
@@ -98,7 +100,7 @@ void RS_ActionSelectIntersected::mouseMoveEvent(QMouseEvent* e) {
     if (getStatus()==SetPoint2 && v1.valid) {
         v2 = snapPoint(e);
         deletePreview();
-        preview->addEntity(new RS_Line(preview,
+		preview->addEntity(new RS_Line(preview.get(),
                                        RS_LineData(RS_Vector(v1.x, v1.y),
                                                    RS_Vector(v2.x, v2.y))));
         drawPreview();
@@ -144,7 +146,7 @@ void RS_ActionSelectIntersected::mouseReleaseEvent(QMouseEvent* e) {
 
 
 void RS_ActionSelectIntersected::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetPoint1:
             RS_DIALOGFACTORY->updateMouseWidget(tr("Choose first point of intersection line"), tr("Cancel"));
@@ -153,31 +155,14 @@ void RS_ActionSelectIntersected::updateMouseButtonHints() {
             RS_DIALOGFACTORY->updateMouseWidget(tr("Choose second point of intersection line"), tr("Back"));
             break;
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+            RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
 }
 
-
-
 void RS_ActionSelectIntersected::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::SelectCursor);
-}
-
-
-
-void RS_ActionSelectIntersected::updateToolBar() {
-    //not needed any more
-    return;
-    if (RS_DIALOGFACTORY!=NULL) {
-        if (!isFinished()) {
-            //RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-            RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSelect);
-        } else {
-            RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSelect);
-        }
-    }
 }
 
 // EOF

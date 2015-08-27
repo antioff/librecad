@@ -31,8 +31,9 @@
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
 #include "rs_creation.h"
-
-
+#include "rs_line.h"
+#include "rs_coordinateevent.h"
+#include "rs_math.h"
 
 RS_ActionDrawLineRelAngle::RS_ActionDrawLineRelAngle(
     RS_EntityContainer& container,
@@ -68,6 +69,14 @@ QAction* RS_ActionDrawLineRelAngle::createGUIAction(RS2::ActionType type, QObjec
     return action;
 }
 
+
+RS2::ActionType RS_ActionDrawLineRelAngle::rtti() const{
+	if( fixedAngle && RS_Math::getAngleDifference(angle,M_PI_2) < RS_TOLERANCE )
+		return RS2::ActionDrawLineOrthogonal;
+	else
+		return RS2::ActionDrawLineRelAngle;
+}
+
 void RS_ActionDrawLineRelAngle::trigger() {
     RS_PreviewActionInterface::trigger();
 
@@ -80,19 +89,19 @@ void RS_ActionDrawLineRelAngle::trigger() {
                                 length);
 
     /*
-       if (line!=NULL) {
+       if (line) {
            RS_Entity* newEntity = NULL;
 
            newEntity = new RS_Line(container,
                                    line->getData());
 
-           if (newEntity!=NULL) {
+           if (newEntity) {
                newEntity->setLayerToActive();
                newEntity->setPenToActive();
                container->addEntity(newEntity);
 
                // upd. undo list:
-               if (document!=NULL) {
+               if (document) {
                    document->startUndoCycle();
                    document->addUndoable(newEntity);
                    document->endUndoCycle();
@@ -136,7 +145,7 @@ void RS_ActionDrawLineRelAngle::mouseMoveEvent(QMouseEvent* e) {
 
             deletePreview();
 
-            RS_Creation creation(preview, NULL, false);
+			RS_Creation creation(preview.get(), NULL, false);
             creation.createLineRelAngle(pos,
                                         entity,
                                         angle,
@@ -144,8 +153,8 @@ void RS_ActionDrawLineRelAngle::mouseMoveEvent(QMouseEvent* e) {
 
             drawPreview();
 
-            /*if (l!=NULL) {
-                if (line!=NULL) {
+            /*if (l) {
+                if (line) {
                     delete line;
                 }
                 line = (RS_Line*)l->clone();
@@ -172,7 +181,7 @@ void RS_ActionDrawLineRelAngle::mouseReleaseEvent(QMouseEvent* e) {
         switch (getStatus()) {
         case SetEntity: {
                 RS_Entity* en = catchEntity(e, RS2::ResolveAll);
-                if (en!=NULL &&
+                if (en &&
                         (en->rtti()==RS2::EntityLine ||
                          en->rtti()==RS2::EntityArc ||
                          en->rtti()==RS2::EntityCircle)) {
@@ -197,7 +206,7 @@ void RS_ActionDrawLineRelAngle::mouseReleaseEvent(QMouseEvent* e) {
         }
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        if (entity!=NULL) {
+        if (entity) {
             entity->setHighlighted(false);
             graphicView->drawEntity(entity);
         }
@@ -229,7 +238,7 @@ void RS_ActionDrawLineRelAngle::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
     if (checkCommand("help", c)) {
-        if (RS_DIALOGFACTORY!=NULL) {
+        if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                              + getAvailableCommands().join(", "));
         }
@@ -255,11 +264,11 @@ void RS_ActionDrawLineRelAngle::commandEvent(RS_CommandEvent* e) {
                 e->accept();
                 angle = RS_Math::deg2rad(a);
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+                if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
-            if (RS_DIALOGFACTORY!=NULL) {
+            if (RS_DIALOGFACTORY) {
                 RS_DIALOGFACTORY->requestOptions(this, true, true);
             }
             setStatus(SetPos);
@@ -269,14 +278,14 @@ void RS_ActionDrawLineRelAngle::commandEvent(RS_CommandEvent* e) {
     case SetLength: {
             bool ok;
             double l = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 length = l;
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+                if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
-            if (RS_DIALOGFACTORY!=NULL) {
+            if (RS_DIALOGFACTORY) {
                 RS_DIALOGFACTORY->requestOptions(this, true, true);
             }
             setStatus(SetPos);
@@ -310,7 +319,7 @@ QStringList RS_ActionDrawLineRelAngle::getAvailableCommands() {
 
 
 void RS_ActionDrawLineRelAngle::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetEntity:
             RS_DIALOGFACTORY->updateMouseWidget(tr("Select base entity"),
@@ -321,7 +330,7 @@ void RS_ActionDrawLineRelAngle::updateMouseButtonHints() {
                                                 tr("Back"));
             break;
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+			RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
@@ -332,7 +341,7 @@ void RS_ActionDrawLineRelAngle::updateMouseButtonHints() {
 void RS_ActionDrawLineRelAngle::showOptions() {
     RS_ActionInterface::showOptions();
 
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         RS_DIALOGFACTORY->requestOptions(this, true);
     }
 }
@@ -342,7 +351,7 @@ void RS_ActionDrawLineRelAngle::showOptions() {
 void RS_ActionDrawLineRelAngle::hideOptions() {
     RS_ActionInterface::hideOptions();
 
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         RS_DIALOGFACTORY->requestOptions(this, false);
     }
 }
@@ -352,17 +361,5 @@ void RS_ActionDrawLineRelAngle::hideOptions() {
 void RS_ActionDrawLineRelAngle::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawLineRelAngle::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
-
 
 // EOF

@@ -24,26 +24,25 @@
 **
 **********************************************************************/
 
+#include <QObject>
+#include <QRegExp>
 
 #include "rs_eventhandler.h"
-
 #include "rs_actioninterface.h"
 #include "rs_dialogfactory.h"
 #include "rs_commandevent.h"
+#include "rs_coordinateevent.h"
 #include "rs_commands.h"
+#include "rs_math.h"
 
 /**
  * Constructor.
  */
-RS_EventHandler::RS_EventHandler(RS_GraphicView* graphicView) {
-    this->graphicView = graphicView;
-//    actionIndex=-1;
-    currentActions.clear();
-    //    for (int i=0; i<RS_MAXACTIONS; ++i) {
-    //        currentActions[i] = NULL;
-    //    }
-    coordinateInputEnabled = true;
-    defaultAction = NULL;
+RS_EventHandler::RS_EventHandler(RS_GraphicView* graphicView):
+    graphicView(graphicView)
+  ,defaultAction(nullptr)
+  ,coordinateInputEnabled(true)
+{
 }
 
 
@@ -53,23 +52,16 @@ RS_EventHandler::RS_EventHandler(RS_GraphicView* graphicView) {
  */
 RS_EventHandler::~RS_EventHandler() {
     RS_DEBUG->print("RS_EventHandler::~RS_EventHandler");
-    if (defaultAction!=NULL) {
-        defaultAction->finish();
+    if (defaultAction) {
         delete defaultAction;
-        defaultAction = NULL;
+        defaultAction = nullptr;
     }
 
     RS_DEBUG->print("RS_EventHandler::~RS_EventHandler: Deleting all actions..");
-    for(int i=0; i< currentActions.size();i++){
-        //        currentActions[i]->finish(false);
-        delete currentActions[i];
+    for(auto a: currentActions){
+        delete a;
     }
-    //    for (int i=0; i<RS_MAXACTIONS; ++i) {
-    //        if (currentActions[i]!=NULL) {
-    //            currentActions[i]->setFinished();
-    //        }
-    //    }
-    //cleanUp();
+    currentActions.clear();
     RS_DEBUG->print("RS_EventHandler::~RS_EventHandler: Deleting all actions..: OK");
     RS_DEBUG->print("RS_EventHandler::~RS_EventHandler: OK");
 }
@@ -103,7 +95,7 @@ void RS_EventHandler::mousePressEvent(QMouseEvent* e) {
         currentActions.last()->mousePressEvent(e);
         e->accept();
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->mousePressEvent(e);
             e->accept();
         } else {
@@ -120,7 +112,7 @@ void RS_EventHandler::mousePressEvent(QMouseEvent* e) {
  */
 void RS_EventHandler::mouseReleaseEvent(QMouseEvent* e) {
     if(hasAction()){
-        //    if (actionIndex>=0 && currentActions[actionIndex]!=NULL &&
+        //    if (actionIndex>=0 && currentActions[actionIndex] &&
         //            !currentActions[actionIndex]->isFinished()) {
         RS_DEBUG->print("call action %s",
                         currentActions.last()->getName().toLatin1().data());
@@ -131,7 +123,7 @@ void RS_EventHandler::mouseReleaseEvent(QMouseEvent* e) {
         cleanUp();
         e->accept();
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->mouseReleaseEvent(e);
         } else {
             e->ignore();
@@ -149,7 +141,7 @@ void RS_EventHandler::mouseMoveEvent(QMouseEvent* e) {
         currentActions.last()->mouseMoveEvent(e);
         e->accept();
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->mouseMoveEvent(e);
             e->accept();
         } else {
@@ -169,7 +161,7 @@ void RS_EventHandler::mouseLeaveEvent() {
     if(hasAction()){
         currentActions.last()->suspend();
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->suspend();
         }
         //RS_DEBUG->print("currently no action defined");
@@ -186,7 +178,7 @@ void RS_EventHandler::mouseEnterEvent() {
     if(hasAction()){
         currentActions.last()->resume();
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->resume();
         }
     }
@@ -202,7 +194,7 @@ void RS_EventHandler::keyPressEvent(QKeyEvent* e) {
     if(hasAction()){
         currentActions.last()->keyPressEvent(e);
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->keyPressEvent(e);
         }
         else {
@@ -223,7 +215,7 @@ void RS_EventHandler::keyReleaseEvent(QKeyEvent* e) {
     if(hasAction()){
         currentActions.last()->keyReleaseEvent(e);
     } else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             defaultAction->keyReleaseEvent(e);
         }
         else {
@@ -242,12 +234,15 @@ bool RS_EventHandler::cliCalculator(const QString& cmd) const
 //        RS_DIALOGFACTORY->commandMessage("No math expression");
         return false;
     }
+    // convert sin(45d) to sin(45*pi/180)
+    QRegExp regex(R"~(([\d\.]+)deg|d)~");
+    str.replace(regex, R"~(\1*pi/180)~");
     bool ok=true;
     double result=RS_Math::eval(str,&ok);
     if(ok)
-        RS_DIALOGFACTORY->commandMessage(str + " = "+QString::number(result));
+		RS_DIALOGFACTORY->commandMessage(str + " = "+QString::number(result, 'g', 12));
     else
-        RS_DIALOGFACTORY->commandMessage("Calculator error for input: "+ str);
+        RS_DIALOGFACTORY->commandMessage(QObject::tr("Calculator error for input: ")+ str);
     return true;
 }
 
@@ -288,7 +283,7 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
                         RS_DEBUG->print("RS_EventHandler::commandEvent: 006");
                         currentActions.last()->coordinateEvent(&ce);
                     } else {
-                        if (RS_DIALOGFACTORY!=NULL) {
+                        if (RS_DIALOGFACTORY) {
                             RS_DIALOGFACTORY->commandMessage(
                                         "Expression Syntax Error");
                         }
@@ -311,7 +306,7 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
                             currentActions.last()->coordinateEvent(&ce);
                             //                            currentActions[actionIndex]->coordinateEvent(&ce);
                         } else {
-                            if (RS_DIALOGFACTORY!=NULL) {
+                            if (RS_DIALOGFACTORY) {
                                 RS_DIALOGFACTORY->commandMessage(
                                             "Expression Syntax Error");
                             }
@@ -334,7 +329,7 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
                             RS_CoordinateEvent ce(pos);
                             currentActions.last()->coordinateEvent(&ce);
                         } else {
-                            if (RS_DIALOGFACTORY!=NULL) {
+                            if (RS_DIALOGFACTORY) {
                                 RS_DIALOGFACTORY->commandMessage(
                                             "Expression Syntax Error");
                             }
@@ -358,7 +353,7 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
                                                   graphicView->getRelativeZero());
                             currentActions.last()->coordinateEvent(&ce);
                         } else {
-                            if (RS_DIALOGFACTORY!=NULL) {
+                            if (RS_DIALOGFACTORY) {
                                 RS_DIALOGFACTORY->commandMessage(
                                             "Expression Syntax Error");
                             }
@@ -374,7 +369,7 @@ void RS_EventHandler::commandEvent(RS_CommandEvent* e) {
                 }
             }else{
             //send the command to default action
-                if (defaultAction!=NULL) {
+                if (defaultAction) {
                     defaultAction->commandEvent(e);
                 }
             }
@@ -432,7 +427,7 @@ RS_ActionInterface* RS_EventHandler::getDefaultAction() {
  * Sets the default action.
  */
 void RS_EventHandler::setDefaultAction(RS_ActionInterface* action) {
-    if (defaultAction!=NULL) {
+    if (defaultAction) {
         defaultAction->finish();
         delete defaultAction;
         //        defaultAction = NULL;
@@ -462,7 +457,7 @@ void RS_EventHandler::setCurrentAction(RS_ActionInterface* action) {
         predecessor->hideOptions();
     }
     else {
-        if (defaultAction!=NULL) {
+        if (defaultAction) {
             predecessor = defaultAction;
             predecessor->suspend();
             predecessor->hideOptions();
@@ -472,7 +467,7 @@ void RS_EventHandler::setCurrentAction(RS_ActionInterface* action) {
     //    // Forget about the oldest action and make space for the new action:
     //    if (actionIndex==RS_MAXACTIONS-1) {
     //        // delete oldest action if necessary (usually never happens):
-    //        if (currentActions[0]!=NULL) {
+    //        if (currentActions[0]) {
     //            currentActions[0]->finish();
     //            delete currentActions[0];
     //            currentActions[0] = NULL;
@@ -540,20 +535,15 @@ void RS_EventHandler::killSelectActions() {
  * Kills all running actions. Called when a window is closed.
  */
 void RS_EventHandler::killAllActions() {
+	RS_DEBUG->print(__FILE__ ": %s: line %d: begin\n", __func__, __LINE__);
+	for(auto p: currentActions){
+		if ( ! p->isFinished() ){
+			p->finish();
+		}
+	}
 
-    while(currentActions.size()>0){
-        if ( ! currentActions.first()->isFinished() ){
-            currentActions.first()->finish();
-        }
-        //need to check the size again after finish(), bug#3451525, 3451415
-        if(currentActions.size()==0) return;
-        delete currentActions.takeFirst();
-    }
-//    if(defaultAction->rtti() == RS2::ActionDefault){
-
-//    }
-    //cleanup default action, issue#285
-    defaultAction->init(0);
+	RS_DEBUG->print(__FILE__ ": %s: line %d: begin\n", __func__, __LINE__);
+	defaultAction->init(0);
 }
 
 
@@ -595,14 +585,14 @@ void RS_EventHandler::cleanUp() {
             delete *it;
             it= currentActions.erase(it);
         }else{
-            it++;
+            ++it;
         }
     }
     if(hasAction()){
         currentActions.last()->resume();
         currentActions.last()->showOptions();
     } else {
-        if (defaultAction!=NULL) {
+		if (defaultAction) {
             defaultAction->resume();
             defaultAction->showOptions();
         }
@@ -616,13 +606,13 @@ void RS_EventHandler::cleanUp() {
  * Sets the snap mode for all currently active actions.
  */
 void RS_EventHandler::setSnapMode(RS_SnapMode sm) {
-    for (auto it=currentActions.begin();it != currentActions.end();it++){
-        if(! (*it)->isFinished()){
-            (*it)->setSnapMode(sm);
+    for(auto a: currentActions){
+        if( ! a->isFinished()){
+            a->setSnapMode(sm);
         }
     }
 
-    if (defaultAction!=NULL) {
+	if (defaultAction) {
         defaultAction->setSnapMode(sm);
     }
 }
@@ -632,13 +622,14 @@ void RS_EventHandler::setSnapMode(RS_SnapMode sm) {
  * Sets the snap restriction for all currently active actions.
  */
 void RS_EventHandler::setSnapRestriction(RS2::SnapRestriction sr) {
-    for (auto it=currentActions.begin();it != currentActions.end();it++){
-        if(! (*it)->isFinished()){
-            (*it)->setSnapRestriction(sr);
+
+    for(auto a: currentActions){
+        if( ! a->isFinished()){
+            a->setSnapRestriction(sr);
         }
     }
 
-    if (defaultAction!=NULL) {
+    if (defaultAction) {
         defaultAction->setSnapRestriction(sr);
     }
 }
@@ -647,7 +638,7 @@ void RS_EventHandler::setSnapRestriction(RS2::SnapRestriction sr) {
 void RS_EventHandler::debugActions() {
     //        std::cout<<"action queue size=:"<<currentActions.size()<<std::endl;
     RS_DEBUG->print("---");
-    for(int i=0;i<currentActions.size();i++){
+    for(int i=0;i<currentActions.size();++i){
 
         if (i == currentActions.size() - 1 ) {
             RS_DEBUG->print("Current");

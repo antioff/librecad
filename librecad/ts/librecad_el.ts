@@ -72,7 +72,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <name>LC_ActionDrawSplinePoints</name>
     <message>
         <source>&amp;Spline through points</source>
-        <translation type="unfinished"></translation>
+        <translation>Καμπύλη μέσω σημείων</translation>
     </message>
     <message>
         <source>Specify first control point</source>
@@ -101,6 +101,35 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <source>Cannot undo: Nothing could be redone.</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionFileExportMakerCam</name>
+    <message>
+        <source>Export as &amp;MakerCAM SVG...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export as</source>
+        <translation type="unfinished">Εξαγωγή ως</translation>
+    </message>
+</context>
+<context>
+    <name>LC_ActionLayersToggleConstruction</name>
+    <message>
+        <source>Toggle &amp;Construction Layer</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LC_SimpleTests</name>
+    <message>
+        <source>De&amp;bugging</source>
+        <translation type="unfinished">Αποσφαλ&amp;μάτωση</translation>
+    </message>
+    <message>
+        <source>Insert Image</source>
+        <translation type="unfinished">Εισαγωγή εικόνας</translation>
     </message>
 </context>
 <context>
@@ -236,7 +265,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>De&amp;bugging</source>
-        <translation>Αποσφαλ&amp;μάτωση</translation>
+        <translation type="obsolete">Αποσφαλ&amp;μάτωση</translation>
     </message>
     <message>
         <source>&amp;Cascade</source>
@@ -260,7 +289,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Opening recent file...</source>
-        <translation>Άνοιγμα πρόσφατου αρχείου...</translation>
+        <translation type="obsolete">Άνοιγμα πρόσφατου αρχείου...</translation>
     </message>
     <message>
         <source>Loaded document: </source>
@@ -480,7 +509,7 @@ You can save your work now.</source>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation>Εισαγωγή εικόνας</translation>
+        <translation type="obsolete">Εισαγωγή εικόνας</translation>
     </message>
     <message>
         <source>Auto-saving drawing...</source>
@@ -542,7 +571,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;%1 %2</source>
-        <translation>&amp;%1 %2</translation>
+        <translation type="obsolete">&amp;%1 %2</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
@@ -627,15 +656,29 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Draft Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Κατάσταση λειτουργίας προσχεδίου</translation>
     </message>
     <message>
         <source>Export as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Εξαγωγή ως PDF</translation>
     </message>
     <message>
         <source>&amp;Text</source>
-        <translation type="unfinished">&amp;Κείμενο</translation>
+        <translation>&amp;Κείμενο</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open the file
+%1
+Please check its existence and permissions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File &apos;%1&apos; does not exist. Opening aborted</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2123,7 +2166,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>&amp;Export...</source>
-        <translation>Ε&amp;ξαγωγή...</translation>
+        <translation type="obsolete">Ε&amp;ξαγωγή...</translation>
     </message>
     <message>
         <source>&amp;Print...</source>
@@ -2155,11 +2198,15 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Export as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Εξαγωγή ως PDF</translation>
     </message>
     <message>
         <source>&amp;Block</source>
         <translation type="unfinished">Μπλο&amp;κ</translation>
+    </message>
+    <message>
+        <source>&amp;Export as image</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2395,58 +2442,58 @@ in a separate window</source>
     <name>QG_CadToolBarArcs</name>
     <message>
         <source>Arcs</source>
-        <translation>Τόξα</translation>
+        <translation type="obsolete">Τόξα</translation>
     </message>
     <message>
         <source>Arc with three points</source>
-        <translation>Τόξο με 3 σημεία</translation>
+        <translation type="obsolete">Τόξο με 3 σημεία</translation>
     </message>
     <message>
         <source>Arc with Center, Point, Angles</source>
-        <translation>Τόξο με κέντρο, σημείο, γωνίες</translation>
+        <translation type="obsolete">Τόξο με κέντρο, σημείο, γωνίες</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ομόκεντρα</translation>
+        <translation type="obsolete">Ομόκεντρα</translation>
     </message>
     <message>
         <source>Arc tangential to base entity with radius</source>
-        <translation>Τόξο εφαπτόμενο στη βασική οντότητα με ακτίνα</translation>
+        <translation type="obsolete">Τόξο εφαπτόμενο στη βασική οντότητα με ακτίνα</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarCircles</name>
     <message>
         <source>Circles</source>
-        <translation>Κύκλοι</translation>
+        <translation type="obsolete">Κύκλοι</translation>
     </message>
     <message>
         <source>Circle with two opposite points</source>
-        <translation>Κύκλος με δύο απέναντι σημεία</translation>
+        <translation type="obsolete">Κύκλος με δύο απέναντι σημεία</translation>
     </message>
     <message>
         <source>Circle with center and radius</source>
-        <translation>Κύκλος με κέντρο και ακτίνα</translation>
+        <translation type="obsolete">Κύκλος με κέντρο και ακτίνα</translation>
     </message>
     <message>
         <source>Circle with center and point</source>
-        <translation>Κύκλος με κέντρο και σημείο</translation>
+        <translation type="obsolete">Κύκλος με κέντρο και σημείο</translation>
     </message>
     <message>
         <source>Circle with three points</source>
-        <translation>Κύκλος με τρία σημεία</translation>
+        <translation type="obsolete">Κύκλος με τρία σημεία</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ομόκεντρα</translation>
+        <translation type="obsolete">Ομόκεντρα</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2466,7 +2513,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, given the radius&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -2490,7 +2537,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of a circle, passing two given points&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -2502,7 +2549,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;;&quot;&gt;Draw a tangential Circle of two circles, passing a given point&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -2514,7 +2561,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw a tangential Circle of three lines/arcs/circles&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:10pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -2526,89 +2573,89 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Draw Circle inscribed in a triangle, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, tangential to 3 lines. Please use the newer feature &amp;quot;Circle Tangential 3&amp;quot; instead.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Σχεδίαση κύκλου εγγεγραμμένου σε τρίγωνο, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;δηλαδή&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, εφαπτόμενου σε 3 γραμμές. Παρακαλείστε να χρησιμοποιείτε τη νεότερη δυνατότητα &amp;quot;Εφαπτόμενος κύκλος 3&amp;quot; αντί αυτού.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;Σχεδίαση κύκλου εγγεγραμμένου σε τρίγωνο, &lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-style:italic;&quot;&gt;δηλαδή&lt;/span&gt;&lt;span style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt;&quot;&gt;, εφαπτόμενου σε 3 γραμμές. Παρακαλείστε να χρησιμοποιείτε τη νεότερη δυνατότητα &amp;quot;Εφαπτόμενος Κύκλος 3&amp;quot; αντί αυτού.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Circle with 2 Points and Radius&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Κύκλος με 2 Σημεία και Ακτίνα&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarDim</name>
     <message>
         <source>Dimensions</source>
-        <translation>Διαστάσεις</translation>
+        <translation type="obsolete">Διαστάσεις</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Diametric Dimension</source>
-        <translation>Διαμετρική διάσταση</translation>
+        <translation type="obsolete">Διαμετρική διάσταση</translation>
     </message>
     <message>
         <source>Radial Dimension</source>
-        <translation>Ακτινική διάσταση</translation>
+        <translation type="obsolete">Ακτινική διάσταση</translation>
     </message>
     <message>
         <source>Vertical Dimension</source>
-        <translation>Κατακόρυφη διάσταση</translation>
+        <translation type="obsolete">Κατακόρυφη διάσταση</translation>
     </message>
     <message>
         <source>Horizontal Dimension</source>
-        <translation>Οριζόντια διάσταση</translation>
+        <translation type="obsolete">Οριζόντια διάσταση</translation>
     </message>
     <message>
         <source>Linear Dimension</source>
-        <translation>Γραμμική διάσταση</translation>
+        <translation type="obsolete">Γραμμική διάσταση</translation>
     </message>
     <message>
         <source>Aligned Dimension</source>
-        <translation>Ευθυγραμμισμένη διάσταση</translation>
+        <translation type="obsolete">Ευθυγραμμισμένη διάσταση</translation>
     </message>
     <message>
         <source>Angular Dimension</source>
-        <translation>Γωνιακή διάσταση</translation>
+        <translation type="obsolete">Γωνιακή διάσταση</translation>
     </message>
     <message>
         <source>Leader</source>
-        <translation>Οδηγός</translation>
+        <translation type="obsolete">Οδηγός</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ομόκεντρα</translation>
+        <translation type="obsolete">Ομόκεντρα</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarEllipses</name>
     <message>
         <source>Ellipses</source>
-        <translation>Ελλείψεις</translation>
+        <translation type="obsolete">Ελλείψεις</translation>
     </message>
     <message>
         <source>Ellipse arc with center, two points and angles</source>
-        <translation>Ελλειπτικό τόξο με κέντρο, δύο σημεία και γωνίες</translation>
+        <translation type="obsolete">Ελλειπτικό τόξο με κέντρο, δύο σημεία και γωνίες</translation>
     </message>
     <message>
         <source>Ellipse with Center and two points</source>
-        <translation>Έλλειψη με κέντρο και δύο σημεία</translation>
+        <translation type="obsolete">Έλλειψη με κέντρο και δύο σημεία</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Draw Ellipse by foci and a point on ellipse</source>
-        <translation>Σχεδίαση έλλειψης από τις εστίες και ένα σημείο πάνω στην έλλειψη</translation>
+        <translation type="obsolete">Σχεδίαση έλλειψης από τις εστίες και ένα σημείο πάνω στην έλλειψη</translation>
     </message>
     <message>
         <source>Draw Ellipse with axes in x-/y-directions by four points on ellipse</source>
-        <translation>Σχεδίαση έλλειψης με άξονες στις x-/y-διευθύνσεις από τέσσερα σημεία πάνω στην έλλειψη</translation>
+        <translation type="obsolete">Σχεδίαση έλλειψης με άξονες στις x-/y-διευθύνσεις από τέσσερα σημεία πάνω στην έλλειψη</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -2616,7 +2663,7 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Draw Ellipse inscribed in a quadrilateral, &lt;span style=&quot; font-style:italic;&quot;&gt;i.e.&lt;/span&gt;, tangential to four lines&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation type="obsolete">&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Sans Serif&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
@@ -2624,128 +2671,128 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ομόκεντρα</translation>
+        <translation type="obsolete">Ομόκεντρα</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Draw Ellipse by center and 3 points on ellipse&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Σχεδίαση έλλειψης από το κέντρο και 3 σημεία πάνω στην έλλειψη&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="obsolete">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Σχεδίαση έλλειψης από το κέντρο και 3 σημεία πάνω στην έλλειψη&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarInfo</name>
     <message>
         <source>Info</source>
-        <translation>Πληροφορίες</translation>
+        <translation type="obsolete">Πληροφορίες</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Distance (Point, Point)</source>
-        <translation>Απόσταση (σημείο, σημείο)</translation>
+        <translation type="obsolete">Απόσταση (σημείο, σημείο)</translation>
     </message>
     <message>
         <source>Distance (Entity, Point)</source>
-        <translation>Απόσταση (οντότητα, σημείο)</translation>
+        <translation type="obsolete">Απόσταση (οντότητα, σημείο)</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation>Γωνία</translation>
+        <translation type="obsolete">Γωνία</translation>
     </message>
     <message>
         <source>Total length of selected entities</source>
-        <translation>Συνολικό μήκος των επιλεγμένων οντοτήτων</translation>
+        <translation type="obsolete">Συνολικό μήκος των επιλεγμένων οντοτήτων</translation>
     </message>
     <message>
         <source>Area of polygon</source>
-        <translation>Εμβαδό πολυγώνου</translation>
+        <translation type="obsolete">Εμβαδό πολυγώνου</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ομόκεντρα</translation>
+        <translation type="obsolete">Ομόκεντρα</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarLines</name>
     <message>
         <source>Lines</source>
-        <translation>Γραμμές</translation>
+        <translation type="obsolete">Γραμμές</translation>
     </message>
     <message>
         <source>Freehand lines</source>
-        <translation>Ελεύθερες γραμμές</translation>
+        <translation type="obsolete">Ελεύθερες γραμμές</translation>
     </message>
     <message>
         <source>Orthogonal lines</source>
-        <translation>Κάθετες γραμμές</translation>
+        <translation type="obsolete">Κάθετες γραμμές</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Bisectors</source>
-        <translation>Διχοτόμοι</translation>
+        <translation type="obsolete">Διχοτόμοι</translation>
     </message>
     <message>
         <source>Tangents from circle to circle</source>
-        <translation>Εφαπτόμενες από κύκλο σε κύκλο</translation>
+        <translation type="obsolete">Εφαπτόμενες από κύκλο σε κύκλο</translation>
     </message>
     <message>
         <source>Tangents from point to circle</source>
-        <translation>Εφαπτόμενες από σημείο σε κύκλο</translation>
+        <translation type="obsolete">Εφαπτόμενες από σημείο σε κύκλο</translation>
     </message>
     <message>
         <source>Line with two points</source>
-        <translation>Γραμμή με δύο σημεία</translation>
+        <translation type="obsolete">Γραμμή με δύο σημεία</translation>
     </message>
     <message>
         <source>Lines with relative angles</source>
-        <translation>Γραμμές με σχετικές γωνίες</translation>
+        <translation type="obsolete">Γραμμές με σχετικές γωνίες</translation>
     </message>
     <message>
         <source>Line with given angle</source>
-        <translation>Γραμμή με δεδομένη γωνία</translation>
+        <translation type="obsolete">Γραμμή με δεδομένη γωνία</translation>
     </message>
     <message>
         <source>Horizontal lines</source>
-        <translation>Οριζόντιες γραμμές</translation>
+        <translation type="obsolete">Οριζόντιες γραμμές</translation>
     </message>
     <message>
         <source>Vertical lines</source>
-        <translation>Κατακόρυφες γραμμές</translation>
+        <translation type="obsolete">Κατακόρυφες γραμμές</translation>
     </message>
     <message>
         <source>Rectangles</source>
-        <translation>Ορθογώνια</translation>
+        <translation type="obsolete">Ορθογώνια</translation>
     </message>
     <message>
         <source>Polygons with Center and Corner</source>
-        <translation>Πολύγωνα με κέντρο και γωνία</translation>
+        <translation type="obsolete">Πολύγωνα με κέντρο και γωνία</translation>
     </message>
     <message>
         <source>Polygons with two Corners</source>
-        <translation>Πολύγωνα με δύο γωνίες</translation>
+        <translation type="obsolete">Πολύγωνα με δύο γωνίες</translation>
     </message>
     <message>
         <source>Parallels with distance</source>
-        <translation>Παράλληλες με απόσταση</translation>
+        <translation type="obsolete">Παράλληλες με απόσταση</translation>
     </message>
     <message>
         <source>Parallels through point</source>
-        <translation>Παράλληλες μέσω σημείου</translation>
+        <translation type="obsolete">Παράλληλες μέσω σημείου</translation>
     </message>
     <message>
         <source>Tangents to a circle, orthogonal to a line</source>
-        <translation>Εφαπτόμενες σε κύκλο, κάθετες σε γραμμή</translation>
+        <translation type="obsolete">Εφαπτόμενες σε κύκλο, κάθετες σε γραμμή</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarMain</name>
     <message>
         <source>Main</source>
-        <translation>Κύριο</translation>
+        <translation type="obsolete">Κύριο</translation>
     </message>
     <message>
         <source>Show menu &quot;Lines&quot;</source>
@@ -2793,7 +2840,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Create Block</source>
-        <translation>Δημιουργία μπλοκ</translation>
+        <translation type="obsolete">Δημιουργία μπλοκ</translation>
     </message>
     <message>
         <source>Raster Image</source>
@@ -2813,31 +2860,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Lines&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Γραμμές&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Γραμμές&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Arcs&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Τόξα&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Τόξα&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Circles&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Κύκλοι&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Κύκλοι&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Ellipses&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Ελλείψεις&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Ελλείψεις&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Polylines&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Πολυγραμμές&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Πολυγραμμές&quot;</translation>
     </message>
     <message>
         <source>Draw Splines</source>
-        <translation>Σχεδίαση καμπυλών Spline</translation>
+        <translation type="obsolete">Σχεδίαση καμπυλών Spline</translation>
     </message>
     <message>
         <source>Draw Points</source>
-        <translation>Σχεδίαση σημείων</translation>
+        <translation type="obsolete">Σχεδίαση σημείων</translation>
     </message>
     <message>
         <source>Insert Text</source>
@@ -2845,50 +2892,50 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Show toolbar &quot;Dimensions&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Διαστάσεις&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Διαστάσεις&quot;</translation>
     </message>
     <message>
         <source>Create Hatch</source>
-        <translation>Δημιουργία διαγράμμισης</translation>
+        <translation type="obsolete">Δημιουργία διαγράμμισης</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation>Εισαγωγή εικόνας</translation>
+        <translation type="obsolete">Εισαγωγή εικόνας</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Modify&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Τροποποίηση&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Τροποποίηση&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Info&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Πληροφορίες&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Πληροφορίες&quot;</translation>
     </message>
     <message>
         <source>Show toolbar &quot;Select&quot;</source>
-        <translation>Εμφάνιση γραμμής εργαλείων &quot;Επιλογή&quot;</translation>
+        <translation type="obsolete">Εμφάνιση γραμμής εργαλείων &quot;Επιλογή&quot;</translation>
     </message>
     <message>
         <source>Insert Multi-line Text</source>
-        <translation>Εισαγωγή κειμένου πολλών γραμμών</translation>
+        <translation type="obsolete">Εισαγωγή κειμένου πολλών γραμμών</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarModify</name>
     <message>
         <source>Modify</source>
-        <translation>Τροποποίηση</translation>
+        <translation type="obsolete">Τροποποίηση</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Rotate</source>
-        <translation>Περιστροφή</translation>
+        <translation type="obsolete">Περιστροφή</translation>
     </message>
     <message>
         <source>Scale</source>
-        <translation>Προσαρμογή κλίμακας</translation>
+        <translation type="obsolete">Προσαρμογή κλίμακας</translation>
     </message>
     <message>
         <source>Move</source>
@@ -2896,19 +2943,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Move and Rotate</source>
-        <translation>Μετακίνηση και περιστροφή</translation>
+        <translation type="obsolete">Μετακίνηση και περιστροφή</translation>
     </message>
     <message>
         <source>Explode</source>
-        <translation>Διαχωρισμός</translation>
+        <translation type="obsolete">Διαχωρισμός</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>Διαγραφή</translation>
+        <translation type="obsolete">Διαγραφή</translation>
     </message>
     <message>
         <source>Stretch</source>
-        <translation>Έκταση</translation>
+        <translation type="obsolete">Έκταση</translation>
     </message>
     <message>
         <source>Cut</source>
@@ -2920,7 +2967,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Bevel</source>
-        <translation>Φαλτσογωνιά</translation>
+        <translation type="obsolete">Φαλτσογωνιά</translation>
     </message>
     <message>
         <source>Trim by amount</source>
@@ -2928,11 +2975,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim / Extend two</source>
-        <translation>Περικοπή / Επέκταση δύο</translation>
+        <translation type="obsolete">Περικοπή / Επέκταση δύο</translation>
     </message>
     <message>
         <source>Trim / Extend</source>
-        <translation>Περικοπή / Επέκταση</translation>
+        <translation type="obsolete">Περικοπή / Επέκταση</translation>
     </message>
     <message>
         <source>Rotate around two centers</source>
@@ -2940,168 +2987,164 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Edit Entity Attributes</source>
-        <translation>Επεξεργασία χαρακτηριστικών οντότητας</translation>
+        <translation type="obsolete">Επεξεργασία χαρακτηριστικών οντότητας</translation>
     </message>
     <message>
         <source>Edit Entity Geometry</source>
-        <translation>Επεξεργασία γεωμετρίας οντότητας</translation>
+        <translation type="obsolete">Επεξεργασία γεωμετρίας οντότητας</translation>
     </message>
     <message>
         <source>Mirror</source>
-        <translation>Συμμετρία</translation>
+        <translation type="obsolete">Συμμετρία</translation>
     </message>
     <message>
         <source>Divide</source>
-        <translation>Διαίρεση</translation>
+        <translation type="obsolete">Διαίρεση</translation>
     </message>
     <message>
         <source>Explode Text into Letters</source>
-        <translation>Διαχωρισμός κειμένου σε γράμματα</translation>
+        <translation type="obsolete">Διαχωρισμός κειμένου σε γράμματα</translation>
     </message>
     <message>
         <source>Edit Text</source>
-        <translation>Επεξεργασία κειμένου</translation>
+        <translation type="obsolete">Επεξεργασία κειμένου</translation>
     </message>
     <message>
         <source>Move / Copy</source>
-        <translation>Μετακίνηση / Αντιγραφή</translation>
+        <translation type="obsolete">Μετακίνηση / Αντιγραφή</translation>
     </message>
     <message>
         <source>Rotate Two</source>
-        <translation>Περιστροφή δύο</translation>
+        <translation type="obsolete">Περιστροφή δύο</translation>
     </message>
     <message>
         <source>Offset (Experimental Feature, work in progress)</source>
-        <translation>Αναπαραγωγή (πειραματικό χαρακτηριστικό, έργο σε εξέλιξη)</translation>
+        <translation type="obsolete">Αναπαραγωγή (πειραματικό χαρακτηριστικό, έργο σε εξέλιξη)</translation>
     </message>
     <message>
         <source>Revert direction</source>
-        <translation>Αντιστροφή φοράς</translation>
+        <translation type="obsolete">Αντιστροφή φοράς</translation>
     </message>
     <message>
         <source>Lengthen</source>
-        <translation type="unfinished">Επιμήκυνση</translation>
-    </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Fillet, rounding of an interior or exterior corner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Επιμήκυνση</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarPoints</name>
     <message>
         <source>Points</source>
-        <translation>Σημεία</translation>
+        <translation type="obsolete">Σημεία</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Single points</source>
-        <translation>Απλά σημεία</translation>
+        <translation type="obsolete">Απλά σημεία</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarPolylines</name>
     <message>
         <source>Polylines</source>
-        <translation>Πολυγραμμές</translation>
+        <translation type="obsolete">Πολυγραμμές</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Create Polyline</source>
-        <translation>Δημιουργία πολυγραμμής</translation>
+        <translation type="obsolete">Δημιουργία πολυγραμμής</translation>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation>Διαγραφή μεταξύ δύο κόμβων</translation>
+        <translation type="obsolete">Διαγραφή μεταξύ δύο κόμβων</translation>
     </message>
     <message>
         <source>Add node</source>
-        <translation>Προσθήκη κόμβου</translation>
+        <translation type="obsolete">Προσθήκη κόμβου</translation>
     </message>
     <message>
         <source>Delete node</source>
-        <translation>Διαγραφή κόμβου</translation>
+        <translation type="obsolete">Διαγραφή κόμβου</translation>
     </message>
     <message>
         <source>Trim segments</source>
-        <translation>Διευθέτηση τμημάτων</translation>
+        <translation type="obsolete">Διευθέτηση τμημάτων</translation>
     </message>
     <message>
         <source>Append node</source>
-        <translation>Προσάρτηση κόμβου</translation>
+        <translation type="obsolete">Προσάρτηση κόμβου</translation>
     </message>
     <message>
         <source>Polyline equidistant</source>
-        <translation>Ισαπέχουσα πολυγραμμή</translation>
+        <translation type="obsolete">Ισαπέχουσα πολυγραμμή</translation>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>Δημιουργία πολυγραμμής από υπάρχοντα τμήματα</translation>
+        <translation type="obsolete">Δημιουργία πολυγραμμής από υπάρχοντα τμήματα</translation>
     </message>
     <message>
         <source>Concentric</source>
-        <translation>Ομόκεντρα</translation>
+        <translation type="obsolete">Ομόκεντρα</translation>
     </message>
 </context>
 <context>
     <name>QG_CadToolBarSelect</name>
     <message>
         <source>Select</source>
-        <translation>Επιλογή</translation>
+        <translation type="obsolete">Επιλογή</translation>
     </message>
     <message>
         <source>Select all</source>
-        <translation>Επιλογή όλων</translation>
+        <translation type="obsolete">Επιλογή όλων</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Select intersected entities</source>
-        <translation>Επιλογή τεμνόμενων οντοτήτων</translation>
+        <translation type="obsolete">Επιλογή τεμνόμενων οντοτήτων</translation>
     </message>
     <message>
         <source>Deselect intersected entities</source>
-        <translation>Αποεπιλογή τεμνόμενων οντοτήτων</translation>
+        <translation type="obsolete">Αποεπιλογή τεμνόμενων οντοτήτων</translation>
     </message>
     <message>
         <source>Deselect all</source>
-        <translation>Αποεπιλογή όλων</translation>
+        <translation type="obsolete">Αποεπιλογή όλων</translation>
     </message>
     <message>
         <source>Invert Selection</source>
-        <translation>Αντιστροφή επιλογής</translation>
+        <translation type="obsolete">Αντιστροφή επιλογής</translation>
     </message>
     <message>
         <source>Select layer</source>
-        <translation>Επιλογή στρώσης</translation>
+        <translation type="obsolete">Επιλογή στρώσης</translation>
     </message>
     <message>
         <source>(De-)Select contour</source>
-        <translation>(Απο-)Επιλογή περιγράμματος</translation>
+        <translation type="obsolete">(Απο-)Επιλογή περιγράμματος</translation>
     </message>
     <message>
         <source>(De-)Select entity</source>
-        <translation>(Απο-)Επιλογή οντότητας</translation>
+        <translation type="obsolete">(Απο-)Επιλογή οντότητας</translation>
     </message>
     <message>
         <source>Deselect Window</source>
-        <translation>Αποεπιλογή παραθύρου</translation>
+        <translation type="obsolete">Αποεπιλογή παραθύρου</translation>
     </message>
     <message>
         <source>Select Window</source>
-        <translation>Επιλογή παραθύρου</translation>
+        <translation type="obsolete">Επιλογή παραθύρου</translation>
     </message>
     <message>
         <source>Continue action</source>
-        <translation>Συνέχεια ενέργειας</translation>
+        <translation type="obsolete">Συνέχεια ενέργειας</translation>
     </message>
 </context>
 <context>
@@ -3179,19 +3222,15 @@ p, li { white-space: pre-wrap; }
     <name>QG_CadToolBarSplines</name>
     <message>
         <source>Splines</source>
-        <translation>Καμπύλες Spline</translation>
+        <translation type="obsolete">Καμπύλες Spline</translation>
     </message>
     <message>
         <source>Back to main menu</source>
-        <translation>Επιστροφή στο κύριο μενού</translation>
+        <translation type="obsolete">Επιστροφή στο κύριο μενού</translation>
     </message>
     <message>
         <source>Spline</source>
-        <translation>Καμπύλη Spline</translation>
-    </message>
-    <message>
-        <source>Interpolation Spline</source>
-        <translation type="unfinished"></translation>
+        <translation type="obsolete">Καμπύλη Spline</translation>
     </message>
 </context>
 <context>
@@ -5487,6 +5526,53 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
 </context>
 <context>
+    <name>QG_DlgOptionsMakerCam</name>
+    <message>
+        <source>Export as MakerCAM SVG</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MakerCAM as of November 2014 does not hide SVG content that has been set invisibe (&quot;display: none;&quot; or &quot;visibility: hidden;&quot;).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export invisible layers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Export visible construction layers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Blocks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MakerCAM as of November 2014 cannot correctly deal with blocks, because it does not take into account the reference point in the &lt;use&gt;.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Convert blocks to safe inline SVG content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ellipses / Ellipse arcs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MakerCAM as of March 2015 cannot display ellipses and ellipse arcs correctly, when they are created using the &lt;ellipse&gt; tag  with a rotation in the &quot;transform&quot; attribute or as &lt;path&gt; using elliptic arc segments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message utf8="true">
+        <source>Approximate ellipses and ellipse arcs with cubic béziers</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QG_DlgOptionsVariables</name>
     <message>
         <source>&amp;OK</source>
@@ -6934,15 +7020,31 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>&amp;Edit Layer</source>
-        <translation>Επε&amp;ξεργασία στρώσης</translation>
+        <translation type="obsolete">Επε&amp;ξεργασία στρώσης</translation>
     </message>
     <message>
         <source>&amp;Toggle Visibility</source>
-        <translation>Εναλλαγή &amp;ορατότητας</translation>
+        <translation type="obsolete">Εναλλαγή &amp;ορατότητας</translation>
     </message>
     <message>
         <source>Looking for matching layer names</source>
         <translation>Αναζήτηση για σύμφωνα ονόματα στρώσεων</translation>
+    </message>
+    <message>
+        <source>Edit Layer &amp;Attributes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle Layer &amp;Visibility</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle Layer &amp;Printing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle &amp;Construction Layer</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7261,6 +7363,30 @@ The contents of a Construction Layer should not appear in printout.</source>
         <source>- Unchanged -</source>
         <translation>- Αμετάβλητο -</translation>
     </message>
+    <message>
+        <source>Dot (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dash (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dash Dot (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Divide (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Center (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Border (tiny)</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>QG_MTextOptions</name>
@@ -7308,7 +7434,15 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>...</source>
-        <translation>...</translation>
+        <translation type="obsolete">...</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Ubuntu&apos;; font-size:11pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Helvetica&apos;; font-size:9pt;&quot;&gt;Hint about left/right mouse button actions&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7432,6 +7566,17 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <source>fixed</source>
         <translation>σταθερή</translation>
+    </message>
+</context>
+<context>
+    <name>QG_RecentFiles</name>
+    <message>
+        <source>&amp;%1 %2</source>
+        <translation type="unfinished">&amp;%1 %2</translation>
+    </message>
+    <message>
+        <source>Opening recent file...</source>
+        <translation type="unfinished">Άνοιγμα πρόσφατου αρχείου...</translation>
     </message>
 </context>
 <context>
@@ -7953,7 +8098,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>All Image Files (%1)</source>
-        <translation type="obsolete">Όλα τα Αρχεία Εικόνων (%1)</translation>
+        <translation type="unfinished">Όλα τα Αρχεία Εικόνων (%1)</translation>
     </message>
     <message>
         <source>Graphics Interchange Format</source>
@@ -8109,7 +8254,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>All Image Files (%1) </source>
-        <translation>Όλα τα αρχεία εικόνας (%1) </translation>
+        <translation type="obsolete">Όλα τα αρχεία εικόνας (%1) </translation>
     </message>
     <message>
         <source>Scalable Vector Graphics</source>
@@ -8213,6 +8358,27 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation type="unfinished">Προειδοποίηση</translation>
+    </message>
+    <message>
+        <source>experimental, save your work first.
+Continue?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading file matadata in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading blocks in dwg file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>error reading objects in dwg file</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -10472,7 +10638,7 @@ Do you want to replace it?</source>
     </message>
     <message>
         <source> or %1%2</source>
-        <translation> ή %1%2</translation>
+        <translation type="obsolete"> ή %1%2</translation>
     </message>
 </context>
 <context>
@@ -12430,7 +12596,7 @@ Do you want to replace it?</source>
     <message>
         <source>a</source>
         <comment>angle</comment>
-        <translation>γ</translation>
+        <translation type="obsolete">γ</translation>
     </message>
     <message>
         <source>fact</source>
@@ -12450,7 +12616,7 @@ Do you want to replace it?</source>
     <message>
         <source>c</source>
         <comment>columns</comment>
-        <translation>στ</translation>
+        <translation type="obsolete">στ</translation>
     </message>
     <message>
         <source>r</source>
@@ -12494,7 +12660,7 @@ Do you want to replace it?</source>
     <message>
         <source>c</source>
         <comment>center</comment>
-        <translation>κ</translation>
+        <translation type="obsolete">κ</translation>
     </message>
     <message>
         <source>reversed</source>
@@ -12647,7 +12813,7 @@ Do you want to replace it?</source>
     <message>
         <source>r</source>
         <comment>radius</comment>
-        <translation>ακ</translation>
+        <translation type="obsolete">ακ</translation>
     </message>
     <message>
         <source>t</source>
@@ -12661,12 +12827,12 @@ Do you want to replace it?</source>
     <message>
         <source>length</source>
         <comment>chord length</comment>
-        <translation>μήκος</translation>
+        <translation type="obsolete">μήκος</translation>
     </message>
     <message>
         <source>l</source>
         <comment>chord length</comment>
-        <translation>μηκχορδ</translation>
+        <translation type="obsolete">μηκχορδ</translation>
     </message>
     <message>
         <source>Command: %1</source>
@@ -13226,16 +13392,16 @@ Do you want to replace it?</source>
     <message>
         <source>r</source>
         <comment>reversed</comment>
-        <translation>α</translation>
+        <translation type="obsolete">α</translation>
     </message>
     <message>
         <source>row</source>
-        <translation>σειρά</translation>
+        <translation type="obsolete">σειρά</translation>
     </message>
     <message>
         <source>r</source>
         <comment>row</comment>
-        <translation>σ</translation>
+        <translation type="obsolete">σ</translation>
     </message>
     <message>
         <source>Command not found: %1</source>
@@ -13338,6 +13504,46 @@ Do you want to replace it?</source>
     <message>
         <source>cut</source>
         <comment>modify - divide</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>an</source>
+        <comment>angle</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ce</source>
+        <comment>center</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cl</source>
+        <comment>chord length</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>co</source>
+        <comment>columns</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ra</source>
+        <comment>radius</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>row</source>
+        <comment>row</comment>
+        <translation type="unfinished">σειρά</translation>
+    </message>
+    <message>
+        <source>cal</source>
+        <comment>command to trigger cli calculator</comment>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>calculate</source>
+        <comment>command to trigger cli calculator</comment>
         <translation type="unfinished"></translation>
     </message>
 </context>

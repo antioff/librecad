@@ -57,15 +57,11 @@ public:
 public:
     RS_ActionLibraryInsert(RS_EntityContainer& container,
                         RS_GraphicView& graphicView);
-    virtual ~RS_ActionLibraryInsert();
+	virtual ~RS_ActionLibraryInsert() = default;
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 	
-	virtual RS2::ActionType rtti() {
-		return RS2::ActionLibraryInsert;
-	}
-
-    virtual void init(int status=0);
+	virtual void init(int status=0);
 
 	void reset();
 
@@ -83,7 +79,6 @@ public:
 
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-    virtual void updateToolBar();
 
         void setFile(const QString& file);
 

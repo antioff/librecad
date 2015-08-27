@@ -24,13 +24,18 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawpolyline.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commands.h"
 #include "rs_commandevent.h"
+#include "rs_arc.h"
+#include "rs_line.h"
+#include "rs_polyline.h"
+#include "rs_coordinateevent.h"
+#include "rs_math.h"
 
 #ifdef EMU_C99
 #include "emu_c99.h"
@@ -39,8 +44,10 @@
 RS_ActionDrawPolyline::RS_ActionDrawPolyline(RS_EntityContainer& container,
                                      RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Draw polylines",
-                           container, graphicView) {
-    Reversed=1;
+						   container, graphicView)
+		,m_Reversed(1)
+{
+	actionType=RS2::ActionDrawPolyline;
     reset();
 }
 
@@ -51,9 +58,7 @@ RS_ActionDrawPolyline::~RS_ActionDrawPolyline() {}
 
 QAction* RS_ActionDrawPolyline::createGUIAction(RS2::ActionType /*type*/,
                                 QObject* /*parent*/) {
-        // (tr("Polyline")
-    QAction* action = new QAction(tr("&Polyline"),  NULL);
-    action->setIcon(QIcon(":/extui/polyline.png"));
+	QAction* action = new QAction(QIcon(":/extui/polyline.png"), tr("&Polyline"),  NULL);
     action->setStatusTip(tr("Draw polylines"));
     return action;
 }
@@ -62,7 +67,7 @@ QAction* RS_ActionDrawPolyline::createGUIAction(RS2::ActionType /*type*/,
 
 void RS_ActionDrawPolyline::reset() {
         polyline = NULL;
-    data = RS_PolylineData(RS_Vector(false), RS_Vector(false), false);
+	data.reset(new RS_PolylineData(RS_Vector(false), RS_Vector(false), false));
     start = RS_Vector(false);
     history.clear();
     bHistory.clear();
@@ -92,7 +97,7 @@ void RS_ActionDrawPolyline::trigger() {
     //container->addEntity(polyline);
 
     // upd. undo list:
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
         document->addUndoable(polyline);
         document->endUndoCycle();
@@ -125,10 +130,10 @@ void RS_ActionDrawPolyline::mouseMoveEvent(QMouseEvent* e) {
                 //p->reparent(preview);
                 //preview->addEntity(p);
         if (fabs(bulge)<RS_TOLERANCE || Mode==Line) {
-            preview->addEntity(new RS_Line(preview,
+			preview->addEntity(new RS_Line(preview.get(),
                                        RS_LineData(point, mouse)));
         } else
-            preview->addEntity(new RS_Arc(preview,arc_data));
+			preview->addEntity(new RS_Arc(preview.get(), *arc_data));
         drawPreview();
     }
 
@@ -167,7 +172,7 @@ double RS_ActionDrawPolyline::solveBulge(RS_Vector mouse) {
 //        b=0.0;
 //        break;
      case Tangential:
-        if (polyline!=NULL){
+        if (polyline){
             lastentity = (RS_AtomicEntity*)polyline->lastEntity();
             direction = RS_Math::correctAngle(
                 lastentity->getDirection2()+M_PI);
@@ -179,7 +184,7 @@ double RS_ActionDrawPolyline::solveBulge(RS_Vector mouse) {
                 b=tan(delta/2);
                 suc = arc.createFrom2PBulge(point,mouse,b);
                 if (suc)
-                    arc_data = arc.getData();
+					arc_data.reset(new RS_ArcData(arc.getData()));
                 else
                     b=0;
             }
@@ -201,14 +206,14 @@ double RS_ActionDrawPolyline::solveBulge(RS_Vector mouse) {
 //            b=0;
 //        break;
      case TanRad:
-        if (polyline!=NULL){
+        if (polyline){
             lastentity = (RS_AtomicEntity*)polyline->lastEntity();
             direction = RS_Math::correctAngle(
                 lastentity->getDirection2()+M_PI);
             suc = arc.createFrom2PDirectionRadius(point, mouse,
                 direction,Radius);
             if (suc){
-                arc_data = arc.getData();
+				arc_data.reset(new RS_ArcData(arc.getData()));
                 b=arc.getBulge();
                 calculatedEndpoint = arc.getEndpoint();
                 calculatedSegment=true;
@@ -227,11 +232,11 @@ double RS_ActionDrawPolyline::solveBulge(RS_Vector mouse) {
         b=tan(Reversed*Angle*M_PI/720.0);
         break;*/
     case Ang:
-        b=tan(Reversed*Angle*M_PI/720.0);
+		b=tan(m_Reversed*Angle*M_PI/720.0);
         suc = arc.createFrom2PBulge(point,mouse,b);
         if (suc)
-            arc_data = arc.getData();
-        else
+			arc_data.reset(new RS_ArcData(arc.getData()));
+		else
             b=0;
         break;
     default:
@@ -275,12 +280,12 @@ void RS_ActionDrawPolyline::coordinateEvent(RS_CoordinateEvent* e) {
         point = mouse;
         history.append(mouse);
         bHistory.append(bulge);
-                if (polyline==NULL) {
+				if (polyline==NULL) {
                         //printf("polyline==NULL\n");
-                        polyline = new RS_Polyline(container, data);
+						polyline = new RS_Polyline(container, *data);
                         polyline->addVertex(start, 0.0);
                 }
-                if (polyline!=NULL) {
+                if (polyline) {
                         polyline->setNextBulge(bulge);
                         polyline->addVertex(mouse, 0.0);
                         polyline->setEndpoint(mouse);
@@ -306,6 +311,37 @@ void RS_ActionDrawPolyline::coordinateEvent(RS_CoordinateEvent* e) {
     }
 }
 
+void RS_ActionDrawPolyline::setMode(SegmentMode m) {
+	Mode=m;
+}
+
+int RS_ActionDrawPolyline::getMode() const{
+	return Mode;
+}
+
+void RS_ActionDrawPolyline::setRadius(double r) {
+	Radius=r;
+}
+
+double RS_ActionDrawPolyline::getRadius() const{
+	return Radius;
+}
+
+void RS_ActionDrawPolyline::setAngle(double a) {
+	Angle=a;
+}
+
+double RS_ActionDrawPolyline::getAngle() const{
+	return Angle;
+}
+
+void RS_ActionDrawPolyline::setReversed( bool c) {
+	m_Reversed=c?-1:1;
+}
+
+bool RS_ActionDrawPolyline::isReversed() const{
+	return m_Reversed==-1;
+}
 
 
 void RS_ActionDrawPolyline::commandEvent(RS_CommandEvent* e) {
@@ -395,7 +431,7 @@ void RS_ActionDrawPolyline::updateMouseButtonHints() {
         }
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -420,20 +456,11 @@ void RS_ActionDrawPolyline::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
 
-
-//void RS_ActionDrawPolyline::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
 void RS_ActionDrawPolyline::close() {
     if (history.size()>2 && start.valid) {
         //data.endpoint = start;
         //trigger();
-                if (polyline!=NULL) {
+                if (polyline) {
                         if (Mode==TanRad)
                                 Mode=Line;
                         RS_CoordinateEvent e(polyline->getStartpoint());
@@ -465,7 +492,7 @@ void RS_ActionDrawPolyline::undo() {
             polyline = NULL;
             graphicView->drawEntity(polyline);
         }
-        if (polyline!=NULL) {
+        if (polyline) {
             polyline->removeLastVertex();
             graphicView->moveRelativeZero(polyline->getEndpoint());
             graphicView->drawEntity(polyline);

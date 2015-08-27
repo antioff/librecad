@@ -24,23 +24,24 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawcircle2p.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
-
-
+#include "rs_circle.h"
+#include "rs_coordinateevent.h"
 
 RS_ActionDrawCircle2P::RS_ActionDrawCircle2P(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Draw circles",
-                           container, graphicView) {
+						   container, graphicView)
+		,data(new RS_CircleData())
+{
+	actionType=RS2::ActionDrawCircle2P;
     reset();
 }
-
-
 
 RS_ActionDrawCircle2P::~RS_ActionDrawCircle2P() {}
 
@@ -56,7 +57,7 @@ QAction* RS_ActionDrawCircle2P::createGUIAction(RS2::ActionType /*type*/, QObjec
 
 
 void RS_ActionDrawCircle2P::reset() {
-    data.reset();
+	data->reset();
     point1 = RS_Vector(false);
     point2 = RS_Vector(false);
 }
@@ -75,15 +76,15 @@ void RS_ActionDrawCircle2P::trigger() {
     RS_PreviewActionInterface::trigger();
 
     preparePreview();
-    if (data.isValid()) {
+	if (data->isValid()) {
         RS_Circle* circle = new RS_Circle(container,
-                                          data);
+										  *data);
         circle->setLayerToActive();
         circle->setPenToActive();
         container->addEntity(circle);
 
         // upd. undo list:
-        if (document!=NULL) {
+        if (document) {
             document->startUndoCycle();
             document->addUndoable(circle);
             document->endUndoCycle();
@@ -96,7 +97,7 @@ void RS_ActionDrawCircle2P::trigger() {
         setStatus(SetPoint1);
         reset();
     } else {
-        if (RS_DIALOGFACTORY!=NULL) {
+        if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->requestWarningDialog(tr("Invalid Circle data."));
         }
     }
@@ -105,12 +106,12 @@ void RS_ActionDrawCircle2P::trigger() {
 
 
 void RS_ActionDrawCircle2P::preparePreview() {
-    data.reset();
+	data->reset();
     if (point1.valid && point2.valid) {
-        RS_Circle circle(NULL, data);
+		RS_Circle circle(NULL, *data);
         bool suc = circle.createFrom2P(point1, point2);
         if (suc) {
-            data = circle.getData();
+			data.reset(new RS_CircleData(circle.getData()));
         }
     }
 }
@@ -126,8 +127,8 @@ void RS_ActionDrawCircle2P::mouseMoveEvent(QMouseEvent* e) {
     case SetPoint2:
         point2 = mouse;
         preparePreview();
-        if (data.isValid()) {
-            RS_Circle* circle = new RS_Circle(preview, data);
+		if (data->isValid()) {
+			RS_Circle* circle = new RS_Circle(preview.get(), *data);
             deletePreview();
             preview->addEntity(circle);
             drawPreview();
@@ -184,7 +185,7 @@ void RS_ActionDrawCircle2P::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
     if (checkCommand("help", c)) {
-        if (RS_DIALOGFACTORY!=NULL) {
+        if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                              + getAvailableCommands().join(", "));
         }
@@ -203,7 +204,7 @@ QStringList RS_ActionDrawCircle2P::getAvailableCommands() {
 
 
 void RS_ActionDrawCircle2P::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetPoint1:
             RS_DIALOGFACTORY->updateMouseWidget(
@@ -214,7 +215,7 @@ void RS_ActionDrawCircle2P::updateMouseButtonHints() {
                 tr("Specify second point"), tr("Back"));
             break;
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+            RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
@@ -225,17 +226,6 @@ void RS_ActionDrawCircle2P::updateMouseButtonHints() {
 void RS_ActionDrawCircle2P::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawCircle2P::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
 
 // EOF
 

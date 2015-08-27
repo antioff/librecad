@@ -35,10 +35,11 @@
 RS_ActionModifyCut::RS_ActionModifyCut(RS_EntityContainer& container,
                                        RS_GraphicView& graphicView)
         :RS_ActionInterface("Cut Entity",
-                    container, graphicView) {
-
-    cutEntity = NULL;
-    cutCoord = RS_Vector(false);
+					container, graphicView)
+,cutEntity(nullptr)
+,cutCoord(false)
+{
+	actionType=RS2::ActionModifyCut;
 }
 
 QAction* RS_ActionModifyCut::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -60,7 +61,7 @@ void RS_ActionModifyCut::trigger() {
 
     RS_DEBUG->print("RS_ActionModifyCut::trigger()");
 
-    if (cutEntity!=NULL && cutEntity->isAtomic() && cutCoord.valid &&
+    if (cutEntity && cutEntity->isAtomic() && cutCoord.valid &&
             cutEntity->isPointOnEntity(cutCoord)) {
 
         cutEntity->setHighlighted(false);
@@ -134,7 +135,7 @@ void RS_ActionModifyCut::mouseReleaseEvent(QMouseEvent* e) {
             break;
         }
     } else if (e->button()==Qt::RightButton) {
-        if (cutEntity!=NULL) {
+        if (cutEntity) {
             cutEntity->setHighlighted(false);
             graphicView->drawEntity(cutEntity);
         }
@@ -155,7 +156,7 @@ void RS_ActionModifyCut::updateMouseButtonHints() {
                                             tr("Back"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -165,22 +166,5 @@ void RS_ActionModifyCut::updateMouseButtonHints() {
 void RS_ActionModifyCut::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionModifyCut::updateToolBar() {
-//    //not needed any more with new snap
-//    return;
-//    switch (getStatus()) {
-//    case SetCutCoord:
-//        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-//        break;
-//    case ChooseCutEntity:
-//    default:
-//        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarModify);
-//        break;
-//    }
-//}
-
 
 // EOF

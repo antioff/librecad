@@ -2,7 +2,7 @@
 **
  * Draw ellipse by foci and a point on ellipse
 
-Copyright (C) 2011 Dongxu Li (dongxuli2011@gmail.com)
+Copyright (C) 2011-2015 Dongxu Li (dongxuli2011@gmail.com)
 Copyright (C) 2011 R. van Twisk (librecad@rvt.dds.nl)
 
 This program is free software; you can redistribute it and/or
@@ -20,12 +20,15 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawellipsecenter3points.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
+#include "rs_circle.h"
+#include "rs_ellipse.h"
+#include "rs_coordinateevent.h"
 
 /**
  * Constructor.
@@ -35,26 +38,19 @@ RS_ActionDrawEllipseCenter3Points::RS_ActionDrawEllipseCenter3Points(
     RS_EntityContainer& container,
     RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Draw ellipse by center and 3 points",
-                           container, graphicView),
-          cData(RS_Vector(0.,0.),1.),
-          eData(RS_Vector(0.,0.),RS_Vector(1.,0),1.,0.,0.,false)
+						   container, graphicView),
+		  cData(new RS_CircleData(RS_Vector(0.,0.),1.)),
+		  eData(new RS_EllipseData(RS_Vector(0.,0.),RS_Vector(1.,0),1.,0.,0.,false))
 {
-          points.clean();
-
+	actionType=RS2::ActionDrawEllipseCenter3Points;
 }
 
-
-
-RS_ActionDrawEllipseCenter3Points::~RS_ActionDrawEllipseCenter3Points() {
-    points.clean();
-}
-
+RS_ActionDrawEllipseCenter3Points::~RS_ActionDrawEllipseCenter3Points(){}
 
 QAction* RS_ActionDrawEllipseCenter3Points::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     QAction* action;
 
-    action = new QAction(tr("Ellipse Center and &3 Points"), NULL);
-    action->setIcon(QIcon(":/extui/ellipsecenter3points.png"));
+	action = new QAction(QIcon(":/extui/ellipsecenter3points.png"), tr("Ellipse Center and &3 Points"), nullptr);
     return action;
 }
 
@@ -73,13 +69,13 @@ void RS_ActionDrawEllipseCenter3Points::trigger() {
     RS_PreviewActionInterface::trigger();
 
 
-    RS_Ellipse* ellipse=new RS_Ellipse(container, eData);
+	RS_Ellipse* ellipse=new RS_Ellipse(container, *eData);
 
     deletePreview();
     container->addEntity(ellipse);
 
     // upd. undo list:
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
         document->addUndoable(ellipse);
         document->endUndoCycle();
@@ -108,7 +104,7 @@ void RS_ActionDrawEllipseCenter3Points::mouseMoveEvent(QMouseEvent* e) {
 
         case SetPoint1:
         {
-            RS_Circle* circle=new RS_Circle(preview, cData);
+			RS_Circle* circle=new RS_Circle(preview.get(), *cData);
             deletePreview();
             preview->addEntity(circle);
             drawPreview();
@@ -119,7 +115,7 @@ void RS_ActionDrawEllipseCenter3Points::mouseMoveEvent(QMouseEvent* e) {
         case SetPoint3:
         {
             deletePreview();
-            RS_Ellipse* e=new RS_Ellipse(preview, eData);
+			RS_Ellipse* e=new RS_Ellipse(preview.get(), *eData);
             preview->addEntity(e);
             drawPreview();
         }
@@ -137,10 +133,10 @@ bool RS_ActionDrawEllipseCenter3Points::preparePreview(){
     switch(getStatus()) {
     case SetPoint1:
     {
-        RS_Circle c(preview,cData);
+		RS_Circle c(preview.get(), *cData);
         valid= c.createFromCR(points.get(0),points.get(0).distanceTo(points.get(1)));
         if(valid){
-            cData=c.getData();
+			cData.reset(new RS_CircleData(c.getData()));
         }
 
     }
@@ -148,10 +144,10 @@ bool RS_ActionDrawEllipseCenter3Points::preparePreview(){
     case SetPoint2:
     case SetPoint3:
     {
-        RS_Ellipse e(preview,eData);
+		RS_Ellipse e(preview.get(), *eData);
         valid= e.createFromCenter3Points(points);
         if(valid){
-            eData=e.getData();
+			eData.reset(new RS_EllipseData(e.getData()));
         }
     }
         break;
@@ -177,7 +173,7 @@ void RS_ActionDrawEllipseCenter3Points::mouseReleaseEvent(QMouseEvent* e) {
 
 
 void RS_ActionDrawEllipseCenter3Points::coordinateEvent(RS_CoordinateEvent* e) {
-    if (e==NULL) {
+	if (e==nullptr) {
         return;
     }
     RS_Vector mouse = e->getCoordinate();
@@ -220,7 +216,7 @@ void RS_ActionDrawEllipseCenter3Points::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
     if (checkCommand("help", c)) {
-        if (RS_DIALOGFACTORY!=NULL) {
+        if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                              + getAvailableCommands().join(", "));
         }
@@ -231,7 +227,7 @@ void RS_ActionDrawEllipseCenter3Points::commandEvent(RS_CommandEvent* e) {
     case SetFocus1: {
             bool ok;
             double m = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 ratio = m / major.magnitude();
                 if (!isArc) {
                     trigger();
@@ -239,7 +235,7 @@ void RS_ActionDrawEllipseCenter3Points::commandEvent(RS_CommandEvent* e) {
                     setStatus(SetAngle1);
                 }
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+                if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
@@ -249,11 +245,11 @@ void RS_ActionDrawEllipseCenter3Points::commandEvent(RS_CommandEvent* e) {
     case SetAngle1: {
             bool ok;
             double a = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 angle1 = RS_Math::deg2rad(a);
                 setStatus(SetAngle2);
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+                if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
@@ -263,11 +259,11 @@ void RS_ActionDrawEllipseCenter3Points::commandEvent(RS_CommandEvent* e) {
     case SetAngle2: {
             bool ok;
             double a = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 angle2 = RS_Math::deg2rad(a);
                 trigger();
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+                if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
@@ -289,7 +285,7 @@ QStringList RS_ActionDrawEllipseCenter3Points::getAvailableCommands() {
 
 
 void RS_ActionDrawEllipseCenter3Points::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetCenter:
             RS_DIALOGFACTORY->updateMouseWidget(tr("Specify the center of ellipse"),
@@ -311,26 +307,14 @@ void RS_ActionDrawEllipseCenter3Points::updateMouseButtonHints() {
             break;
 
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+            RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
 }
 
-
-
 void RS_ActionDrawEllipseCenter3Points::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawEllipseCenter3Points::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
 
 // EOF

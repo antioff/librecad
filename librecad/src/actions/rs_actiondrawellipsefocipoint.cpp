@@ -26,6 +26,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
+#include "rs_ellipse.h"
+#include "rs_coordinateevent.h"
+#include "rs_math.h"
 
 /**
  * Constructor.
@@ -39,20 +42,16 @@ RS_ActionDrawEllipseFociPoint::RS_ActionDrawEllipseFociPoint(
           focus1(false),
           focus2(false),
           point(false)
-{//nothing
-
+{
+	actionType=RS2::ActionDrawEllipseFociPoint;
 }
 
-
-
-RS_ActionDrawEllipseFociPoint::~RS_ActionDrawEllipseFociPoint() {}
 
 
 QAction* RS_ActionDrawEllipseFociPoint::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     QAction* action;
 
-    action = new QAction(tr("Ellipse &Foci Point"), NULL);
-    action->setIcon(QIcon(":/extui/ellipsefocipoint.png"));
+	action = new QAction(QIcon(":/extui/ellipsefocipoint.png"), tr("Ellipse &Foci Point"), NULL);
     return action;
 }
 
@@ -81,7 +80,7 @@ void RS_ActionDrawEllipseFociPoint::trigger() {
     container->addEntity(ellipse);
 
     // upd. undo list:
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
         document->addUndoable(ellipse);
         document->endUndoCycle();
@@ -117,7 +116,7 @@ void RS_ActionDrawEllipseFociPoint::mouseMoveEvent(QMouseEvent* e) {
                               major*d,
                               sqrt(d*d-c*c)/d,
                               0., 0.,false);
-            preview->addEntity(new RS_Ellipse(preview, ed));
+			preview->addEntity(new RS_Ellipse(preview.get(), ed));
             drawPreview();
         }
         break;
@@ -187,75 +186,37 @@ void RS_ActionDrawEllipseFociPoint::coordinateEvent(RS_CoordinateEvent* e) {
     }
 }
 
-//fixme, support command line
-
 void RS_ActionDrawEllipseFociPoint::commandEvent(RS_CommandEvent* e) {
-    QString cmd = e->getCommand().toLower();
+	QString cmd = e->getCommand().toLower();
 
-    if (checkCommand("help", cmd)) {
-        if (RS_DIALOGFACTORY!=NULL) {
-            RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
-                                             + getAvailableCommands().join(", "));
-        }
-        return;
-    }
+	if (checkCommand("help", cmd)) {
+		if (RS_DIALOGFACTORY) {
+			RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
+											 + getAvailableCommands().join(": ")+
+											 tr("specify a point on ellipse, or total distance to foci")
+											 );
+		}
+		e->accept();
+		return;
+	}
 
-    switch (getStatus()) {
-    //    case SetFocus1: {
-    //            bool ok;
-    //            double m = RS_Math::eval(c, &ok);
-    //            if (ok==true) {
-    //                ratio = m / major.magnitude();
-    //                if (!isArc) {
-    //                    trigger();
-    //                } else {
-    //                    setStatus(SetAngle1);
-    //                }
-    //            } else {
-    //                if (RS_DIALOGFACTORY!=NULL) {
-    //                    RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
-    //                }
-    //            }
-    //        }
-    //        break;
+	if(getStatus()==SetPoint){
+		bool ok;
+		double a = RS_Math::eval(cmd, &ok);
+		if (ok) {
+			d=0.5*fabs(a);
+			if (d > c + RS_TOLERANCE) {
+				trigger();
+			}else{
+				RS_DIALOGFACTORY->commandMessage(tr("Total distance %1 is smaller than distance between foci").arg(fabs(a)));
+			}
+		} else {
+			if (RS_DIALOGFACTORY) {
+				RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
+			}
+		}
 
-    //    case SetFocus2: {
-    //            bool ok;
-    //            double a = RS_Math::eval(c, &ok);
-    //            if (ok==true) {
-    //                angle1 = RS_Math::deg2rad(a);
-    //                setStatus(SetAngle2);
-    //            } else {
-    //                if (RS_DIALOGFACTORY!=NULL) {
-    //                    RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
-    //                }
-    //            }
-    //        }
-    //        break;
-
-    case SetPoint: {
-        bool ok;
-        double a = RS_Math::eval(cmd, &ok);
-        if (ok) {
-            e->accept();
-//            std::cout<<"e->isAccepted()="<<e->isAccepted()<<std::endl;
-            d=0.5*fabs(a);
-            if (d > c + RS_TOLERANCE) {
-                trigger();
-            }else{
-                RS_DIALOGFACTORY->commandMessage(QString::number(fabs(a))+" is smaller than distance between foci");
-            }
-        } else {
-            if (RS_DIALOGFACTORY!=NULL) {
-                RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
-            }
-        }
-    }
-        break;
-
-    default:
-        break;
-    }
+	}
 }
 
 
@@ -267,7 +228,7 @@ QStringList RS_ActionDrawEllipseFociPoint::getAvailableCommands() {
 
 
 void RS_ActionDrawEllipseFociPoint::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetFocus1:
             RS_DIALOGFACTORY->updateMouseWidget(tr("Specify first focus of ellipse"),
@@ -286,26 +247,14 @@ void RS_ActionDrawEllipseFociPoint::updateMouseButtonHints() {
             break;
 
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+			RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
 }
 
-
-
 void RS_ActionDrawEllipseFociPoint::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawEllipseFociPoint::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
 
 // EOF

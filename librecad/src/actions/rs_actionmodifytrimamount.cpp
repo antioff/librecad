@@ -31,18 +31,19 @@
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
 #include "rs_modification.h"
-
+#include "rs_math.h"
 
 RS_ActionModifyTrimAmount::RS_ActionModifyTrimAmount(
-    RS_EntityContainer& container,
-    RS_GraphicView& graphicView)
-        :RS_ActionInterface("Trim Entity by a given amount",
-                    container, graphicView) {
-
-    trimEntity = NULL;
-    trimCoord = RS_Vector(false);
-    distance = 0.0;
-    byTotal = false;
+		RS_EntityContainer& container,
+		RS_GraphicView& graphicView)
+	:RS_ActionInterface("Trim Entity by a given amount",
+						container, graphicView)
+	,trimEntity(nullptr)
+	,trimCoord(false)
+	,distance(0.0)
+	,byTotal(false)
+{
+	actionType=RS2::ActionModifyTrimAmount;
 }
 
 QAction* RS_ActionModifyTrimAmount::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -67,7 +68,7 @@ void RS_ActionModifyTrimAmount::trigger() {
 
     RS_DEBUG->print("RS_ActionModifyTrimAmount::trigger()");
 
-    if (trimEntity!=NULL && trimEntity->isAtomic()) {
+    if (trimEntity && trimEntity->isAtomic()) {
 
         RS_Modification m(*container, graphicView);
         double d;
@@ -97,7 +98,7 @@ void RS_ActionModifyTrimAmount::mouseReleaseEvent(QMouseEvent* e) {
     if (e->button()==Qt::LeftButton) {
         switch (getStatus()) {
         case ChooseTrimEntity:
-            if (trimEntity!=NULL && trimEntity->isAtomic()) {
+            if (trimEntity && trimEntity->isAtomic()) {
                 trigger();
             } else {
                 if (trimEntity==NULL) {
@@ -193,7 +194,7 @@ void RS_ActionModifyTrimAmount::updateMouseButtonHints() {
             tr("Back"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -203,14 +204,5 @@ void RS_ActionModifyTrimAmount::updateMouseButtonHints() {
 void RS_ActionModifyTrimAmount::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionModifyTrimAmount::updateToolBar() {
-//    //not needed any more with new snap
-//    return;
-//    RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarModify);
-//}
-
 
 // EOF

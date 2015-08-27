@@ -24,47 +24,50 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawlineparallelthrough.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_creation.h"
 #include "rs_commandevent.h"
-
-
+#include "rs_coordinateevent.h"
 
 RS_ActionDrawLineParallelThrough::RS_ActionDrawLineParallelThrough(
     RS_EntityContainer& container,
     RS_GraphicView& graphicView)
-        :RS_PreviewActionInterface("Draw Parallels", container, graphicView) {
-
-    parallel = NULL;
-    entity = NULL;
-    distance = 1.0;
-    number = 1;
-    coord = RS_Vector(false);
+		:RS_PreviewActionInterface("Draw Parallels", container, graphicView)
+		,coord(false)
+{
+	actionType=RS2::ActionDrawLineParallelThrough;
+	m_SnapDistance=1.;
 }
 
 
 QAction* RS_ActionDrawLineParallelThrough::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
-        // tr("Par&allel through point"),
-    QAction* action = new QAction(tr("Parallel through point"), NULL);
-        action->setIcon(QIcon(":/extui/linesparathrough.png"));
-    //action->zetStatusTip(tr("Draw parallel through a given point"));
+	QAction* action = new QAction(QIcon(":/extui/linesparathrough.png"), tr("Parallel through point"), NULL);
     return action;
+}
+
+void RS_ActionDrawLineParallelThrough::finish(bool updateTB){
+	if(entity){
+		entity->setHighlighted(false);
+		graphicView->drawEntity(entity);
+		entity=nullptr;
+	}
+	RS_PreviewActionInterface::finish(updateTB);
 }
 
 void RS_ActionDrawLineParallelThrough::trigger() {
     RS_PreviewActionInterface::trigger();
 
-    if (entity!=NULL) {
+    if (entity) {
         RS_Creation creation(container, graphicView);
         RS_Entity* e = creation.createParallelThrough(coord,
                        number,
                        entity);
 
-        if (e==NULL) {
+		if (!e) {
             RS_DEBUG->print("RS_ActionDrawLineParallelThrough::trigger:"
                             " No parallels added\n");
         }
@@ -97,7 +100,7 @@ void RS_ActionDrawLineParallelThrough::mouseMoveEvent(QMouseEvent* e) {
             //                  graphicView->toGraphY(e->y()));
             deletePreview();
 
-            RS_Creation creation(preview, NULL, false);
+			RS_Creation creation(preview.get(), NULL, false);
             creation.createParallelThrough(coord,
                                            number,
                                            entity);
@@ -120,7 +123,7 @@ void RS_ActionDrawLineParallelThrough::mouseReleaseEvent(QMouseEvent* e) {
         switch (getStatus()) {
         case SetEntity:
             entity = catchEntity(e, RS2::ResolveAll);
-            if (entity!=NULL) {
+            if (entity) {
                 entity->setHighlighted(true);
                 graphicView->drawEntity(entity);
                 setStatus(SetPos);
@@ -136,7 +139,7 @@ void RS_ActionDrawLineParallelThrough::mouseReleaseEvent(QMouseEvent* e) {
         }
     } else if (e->button()==Qt::RightButton) {
         deletePreview();
-        if (entity!=NULL) {
+        if (entity) {
             entity->setHighlighted(false);
             graphicView->drawEntity(entity);
             entity=NULL;
@@ -148,7 +151,7 @@ void RS_ActionDrawLineParallelThrough::mouseReleaseEvent(QMouseEvent* e) {
 
 
 void RS_ActionDrawLineParallelThrough::coordinateEvent(RS_CoordinateEvent* e) {
-    if (e==NULL) {
+	if (!e) {
         return;
     }
 
@@ -183,7 +186,7 @@ void RS_ActionDrawLineParallelThrough::updateMouseButtonHints() {
         break;
 
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -274,14 +277,12 @@ void RS_ActionDrawLineParallelThrough::updateMouseCursor() {
 }
 
 
+int RS_ActionDrawLineParallelThrough::getNumber() const{
+	return number;
+}
 
-//void RS_ActionDrawLineParallelThrough::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
-
+void RS_ActionDrawLineParallelThrough::setNumber(int n) {
+	number = n;
+}
 
 // EOF

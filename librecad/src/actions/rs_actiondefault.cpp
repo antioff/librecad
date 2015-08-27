@@ -48,20 +48,14 @@ RS_ActionDefault::RS_ActionDefault(RS_EntityContainer& container,
 {
 
     RS_DEBUG->print("RS_ActionDefault::RS_ActionDefault");
+	actionType=RS2::ActionDefault;
     RS_DEBUG->print("RS_ActionDefault::RS_ActionDefault: OK");
 }
 
 
-
-RS_ActionDefault::~RS_ActionDefault() {
-}
-
-
-
 QAction* RS_ActionDefault::createGUIAction(RS2::ActionType /*type*/,
                                            QObject* /*parent*/) {
-
-    return NULL;
+	return nullptr;
 }
 
 
@@ -81,13 +75,6 @@ void RS_ActionDefault::init(int status) {
     RS_DEBUG->print("RS_ActionDefault::init: OK");
 }
 
-
-
-void RS_ActionDefault::trigger() {
-    RS_PreviewActionInterface::trigger();
-
-}
-
 void RS_ActionDefault::keyPressEvent(QKeyEvent* e) {
     //        std::cout<<"RS_ActionDefault::keyPressEvent(): begin"<<std::endl;
     switch(e->key()){
@@ -95,6 +82,7 @@ void RS_ActionDefault::keyPressEvent(QKeyEvent* e) {
         restrBak = snapMode.restriction;
         setSnapRestriction(RS2::RestrictOrthogonal);
         e->accept();
+		break; //avoid clearing command line at shift key
         //cleanup default action, issue#285
     case Qt::Key_Escape:
         //        std::cout<<"RS_ActionDefault::keyPressEvent(): Qt::Key_Escape"<<std::endl;
@@ -145,7 +133,7 @@ void RS_ActionDefault::mouseMoveEvent(QMouseEvent* e) {
             else {
                 // test for an entity to drag:
                 RS_Entity* en = catchEntity(v1);
-                if (en!=NULL && en->isSelected()) {
+				if (en && en->isSelected()) {
                     RS_DEBUG->print("RS_ActionDefault::mouseMoveEvent: "
                                     "moving entity");
                     setStatus(Moving);
@@ -190,11 +178,22 @@ void RS_ActionDefault::mouseMoveEvent(QMouseEvent* e) {
 
             deletePreview();
 
-            RS_OverlayBox* ob=new RS_OverlayBox(preview, RS_OverlayBoxData(v1, v2));
+			RS_OverlayBox* ob=new RS_OverlayBox(preview.get(), RS_OverlayBoxData(v1, v2));
             preview->addEntity(ob);
 
             drawPreview();
         }
+        break;
+    case Panning:
+    {
+        RS_Vector const vTarget(e->x(), e->y());
+        RS_Vector const v01=vTarget - v1;
+        if(v01.squared()>=64.){
+            graphicView->zoomPan((int) v01.x, (int) v01.y);
+            v1=vTarget;
+        }
+    }
+        break;
 
     default:
         break;
@@ -207,8 +206,16 @@ void RS_ActionDefault::mousePressEvent(QMouseEvent* e) {
     if (e->button()==Qt::LeftButton) {
         switch (getStatus()) {
         case Neutral:
-            v1 = graphicView->toGraph(e->x(), e->y());
-            setStatus(Dragging);
+        {
+            auto const m=e->modifiers();
+            if(m & (Qt::ControlModifier|Qt::MetaModifier)){
+                v1 = RS_Vector(e->x(), e->y());
+                setStatus(Panning);
+            } else {
+                v1 = graphicView->toGraph(e->x(), e->y());
+                setStatus(Dragging);
+            }
+        }
             break;
 
         case Moving: {
@@ -267,7 +274,7 @@ void RS_ActionDefault::mouseReleaseEvent(QMouseEvent* e) {
             // select single entity:
             RS_Entity* en = catchEntity(e);
 
-            if (en!=NULL) {
+			if (en) {
                 deletePreview();
 
                 RS_Selection s(*container, graphicView);
@@ -306,6 +313,9 @@ void RS_ActionDefault::mouseReleaseEvent(QMouseEvent* e) {
         }
             break;
 
+        case Panning:
+            setStatus(Neutral);
+            break;
 
         default:
             break;
@@ -313,6 +323,7 @@ void RS_ActionDefault::mouseReleaseEvent(QMouseEvent* e) {
         }
     } else if (e->button()==Qt::RightButton) {
         //cleanup
+		RS_DIALOGFACTORY->requestPreviousToolBar();
         setStatus(Neutral);
         e->accept();
     }
@@ -348,14 +359,14 @@ QStringList RS_ActionDefault::getAvailableCommands() {
 void RS_ActionDefault::updateMouseButtonHints() {
     switch (getStatus()) {
     case Neutral:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     case SetCorner2:
         RS_DIALOGFACTORY->updateMouseWidget(tr("Choose second edge"),
                                             tr("Back"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -369,29 +380,12 @@ void RS_ActionDefault::updateMouseCursor() {
     case MovingRef:
         graphicView->setMouseCursor(RS2::SelectCursor);
         break;
+    case Panning:
+        graphicView->setMouseCursor(RS2::ClosedHandCursor);
+        break;
     default:
         break;
     }
 }
-
-
-
-//void RS_ActionDefault::updateToolBar() {
-//    //not needed any more
-//    return;
-//    //RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarMain);
-//        switch (getStatus()) {
-//        case Neutral:
-//                // would switch back to main in edit / measure / .. modes
-//                //RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarMain);
-//                break;
-//        case Moving:
-//        case MovingRef:
-//                RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-//                break;
-//        default:
-//                break;
-//        }
-//}
 
 // EOF

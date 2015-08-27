@@ -36,9 +36,10 @@ RS_ActionModifyDeleteQuick::RS_ActionModifyDeleteQuick(
     RS_EntityContainer& container,
     RS_GraphicView& graphicView)
         :RS_ActionInterface("Quick Delete Entities",
-                    container, graphicView) {
-
-    en = NULL;
+					container, graphicView)
+		,en(nullptr)
+{
+	actionType=RS2::ActionModifyDeleteQuick;
 }
 
 
@@ -59,10 +60,10 @@ void RS_ActionModifyDeleteQuick::trigger() {
 
     RS_DEBUG->print("RS_ActionModifyDeleteQuick::trigger()");
 
-    if (en!=NULL) {
+    if (en) {
         RS_DEBUG->print("Entity found");
         RS_EntityContainer* parent = en->getParent();
-        if (parent!=NULL) {
+        if (parent) {
             en->setSelected(false);
             graphicView->deleteEntity(en);
             en->changeUndoState();
@@ -101,7 +102,7 @@ void RS_ActionModifyDeleteQuick::updateMouseButtonHints() {
                                        tr("Cancel"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }

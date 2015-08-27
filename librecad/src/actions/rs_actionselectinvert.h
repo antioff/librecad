@@ -40,13 +40,9 @@ class RS_ActionSelectInvert : public RS_ActionInterface {
 public:
     RS_ActionSelectInvert(RS_EntityContainer& container,
                        RS_GraphicView& graphicView);
-    ~RS_ActionSelectInvert() {}
+	~RS_ActionSelectInvert()=default;
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
-
-	virtual RS2::ActionType rtti() {
-		return RS2::ActionSelectInvert;
-	}
 
     void init(int status);
     virtual void trigger();

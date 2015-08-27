@@ -36,11 +36,9 @@ RS_ActionBlocksExplode::RS_ActionBlocksExplode(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Blocks Explode",
                            container, graphicView) {
+	actionType=RS2::ActionBlocksExplode;
 }
 
-
-
-RS_ActionBlocksExplode::~RS_ActionBlocksExplode() {}
 
 
 QAction* RS_ActionBlocksExplode::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {

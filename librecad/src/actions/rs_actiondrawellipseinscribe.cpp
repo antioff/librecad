@@ -20,12 +20,14 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actiondrawellipseinscribe.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
+#include "rs_ellipse.h"
+#include "rs_line.h"
 
 /**
  * Constructor.
@@ -35,24 +37,30 @@ RS_ActionDrawEllipseInscribe::RS_ActionDrawEllipseInscribe(
     RS_EntityContainer& container,
     RS_GraphicView& graphicView)
         :RS_PreviewActionInterface("Draw ellipse inscribed",
-                           container, graphicView),
-          eData(RS_Vector(0.,0.),RS_Vector(1.,0),1.,0.,0.,false)
+						   container, graphicView)
+		,eData(new RS_EllipseData())
 {
+	actionType=RS2::ActionDrawEllipseInscribe;
 }
 
-
-
-RS_ActionDrawEllipseInscribe::~RS_ActionDrawEllipseInscribe() {
-
-}
-
+RS_ActionDrawEllipseInscribe::~RS_ActionDrawEllipseInscribe(){}
 
 QAction* RS_ActionDrawEllipseInscribe::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     QAction* action;
 
-    action = new QAction(tr("Ellipse &Inscribed"), NULL);
-    action->setIcon(QIcon(":/extui/ellipseinscribed.png"));
+	action = new QAction(QIcon(":/extui/ellipseinscribed.png"), tr("Ellipse &Inscribed"), nullptr);
     return action;
+}
+
+void RS_ActionDrawEllipseInscribe::clearLines(bool checkStatus)
+{
+	while(lines.size() ){
+		if(checkStatus && (int) lines.size()<=getStatus() )
+			break;
+		lines.back()->setHighlighted(false);
+		graphicView->drawEntity(lines.back());
+		lines.pop_back();
+	}
 }
 
 void RS_ActionDrawEllipseInscribe::init(int status) {
@@ -60,19 +68,11 @@ void RS_ActionDrawEllipseInscribe::init(int status) {
     if(status>=0) {
         RS_Snapper::suspend();
     }
-    if (status==SetLine1) {
-        lines.clear();
-    }
+	clearLines(true);
 }
 
 void RS_ActionDrawEllipseInscribe::finish(bool updateTB){
-    if(lines.size()>0){
-        for(int i=0;i<lines.size();i++) {
-            if(lines.at(i) != NULL) lines.at(i)->setHighlighted(false);
-        }
-        graphicView->redraw(RS2::RedrawDrawing);
-        lines.clear();
-    }
+	clearLines(false);
     RS_PreviewActionInterface::finish(updateTB);
 }
 
@@ -81,24 +81,28 @@ void RS_ActionDrawEllipseInscribe::trigger() {
     RS_PreviewActionInterface::trigger();
 
 
-    RS_Ellipse* ellipse=new RS_Ellipse(container, eData);
+	RS_Ellipse* ellipse=new RS_Ellipse(container, *eData);
 
     deletePreview();
     container->addEntity(ellipse);
 
     // upd. undo list:
-    if (document!=NULL) {
+    if (document) {
         document->startUndoCycle();
         document->addUndoable(ellipse);
         document->endUndoCycle();
     }
 
-    for(int i=0;i<lines.size();i++) lines[i]->setHighlighted(false);
-    graphicView->redraw(RS2::RedrawDrawing);
+	for(RS_Line*const p: lines) {
+		if(!p) continue;
+		p->setHighlighted(false);
+		graphicView->drawEntity(p);
+
+	}
     drawSnapper();
 
-    lines.clear();
-    setStatus(SetLine1);
+	clearLines(false);
+	setStatus(SetLine1);
 
     RS_DEBUG->print("RS_ActionDrawEllipse4Line::trigger():"
                     " entity added: %d", ellipse->getId());
@@ -111,32 +115,24 @@ void RS_ActionDrawEllipseInscribe::mouseMoveEvent(QMouseEvent* e) {
 
     if(getStatus() == SetLine4) {
         RS_Entity*  en = catchEntity(e, RS2::EntityLine, RS2::ResolveAll);
-        if(en == NULL) return;
+        if(!en) return;
         if(!(en->isVisible() && en->rtti()== RS2::EntityLine)) return;
-        for(int i=0;i<3;i++) {
-            if(en->getId() == lines[i]->getId()) return; //do not pull in the same line again
+        for(auto p: lines){
+            if(en == p) return; //do not pull in the same line again
         }
-        if(en->getParent() != NULL) {
-            if ( en->getParent()->rtti() == RS2::EntityInsert         /**Insert*/
-                 || en->getParent()->rtti() == RS2::EntitySpline
-                 || en->getParent()->rtti() == RS2::EntityMText        /**< Text 15*/
-                 || en->getParent()->rtti() == RS2::EntityText         /**< Text 15*/
-                 || en->getParent()->rtti() == RS2::EntityDimAligned   /**< Aligned Dimension */
-                 || en->getParent()->rtti() == RS2::EntityDimLinear    /**< Linear Dimension */
-                 || en->getParent()->rtti() == RS2::EntityDimRadial    /**< Radial Dimension */
-                 || en->getParent()->rtti() == RS2::EntityDimDiametric /**< Diametric Dimension */
-                 || en->getParent()->rtti() == RS2::EntityDimAngular   /**< Angular Dimension */
-                 || en->getParent()->rtti() == RS2::EntityDimLeader    /**< Leader Dimension */
-                 ){
+
+        if(en->getParent() && en->getParent()->ignoredOnModification()){
                 return;
             }
-        }
-        lines.resize(3);
-        lines.push_back(static_cast<RS_Line*>(en));
-//        lines[getStatus()]=static_cast<RS_Line*>(en);
-        if(preparePreview()) {
-            deletePreview();
-            RS_Ellipse* e=new RS_Ellipse(preview, eData);
+
+		deletePreview();
+
+		clearLines(true);
+		lines.push_back(static_cast<RS_Line*>(en));
+		if(preparePreview()) {
+			lines.back()->setHighlighted(true);
+			graphicView->drawEntity(lines.back());
+			RS_Ellipse* e=new RS_Ellipse(preview.get(), *eData);
             preview->addEntity(e);
             drawPreview();
         }
@@ -149,10 +145,10 @@ void RS_ActionDrawEllipseInscribe::mouseMoveEvent(QMouseEvent* e) {
 bool RS_ActionDrawEllipseInscribe::preparePreview(){
     valid=false;
     if(getStatus() == SetLine4) {
-        RS_Ellipse e(preview,eData);
+		RS_Ellipse e(preview.get(), RS_EllipseData());
         valid= e.createInscribeQuadrilateral(lines);
         if(valid){
-            eData=e.getData();
+			eData.reset(new RS_EllipseData(e.getData()));
         }else if( RS_DIALOGFACTORY){
             RS_DIALOGFACTORY->commandMessage(tr("Can not determine uniquely an ellipse"));
         }
@@ -163,40 +159,26 @@ bool RS_ActionDrawEllipseInscribe::preparePreview(){
 void RS_ActionDrawEllipseInscribe::mouseReleaseEvent(QMouseEvent* e) {
     // Proceed to next status
     if (e->button()==Qt::LeftButton) {
-        if (e==NULL) {
-            return;
-        }
+        if (!e) return;
         RS_Entity*  en = catchEntity(e, RS2::EntityLine, RS2::ResolveAll);
-        if(en == NULL) return;
+        if(!en) return;
         if(!(en->isVisible() && en->rtti()== RS2::EntityLine)) return;
         for(int i=0;i<getStatus();i++) {
             if(en->getId() == lines[i]->getId()) return; //do not pull in the same line again
         }
-        if(en->getParent() != NULL) {
-            if ( en->getParent()->rtti() == RS2::EntityInsert         /**Insert*/
-                    || en->getParent()->rtti() == RS2::EntitySpline
-                    || en->getParent()->rtti() == RS2::EntityMText        /**< Text 15*/
-                    || en->getParent()->rtti() == RS2::EntityText         /**< Text 15*/
-                    || en->getParent()->rtti() == RS2::EntityDimAligned   /**< Aligned Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimLinear    /**< Linear Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimRadial    /**< Radial Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimDiametric /**< Diametric Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimAngular   /**< Angular Dimension */
-                    || en->getParent()->rtti() == RS2::EntityDimLeader    /**< Leader Dimension */
-                    ){
-                return;
+        if(en->getParent()) {
+			if ( en->getParent()->ignoredOnModification()) return;
         }
-        }
-        lines.resize(getStatus());
-        lines.push_back(static_cast<RS_Line*>(en));
+		clearLines(true);
+		lines.push_back(static_cast<RS_Line*>(en));
 
         switch (getStatus()) {
         case SetLine1:
         case SetLine2:
         case SetLine3:
             en->setHighlighted(true);
-            setStatus(getStatus()+1);
-            graphicView->redraw(RS2::RedrawDrawing);
+			graphicView->drawEntity(en);
+			setStatus(getStatus()+1);
             break;
         case SetLine4:
             if( preparePreview()) {
@@ -209,11 +191,11 @@ void RS_ActionDrawEllipseInscribe::mouseReleaseEvent(QMouseEvent* e) {
     } else if (e->button()==Qt::RightButton) {
         // Return to last status:
         if(getStatus()>0){
-            lines[getStatus()-1]->setHighlighted(false);
+			clearLines(true);
+			lines.back()->setHighlighted(false);
+			graphicView->drawEntity(lines.back());
             lines.pop_back();
-            graphicView->redraw(RS2::RedrawDrawing);
             deletePreview();
-
         }
         init(getStatus()-1);
     }
@@ -231,7 +213,7 @@ void RS_ActionDrawEllipse4Line::commandEvent(RS_CommandEvent* e) {
     QString c = e->getCommand().toLower();
 
     if (checkCommand("help", c)) {
-        if (RS_DIALOGFACTORY!=NULL) {
+		if (RS_DIALOGFACTORY) {
             RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                              + getAvailableCommands().join(", "));
         }
@@ -242,7 +224,7 @@ void RS_ActionDrawEllipse4Line::commandEvent(RS_CommandEvent* e) {
     case SetFocus1: {
             bool ok;
             double m = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 ratio = m / major.magnitude();
                 if (!isArc) {
                     trigger();
@@ -250,7 +232,7 @@ void RS_ActionDrawEllipse4Line::commandEvent(RS_CommandEvent* e) {
                     setStatus(SetAngle1);
                 }
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+				if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
@@ -260,11 +242,11 @@ void RS_ActionDrawEllipse4Line::commandEvent(RS_CommandEvent* e) {
     case SetAngle1: {
             bool ok;
             double a = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 angle1 = RS_Math::deg2rad(a);
                 setStatus(SetAngle2);
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+				if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
@@ -274,11 +256,11 @@ void RS_ActionDrawEllipse4Line::commandEvent(RS_CommandEvent* e) {
     case SetAngle2: {
             bool ok;
             double a = RS_Math::eval(c, &ok);
-            if (ok==true) {
+            if (ok) {
                 angle2 = RS_Math::deg2rad(a);
                 trigger();
             } else {
-                if (RS_DIALOGFACTORY!=NULL) {
+				if (RS_DIALOGFACTORY) {
                     RS_DIALOGFACTORY->commandMessage(tr("Not a valid expression"));
                 }
             }
@@ -300,7 +282,7 @@ QStringList RS_ActionDrawEllipseInscribe::getAvailableCommands() {
 
 
 void RS_ActionDrawEllipseInscribe::updateMouseButtonHints() {
-    if (RS_DIALOGFACTORY!=NULL) {
+    if (RS_DIALOGFACTORY) {
         switch (getStatus()) {
         case SetLine1:
             RS_DIALOGFACTORY->updateMouseWidget(tr("Specify the first line"),
@@ -323,26 +305,14 @@ void RS_ActionDrawEllipseInscribe::updateMouseButtonHints() {
             break;
 
         default:
-            RS_DIALOGFACTORY->updateMouseWidget("", "");
+            RS_DIALOGFACTORY->updateMouseWidget();
             break;
         }
     }
 }
 
-
-
 void RS_ActionDrawEllipseInscribe::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionDrawEllipseInscribe::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
 
 // EOF

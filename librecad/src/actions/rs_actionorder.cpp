@@ -36,8 +36,10 @@
 RS_ActionOrder::RS_ActionOrder(RS_EntityContainer& container,
         RS_GraphicView& graphicView, RS2::ActionType type)
         :RS_PreviewActionInterface("Sort Entities",
-                           container, graphicView) {
-    orderType = type;
+						   container, graphicView)
+		,orderType(type)
+{
+	actionType=RS2::ActionOrderBottom;
 }
 
 
@@ -83,14 +85,13 @@ void RS_ActionOrder::trigger() {
     RS_DEBUG->print("RS_ActionOrder::trigger()");
 
     QList<RS_Entity *> entList;
-    int index = -1;
-    for (RS_Entity* e=container->firstEntity();
-            e!=NULL; e=container->nextEntity()) {
+	int index = -1;
+	for(auto e: *container){
         if (e->isSelected())
             entList.append(e);
     }
 
-    if (targetEntity!=NULL) {
+    if (targetEntity) {
         targetEntity->setHighlighted(false);
         graphicView->drawEntity(targetEntity);
 
@@ -159,7 +160,7 @@ void RS_ActionOrder::mouseReleaseEvent(QMouseEvent* e) {
         }
     } else if (e->button()==Qt::RightButton) {
         deleteSnapper();
-        if (targetEntity!=NULL) {
+        if (targetEntity) {
             targetEntity->setHighlighted(false);
             graphicView->drawEntity(targetEntity);
                 graphicView->redraw();
@@ -176,7 +177,7 @@ void RS_ActionOrder::updateMouseButtonHints() {
                                             tr("Cancel"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }

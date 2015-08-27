@@ -49,7 +49,7 @@ public:
 public:
     RS_ActionDrawHatch(RS_EntityContainer& container,
                       RS_GraphicView& graphicView);
-    ~RS_ActionDrawHatch() {}
+    ~RS_ActionDrawHatch() = default;
 	
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 
@@ -59,10 +59,7 @@ public:
     virtual void mouseReleaseEvent(QMouseEvent* e);
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-    virtual void updateToolBar();
-    void setShowArea(bool s){
-        m_bShowArea=s;
-    }
+	void setShowArea(bool s);
 
 private:
     RS_HatchData data;

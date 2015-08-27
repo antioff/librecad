@@ -24,12 +24,18 @@
 **
 **********************************************************************/
 
-#include "rs_actiondimdiametric.h"
-
 #include <QAction>
+#include "rs_actiondimdiametric.h"
+#include "rs_dimdiametric.h"
+
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
+#include "rs_arc.h"
+#include "rs_circle.h"
+#include "rs_line.h"
+#include "rs_coordinateevent.h"
+#include "rs_math.h"
 
 
 RS_ActionDimDiametric::RS_ActionDimDiametric(
@@ -37,9 +43,11 @@ RS_ActionDimDiametric::RS_ActionDimDiametric(
     RS_GraphicView& graphicView)
         :RS_ActionDimension("Draw Diametric Dimensions",
                     container, graphicView) {
+	actionType=RS2::ActionDimDiametric;
     reset();
 }
 
+RS_ActionDimDiametric::~RS_ActionDimDiametric(){}
 
 QAction* RS_ActionDimDiametric::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
 	// tr("Diametric")
@@ -52,8 +60,9 @@ QAction* RS_ActionDimDiametric::createGUIAction(RS2::ActionType /*type*/, QObjec
 void RS_ActionDimDiametric::reset() {
     RS_ActionDimension::reset();
 
-    edata = RS_DimDiametricData(RS_Vector(false),
-                                0.0);
+	edata.reset(new RS_DimDiametricData(RS_Vector(false),
+								0.0)
+				);
     entity = NULL;
     pos = RS_Vector(false);
     RS_DIALOGFACTORY->requestOptions(this, true, true);
@@ -65,12 +74,12 @@ void RS_ActionDimDiametric::trigger() {
     RS_PreviewActionInterface::trigger();
 
     preparePreview();
-    if (entity!=NULL) {
+    if (entity) {
         RS_DimDiametric* newEntity = NULL;
 
         newEntity = new RS_DimDiametric(container,
-                                        data,
-                                        edata);
+										*data,
+										*edata);
 
         newEntity->setLayerToActive();
         newEntity->setPenToActive();
@@ -78,7 +87,7 @@ void RS_ActionDimDiametric::trigger() {
         container->addEntity(newEntity);
 
         // upd. undo list:
-        if (document!=NULL) {
+        if (document) {
             document->startUndoCycle();
             document->addUndoable(newEntity);
             document->endUndoCycle();
@@ -96,7 +105,7 @@ void RS_ActionDimDiametric::trigger() {
 
 
 void RS_ActionDimDiametric::preparePreview() {
-    if (entity!=NULL) {
+    if (entity) {
         double radius=0.0;
         RS_Vector center = RS_Vector(false);
         if (entity->rtti()==RS2::EntityArc) {
@@ -108,11 +117,11 @@ void RS_ActionDimDiametric::preparePreview() {
         }
         double angle = center.angleTo(pos);
 
-        data.definitionPoint.setPolar(radius, angle+M_PI);
-        data.definitionPoint += center;
+		data->definitionPoint.setPolar(radius, angle+M_PI);
+		data->definitionPoint += center;
 
-        edata.definitionPoint.setPolar(radius, angle);
-        edata.definitionPoint += center;
+		edata->definitionPoint.setPolar(radius, angle);
+		edata->definitionPoint += center;
     }
 }
 
@@ -130,11 +139,11 @@ void RS_ActionDimDiametric::mouseMoveEvent(QMouseEvent* e) {
         break;
 
     case SetPos:
-        if (entity!=NULL) {
+        if (entity) {
             pos = snapPoint(e);
 
             preparePreview();
-            RS_DimDiametric* d = new RS_DimDiametric(preview, data, edata);
+			RS_DimDiametric* d = new RS_DimDiametric(preview.get(), *data, *edata);
 
             deletePreview();
             preview->addEntity(d);
@@ -158,7 +167,7 @@ void RS_ActionDimDiametric::mouseReleaseEvent(QMouseEvent* e) {
         switch (getStatus()) {
         case SetEntity: {
                 RS_Entity* en = catchEntity(e, RS2::ResolveAll);
-                if (en!=NULL) {
+                if (en) {
                     if (en->rtti()==RS2::EntityArc ||
                             en->rtti()==RS2::EntityCircle) {
 
@@ -248,9 +257,9 @@ void RS_ActionDimDiametric::commandEvent(RS_CommandEvent* e) {
     if (getStatus()==SetPos) {
         bool ok;
         double a = RS_Math::eval(c, &ok);
-        if (ok==true) {
+		if (ok) {
             pos.setPolar(1.0, RS_Math::deg2rad(a));
-            pos += data.definitionPoint;
+			pos += data->definitionPoint;
             trigger();
             reset();
             setStatus(SetEntity);
@@ -294,7 +303,7 @@ void RS_ActionDimDiametric::updateMouseButtonHints() {
         RS_DIALOGFACTORY->updateMouseWidget(tr("Enter dimension text:"), "");
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }

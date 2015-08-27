@@ -27,11 +27,12 @@
 #include "rs_actionprintpreview.h"
 
 #include <QAction>
-#include <QDebug>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_graphic.h"
 #include "rs_commandevent.h"
+#include "rs_coordinateevent.h"
+#include "rs_math.h"
 
 /**
  * Constructor.
@@ -43,13 +44,8 @@ RS_ActionPrintPreview::RS_ActionPrintPreview(RS_EntityContainer& container,
     ,m_bPaperOffset(false)
 {
     showOptions();
+	actionType=RS2::ActionFilePrintPreview;
 }
-
-
-
-RS_ActionPrintPreview::~RS_ActionPrintPreview() {
-}
-
 
 QAction* RS_ActionPrintPreview::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     // tr("Print Preview")
@@ -69,18 +65,11 @@ void RS_ActionPrintPreview::init(int status) {
     showOptions();
 }
 
-
-
-
-void RS_ActionPrintPreview::trigger() {}
-
-
-
 void RS_ActionPrintPreview::mouseMoveEvent(QMouseEvent* e) {
     switch (getStatus()) {
     case Moving:
         v2 = graphicView->toGraph(e->x(), e->y());
-        if (graphic!=NULL) {
+        if (graphic) {
             RS_Vector pinsbase = graphic->getPaperInsertionBase();
 
             double scale = graphic->getPaperScale();
@@ -134,10 +123,13 @@ void RS_ActionPrintPreview::coordinateEvent(RS_CoordinateEvent* e) {
 //    qDebug()<<"coordinateEvent= ("<<mouse.x<<", "<<mouse.y<<")";
 
     if(m_bPaperOffset) {
-        RS_DIALOGFACTORY->commandMessage(tr("Printout offset in paper coordinates by (%1, %2)").arg(mouse.x,mouse.y));
+        RS_DIALOGFACTORY->commandMessage(tr("Printout offset in paper coordinates by (%1, %2)").arg(mouse.x).arg(mouse.y));
         mouse *= graphic->getPaperScale();
     }else
-        RS_DIALOGFACTORY->commandMessage(tr("Printout offset in graph coordinates by (%1, %2)").arg(mouse.x,mouse.y));
+        RS_DIALOGFACTORY->commandMessage(tr("Printout offset in graph coordinates by (%1, %2)").arg(mouse.x).arg(mouse.y));
+
+//    RS_DIALOGFACTORY->commandMessage(tr("old insertion base (%1, %2)").arg(pinsbase.x).arg(pinsbase.y));
+//    RS_DIALOGFACTORY->commandMessage(tr("new insertion base (%1, %2)").arg((pinsbase-mouse).x).arg((pinsbase-mouse).y));
 
     graphic->setPaperInsertionBase(pinsbase-mouse);
     graphicView->redraw(RS2::RedrawGrid); // DRAW Grid also draws paper, background items
@@ -204,14 +196,14 @@ void RS_ActionPrintPreview::resume() {
 
 //printout warning in command widget
 void RS_ActionPrintPreview::printWarning(const QString& s) {
-    if(RS_DIALOGFACTORY != NULL ){
+	if(RS_DIALOGFACTORY){
         RS_DIALOGFACTORY->commandMessage(s);
     }
 }
 
 void RS_ActionPrintPreview::showOptions() {
     RS_ActionInterface::showOptions();
-    if(RS_DIALOGFACTORY != NULL && ! isFinished() ) {
+	if(RS_DIALOGFACTORY && ! isFinished() ) {
         RS_DIALOGFACTORY->requestOptions(this, true,hasOptions);
         hasOptions=true;
     }
@@ -225,11 +217,6 @@ void RS_ActionPrintPreview::hideOptions() {
     RS_DIALOGFACTORY->requestOptions(this, false);
 }
 
-
-void RS_ActionPrintPreview::updateMouseButtonHints() {}
-
-
-
 void RS_ActionPrintPreview::updateMouseCursor() {
     switch (getStatus()){
     case Moving:
@@ -240,13 +227,8 @@ void RS_ActionPrintPreview::updateMouseCursor() {
     }
 }
 
-
-
-void RS_ActionPrintPreview::updateToolBar() {}
-
-
 void RS_ActionPrintPreview::center() {
-    if (graphic!=NULL) {
+    if (graphic) {
         graphic->centerToPage();
         graphicView->zoomPage();
         graphicView->redraw();
@@ -255,7 +237,7 @@ void RS_ActionPrintPreview::center() {
 
 
 void RS_ActionPrintPreview::fit() {
-    if (graphic!=NULL) {
+    if (graphic) {
         RS_Vector&& paperSize=RS_Units::convert(graphic->getPaperSize(),
                                                 RS2::Millimeter, getUnit());
 
@@ -264,7 +246,7 @@ void RS_ActionPrintPreview::fit() {
                          " Paper is too small for fitting to page\n"
                          "Please set paper size by Menu: Edit->Current Drawing Preferences->Paper");
         //        double f0=graphic->getPaperScale();
-        if( graphic->fitToPage()==false && RS_DIALOGFACTORY!=NULL){
+        if( graphic->fitToPage()==false && RS_DIALOGFACTORY){
             RS_DIALOGFACTORY->commandMessage(
                         tr("RS_ActionPrintPreview::fit(): Invalid paper size")
                         );
@@ -279,7 +261,7 @@ void RS_ActionPrintPreview::fit() {
 }
 
 bool RS_ActionPrintPreview::setScale(double f, bool autoZoom) {
-    if (graphic!=NULL) {
+    if (graphic) {
         if( fabs(f - graphic->getPaperScale()) < RS_TOLERANCE ) return false;
         graphic->setPaperScale(f);
 //        graphic->centerToPage();
@@ -292,9 +274,9 @@ bool RS_ActionPrintPreview::setScale(double f, bool autoZoom) {
 
 
 
-double RS_ActionPrintPreview::getScale() {
+double RS_ActionPrintPreview::getScale() const{
     double ret = 1.0;
-    if (graphic!=NULL) {
+    if (graphic) {
         ret = graphic->getPaperScale();
     }
     return ret;
@@ -314,7 +296,7 @@ void RS_ActionPrintPreview::setBlackWhite(bool bw) {
 
 
 RS2::Unit RS_ActionPrintPreview::getUnit() {
-    if (graphic!=NULL) {
+    if (graphic) {
         return graphic->getUnit();
     }
     else {

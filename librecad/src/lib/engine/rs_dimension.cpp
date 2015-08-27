@@ -26,9 +26,77 @@
 
 
 #include "rs_information.h"
+#include "rs_line.h"
 #include "rs_dimension.h"
 #include "rs_solid.h"
 #include "rs_units.h"
+#include "rs_math.h"
+#include "rs_filterdxfrw.h" //for int <-> rs_color conversion
+
+RS_DimensionData::RS_DimensionData():
+	definitionPoint(false),
+	middleOfText(false),
+	valign(RS_MTextData::VABottom),
+	halign(RS_MTextData::HALeft),
+	lineSpacingStyle(RS_MTextData::Exact),
+	lineSpacingFactor(0.0),
+	text(""),
+	style(""),
+	angle(0.0)
+{}
+
+/**
+ * Constructor with initialisation.
+ *
+ * @param definitionPoint Definition point.
+ * @param middleOfText Middle point of dimension text.
+ * @param valign Vertical alignment.
+ * @param halign Horizontal alignment.
+ * @param lineSpacingStyle Line spacing style.
+ * @param lineSpacingFactor Line spacing factor.
+ * @param text Text string entered explicitly by user or null
+ *         or "<>" for the actual measurement or " " (one blank space).
+ *         for supressing the text.
+ * @param style Dimension style name.
+ * @param angle Rotation angle of dimension text away from
+ *         default orientation.
+ */
+RS_DimensionData::RS_DimensionData(const RS_Vector& _definitionPoint,
+				 const RS_Vector& _middleOfText,
+				 RS_MTextData::VAlign _valign,
+				 RS_MTextData::HAlign _halign,
+				 RS_MTextData::MTextLineSpacingStyle _lineSpacingStyle,
+				 double _lineSpacingFactor,
+				 QString _text,
+				 QString _style,
+				 double _angle):
+	definitionPoint(_definitionPoint)
+	,middleOfText(_middleOfText)
+	,valign(_valign)
+	,halign(_halign)
+	,lineSpacingStyle(_lineSpacingStyle)
+	,lineSpacingFactor(_lineSpacingFactor)
+	,text(_text)
+	,style(_style)
+	,angle(_angle)
+{
+}
+
+std::ostream& operator << (std::ostream& os,
+						   const RS_DimensionData& dd) {
+	os << "("
+	   << dd.definitionPoint<<','
+	   <<dd.middleOfText<<','
+	  <<dd.valign<<','
+	 <<dd.halign<<','
+	<<dd.lineSpacingStyle<<','
+	<<dd.lineSpacingFactor<<','
+	<<dd.text.toLatin1().data() <<','
+	<<dd.style.toLatin1().data()<<','
+	<<dd.angle
+	<< ")";
+	return os;
+}
 
 /**
  * Constructor.
@@ -38,21 +106,21 @@ RS_Dimension::RS_Dimension(RS_EntityContainer* parent,
         : RS_EntityContainer(parent), data(d) {
 }
 
-
-
-RS_Vector RS_Dimension::getNearestRef(const RS_Vector& coord,
-                                      double* dist) {
-
-    return RS_Entity::getNearestRef(coord, dist);
+RS_Vector RS_Dimension::getNearestRef( const RS_Vector& coord,
+                                       double* dist /*= nullptr*/) const
+{
+    // override the RS_EntityContainer methode
+    // use RS_Entity instead for refpoint dragging
+    return RS_Entity::getNearestRef( coord, dist);
 }
 
-
-RS_Vector RS_Dimension::getNearestSelectedRef(const RS_Vector& coord,
-        double* dist) {
-
-    return RS_Entity::getNearestSelectedRef(coord, dist);
+RS_Vector RS_Dimension::getNearestSelectedRef( const RS_Vector& coord,
+                                               double* dist /*= nullptr*/) const
+{
+    // override the RS_EntityContainer methode
+    // use RS_Entity instead for refpoint dragging
+    return RS_Entity::getNearestSelectedRef( coord, dist);
 }
-
 
 
 /**
@@ -125,9 +193,14 @@ void RS_Dimension::updateCreateDimensionLine(const RS_Vector& p1,
     // arrow angles:
     double arrowAngle1, arrowAngle2;
 
+    RS_Pen pen(getDimensionLineColor(),
+           getDimensionLineWidth(),
+           RS2::LineByBlock);
+
     // Create dimension line:
     RS_Line* dimensionLine = new RS_Line(this, RS_LineData(p1, p2));
-    dimensionLine->setPen(RS_Pen(RS2::FlagInvalid));
+    dimensionLine->setPen(pen);
+//    dimensionLine->setPen(RS_Pen(RS2::FlagInvalid));
     dimensionLine->setLayer(NULL);
     addEntity(dimensionLine);
 
@@ -157,7 +230,8 @@ if(dimtsz < 0.01) {
         arrow->shapeArrow(p1,
                           arrowAngle1,
                           arrowSize);
-        arrow->setPen(RS_Pen(RS2::FlagInvalid));
+//        arrow->setPen(RS_Pen(RS2::FlagInvalid));
+        arrow->setPen(pen);
         arrow->setLayer(NULL);
         addEntity(arrow);
     }
@@ -168,7 +242,8 @@ if(dimtsz < 0.01) {
         arrow->shapeArrow(p2,
                           arrowAngle2,
                           arrowSize);
-        arrow->setPen(RS_Pen(RS2::FlagInvalid));
+//        arrow->setPen(RS_Pen(RS2::FlagInvalid));
+        arrow->setPen(pen);
         arrow->setLayer(NULL);
         addEntity(arrow);
     }
@@ -183,7 +258,8 @@ if(dimtsz < 0.01) {
     if (arrow1) {
         // tick 1
         tick = new RS_Line(this, p1-tickVector, p1+tickVector);
-        tick->setPen(RS_Pen(RS2::FlagInvalid));
+        tick->setPen(pen);
+//        tick->setPen(RS_Pen(RS2::FlagInvalid));
         tick->setLayer(NULL);
         addEntity(tick);
     }
@@ -191,7 +267,8 @@ if(dimtsz < 0.01) {
     if (arrow2) {
         // tick 2:
         tick = new RS_Line(this, p2-tickVector, p2+tickVector);
-        tick->setPen(RS_Pen(RS2::FlagInvalid));
+        tick->setPen(pen);
+//        tick->setPen(RS_Pen(RS2::FlagInvalid));
         tick->setLayer(NULL);
         addEntity(tick);
     }
@@ -219,9 +296,9 @@ if(dimtsz < 0.01) {
             // rotate text so it's readable from the bottom or right (ISO)
             // quadrant 1 & 4
             if (corrected) {
-                distV.setPolar(dimgap + dimtxt/2.0, dimAngle1-M_PI/2.0);
+				distV.setPolar(dimgap + dimtxt/2.0, dimAngle1-M_PI_2);
             } else {
-                distV.setPolar(dimgap + dimtxt/2.0, dimAngle1+M_PI/2.0);
+				distV.setPolar(dimgap + dimtxt/2.0, dimAngle1+M_PI_2);
             }
 
             // move text away from dimension line:
@@ -240,7 +317,8 @@ if(dimtsz < 0.01) {
                            RS_MTextData::Exact,
                            1.0,
                            getLabel(),
-                           "standard",
+                           getTextStyle(),
+//                           "standard",
                            textAngle);
 
     RS_MText* text = new RS_MText(this, textData);
@@ -252,7 +330,8 @@ if(dimtsz < 0.01) {
                        +distance/2.0+dimgap, textAngle);
         text->move(distH);
     }
-    text->setPen(RS_Pen(RS2::FlagInvalid));
+    text->setPen(RS_Pen(getTextColor(), RS2::WidthByBlock, RS2::SolidLine));
+//    text->setPen(RS_Pen(RS2::FlagInvalid));
     text->setLayer(NULL);
     //horizontal text, split dimensionLine
     if (getAlignText()) {
@@ -378,6 +457,75 @@ bool RS_Dimension::getAlignText() {
 
 
 /**
+ * @return Dimension fixed length for extension lines true= fixed, false= not fixed.
+ */
+bool RS_Dimension::getFixedLengthOn() {
+    bool ret;
+    int v = getGraphicVariableInt("$DIMFXLON", 2);
+    if (v>1) {
+        addGraphicVariable("$DIMFXLON", 0, 70);
+        getGraphicVariableInt("$DIMFXLON", 0);
+    }
+    v==0 ? ret = false :ret = true;
+    return ret;
+}
+
+/**
+ * @return Dimension fixed length for extension lines.
+ */
+double RS_Dimension::getFixedLength() {
+    return getGraphicVariable("$DIMFXL", 1.0, 40);
+}
+
+
+/**
+ * @return extension line Width.
+ */
+RS2::LineWidth RS_Dimension::getExtensionLineWidth() {
+    return RS2::intToLineWidth( getGraphicVariableInt("$DIMLWE", -2) ); //default -2 (RS2::WidthByBlock)
+}
+
+
+/**
+ * @return dimension line Width.
+ */
+RS2::LineWidth RS_Dimension::getDimensionLineWidth() {
+    return RS2::intToLineWidth( getGraphicVariableInt("$DIMLWD", -2) ); //default -2 (RS2::WidthByBlock)
+}
+
+/**
+ * @return dimension line Color.
+ */
+RS_Color RS_Dimension::getDimensionLineColor() {
+    return RS_FilterDXFRW::numberToColor(getGraphicVariableInt("$DIMCLRD", 0));
+}
+
+
+/**
+ * @return extension line Color.
+ */
+RS_Color RS_Dimension::getExtensionLineColor() {
+    return RS_FilterDXFRW::numberToColor(getGraphicVariableInt("$DIMCLRE", 0));
+}
+
+
+/**
+ * @return dimension text Color.
+ */
+RS_Color RS_Dimension::getTextColor() {
+    return RS_FilterDXFRW::numberToColor(getGraphicVariableInt("$DIMCLRT", 0));
+}
+
+
+/**
+ * @return text style for dimensions.
+ */
+QString RS_Dimension::getTextStyle() {
+    return getGraphicVariableString("$DIMTXSTY", "standard");
+}
+
+
+/**
  * @return the given graphic variable or the default value given in mm
  * converted to the graphic unit.
  * If the variable is not found it is added with the given default
@@ -402,7 +550,7 @@ double RS_Dimension::getGraphicVariable(const QString& key, double defMM,
 
 
 void RS_Dimension::move(const RS_Vector& offset) {
-    data.definitionPoint.move(offset);
+	data.definitionPoint.move(offset);
     data.middleOfText.move(offset);
 }
 
@@ -410,27 +558,27 @@ void RS_Dimension::move(const RS_Vector& offset) {
 
 void RS_Dimension::rotate(const RS_Vector& center, const double& angle) {
     RS_Vector angleVector(angle);
-    data.definitionPoint.rotate(center, angleVector);
+	data.definitionPoint.rotate(center, angleVector);
     data.middleOfText.rotate(center, angleVector);
     data.angle = RS_Math::correctAngle(data.angle+angle);
 }
 
 void RS_Dimension::rotate(const RS_Vector& center, const RS_Vector& angleVector) {
-    data.definitionPoint.rotate(center, angleVector);
+	data.definitionPoint.rotate(center, angleVector);
     data.middleOfText.rotate(center, angleVector);
     data.angle = RS_Math::correctAngle(data.angle+angleVector.angle());
 }
 
 
 void RS_Dimension::scale(const RS_Vector& center, const RS_Vector& factor) {
-    data.definitionPoint.scale(center, factor);
+	data.definitionPoint.scale(center, factor);
     data.middleOfText.scale(center, factor);
 }
 
 
 
 void RS_Dimension::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
-    data.definitionPoint.mirror(axisPoint1, axisPoint2);
+	data.definitionPoint.mirror(axisPoint1, axisPoint2);
     data.middleOfText.mirror(axisPoint1, axisPoint2);
 }
 

@@ -36,17 +36,17 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
     <message>
         <location filename="../align/align.cpp" line="42"/>
         <source>first target point:</source>
-        <translation>Primer punt de destí:</translation>
+        <translation>primer punt de destí:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="44"/>
         <source>second base point:</source>
-        <translation>Segon punt d&apos;origen:</translation>
+        <translation>segon punt d&apos;origen:</translation>
     </message>
     <message>
         <location filename="../align/align.cpp" line="46"/>
         <source>second target point:</source>
-        <translation>Segon punt de destí:</translation>
+        <translation>segon punt de destí:</translation>
     </message>
 </context>
 <context>
@@ -753,7 +753,7 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
     <message>
         <location filename="../sample/sample.cpp" line="132"/>
         <source>Sample plugin</source>
-        <translation>Connector d&apos;exemple</translation>
+        <translation>Connector de mostra</translation>
     </message>
 </context>
 <context>
@@ -767,7 +767,7 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
     <message>
         <location filename="../plotequation/plot.cpp" line="27"/>
         <source>Draw</source>
-        <translation type="unfinished">Dibuixa</translation>
+        <translation>Dibuixa</translation>
     </message>
 </context>
 <context>
@@ -844,7 +844,7 @@ Useu t o x en la vostra equació com a variable/paràmetre.
     <message>
         <location filename="../asciifile/asciifile.cpp" line="211"/>
         <source>Height:</source>
-        <translation>Altura:</translation>
+        <translation>Alçada:</translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="212"/>

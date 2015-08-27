@@ -24,34 +24,38 @@
 **
 **********************************************************************/
 
+#include<cmath>
+#include <QAction>
 #include "rs_actionpolylineequidistant.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_polyline.h"
 #include "rs_information.h"
+#include "rs_arc.h"
+#include "rs_line.h"
 
 RS_ActionPolylineEquidistant::RS_ActionPolylineEquidistant(RS_EntityContainer& container,
-                RS_GraphicView& graphicView)
-                :RS_PreviewActionInterface("Create Equidistant Polylines",
-                                                   container, graphicView) {
-        dist = 1.0;
-        number = 1;
+														   RS_GraphicView& graphicView)
+	:RS_PreviewActionInterface("Create Equidistant Polylines",
+							   container, graphicView)
+	,dist(1.)
+	,number(1)
+{
+	actionType=RS2::ActionPolylineEquidistant;
 }
 
 
 QAction* RS_ActionPolylineEquidistant::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
-        QAction* action = new QAction(tr("Create &Equidistant Polylines"), NULL);
-        action->setShortcut(QKeySequence());
-        action->setIcon(QIcon(":/extui/polylineequidstant.png"));
+		QAction* action = new QAction(QIcon(":/extui/polylineequidstant.png"), tr("Create &Equidistant Polylines"), nullptr);
+//		action->setShortcut(QKeySequence());
         action->setStatusTip(tr("Create Equidistant Polylines"));
         return action;
 }
 
 void RS_ActionPolylineEquidistant::init(int status) {
         RS_PreviewActionInterface::init(status);
-        originalEntity = NULL;
+		originalEntity = nullptr;
         targetPoint = RS_Vector(false);
         bRightSide = false;
 }
@@ -93,7 +97,7 @@ RS_Entity* RS_ActionPolylineEquidistant::calculateOffset(RS_Entity* newEntity,RS
         line1->rotate(v0, line0->getAngle1());
         return newEntity;
     }
-    return NULL;
+	return nullptr;
 }
 
 /**
@@ -120,7 +124,7 @@ RS_Vector RS_ActionPolylineEquidistant::calculateIntersection(RS_Entity* first,R
 }
 
 bool RS_ActionPolylineEquidistant::makeContour() {
-    if (container==NULL) {
+	if (!container) {
         RS_DEBUG->print(RS_Debug::D_WARNING,
                         "RS_ActionPolylineEquidistant::makeContour: no valid container");
         return false;
@@ -128,15 +132,15 @@ bool RS_ActionPolylineEquidistant::makeContour() {
 
     RS_Polyline* originalPolyline = (RS_Polyline*)originalEntity;
 //create a list of entities to offset without length = 0
-    QList<RS_Entity*> entities;
-    for (RS_Entity* en=originalPolyline->firstEntity(); en!=NULL; en=originalPolyline->nextEntity()) {
+	QList<RS_Entity*> entities;
+	for(auto en: *originalPolyline){
         if (en->getLength() > 1.0e-12)
             entities.append(en);
     }
     if (entities.isEmpty()) {
         return false;
     }
-    if (document!=NULL) {
+	if (document) {
         document->startUndoCycle();
     }
     double neg = 1.0;
@@ -262,11 +266,11 @@ bool RS_ActionPolylineEquidistant::makeContour() {
             document->addUndoable(newPolyline);
         }
     }
-    if (document!=NULL) {
+	if (document) {
         document->endUndoCycle();
     }
 
-    if (graphicView!=NULL) {
+	if (graphicView) {
         graphicView->redraw();
     }
 
@@ -277,7 +281,7 @@ void RS_ActionPolylineEquidistant::trigger() {
 
         RS_DEBUG->print("RS_ActionPolylineEquidistant::trigger()");
 
-        if (originalEntity!=NULL && targetPoint.valid ) {
+		if (originalEntity && targetPoint.valid ) {
 
                 originalEntity->setHighlighted(false);
                 graphicView->drawEntity(originalEntity);
@@ -295,22 +299,6 @@ void RS_ActionPolylineEquidistant::trigger() {
                 graphicView->redraw();
 ////////////////////////////////////////
 }
-
-
-
-//void RS_ActionPolylineEquidistant::mouseMoveEvent(QMouseEvent* e) {
-//        RS_DEBUG->print("RS_ActionPolylineEquidistant::mouseMoveEvent begin");
-
-//        switch (getStatus()) {
-//        case ChooseEntity:
-////                snapPoint(e);
-//                break;
-//        default:
-//                break;
-//        }
-
-//        RS_DEBUG->print("RS_ActionPolylineEquidistant::mouseMoveEvent end");
-//}
 
 
 
@@ -352,7 +340,7 @@ void RS_ActionPolylineEquidistant::mouseReleaseEvent(QMouseEvent* e) {
                 }
         } else if (e->button()==Qt::RightButton) {
                 deleteSnapper();
-                if (originalEntity!=NULL) {
+				if (originalEntity) {
                         originalEntity->setHighlighted(false);
                         graphicView->drawEntity(originalEntity);
 ////////////////////////////////////////2006/06/15
@@ -388,16 +376,9 @@ void RS_ActionPolylineEquidistant::updateMouseButtonHints() {
                                                                                         tr("Cancel"));
                 break;
         default:
-                RS_DIALOGFACTORY->updateMouseWidget("", "");
+				RS_DIALOGFACTORY->updateMouseWidget();
                 break;
         }
 }
 
-//void RS_ActionPolylineEquidistant::updateToolBar() {
-//    if (RS_DIALOGFACTORY!=NULL) {
-//        if (isFinished()) {
-//            RS_DIALOGFACTORY->resetToolBar();
-//        }
-//    }
-//}
 // EOF

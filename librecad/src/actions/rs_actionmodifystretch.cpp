@@ -24,31 +24,30 @@
 **
 **********************************************************************/
 
+#include <QAction>
 #include "rs_actionmodifystretch.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_modification.h"
-
-
+#include "rs_line.h"
+#include "rs_coordinateevent.h"
 
 RS_ActionModifyStretch::RS_ActionModifyStretch(RS_EntityContainer& container,
-        RS_GraphicView& graphicView)
-        :RS_PreviewActionInterface("Stretch Entities",
-                           container, graphicView) {
-
-    firstCorner = RS_Vector(false);
-    secondCorner = RS_Vector(false);
-    referencePoint = RS_Vector(false);
-    targetPoint = RS_Vector(false);
+											   RS_GraphicView& graphicView)
+	:RS_PreviewActionInterface("Stretch Entities",
+							   container, graphicView)
+	,firstCorner(false)
+	,secondCorner(false)
+	,referencePoint(false)
+	,targetPoint(false)
+{
+	actionType=RS2::ActionModifyStretch;
 }
 
 QAction* RS_ActionModifyStretch::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
         // tr("Stretch")
-    QAction* action = new QAction(tr("&Stretch"), NULL);
-        action->setIcon(QIcon(":/extui/modifystretch.png"));
-    //action->zetStatusTip(tr("Stretch Entities"));
+	QAction* action = new QAction(QIcon(":/extui/modifystretch.png"), tr("&Stretch"), NULL);
     return action;
 }
 
@@ -89,25 +88,25 @@ void RS_ActionModifyStretch::mouseMoveEvent(QMouseEvent* e) {
             secondCorner = snapPoint(e);
             deletePreview();
             preview->addEntity(
-                new RS_Line(preview,
+				new RS_Line(preview.get(),
                             RS_LineData(RS_Vector(firstCorner.x,
                                                   firstCorner.y),
                                         RS_Vector(secondCorner.x,
                                                   firstCorner.y))));
             preview->addEntity(
-                new RS_Line(preview,
+				new RS_Line(preview.get(),
                             RS_LineData(RS_Vector(secondCorner.x,
                                                   firstCorner.y),
                                         RS_Vector(secondCorner.x,
                                                   secondCorner.y))));
             preview->addEntity(
-                new RS_Line(preview,
+				new RS_Line(preview.get(),
                             RS_LineData(RS_Vector(secondCorner.x,
                                                   secondCorner.y),
                                         RS_Vector(firstCorner.x,
                                                   secondCorner.y))));
             preview->addEntity(
-                new RS_Line(preview,
+				new RS_Line(preview.get(),
                             RS_LineData(RS_Vector(firstCorner.x,
                                                   secondCorner.y),
                                         RS_Vector(firstCorner.x,
@@ -211,7 +210,7 @@ void RS_ActionModifyStretch::updateMouseButtonHints() {
                                             tr("Back"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -221,18 +220,5 @@ void RS_ActionModifyStretch::updateMouseButtonHints() {
 void RS_ActionModifyStretch::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-//void RS_ActionModifyStretch::updateToolBar() {
-//    //not needed any more with new snap
-//    return;
-//    if (!isFinished()) {
-//        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-//    } else {
-//        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarModify);
-//    }
-//}
-
 
 // EOF

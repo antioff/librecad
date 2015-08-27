@@ -26,7 +26,9 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include "rs_previewactioninterface.h"
 #include "rs_actiondrawspline.h"
-#include "lc_splinepoints.h"
+
+struct LC_SplinePointsData;
+class LC_SplinePoints;
 
 /**
  * This action class can handle user events to draw splines through points.
@@ -50,11 +52,6 @@ public:
 		RS_GraphicView& graphicView);
     ~LC_ActionDrawSplinePoints();
 
-	virtual RS2::ActionType rtti()
-	{
-		return RS2::ActionDrawSplinePoints;
-	}
-
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 
 	void reset();
@@ -74,7 +71,6 @@ public:
 
 	virtual void updateMouseButtonHints();
 	virtual void updateMouseCursor();
-	//virtual void updateToolBar();
 
     virtual void setClosed(bool c);
     virtual bool isClosed();
@@ -86,17 +82,17 @@ protected:
 	/**
 	* Spline data defined so far.
 	*/
-    LC_SplinePointsData data;
+	std::unique_ptr<LC_SplinePointsData> data;
 
 	/**
 	* Spline used.
 	*/
-    LC_SplinePoints *spline;
+	std::unique_ptr<LC_SplinePoints> spline;
 
 	/**
 	* Point history (for undo)
 	*/
-	QList<RS_Vector> undoBuffer;
+	std::vector<RS_Vector> undoBuffer;
 
 	void redo();
 };

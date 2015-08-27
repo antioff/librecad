@@ -24,11 +24,13 @@
 **
 **********************************************************************/
 
+#include<cmath>
+#include <QAction>
 #include "rs_actionzoomwindow.h"
 
-#include <QAction>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
+#include "rs_line.h"
 
 
 /**
@@ -96,16 +98,16 @@ void RS_ActionZoomWindow::mouseMoveEvent(QMouseEvent* e) {
     if (getStatus()==SetSecondCorner && v1.valid) {
         v2 = snapFree(e);
         deletePreview();
-        preview->addEntity(new RS_Line(preview,
+		preview->addEntity(new RS_Line(preview.get(),
                                        RS_LineData(RS_Vector(v1.x, v1.y),
                                                    RS_Vector(v2.x, v1.y))));
-        preview->addEntity(new RS_Line(preview,
+		preview->addEntity(new RS_Line(preview.get(),
                                        RS_LineData(RS_Vector(v2.x, v1.y),
                                                    RS_Vector(v2.x, v2.y))));
-        preview->addEntity(new RS_Line(preview,
+		preview->addEntity(new RS_Line(preview.get(),
                                        RS_LineData(RS_Vector(v2.x, v2.y),
                                                    RS_Vector(v1.x, v2.y))));
-        preview->addEntity(new RS_Line(preview,
+		preview->addEntity(new RS_Line(preview.get(),
                                        RS_LineData(RS_Vector(v1.x, v2.y),
                                                    RS_Vector(v1.x, v1.y))));
         drawPreview();
@@ -162,13 +164,13 @@ void RS_ActionZoomWindow::updateMouseButtonHints() {
 
     switch (getStatus()) {
     case SetFirstCorner:
-        RS_DIALOGFACTORY->updateMouseWidget(tr("Specify first edge"), tr("Cancel"),false);
+		RS_DIALOGFACTORY->updateMouseWidget(tr("Specify first edge"), tr("Cancel"));
         break;
     case SetSecondCorner:
-        RS_DIALOGFACTORY->updateMouseWidget(tr("Specify second edge"), tr("Back"),false);
+		RS_DIALOGFACTORY->updateMouseWidget(tr("Specify second edge"), tr("Back"));
         break;
     default:
-        RS_DIALOGFACTORY->restoreMouseWidget();
+		RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }

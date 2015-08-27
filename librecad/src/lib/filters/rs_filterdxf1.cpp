@@ -28,8 +28,11 @@
 #include "rs_filterdxfrw.h"
 #include "rs_filterdxf1.h"
 
-#include <iostream>
 
+#include "rs_arc.h"
+#include "rs_circle.h"
+#include "rs_ellipse.h"
+#include "rs_line.h"
 #include "rs_font.h"
 #include "rs_information.h"
 #include "rs_utility.h"
@@ -41,6 +44,8 @@
 #include "rs_dimradial.h"
 #include "rs_layer.h"
 #include "rs_leader.h"
+#include "rs_point.h"
+#include "rs_math.h"
 
 
 /**
@@ -1041,7 +1046,7 @@ bool RS_FilterDXF1::readFromBuffer() {
                         }
                     } while(dxfCode.size() && code!=0);
                     char* i=strchr(vtextStyle, '#');
-                    if (i!=NULL) {
+                    if (i) {
                         i[0] = '\0';
                     }
                     graphic->addEntity(
@@ -1830,7 +1835,7 @@ bool RS_FilterDXF1::readFileInBuffer(char* _name, int _bNum) {
 //
 bool RS_FilterDXF1::readFileInBuffer(int _bNum) {
     fPointer = fopen(name.toLatin1().data(), "rb");//RLZ verify with locales
-    if(fPointer!=NULL) {
+    if(fPointer) {
         if(file.open(fPointer, QIODevice::ReadOnly)) {
             fSize=file.size();
             if(_bNum==-1)

@@ -44,7 +44,7 @@ void QC_ActionGetEnt::updateMouseButtonHints() {
     if (!completed)
         RS_DIALOGFACTORY->updateMouseWidget(mesage, tr("Cancel"));
     else
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
 }
 
 
@@ -57,7 +57,7 @@ void QC_ActionGetEnt::setMesage(QString msg){
 }
 
 void QC_ActionGetEnt::trigger() {
-    if (en!=NULL) {
+    if (en) {
         RS_Selection s(*container, graphicView);
         s.selectSingle(en);
         completed = true;

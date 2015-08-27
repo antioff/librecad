@@ -31,6 +31,7 @@
 #include "rs_graphicview.h"
 #include "rs_clipboard.h"
 #include "rs_modification.h"
+#include "rs_coordinateevent.h"
 
 /**
  * Constructor.
@@ -91,7 +92,7 @@ void RS_ActionEditPaste::mouseMoveEvent(QMouseEvent* e) {
         preview->addAllFrom(*RS_CLIPBOARD->getGraphic());
         preview->move(targetPoint);
 
-		if (graphic!=NULL) {
+		if (graphic) {
 			RS2::Unit sourceUnit = RS_CLIPBOARD->getGraphic()->getUnit();
 			RS2::Unit targetUnit = graphic->getUnit();
 			double f = RS_Units::convert(1.0, sourceUnit, targetUnit);
@@ -136,7 +137,7 @@ void RS_ActionEditPaste::updateMouseButtonHints() {
                                             tr("Cancel"));
         break;
     default:
-        RS_DIALOGFACTORY->updateMouseWidget("", "");
+        RS_DIALOGFACTORY->updateMouseWidget();
         break;
     }
 }
@@ -146,18 +147,5 @@ void RS_ActionEditPaste::updateMouseButtonHints() {
 void RS_ActionEditPaste::updateMouseCursor() {
     graphicView->setMouseCursor(RS2::CadCursor);
 }
-
-
-
-void RS_ActionEditPaste::updateToolBar() {
-    //not needed any more with new snap
-    return;
-    if (!isFinished()) {
-        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarSnap);
-    } else {
-        RS_DIALOGFACTORY->requestToolBar(RS2::ToolBarMain);
-    }
-}
-
 
 // EOF

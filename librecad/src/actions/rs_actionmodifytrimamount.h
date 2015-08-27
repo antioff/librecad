@@ -49,13 +49,9 @@ public:
 public:
     RS_ActionModifyTrimAmount(RS_EntityContainer& container,
                         RS_GraphicView& graphicView);
-    ~RS_ActionModifyTrimAmount() {}
+    ~RS_ActionModifyTrimAmount() = default;
 
         static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
-
-        virtual RS2::ActionType rtti() {
-                return RS2::ActionModifyTrimAmount;
-        }
 
     virtual void init(int status=0);
 
@@ -72,7 +68,6 @@ public:
 
     virtual void updateMouseButtonHints();
     virtual void updateMouseCursor();
-//    virtual void updateToolBar();
 
         double getDistance() {
                 return distance;

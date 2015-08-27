@@ -30,6 +30,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 
 #include "rs_actionmodifyoffset.h"
 #include "rs_settings.h"
+#include "rs_math.h"
 
 /*
  *  Constructs a QG_ModifyOffsetOptions as a child of 'parent', with the
@@ -84,7 +85,7 @@ void QG_ModifyOffsetOptions::setDist(double& d, bool initial) {
 }
 
 void QG_ModifyOffsetOptions::updateDist(const QString& d) {
-    if (dist!=NULL) {
+    if (dist) {
         *dist=RS_Math::eval(d);
     }
 }

@@ -29,6 +29,7 @@
 
 #include "rs_previewactioninterface.h"
 
+class RS_Line;
 
 /**
  * This action class can handle user events to draw bisectors.
@@ -48,13 +49,11 @@ private:
 public:
     RS_ActionDrawLineBisector(RS_EntityContainer& container,
                               RS_GraphicView& graphicView);
-    ~RS_ActionDrawLineBisector() {}
+	~RS_ActionDrawLineBisector() = default;
 
 	static QAction* createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/);
 	
-	virtual RS2::ActionType rtti() {
-		return RS2::ActionDrawLineBisector;
-	}
+	virtual void init(int status=0);
 
     virtual void trigger();
     virtual void mouseMoveEvent(QMouseEvent* e);
@@ -67,24 +66,15 @@ public:
     virtual void showOptions();
 
     virtual void updateMouseButtonHints();
-    virtual void updateMouseCursor();
-//    virtual void updateToolBar();
+	virtual void updateMouseCursor();
 	
-	void setLength(double l) {
-		length = l;
-	}
+	void setLength(double l);
 
-	double getLength() {
-		return length;
-	}
+	double getLength() const;
 	
-	void setNumber(int n) {
-		number = n;
-	}
+	void setNumber(int n);
 
-	int getNumber() {
-		return number;
-	}
+	int getNumber() const;
 
 private:
     /** Closest bisector. */
@@ -93,8 +83,6 @@ private:
     RS_Line* line1;
     /** Second chosen entity */
     RS_Line* line2;
-    /** Data of new bisector */
-    RS_LineData data;
     /** Length of the bisector. */
     double length;
 	/** Number of bisectors to create. */
