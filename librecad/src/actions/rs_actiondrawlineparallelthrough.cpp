@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawlineparallelthrough.h"
 
 #include "rs_dialogfactory.h"
@@ -32,12 +33,14 @@
 #include "rs_creation.h"
 #include "rs_commandevent.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 RS_ActionDrawLineParallelThrough::RS_ActionDrawLineParallelThrough(
     RS_EntityContainer& container,
     RS_GraphicView& graphicView)
 		:RS_PreviewActionInterface("Draw Parallels", container, graphicView)
 		,coord(false)
+		,lastStatus(SetEntity)
 {
 	actionType=RS2::ActionDrawLineParallelThrough;
 	m_SnapDistance=1.;

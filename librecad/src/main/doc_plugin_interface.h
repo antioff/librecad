@@ -60,8 +60,9 @@ public:
     virtual void getPolylineData(QList<Plug_VertexData> *data);
     virtual void updatePolylineData(QList<Plug_VertexData> *data);
 
-    virtual void move(QPointF offset);
-    virtual void rotate(QPointF center, double angle);
+	virtual void move(QPointF offset);
+	virtual void moveRotate(QPointF const& offset, QPointF const& center, double angle);
+	virtual void rotate(QPointF center, double angle);
     virtual void scale(QPointF center, QPointF factor);
     virtual QString intColor2str(int color);
 private:
@@ -107,7 +108,7 @@ public:
     void getCurrentLayerProperties(int *c, DPI::LineWidth *w, DPI::LineType *t);
     void getCurrentLayerProperties(int *c, QString *w, QString *t);
     void setCurrentLayerProperties(int c, DPI::LineWidth w, DPI::LineType t);
-    void setCurrentLayerProperties(int c, QString w, QString t);
+	void setCurrentLayerProperties(int c, QString const& w, QString const& t);
 
     bool getPoint(QPointF *point, const QString& mesage, QPointF *base);
     Plug_Entity *getEnt(const QString& mesage);
@@ -130,7 +131,7 @@ private:
     RS_Document *doc;
     RS_Graphic *docGr;
     RS_GraphicView *gView;
-    QWidget* main;
+    QWidget* mainWidget;
     bool haveUndo;
 };
 

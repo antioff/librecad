@@ -25,6 +25,7 @@
 **********************************************************************/
 #include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondimaligned.h"
 #include "rs_dimaligned.h"
 
@@ -34,6 +35,7 @@
 #include "rs_commandevent.h"
 #include "rs_constructionline.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 RS_ActionDimAligned::RS_ActionDimAligned(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
@@ -45,7 +47,7 @@ RS_ActionDimAligned::RS_ActionDimAligned(RS_EntityContainer& container,
 
 
 
-RS_ActionDimAligned::~RS_ActionDimAligned() {}
+RS_ActionDimAligned::~RS_ActionDimAligned()  = default;
 
 QAction* RS_ActionDimAligned::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
         //tr("Aligned")
@@ -102,12 +104,11 @@ void RS_ActionDimAligned::trigger() {
 
 
 void RS_ActionDimAligned::preparePreview() {
-    RS_Vector dirV;
-    dirV.setPolar(100.0,
+	RS_Vector dirV = RS_Vector::polar(100.,
 				  edata->extensionPoint1.angleTo(
 					  edata->extensionPoint2)
 				  +M_PI_2);
-    RS_ConstructionLine cl(NULL,
+	RS_ConstructionLine cl(nullptr,
                            RS_ConstructionLineData(
 							   edata->extensionPoint2,
 							   edata->extensionPoint2+dirV));
@@ -131,8 +132,7 @@ void RS_ActionDimAligned::mouseMoveEvent(QMouseEvent* e) {
 		if (edata->extensionPoint1.valid) {
             deletePreview();
             preview->addEntity(
-				new RS_Line(preview.get(),
-							RS_LineData(edata->extensionPoint1, mouse))
+				new RS_Line{preview.get(),edata->extensionPoint1, mouse}
             );
             drawPreview();
         }
@@ -175,9 +175,7 @@ void RS_ActionDimAligned::mouseReleaseEvent(QMouseEvent* e) {
 
 
 void RS_ActionDimAligned::coordinateEvent(RS_CoordinateEvent* e) {
-    if (e==NULL) {
-        return;
-    }
+	if (!e) return;
 
     RS_Vector pos = e->getCoordinate();
 

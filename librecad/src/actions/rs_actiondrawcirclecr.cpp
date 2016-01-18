@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawcirclecr.h"
 
 #include "rs_dialogfactory.h"
@@ -33,6 +34,7 @@
 #include "rs_circle.h"
 #include "rs_coordinateevent.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 /**
  * Constructor.
@@ -50,7 +52,7 @@ RS_ActionDrawCircleCR::RS_ActionDrawCircleCR(RS_EntityContainer& container,
 
 
 
-RS_ActionDrawCircleCR::~RS_ActionDrawCircleCR() {}
+RS_ActionDrawCircleCR::~RS_ActionDrawCircleCR() = default;
 
 
 QAction* RS_ActionDrawCircleCR::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -63,7 +65,7 @@ QAction* RS_ActionDrawCircleCR::createGUIAction(RS2::ActionType /*type*/, QObjec
 
 
 void RS_ActionDrawCircleCR::reset() {
-	data.reset(new RS_CircleData(RS_Vector(false), 0.0));
+	data.reset(new RS_CircleData{RS_Vector{false}, 0.0});
 }
 
 
@@ -81,7 +83,15 @@ void RS_ActionDrawCircleCR::trigger() {
 									  *data);
     circle->setLayerToActive();
     circle->setPenToActive();
-    container->addEntity(circle);
+
+    switch(getStatus()) {
+    	case SetCenter:
+    		container->addEntity(circle);
+		graphicView->moveRelativeZero(circle->getCenter());
+		break;
+	case SetRadius:
+		break;
+    }
 
     // upd. undo list:
     if (document) {
@@ -90,7 +100,6 @@ void RS_ActionDrawCircleCR::trigger() {
         document->endUndoCycle();
     }
         graphicView->redraw(RS2::RedrawDrawing);
-    graphicView->moveRelativeZero(circle->getCenter());
 
     setStatus(SetCenter);
 

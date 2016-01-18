@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawcircle.h"
 
 #include "rs_dialogfactory.h"
@@ -33,6 +34,7 @@
 #include "rs_circle.h"
 #include "rs_coordinateevent.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 RS_ActionDrawCircle::RS_ActionDrawCircle(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
@@ -46,7 +48,7 @@ RS_ActionDrawCircle::RS_ActionDrawCircle(RS_EntityContainer& container,
 
 
 
-RS_ActionDrawCircle::~RS_ActionDrawCircle() {}
+RS_ActionDrawCircle::~RS_ActionDrawCircle() = default;
 
 
 QAction* RS_ActionDrawCircle::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {

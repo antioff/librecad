@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actionmodifymirror.h"
 
 #include "rs_dialogfactory.h"
@@ -32,6 +33,7 @@
 #include "rs_line.h"
 #include "rs_coordinateevent.h"
 #include "rs_modification.h"
+#include "rs_debug.h"
 
 RS_ActionModifyMirror::RS_ActionModifyMirror(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
@@ -42,7 +44,7 @@ RS_ActionModifyMirror::RS_ActionModifyMirror(RS_EntityContainer& container,
 	actionType=RS2::ActionModifyMirror;
 }
 
-RS_ActionModifyMirror::~RS_ActionModifyMirror(){}
+RS_ActionModifyMirror::~RS_ActionModifyMirror() = default;
 
 QAction* RS_ActionModifyMirror::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
 	QAction* action = new QAction(QIcon(":/extui/modifymirror.png"), tr("&Mirror"), NULL);
@@ -85,9 +87,8 @@ void RS_ActionModifyMirror::mouseMoveEvent(QMouseEvent* e) {
                 preview->addSelectionFrom(*container);
                 preview->mirror(axisPoint1, axisPoint2);
 
-				preview->addEntity(new RS_Line(preview.get(),
-                                               RS_LineData(axisPoint1,
-                                                           axisPoint2)));
+				preview->addEntity(new RS_Line{preview.get(),
+											   axisPoint1, axisPoint2});
 
                 drawPreview();
             }

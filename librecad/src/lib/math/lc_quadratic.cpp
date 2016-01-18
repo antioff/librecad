@@ -51,7 +51,7 @@ LC_Quadratic::LC_Quadratic():
 
 LC_Quadratic::LC_Quadratic(const LC_Quadratic& lc0):
   m_bIsQuadratic(lc0.isQuadratic())
-  ,m_bValid(lc0.isValid())
+  ,m_bValid(lc0)
 {
     if(m_bValid==false) return;
   if(m_bIsQuadratic) m_mQuad=lc0.getQuad();
@@ -69,7 +69,7 @@ LC_Quadratic& LC_Quadratic::operator = (const LC_Quadratic& lc0)
     m_vLinear=lc0.getLinear();
     m_dConst=lc0.m_dConst;
     m_bIsQuadratic=lc0.isQuadratic();
-    m_bValid=lc0.isValid();
+	m_bValid=lc0.m_bValid;
     return *this;
 }
 
@@ -114,7 +114,7 @@ LC_Quadratic::LC_Quadratic(const RS_AtomicEntity* circle, const RS_Vector& point
     ,m_bIsQuadratic(true)
     ,m_bValid(true)
 {
-    if(circle==NULL) {
+	if(circle==nullptr) {
         m_bValid=false;
         return;
     }
@@ -127,7 +127,7 @@ LC_Quadratic::LC_Quadratic(const RS_AtomicEntity* circle, const RS_Vector& point
 
         center=circle->getCenter();
         r=circle->getRadius();
-        if(center.valid==false){
+		if(center == false){
             m_bValid=false;
             return;
         }
@@ -171,7 +171,7 @@ LC_Quadratic::LC_Quadratic(const RS_AtomicEntity* circle, const RS_Vector& point
             m_dConst = direction.x*point.y-direction.y*point.x;
             return;
         }
-        RS_Vector&& center= (projection+point)*0.5;
+		RS_Vector center= (projection+point)*0.5;
 //        std::cout<<"point="<<point<<std::endl;
 //        std::cout<<"center="<<center<<std::endl;
         double p=sqrt(p2);
@@ -209,6 +209,11 @@ bool LC_Quadratic::isQuadratic() const {
 	return m_bIsQuadratic;
 }
 
+LC_Quadratic::operator bool() const
+{
+	return m_bValid;
+}
+
 bool LC_Quadratic::isValid() const
 {
 	return m_bValid;
@@ -217,6 +222,17 @@ bool LC_Quadratic::isValid() const
 void LC_Quadratic::setValid(bool value)
 {
 	m_bValid=value;
+}
+
+
+bool LC_Quadratic::operator == (bool valid) const
+{
+	return m_bValid == valid;
+}
+
+bool LC_Quadratic::operator != (bool valid) const
+{
+	return m_bValid != valid;
 }
 
 boost::numeric::ublas::vector<double>& LC_Quadratic::getLinear()
@@ -271,9 +287,7 @@ LC_Quadratic::LC_Quadratic(const RS_AtomicEntity* circle0,
         RS_Line* line0=(RS_Line*) circle0;
         RS_Line* line1=(RS_Line*) circle1;
 
-//        auto&& centers=getIntersection(line0->getQuadratic(),
-//                                           line0->getQuadratic());
-        auto&& centers=RS_Information::getIntersection(line0,line1);
+		auto centers=RS_Information::getIntersection(line0,line1);
 //        DEBUG_HEADER
         if(centers.size()!=1) return;
         double angle=0.5*(line0->getAngle1()+line1->getAngle1());
@@ -302,8 +316,8 @@ LC_Quadratic::LC_Quadratic(const RS_AtomicEntity* circle0,
 	if(normal.dotP(disp)>0.) normal *= -1.;
     if(mirror) normal *= -1.;
 							   
-        RS_Line directrix(NULL,RS_LineData(line1->getStartpoint()+normal,
-                                           line1->getEndpoint()+normal));
+		RS_Line directrix{line1->getStartpoint()+normal,
+										   line1->getEndpoint()+normal};
         LC_Quadratic lc0(&directrix,circle0->getCenter());
         *this = lc0;
         return;
@@ -324,14 +338,14 @@ LC_Quadratic::LC_Quadratic(const RS_AtomicEntity* circle0,
 //    DEBUG_HEADER
 //    qDebug()<<"circle center to center distance="<<2.*f<<"\ttotal radius="<<2.*a;
     if(a<RS_TOLERANCE) return;
-    RS_Vector&& center=(circle0->getCenter()+circle1->getCenter())*0.5;
+	RS_Vector center=(circle0->getCenter()+circle1->getCenter())*0.5;
     double angle=center.angleTo(circle0->getCenter());
     if( f<a){
         //ellipse
-        double ratio=sqrt(a*a - f*f)/a;
-        RS_Vector&& majorP=RS_Vector(angle)*a;
-        RS_Ellipse ellipse(NULL,RS_EllipseData(center,majorP,ratio,0.,0.,false));
-        auto&& lc0=ellipse.getQuadratic();
+		double const ratio=sqrt(a*a - f*f)/a;
+		RS_Vector const& majorP=RS_Vector{angle}*a;
+		RS_Ellipse const ellipse{center,majorP,ratio,0.,0.,false};
+		auto const& lc0=ellipse.getQuadratic();
 
         m_mQuad=lc0.getQuad();
         m_vLinear=lc0.getLinear();
@@ -426,8 +440,8 @@ LC_Quadratic LC_Quadratic::move(const RS_Vector& v)
 LC_Quadratic LC_Quadratic::rotate(const double& angle)
 {
     using namespace boost::numeric::ublas;
-    auto&& m=rotationMatrix(angle);
-    auto&& t=trans(m);
+	auto m=rotationMatrix(angle);
+	auto t=trans(m);
     m_vLinear = prod(t, m_vLinear);
     if(m_bIsQuadratic){
         m_mQuad=prod(m_mQuad,m);
@@ -459,7 +473,7 @@ LC_Quadratic LC_Quadratic::flipXY(void) const
 RS_VectorSolutions LC_Quadratic::getIntersection(const LC_Quadratic& l1, const LC_Quadratic& l2)
 {
     RS_VectorSolutions ret;
-    if( l1.isValid()==false || l2.isValid()==false ) {
+	if( l1 == false || l2 == false ) {
 //        DEBUG_HEADER
 //        std::cout<<l1<<std::endl;
 //        std::cout<<l2<<std::endl;
@@ -553,7 +567,7 @@ RS_VectorSolutions LC_Quadratic::getIntersection(const LC_Quadratic& l1, const L
         std::cout<<*p1<<std::endl;
         std::cout<<*p2<<std::endl;
     }
-    auto&& sol= RS_Math::simultaneousQuadraticSolverFull(ce);
+	auto sol= RS_Math::simultaneousQuadraticSolverFull(ce);
     bool valid= sol.size()>0;
 	for(auto & v: sol){
 		if(v.magnitude()>=RS_MAXDOUBLE){
@@ -602,12 +616,12 @@ boost::numeric::ublas::matrix<double>  LC_Quadratic::rotationMatrix(const double
 std::ostream& operator << (std::ostream& os, const LC_Quadratic& q) {
 
     os << " quadratic form: ";
-    if(q.isValid()==false) {
+	if(q == false) {
         os<<" invalid quadratic form"<<std::endl;
         return os;
     }
     os<<std::endl;
-    auto&& ce=q.getCoefficients();
+	auto ce=q.getCoefficients();
     unsigned short i=0;
     if(ce.size()==6){
         os<<ce[0]<<"*x^2 "<<( (ce[1]>=0.)?"+":" ")<<ce[1]<<"*x*y  "<< ((ce[2]>=0.)?"+":" ")<<ce[2]<<"*y^2 ";

@@ -26,11 +26,13 @@
 
 #include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actionzoomwindow.h"
 
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_line.h"
+#include "rs_debug.h"
 
 
 /**
@@ -98,18 +100,10 @@ void RS_ActionZoomWindow::mouseMoveEvent(QMouseEvent* e) {
     if (getStatus()==SetSecondCorner && v1.valid) {
         v2 = snapFree(e);
         deletePreview();
-		preview->addEntity(new RS_Line(preview.get(),
-                                       RS_LineData(RS_Vector(v1.x, v1.y),
-                                                   RS_Vector(v2.x, v1.y))));
-		preview->addEntity(new RS_Line(preview.get(),
-                                       RS_LineData(RS_Vector(v2.x, v1.y),
-                                                   RS_Vector(v2.x, v2.y))));
-		preview->addEntity(new RS_Line(preview.get(),
-                                       RS_LineData(RS_Vector(v2.x, v2.y),
-                                                   RS_Vector(v1.x, v2.y))));
-		preview->addEntity(new RS_Line(preview.get(),
-                                       RS_LineData(RS_Vector(v1.x, v2.y),
-                                                   RS_Vector(v1.x, v1.y))));
+		preview->addEntity(new RS_Line{preview.get(), v1, {v2.x, v1.y}});
+		preview->addEntity(new RS_Line{preview.get(), {v2.x, v1.y}, v2});
+		preview->addEntity(new RS_Line{preview.get(), v2, {v1.x, v2.y}});
+		preview->addEntity(new RS_Line{preview.get(), {v1.x, v2.y}, v1});
         drawPreview();
     }
 }

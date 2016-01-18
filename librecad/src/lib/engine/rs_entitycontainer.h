@@ -29,7 +29,6 @@
 #define RS_ENTITYCONTAINER_H
 
 #include <vector>
-#include <set>
 #include "rs_entity.h"
 
 /**
@@ -73,7 +72,7 @@ public:
                 return false;
         }
 
-        virtual double getLength() const;
+	virtual double getLength() const;
 
     virtual void undoStateChanged(bool undone);
     virtual void setVisible(bool v);
@@ -89,8 +88,15 @@ public:
     virtual void prependEntity(RS_Entity* entity);
 	virtual void moveEntity(int index, QList<RS_Entity *>& entList);
     virtual void insertEntity(int index, RS_Entity* entity);
-//RLZ unused    virtual void replaceEntity(int index, RS_Entity* entity);
     virtual bool removeEntity(RS_Entity* entity);
+
+	//!
+	//! \brief addRectangle add four lines to form a rectangle by
+	//! the diagonal vertices v0,v1
+	//! \param v0,v1 diagonal vertices of the rectangle
+	//!
+	void addRectangle(RS_Vector const& v0, RS_Vector const& v1);
+
     virtual RS_Entity* firstEntity(RS2::ResolveLevel level=RS2::ResolveNone);
     virtual RS_Entity* lastEntity(RS2::ResolveLevel level=RS2::ResolveNone);
     virtual RS_Entity* nextEntity(RS2::ResolveLevel level=RS2::ResolveNone);
@@ -114,7 +120,7 @@ public:
 	* @param deep count sub-containers, if true
 	* @param types if is not empty, only counts by types listed
 	*/
-	virtual unsigned countSelected(bool deep=true, std::set<RS2::EntityType> const& types = std::set<RS2::EntityType>());
+	virtual unsigned countSelected(bool deep=true, std::initializer_list<RS2::EntityType> const& types = {});
     virtual double totalSelectedLength();
 
     /**
@@ -177,7 +183,7 @@ public:
     virtual void rotate(const RS_Vector& center, const double& angle);
     virtual void rotate(const RS_Vector& center, const RS_Vector& angleVector);
     virtual void scale(const RS_Vector& center, const RS_Vector& factor);
-    virtual void mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2);
+	virtual void mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2a) override;
 
     virtual void stretch(const RS_Vector& firstCorner,
                          const RS_Vector& secondCorner,
@@ -199,7 +205,7 @@ public:
      * @return line integral \oint x dy along the entity
      * returns absolute value
      */
-    virtual double areaLineIntegral() const;
+    virtual double areaLineIntegral() const override;
     /**
      * @brief ignoreForModification, ignore this entity for entity catch for certain actions
      * like catching circles to create tangent circles
@@ -214,6 +220,12 @@ public:
 	QList<RS_Entity *>::const_iterator end() const;
 	QList<RS_Entity *>::iterator begin() ;
 	QList<RS_Entity *>::iterator end() ;
+	//! \{
+	//! first and last without resolving into children, assume the container is
+	//! not empty
+	RS_Entity* last() const;
+	RS_Entity* first() const;
+	//! \}
 
 protected:
 

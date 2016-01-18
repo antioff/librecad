@@ -19,6 +19,7 @@ You should have received a copy of the GNU General Public License
 along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
+#include<cassert>
 #include<QAction>
 #include "qg_cadtoolbarsplines.h"
 #include "qg_cadtoolbar.h"
@@ -59,7 +60,7 @@ void QG_CadToolBarSplines::restoreAction()
     }
 	m_pHidden->setChecked(true);
     RS_ActionInterface* currentAction =actionHandler->getCurrentAction();
-	if(currentAction != nullptr) {
+	if(currentAction ) {
         currentAction->finish(false); //finish the action, but do not update toolBar
     }
 }

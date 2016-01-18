@@ -30,6 +30,7 @@
 #include "rs_previewactioninterface.h"
 
 struct RS_ImageData;
+class QImage;
 
 /**
  * This action class can handle user events for inserting bitmaps into the
@@ -39,7 +40,6 @@ struct RS_ImageData;
  */
 class RS_ActionDrawImage : public RS_PreviewActionInterface {
 	Q_OBJECT
-public:
     /**
      * Action States.
      */

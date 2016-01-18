@@ -27,12 +27,14 @@
 #include "rs_actionmodifybevel.h"
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
 #include "rs_information.h"
 #include "rs_math.h"
 #include "rs_modification.h"
+#include "rs_debug.h"
 
 RS_ActionModifyBevel::RS_ActionModifyBevel(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
@@ -43,11 +45,12 @@ RS_ActionModifyBevel::RS_ActionModifyBevel(RS_EntityContainer& container,
 		,entity2(nullptr)
 		,coord2(false)
 		,data(new RS_BevelData())
+		,lastStatus(SetEntity1)
 {
 	actionType=RS2::ActionModifyBevel;
 }
 
-RS_ActionModifyBevel::~RS_ActionModifyBevel(){}
+RS_ActionModifyBevel::~RS_ActionModifyBevel() = default;
 
 QAction* RS_ActionModifyBevel::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
 	QAction* action = new QAction(QIcon(":/extui/modifybevel.png"), tr("&Bevel"), nullptr);
@@ -63,7 +66,7 @@ void RS_ActionModifyBevel::init(int status) {
 
 void RS_ActionModifyBevel::trigger() {
 
-    RS_DEBUG->print("RS_ActionModifyBevel::trigger()");
+RS_DEBUG->print("RS_ActionModifyBevel::trigger()");
 
     if (entity1 && entity1->isAtomic() &&
             entity2 && entity2->isAtomic()) {

@@ -26,6 +26,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "lc_actiondrawsplinepoints.h"
 
 #include "lc_splinepoints.h"
@@ -35,6 +36,7 @@
 #include "rs_commandevent.h"
 #include "rs_point.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 LC_ActionDrawSplinePoints::LC_ActionDrawSplinePoints(RS_EntityContainer& container,
 													 RS_GraphicView& graphicView):
@@ -46,7 +48,7 @@ LC_ActionDrawSplinePoints::LC_ActionDrawSplinePoints(RS_EntityContainer& contain
 	setName("DrawSplinePoints");
 }
 
-LC_ActionDrawSplinePoints::~LC_ActionDrawSplinePoints() {}
+LC_ActionDrawSplinePoints::~LC_ActionDrawSplinePoints() = default;
 
 QAction* LC_ActionDrawSplinePoints::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/)
 {
@@ -98,11 +100,10 @@ void LC_ActionDrawSplinePoints::mouseMoveEvent(QMouseEvent* e)
 	RS_DEBUG->print("RS_ActionDrawSplinePoints::mouseMoveEvent begin");
 
 	RS_Vector mouse = snapPoint(e);
-	LC_SplinePoints *sp;
 
 	if(getStatus() == SetNextPoint)
 	{
-		sp = (LC_SplinePoints*)spline->clone();
+		LC_SplinePoints*  sp = static_cast<LC_SplinePoints*>(spline->clone());
 		sp->addPoint(mouse);
 		deletePreview();
 		preview->addEntity(sp);

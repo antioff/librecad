@@ -27,11 +27,12 @@
 #include "rs_actionselectwindow.h"
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_selection.h"
 #include "rs_overlaybox.h"
-
+#include "rs_debug.h"
 
 /**
  * Constructor.

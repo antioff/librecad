@@ -27,10 +27,11 @@
 #include "rs_actionmodifytrim.h"
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_modification.h"
-
+#include "rs_debug.h"
 
 /**
  * @param both Trim both entities.

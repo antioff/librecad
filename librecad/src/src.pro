@@ -16,7 +16,7 @@ DEFINES += HAS_BOOST=1
 DEFINES += DWGSUPPORT
 DEFINES -= JWW_WRITE_SUPPORT
 
-SCMREVISION="2.0.8"
+SCMREVISION="2.0.9"
 
 # Store intermedia stuff somewhere else
 GENERATED_DIR = ../../generated/librecad
@@ -184,7 +184,8 @@ HEADERS += \
     lib/engine/rs_variable.h \
     lib/engine/rs_variabledict.h \
     lib/engine/rs_vector.h \
-    lib/fileio/rs_fileio.h \
+	lib/engine/lc_rect.h \
+	lib/fileio/rs_fileio.h \
     lib/filters/rs_filtercxf.h \
     lib/filters/rs_filterdxfrw.h \
     lib/filters/rs_filterdxf1.h \
@@ -225,7 +226,8 @@ HEADERS += \
     lib/generators/lc_xmlwriterinterface.h \
     lib/generators/lc_xmlwriterqxmlstreamwriter.h \
     actions/lc_actionfileexportmakercam.h \
-    ui/qg_commandhistory.h
+	ui/qg_commandhistory.h \
+    ui/forms/lc_dlgsplinepoints.h
 
 SOURCES += \
     lib/actions/rs_actioninterface.cpp \
@@ -280,7 +282,8 @@ SOURCES += \
     lib/engine/rs_utility.cpp \
     lib/engine/rs_variabledict.cpp \
     lib/engine/rs_vector.cpp \
-    lib/fileio/rs_fileio.cpp \
+	lib/engine/lc_rect.cpp \
+	lib/fileio/rs_fileio.cpp \
     lib/filters/rs_filtercxf.cpp \
     lib/filters/rs_filterdxfrw.cpp \
     lib/filters/rs_filterdxf1.cpp \
@@ -318,7 +321,10 @@ SOURCES += \
     actions/lc_actionfileexportmakercam.cpp \
     lib/engine/rs_atomicentity.cpp \
     lib/engine/rs_undocycle.cpp \
-    ui/qg_commandhistory.cpp
+	ui/qg_commandhistory.cpp \
+    lib/engine/rs.cpp \
+    ui/forms/lc_dlgsplinepoints.cpp \
+    lib/engine/rs_flags.cpp
 
 # ################################################################################
 # Command
@@ -620,6 +626,7 @@ HEADERS += ui/qg_actionfactory.h \
     ui/qg_recentfiles.h \
     ui/qg_scrollbar.h \
     ui/qg_widthbox.h \
+    ui/lg_dimzerosbox.h \
     ui/forms/qg_arcoptions.h \
     ui/forms/qg_arctangentialoptions.h \
     ui/forms/qg_beveloptions.h \
@@ -715,6 +722,7 @@ SOURCES += ui/qg_actionfactory.cpp \
     ui/qg_pentoolbar.cpp \
     ui/qg_recentfiles.cpp \
     ui/qg_widthbox.cpp \
+    ui/lg_dimzerosbox.cpp \
     ui/forms/qg_arcoptions.cpp \
     ui/forms/qg_arctangentialoptions.cpp \
     ui/forms/qg_beveloptions.cpp \
@@ -859,7 +867,8 @@ FORMS = ui/forms/qg_commandwidget.ui \
     ui/forms/qg_trimamountoptions.ui \
     ui/forms/qg_widgetpen.ui \
     ui/forms/qg_snaptoolbar.ui \
-    ui/forms/qg_activelayername.ui
+    ui/forms/qg_activelayername.ui \
+    ui/forms/lc_dlgsplinepoints.ui
 
 RESOURCES += ../res/ui/ui.qrc
 

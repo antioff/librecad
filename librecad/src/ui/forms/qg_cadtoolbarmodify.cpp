@@ -23,6 +23,7 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
+#include<cassert>
 #include<QAction>
 #include "qg_cadtoolbarmodify.h"
 #include "qg_cadtoolbar.h"
@@ -141,7 +142,7 @@ void QG_CadToolBarModify::restoreAction() {
 	m_pHidden->setChecked(true);
     //clear all action
     RS_ActionInterface* currentAction =actionHandler->getCurrentAction();
-	if(currentAction != nullptr) {
+	if(currentAction ) {
         currentAction->finish(false); //finish the action, but do not update toolBar
     }
 }

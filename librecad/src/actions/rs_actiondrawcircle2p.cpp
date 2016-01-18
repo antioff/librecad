@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawcircle2p.h"
 
 #include "rs_dialogfactory.h"
@@ -43,7 +44,7 @@ RS_ActionDrawCircle2P::RS_ActionDrawCircle2P(RS_EntityContainer& container,
     reset();
 }
 
-RS_ActionDrawCircle2P::~RS_ActionDrawCircle2P() {}
+RS_ActionDrawCircle2P::~RS_ActionDrawCircle2P() = default;
 
 
 QAction* RS_ActionDrawCircle2P::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {

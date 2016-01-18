@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actioninfodist.h"
 
 #include "rs_dialogfactory.h"
@@ -32,6 +33,7 @@
 #include "rs_line.h"
 #include "rs_graphic.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 
 RS_ActionInfoDist::RS_ActionInfoDist(RS_EntityContainer& container,
@@ -60,7 +62,7 @@ void RS_ActionInfoDist::trigger() {
     RS_DEBUG->print("RS_ActionInfoDist::trigger()");
 
 	if (point1.valid && point2.valid) {
-		auto&& dV = point2 - point1;
+		auto dV = point2 - point1;
 		QStringList dists;
 		for(double a: {dV.magnitude(), dV.x, dV.y}){
 			dists<<RS_Units::formatLinear(a, graphic->getUnit(),
@@ -98,9 +100,7 @@ void RS_ActionInfoDist::mouseMoveEvent(QMouseEvent* e) {
 
                 deletePreview();
 
-				preview->addEntity(new RS_Line(preview.get(),
-                                               RS_LineData(point1,
-                                                           point2)));
+				preview->addEntity(new RS_Line{preview.get(), point1, point2});
 
                 drawPreview();
             }

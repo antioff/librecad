@@ -30,6 +30,7 @@
 #include "rs_dialogfactory.h"
 #include "rs_graphic.h"
 #include "qg_layerwidget.h"
+#include "rs_debug.h"
 
 RS_ActionLayersAdd::RS_ActionLayersAdd(RS_EntityContainer& container,
                                        RS_GraphicView& graphicView)
@@ -37,6 +38,7 @@ RS_ActionLayersAdd::RS_ActionLayersAdd(RS_EntityContainer& container,
 
 QAction* RS_ActionLayersAdd::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     QAction* action = new QAction(QIcon(":/ui/layeradd.png"), tr("&Add Layer"), NULL);
+    action->setShortcut(QKeySequence("Ctrl+L"));
     return action;
 }
 

@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawarc3p.h"
 
 #include "rs_dialogfactory.h"
@@ -48,7 +49,7 @@ RS_ActionDrawArc3P::RS_ActionDrawArc3P(RS_EntityContainer& container,
 
 
 
-RS_ActionDrawArc3P::~RS_ActionDrawArc3P() {}
+RS_ActionDrawArc3P::~RS_ActionDrawArc3P() = default;
 
 
 QAction* RS_ActionDrawArc3P::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -133,7 +134,7 @@ void RS_ActionDrawArc3P::mouseMoveEvent(QMouseEvent* e) {
     case SetPoint2:
         point2 = mouse;
         if (point1.valid) {
-			RS_Line* line = new RS_Line(preview.get(), RS_LineData(point1, point2));
+			RS_Line* line = new RS_Line{preview.get(), point1, point2};
 
             deletePreview();
             preview->addEntity(line);

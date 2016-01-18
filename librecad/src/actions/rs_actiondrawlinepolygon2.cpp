@@ -27,11 +27,13 @@
 #include "rs_actiondrawlinepolygon2.h"
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
 #include "rs_creation.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 RS_ActionDrawLinePolygonCorCor::RS_ActionDrawLinePolygonCorCor(
     RS_EntityContainer& container,
@@ -40,6 +42,7 @@ RS_ActionDrawLinePolygonCorCor::RS_ActionDrawLinePolygonCorCor(
 		,corner1(false)
 		,corner2(false)
 		,number(3)
+		,lastStatus(SetCorner1)
 {
 	actionType=RS2::ActionDrawLinePolygonCorCor;
 }

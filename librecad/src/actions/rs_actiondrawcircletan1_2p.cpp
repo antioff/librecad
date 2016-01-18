@@ -20,8 +20,8 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
-#include <set>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawcircletan1_2p.h"
 
 #include "rs_dialogfactory.h"
@@ -33,10 +33,11 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "rs_point.h"
 #include "lc_quadratic.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 namespace{
 //list of entity types supported by current action
-const std::set<RS2::EntityType> enTypeList={RS2::EntityLine, RS2::EntityArc, RS2::EntityCircle};
+auto enTypeList={RS2::EntityLine, RS2::EntityArc, RS2::EntityCircle};
 }
 
 /**
@@ -48,13 +49,15 @@ RS_ActionDrawCircleTan1_2P::RS_ActionDrawCircleTan1_2P(
         RS_GraphicView& graphicView)
     :RS_PreviewActionInterface("Draw tangent circle 2P",
                                container, graphicView)
-    ,circle(NULL)
+	,circle(nullptr)
 	,cData(new RS_CircleData(RS_Vector(0.,0.),1.))
+	,radius(0.)
+	,valid(false)
 {
 	actionType = RS2::ActionDrawCircleTan1_2P;
 }
 
-RS_ActionDrawCircleTan1_2P::~RS_ActionDrawCircleTan1_2P(){}
+RS_ActionDrawCircleTan1_2P::~RS_ActionDrawCircleTan1_2P() = default;
 
 QAction* RS_ActionDrawCircleTan1_2P::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     QAction* action;
@@ -83,7 +86,7 @@ void RS_ActionDrawCircleTan1_2P::init(int status) {
 
 
 void RS_ActionDrawCircleTan1_2P::finish(bool updateTB){
-    if( circle != NULL) {
+	if (circle) {
         circle->setHighlighted(false);
         graphicView->redraw(RS2::RedrawDrawing);
     }
@@ -135,7 +138,7 @@ void RS_ActionDrawCircleTan1_2P::mouseMoveEvent(QMouseEvent* e) {
         case RS2::EntityCircle:
         {
             RS_Vector&& dvp=mouse - circle->getCenter();
-            double&& rvp=dvp.magnitude();
+			double rvp=dvp.magnitude();
             if(rvp<RS_TOLERANCE2) break;
 			cData->radius=(circle->getRadius()+rvp)*0.5;
 			cData->center=circle->getCenter()+dvp*(cData->radius/rvp);
@@ -167,8 +170,8 @@ void RS_ActionDrawCircleTan1_2P::mouseMoveEvent(QMouseEvent* e) {
 		points.push_back(mouse);
         deletePreview();
         coord=mouse;
-        if(getCenters()==false) return;
-        if(preparePreview()) {
+		if (!getCenters()) return;
+		if (preparePreview()) {
 			RS_Circle* e=new RS_Circle(preview.get(), *cData);
             preview->addEntity(e);
             drawPreview();
@@ -206,7 +209,7 @@ void RS_ActionDrawCircleTan1_2P::mouseMoveEvent(QMouseEvent* e) {
 //{
 //    cData.radius=r;
 //    if(getStatus() == SetPoint2){
-//        RS_Circle c(NULL,cData);
+//        RS_Circle c(nullptr,cData);
 //        centers=c.createTan1_2P(circle,cData.radius);
 //    }
 //}
@@ -218,7 +221,7 @@ bool RS_ActionDrawCircleTan1_2P::getCenters(){
     LC_Quadratic lc0(circle, points[0]);
 //    LC_Quadratic lc1(circle, points[1]);
     LC_Quadratic lc1(points[1], points[0]);
-    auto&& list=LC_Quadratic::getIntersection(lc0,lc1);
+	auto list=LC_Quadratic::getIntersection(lc0,lc1);
 //    DEBUG_HEADER
 //    std::cout<<"intersections : "<<list<<std::endl;
 
@@ -259,21 +262,21 @@ bool RS_ActionDrawCircleTan1_2P::getCenters(){
 }
 
 bool RS_ActionDrawCircleTan1_2P::preparePreview(){
-    if(centers.size()==0) getCenters();
-    if(centers.size()==0) return false;
+	if (!centers.size()) getCenters();
+	if (!centers.size()) return false;
 	cData->center=centers.getClosest(coord);
 	cData->radius=points[0].distanceTo(cData->center);
     return true;
 }
 
 RS_Entity* RS_ActionDrawCircleTan1_2P::catchCircle(QMouseEvent* e) {
-    RS_Entity* ret=NULL;
-    RS_Entity*  en = catchEntity(e,enTypeList, RS2::ResolveAll);
-    if(en == NULL) return ret;
-    if(en->isVisible()==false) return ret;
-    if(en->getParent() != NULL) {
+	RS_Entity* ret=nullptr;
+	RS_Entity* en = catchEntity(e,enTypeList, RS2::ResolveAll);
+	if (!en) return ret;
+	if (!en->isVisible()) return ret;
+	if (en->getParent()) {
         if ( en->getParent()->ignoredOnModification()){
-            return NULL;
+			return nullptr;
         }
     }
     return en;
@@ -287,7 +290,7 @@ void RS_ActionDrawCircleTan1_2P::mouseReleaseEvent(QMouseEvent* e) {
         case SetCircle1:
         {
             RS_Entity*  en = catchCircle(e);
-            if (en==NULL) return;
+			if (!en) return;
             circle = static_cast<RS_AtomicEntity*>(en);
             circle->setHighlighted(true);
             graphicView->redraw(RS2::RedrawDrawing);
@@ -413,7 +416,7 @@ void RS_ActionDrawCircleTan1_2P::commandEvent(RS_CommandEvent* e) {
 
 //void RS_ActionDrawCircleTan1_2P::showOptions() {
 //    RS_DEBUG->print("RS_ActionDrawCircleTan1_2P::showOptions");
-//    if(RS_DIALOGFACTORY != NULL){
+//    if(RS_DIALOGFACTORY){
 //        RS_ActionInterface::showOptions();
 
 //        RS_DIALOGFACTORY->requestOptions(this, true);
@@ -424,7 +427,7 @@ void RS_ActionDrawCircleTan1_2P::commandEvent(RS_CommandEvent* e) {
 
 
 //void RS_ActionDrawCircleTan1_2P::hideOptions() {
-//    if(RS_DIALOGFACTORY != NULL){
+//    if(RS_DIALOGFACTORY){
 //        RS_ActionInterface::hideOptions();
 
 //        RS_DIALOGFACTORY->requestOptions(this, false);

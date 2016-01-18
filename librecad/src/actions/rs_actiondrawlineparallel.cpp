@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawlineparallel.h"
 
 #include "rs_dialogfactory.h"
@@ -34,6 +35,7 @@
 #include "rs_commandevent.h"
 #include "rs_actiondrawlineparallelthrough.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 RS_ActionDrawLineParallel::RS_ActionDrawLineParallel(
 		RS_EntityContainer& container,
@@ -95,7 +97,7 @@ void RS_ActionDrawLineParallel::trigger() {
                                            distance, number,
                                            entity);
 
-	if (e==nullptr) {
+	if (!e) {
         RS_DEBUG->print("RS_ActionDrawLineParallel::trigger:"
                         " No parallels added\n");
     }

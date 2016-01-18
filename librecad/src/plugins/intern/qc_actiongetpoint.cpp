@@ -26,11 +26,14 @@
 
 #include "qc_actiongetpoint.h"
 
+#include <QPointF>
+#include <QMouseEvent>
 #include "rs_snapper.h"
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_line.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 QC_ActionGetPoint::QC_ActionGetPoint(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
@@ -58,8 +61,8 @@ void QC_ActionGetPoint::mouseMoveEvent(QMouseEvent* e) {
             if (referencePoint.valid) {
                 targetPoint = mouse;
                 deletePreview();
-				RS_Line *line =new RS_Line(preview.get(),
-                                       RS_LineData(referencePoint, mouse));
+				RS_Line *line =new RS_Line{preview.get(),
+						referencePoint, mouse};
                 line->setPen(RS_Pen(RS_Color(0,0,0), RS2::Width00, RS2::DotLine ));
                 preview->addEntity(line);
                 RS_DEBUG->print("QC_ActionGetPoint::mouseMoveEvent: draw preview");

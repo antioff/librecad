@@ -25,13 +25,13 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawlinehorvert.h"
 
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_line.h"
-
-
+#include "rs_debug.h"
 
 RS_ActionDrawLineHorVert::RS_ActionDrawLineHorVert(
     RS_EntityContainer& container,
@@ -46,7 +46,7 @@ RS_ActionDrawLineHorVert::RS_ActionDrawLineHorVert(
 
 
 
-RS_ActionDrawLineHorVert::~RS_ActionDrawLineHorVert() {}
+RS_ActionDrawLineHorVert::~RS_ActionDrawLineHorVert() = default;
 
 
 QAction* RS_ActionDrawLineHorVert::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -109,8 +109,8 @@ void RS_ActionDrawLineHorVert::mouseMoveEvent(QMouseEvent* e) {
         else
             p2 = p2y;
         deletePreview();
-		data.reset(new RS_LineData(p1, p2));
-		preview->addEntity(new RS_Line(preview.get(), *data));
+		data.reset(new RS_LineData{p1, p2});
+		preview->addEntity(new RS_Line{preview.get(), *data});
         drawPreview();
     }
 

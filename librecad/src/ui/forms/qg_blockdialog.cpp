@@ -27,6 +27,7 @@
 #include "qg_blockdialog.h"
 #include "rs_blocklist.h"
 #include "rs_block.h"
+#include "rs_debug.h"
 
 /*
  *  Constructs a QG_BlockDialog as a child of 'parent', with the
@@ -71,7 +72,7 @@ void QG_BlockDialog::validate() {
     QString name = leName->text();
 
     if (!name.isEmpty()) {
-		if (blockList && blockList->find(name)==nullptr) {
+		if (blockList && !blockList->find(name)) {
             accept();
         } else {
             QMessageBox::warning( this, tr("Renaming Block"),

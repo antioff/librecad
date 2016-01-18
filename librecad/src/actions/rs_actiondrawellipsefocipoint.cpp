@@ -21,14 +21,16 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
 #include "rs_actiondrawellipsefocipoint.h"
-
+#include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_commandevent.h"
 #include "rs_ellipse.h"
 #include "rs_coordinateevent.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 /**
  * Constructor.
@@ -68,12 +70,12 @@ void RS_ActionDrawEllipseFociPoint::init(int status) {
 void RS_ActionDrawEllipseFociPoint::trigger() {
     RS_PreviewActionInterface::trigger();
 
-
-    RS_EllipseData ed(center,
-                      major*d,
-                      sqrt(d*d-c*c)/d,
-                      0., 0.,false);
-    RS_Ellipse* ellipse = new RS_Ellipse(container, ed);
+	RS_Ellipse* ellipse = new RS_Ellipse{container,
+			center,
+			major*d,
+			sqrt(d*d-c*c)/d,
+			0., 0.,false
+};
     ellipse->setLayerToActive();
     ellipse->setPenToActive();
 
@@ -111,12 +113,12 @@ void RS_ActionDrawEllipseFociPoint::mouseMoveEvent(QMouseEvent* e) {
         point=mouse;
         d=0.5*(focus1.distanceTo(point)+focus2.distanceTo(point));
         if (d > c+ RS_TOLERANCE) {
-            deletePreview();
-            RS_EllipseData ed(center,
-                              major*d,
-                              sqrt(d*d-c*c)/d,
-                              0., 0.,false);
-			preview->addEntity(new RS_Ellipse(preview.get(), ed));
+			deletePreview();
+			preview->addEntity(new RS_Ellipse{preview.get(),
+											  center,
+											  major*d,
+											  sqrt(d*d-c*c)/d,
+											  0., 0.,false});
             drawPreview();
         }
         break;

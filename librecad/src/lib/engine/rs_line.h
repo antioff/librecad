@@ -36,14 +36,6 @@ class LC_Quadratic;
  * Holds the data that defines a line.
  */
 struct RS_LineData {
-    /**
-     * Default constructor. Leaves the data object uninitialized.
-     */
-	RS_LineData() = default;
-
-    RS_LineData(const RS_Vector& startpoint,
-				const RS_Vector& endpoint);
-
     RS_Vector startpoint;
     RS_Vector endpoint;
 };
@@ -222,7 +214,7 @@ m0 x + m1 y + m2 =0
      * @return line integral \oint x dy along the entity
      * \oint x dy = 0.5*(x0+x1)*(y1-y0)
      */
-    virtual double areaLineIntegral() const;
+    virtual double areaLineIntegral() const override;
 
 protected:
 	RS_LineData data;

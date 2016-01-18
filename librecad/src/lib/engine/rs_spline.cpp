@@ -24,7 +24,8 @@
 **
 **********************************************************************/
 
-
+#include<iostream>
+#include<cmath>
 #include "rs_spline.h"
 
 
@@ -197,10 +198,9 @@ void RS_Spline::update() {
     RS_Vector prev(false);
 	for (i = 1; i <= 3*p1; i += 3) {
         if (prev.valid) {
-            RS_Line* line = new RS_Line(this,
-                                        RS_LineData(prev, RS_Vector(p[i], p[i+1])));
+			RS_Line* line = new RS_Line{this, prev, {p[i], p[i+1]}};
 			line->setLayer(nullptr);
-            line->setPen(RS_Pen(RS2::FlagInvalid));
+			line->setPen(RS2::FlagInvalid);
             addEntity(line);
         }
         prev = RS_Vector(p[i], p[i+1]);
@@ -246,7 +246,7 @@ RS_Vector RS_Spline::getNearestEndpoint(const RS_Vector& coord,
 //            }
 //        }
     }
-	if (dist!=nullptr) {
+	if (dist) {
         *dist = minDist;
     }
     return ret;
@@ -267,7 +267,7 @@ RS_Vector RS_Spline::getNearestPointOnEntity(const RS_Vector& coord,
 RS_Vector RS_Spline::getNearestCenter(const RS_Vector& /*coord*/,
 									  double* dist) const{
 
-	if (dist!=nullptr) {
+	if (dist) {
         *dist = RS_MAXDOUBLE;
     }
 
@@ -279,7 +279,7 @@ RS_Vector RS_Spline::getNearestCenter(const RS_Vector& /*coord*/,
 RS_Vector RS_Spline::getNearestMiddle(const RS_Vector& /*coord*/,
                                       double* dist,
                                       int /*middlePoints*/)const {
-	if (dist!=nullptr) {
+	if (dist) {
         *dist = RS_MAXDOUBLE;
     }
 
@@ -291,7 +291,7 @@ RS_Vector RS_Spline::getNearestMiddle(const RS_Vector& /*coord*/,
 RS_Vector RS_Spline::getNearestDist(double /*distance*/,
                                     const RS_Vector& /*coord*/,
 									double* dist) const{
-	if (dist!=nullptr) {
+	if (dist) {
         *dist = RS_MAXDOUBLE;
     }
 
@@ -339,7 +339,7 @@ void RS_Spline::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2)
 		vp.mirror(axisPoint1, axisPoint2);
 	}
 
-//    update();
+	update();
 }
 
 
@@ -363,7 +363,7 @@ void RS_Spline::revertDirection() {
 
 void RS_Spline::draw(RS_Painter* painter, RS_GraphicView* view, double& /*patternOffset*/) {
 
-	if (painter==nullptr || view==nullptr) {
+	if (!(painter && view)) {
         return;
     }
 
@@ -392,7 +392,7 @@ void RS_Spline::draw(RS_Painter* painter, RS_GraphicView* view, double& /*patter
  */
 /*
 void RS_Spline::draw(RS_Painter* painter, RS_GraphicView* view) {
-   if (painter==nullptr || view==nullptr) {
+   if (!(painter && view)) {
        return;
    }
 
@@ -514,7 +514,7 @@ void RS_Spline::rbasis(int c, double t, int npts,
 
     nplusc = npts + c;
 
-    double* temp = new double[nplusc+1];
+	std::vector<double> temp(nplusc+1,0.);
 
     // calculate the first order nonrational basis functions n[i]
     for (i = 1; i<= nplusc-1; i++) {
@@ -562,7 +562,6 @@ void RS_Spline::rbasis(int c, double t, int npts,
             r[i] = 0;
     }
 
-    delete[] temp;
 }
 
 

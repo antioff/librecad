@@ -23,8 +23,9 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
-
+#include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawellipseaxis.h"
 
 #include "rs_dialogfactory.h"
@@ -34,6 +35,7 @@
 #include "rs_line.h"
 #include "rs_coordinateevent.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 /**
  * Constructor.
@@ -94,11 +96,9 @@ void RS_ActionDrawEllipseAxis::init(int status) {
 void RS_ActionDrawEllipseAxis::trigger() {
     RS_PreviewActionInterface::trigger();
 
-	RS_EllipseData ellipseData(center, m_vMajorP,
-                               ratio,
-                               angle1, angle2,
-                               false);
-    RS_Ellipse* ellipse = new RS_Ellipse(container, ellipseData);
+	RS_Ellipse* ellipse = new RS_Ellipse{container,
+		center, m_vMajorP, ratio, angle1, angle2
+	};
     if (ratio > 1.){
         ellipse->switchMajorMinor();
     }
@@ -139,11 +139,9 @@ void RS_ActionDrawEllipseAxis::mouseMoveEvent(QMouseEvent* e) {
     case SetMajor:
         if (center.valid) {
             deletePreview();
-            RS_EllipseData ed(center, mouse-center,
-                              0.5,
-                              0.0, isArc?2.*M_PI:0.0,
-                              false);
-			preview->addEntity(new RS_Ellipse(preview.get(), ed));
+			preview->addEntity(new RS_Ellipse{preview.get(),
+				center, mouse-center, 0.5, 0.0, isArc?2.*M_PI:0.
+							   });
             drawPreview();
         }
         break;
@@ -151,14 +149,12 @@ void RS_ActionDrawEllipseAxis::mouseMoveEvent(QMouseEvent* e) {
     case SetMinor:
 		if (center.valid && m_vMajorP.valid) {
             deletePreview();
-			RS_Line line(NULL, RS_LineData(center-m_vMajorP, center+m_vMajorP));
+			RS_Line line{center-m_vMajorP, center+m_vMajorP};
             double d = line.getDistanceToPoint(mouse);
             ratio = d/(line.getLength()/2);
-			RS_EllipseData ed(center, m_vMajorP,
-                              ratio,
-                              0.0, isArc?2.*M_PI:0.0,
-                              false);
-			preview->addEntity(new RS_Ellipse(preview.get(), ed));
+			preview->addEntity(new RS_Ellipse{preview.get(),
+				center, m_vMajorP, ratio, 0., isArc?2.*M_PI:0.
+							   });
             drawPreview();
         }
         break;
@@ -172,16 +168,14 @@ void RS_ActionDrawEllipseAxis::mouseMoveEvent(QMouseEvent* e) {
                         RS_Vector m = mouse;
 						m.rotate(center, -m_vMajorP.angle());
                         RS_Vector v = m-center;
-                        v.scale(RS_Vector(1.0, 1.0/ratio));
+						v.y /= ratio;
 						angle1 = v.angle(); // + m_vMajorP.angle();
 
-			preview->addEntity(new RS_Line(preview.get(), RS_LineData(center, mouse)));
+			preview->addEntity(new RS_Line{preview.get(), center, mouse});
 
-			RS_EllipseData ed(center, m_vMajorP,
-                              ratio,
-                              angle1, angle1+1.0,
-                              false);
-			preview->addEntity(new RS_Ellipse(preview.get(), ed));
+			preview->addEntity(new RS_Ellipse{preview.get(),
+				center, m_vMajorP, ratio, angle1, angle1+1.0
+							   });
             drawPreview();
         }
         break;
@@ -194,17 +188,16 @@ void RS_ActionDrawEllipseAxis::mouseMoveEvent(QMouseEvent* e) {
                         RS_Vector m = mouse;
 						m.rotate(center, -m_vMajorP.angle());
                         RS_Vector v = m-center;
-                        v.scale(RS_Vector(1.0, 1.0/ratio));
+						v.y /= ratio;
 						angle2 = v.angle(); // + m_vMajorP.angle();
 
-			preview->addEntity(new RS_Line(preview.get(), RS_LineData(center, mouse)));
+			preview->addEntity(new RS_Line{preview.get(), center, mouse});
 
-            RS_EllipseData ed(
-				center, m_vMajorP,
-                ratio,
-                angle1, angle2,
-                false);
-			preview->addEntity(new RS_Ellipse(preview.get(), ed));
+			preview->addEntity(new RS_Ellipse{preview.get(),
+											  center, m_vMajorP,
+												  ratio,
+												  angle1, angle2
+							   });
             drawPreview();
         }
 
@@ -233,10 +226,8 @@ void RS_ActionDrawEllipseAxis::mouseReleaseEvent(QMouseEvent* e) {
 
 
 void RS_ActionDrawEllipseAxis::coordinateEvent(RS_CoordinateEvent* e) {
-    if (e==NULL) {
-        return;
-    }
-    RS_Vector mouse = e->getCoordinate();
+	if (!e) return;
+	RS_Vector const& mouse = e->getCoordinate();
 
     switch (getStatus()) {
     case SetCenter:
@@ -251,7 +242,7 @@ void RS_ActionDrawEllipseAxis::coordinateEvent(RS_CoordinateEvent* e) {
         break;
 
     case SetMinor: {
-			RS_Line line(NULL, RS_LineData(center-m_vMajorP, center+m_vMajorP));
+			RS_Line line{center-m_vMajorP, center+m_vMajorP};
             double d = line.getDistanceToPoint(mouse);
             ratio = d/(line.getLength()/2);
             if (!isArc) {
@@ -268,7 +259,7 @@ void RS_ActionDrawEllipseAxis::coordinateEvent(RS_CoordinateEvent* e) {
                 RS_Vector m = mouse;
 				m.rotate(center, -m_vMajorP.angle());
                 RS_Vector v = m-center;
-                v.scale(RS_Vector(1.0, 1.0/ratio));
+				v.y /= ratio;
                 angle1 = v.angle();
         setStatus(SetAngle2);
                 } break;
@@ -278,10 +269,11 @@ void RS_ActionDrawEllipseAxis::coordinateEvent(RS_CoordinateEvent* e) {
                 RS_Vector m = mouse;
 				m.rotate(center, -m_vMajorP.angle());
                 RS_Vector v = m-center;
-                v.scale(RS_Vector(1.0, 1.0/ratio));
+				v.y /= ratio;
                 angle2 = v.angle();
         trigger();
-        } break;
+		}
+		break;
 
     default:
         break;

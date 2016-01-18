@@ -25,6 +25,7 @@
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondimleader.h"
 
 #include "rs_dialogfactory.h"
@@ -33,6 +34,7 @@
 #include "rs_leader.h"
 #include "rs_line.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 
 RS_ActionDimLeader::RS_ActionDimLeader(RS_EntityContainer& container,
@@ -112,16 +114,14 @@ void RS_ActionDimLeader::mouseMoveEvent(QMouseEvent* e) {
 		RS_Vector last(false);
 		for(const auto& v: points){
 			if (last.valid) {
-				preview->addEntity(new RS_Line(preview.get(),
-											   RS_LineData(last, v)));
+				preview->addEntity(new RS_Line{preview.get(), last, v});
 			}
 			last = v;
 		}
 
 		if ( points.size() ) {
-			RS_Vector p = points.back();
-			preview->addEntity(new RS_Line(preview.get(),
-                                       RS_LineData(p, mouse)));
+			RS_Vector const& p = points.back();
+			preview->addEntity(new RS_Line{preview.get(), p, mouse});
         }
         drawPreview();
     }

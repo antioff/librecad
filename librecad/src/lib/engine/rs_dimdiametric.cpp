@@ -24,12 +24,13 @@
 **
 **********************************************************************/
 
-
+#include<iostream>
 #include "rs_dimdiametric.h"
 #include "rs_mtext.h"
 #include "rs_solid.h"
 #include "rs_graphic.h"
 #include "rs_units.h"
+#include "rs_debug.h"
 
 RS_DimDiametricData::RS_DimDiametricData():
 	definitionPoint(false),
@@ -93,8 +94,11 @@ QString RS_DimDiametric::getMeasuredLabel() {
     if (graphic) {
         int dimlunit = getGraphicVariableInt("$DIMLUNIT", 2);
         int dimdec = getGraphicVariableInt("$DIMDEC", 4);
-        ret = RS_Units::formatLinear(dist, RS2::None,
-                                     graphic->getLinearFormat(dimlunit), dimdec);
+        int dimzin = getGraphicVariableInt("$DIMZIN", 1);
+        RS2::LinearFormat format = graphic->getLinearFormat(dimlunit);
+        ret = RS_Units::formatLinear(dist, RS2::None, format, dimdec);
+        if (format == RS2::Decimal)
+            ret = stripZerosLinear(ret, dimzin);
         //verify if units are decimal and comma separator
         if (dimlunit==2){
             if (getGraphicVariableInt("$DIMDSEP", 0) == 44)
@@ -189,8 +193,7 @@ void RS_DimDiametric::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
                 double d = c.distanceTo(edata.definitionPoint);
                 double a = c.angleTo(edata.definitionPoint + offset);
 
-                RS_Vector v;
-                v.setPolar(d, a);
+				RS_Vector v = RS_Vector::polar(d, a);
         edata.definitionPoint = c + v;
 				data.definitionPoint = c - v;
                 updateDim(true);
@@ -200,8 +203,7 @@ void RS_DimDiametric::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
 				double d = c.distanceTo(data.definitionPoint);
 				double a = c.angleTo(data.definitionPoint + offset);
 
-                RS_Vector v;
-                v.setPolar(d, a);
+				RS_Vector v = RS_Vector::polar(d, a);
 		data.definitionPoint = c + v;
                 edata.definitionPoint = c - v;
                 updateDim(true);

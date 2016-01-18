@@ -32,23 +32,28 @@
 
 #include "rs_system.h"
 #include "rs_dialogfactory.h"
+#include "rs_debug.h"
 
 namespace {
 struct LC_CommandItem {
-    LC_CommandItem()=delete;
-    LC_CommandItem(std::vector<std::pair<QString, QString>> const& fullCmdList,
-                   std::vector<std::pair<QString, QString>> const& shortCmdList,
-                   RS2::ActionType actionType
-                   ):
-        fullCmdList(fullCmdList)
-      ,shortCmdList(shortCmdList)
-      ,actionType(actionType)
-    {}
-    ~LC_CommandItem()=default;
-    std::vector<std::pair<QString, QString>> const fullCmdList;
-    std::vector<std::pair<QString, QString>> const shortCmdList;
-    RS2::ActionType actionType;
+	std::vector<std::pair<QString, QString>> const fullCmdList;
+	std::vector<std::pair<QString, QString>> const shortCmdList;
+	RS2::ActionType actionType;
 };
+
+// helper function to check and report command collision
+template<typename T1, typename T2>
+bool isCollisionFree(std::map<T1, T2> const& lookUp, T1 const& key, T2 const& value)
+{
+	if(!lookUp.count(key)) return true;
+
+	//report command string collision
+	QString msg=__FILE__+QObject::tr(": duplicated command: %1 is already taken by %2")
+			.arg(key).arg(value);
+
+	RS_DEBUG->print(RS_Debug::D_ERROR, "%s\n", msg.toStdString().c_str());
+	return false;
+}
 }
 
 RS_Commands* RS_Commands::uniqueInstance = nullptr;
@@ -176,7 +181,7 @@ RS_Commands::RS_Commands() {
         //draw arc
         {
             {{"arc", QObject::tr("arc", "draw arc")}},
-            {{"ar", QObject::tr("ar", "draw arc")},
+			{//{"ar", QObject::tr("ar", "draw arc")},
             {"a", QObject::tr("a", "draw arc")}},
             RS2::ActionDrawArc3P
         },
@@ -198,6 +203,12 @@ RS_Commands::RS_Commands() {
             {{"c3", QObject::tr("c3", "circle 3 points")}},
             RS2::ActionDrawCircle3P
         },
+	//draw circle with point and radius
+	{
+		{{"circlecr", QObject::tr("circlecr", "circle with center and radius")}},
+		{{"cc", QObject::tr("cc", "circle with center and radius")}},
+		RS2::ActionDrawCircleCR
+	},
         //draw circle tangent to 3 objects
         {
             {{"tan3", QObject::tr("tan3", "circle tangent to 3")}},
@@ -300,10 +311,29 @@ RS_Commands::RS_Commands() {
         //dimension linear
         {
             {{"dimlinear", QObject::tr("dimlinear", "dimension - linear")}},
-            {{"dl", QObject::tr("dh", "dimension - linear")},
+			{{"dl", QObject::tr("dl", "dimension - linear")},
              {"dr", QObject::tr("dr", "dimension - linear")}},
             RS2::ActionDimLinear
         },
+	//dimension angular
+	{
+		{{"dimangular", QObject::tr("dimangular", "dimension - angular")}},
+		{{"dan", QObject::tr("dan", "dimension - angular")}},
+		RS2::ActionDimAngular
+	},
+	//dimension radius
+	{
+		{{"dimradial", QObject::tr("dimradial", "dimension - radial")}},
+		{{"dimradius", QObject::tr("dimradius", "dimension - radius")}},
+		RS2::ActionDimRadial
+	},
+	//dimension diameter
+	{
+		{{"dimdiametric", QObject::tr("dimdiametric", "dimension - diametric")}},
+		{{"dimdiameter", QObject::tr("dimdiameter", "dimension - diametric")},
+		 {"dd", QObject::tr("dd", "dimension - diametric")}},
+		RS2::ActionDimDiametric
+	},
         //dimension leader
         {
             {{"dimleader", QObject::tr("dimleader", "dimension - leader")}},
@@ -420,19 +450,7 @@ RS_Commands::RS_Commands() {
             {{"er", QObject::tr("er", "modify - delete (erase)")},
              {"del", QObject::tr("del", "modify - delete (erase)")}},
             RS2::ActionModifyDelete
-        },
-        //undo
-        {
-            {{"undo", QObject::tr("undo", "edit - undo")}},
-            {{"oo", QObject::tr("oo", "edit - undo")}},
-            RS2::ActionEditUndo
-        },
-        //redo
-        {
-            {{"redo", QObject::tr("redo", "edit - redo")}},
-            {{"uu", QObject::tr("uu", "edit - redo")}},
-            RS2::ActionEditUndo
-        },
+		},
         //explode
         {
             {{"explode", QObject::tr("explode", "explode block/polyline into entities")}},
@@ -526,7 +544,7 @@ RS_Commands::RS_Commands() {
             {{"dist", QObject::tr("dist", "distance point to point")},
             {"dpp", QObject::tr("dpp", "distance point to point")}},
             RS2::ActionInfoDist
-        },
+		},
         //Measure angle
         {
             {{"angle", QObject::tr("angle", "measure angle")}},
@@ -545,13 +563,17 @@ RS_Commands::RS_Commands() {
         auto const act=c0.actionType;
         //add full commands
         for(auto const& p0: c0.fullCmdList){
-            cmdTranslation[p0.first]=p0.second;
-            mainCommands[p0.second]=act;
+			if(isCollisionFree(cmdTranslation, p0.first, p0.second))
+				cmdTranslation[p0.first]=p0.second;
+			if(isCollisionFree(mainCommands, p0.second, act))
+				mainCommands[p0.second]=act;
         }
         //add short commands
         for(auto const& p1: c0.shortCmdList){
-            cmdTranslation[p1.first]=p1.second;
-            shortCommands[p1.second]=act;
+			if(isCollisionFree(cmdTranslation, p1.first, p1.second))
+				cmdTranslation[p1.first]=p1.second;
+			if(isCollisionFree(shortCommands, p1.second, act))
+				shortCommands[p1.second]=act;
         }
     }
 
@@ -650,7 +672,10 @@ RS_Commands::RS_Commands() {
         {QObject::tr("back"),"back"},
         {QObject::tr("b","back"),"back"},
         //printer preview
-        {QObject::tr("paperoffset"),"paperoffset"},
+		{QObject::tr("bw"), "blackwhite"},
+		{QObject::tr("blackwhite"), "blackwhite"},
+		{QObject::tr("color"), "color"},
+		{QObject::tr("paperoffset"),"paperoffset"},
         {QObject::tr("graphoffset"),"graphoffset"}
 };
     for(auto const& p: transList){
@@ -773,27 +798,25 @@ RS2::ActionType RS_Commands::cmdToAction(const QString& cmd, bool verbose) {
                 ret = mainCommands[cmd];
         } else if ( shortCommands.count(cmd) ) {
                 ret = shortCommands[cmd];
-        }
+		} else
+			return ret;
 
-        // find full command to confirm to user:
-        if(verbose){
-            for(auto const& p: mainCommands){
-                if(p.second==ret){
-                    if (RS_DIALOGFACTORY) {
-                        RS_DEBUG->print("RS_Commands::cmdToAction: commandMessage");
-                        //RS_DIALOGFACTORY->commandMessage(QObject::tr("Command: %1")
-                        //	.arg(full));
-                        RS_DIALOGFACTORY->commandMessage(QObject::tr("Command: %1 (%2)").arg(full).arg(p.first));
-                        //                                        RS_DialogFactory::instance()->commandMessage( QObject::tr("Command: %1").arg(full));
-                        RS_DEBUG->print("RS_Commands::cmdToAction: "
-                                        "commandMessage: ok");
-                    }
-                    return ret;
-                }
-            }
-            RS_DEBUG->print(QObject::tr("RS_Commands:: command not found: %1").arg(full).toStdString().c_str());
-        }
-        return ret;
+		if (!verbose) return ret;
+		// find full command to confirm to user:
+		for(auto const& p: mainCommands){
+			if(p.second==ret){
+				if (RS_DIALOGFACTORY) {
+					RS_DEBUG->print("RS_Commands::cmdToAction: commandMessage");
+					RS_DIALOGFACTORY->commandMessage(QObject::tr("Command: %1 (%2)").arg(full).arg(p.first));
+					//                                        RS_DialogFactory::instance()->commandMessage( QObject::tr("Command: %1").arg(full));
+					RS_DEBUG->print("RS_Commands::cmdToAction: "
+									"commandMessage: ok");
+				}
+				return ret;
+			}
+		}
+		RS_DEBUG->print(QObject::tr("RS_Commands:: command not found: %1").arg(full).toStdString().c_str());
+		return ret;
 }
 
 /**
@@ -871,11 +894,11 @@ QString RS_Commands::command(const QString& cmd) {
 bool RS_Commands::checkCommand(const QString& cmd, const QString& str,
                                RS2::ActionType /*action*/) {
 
-    QString&& strl = str.toLower();
-    QString&& cmdLower = cmd.toLower();
+	QString const& strl = str.toLower();
+	QString const& cmdLower = cmd.toLower();
     auto it = instance()->cmdTranslation.find(cmdLower);
     if(it != instance()->cmdTranslation.end()){
-        RS2::ActionType type0=instance()->cmdToAction(it->second);
+		RS2::ActionType type0=instance()->cmdToAction(it->second, false);
         if( type0  != RS2::ActionNone ) {
             return  type0 ==instance()->cmdToAction(strl);
         }

@@ -28,10 +28,10 @@
 
 #include <QPointF>
 #include <QHash>
-#include <QString>
 #include <QVariant>
 #include<vector>
 //#include <QColor>
+class QString;
 
 namespace DPI {
     //! Vertical alignments.
@@ -241,6 +241,8 @@ public:
     */
     virtual void move(QPointF offset) = 0;
 
+	virtual void moveRotate(QPointF const& offset, QPointF const& center, double angle)=0;
+
     //! rotate the entity.
     /*!
     *  \param center center of rotation.
@@ -428,7 +430,8 @@ public:
     virtual void getCurrentLayerProperties(int *c, DPI::LineWidth *w, DPI::LineType *t) = 0;
     virtual void getCurrentLayerProperties(int *c, QString *w, QString *t) = 0;
     virtual void setCurrentLayerProperties(int c, DPI::LineWidth w, DPI::LineType t) = 0;
-    virtual void setCurrentLayerProperties(int c, QString w, QString t) = 0;
+	virtual void setCurrentLayerProperties(int c, QString const& w,
+										   QString const& t) = 0;
 
     //! Gets a point.
     /*! Prompt message or an default message to the user asking for a point.

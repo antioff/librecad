@@ -30,6 +30,7 @@
 #include "rs_commands.h"
 #include "rs_dialogfactory.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 /**
  * Constructor.
@@ -180,8 +181,7 @@ void RS_ActionInterface::commandEvent(RS_CommandEvent*) {
  *  for the command line.
  */
 QStringList RS_ActionInterface::getAvailableCommands() {
-    QStringList l;
-    return l;
+	return QStringList{};
 }
 
 /**

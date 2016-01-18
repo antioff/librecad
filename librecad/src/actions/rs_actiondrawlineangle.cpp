@@ -23,8 +23,9 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
-
+#include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawlineangle.h"
 
 #include "rs_dialogfactory.h"
@@ -34,6 +35,7 @@
 #include "rs_line.h"
 #include "rs_coordinateevent.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 RS_ActionDrawLineAngle::RS_ActionDrawLineAngle(RS_EntityContainer& container,
         RS_GraphicView& graphicView,
@@ -81,7 +83,7 @@ QAction* RS_ActionDrawLineAngle::createGUIAction(RS2::ActionType type, QObject* 
 }
 
 void RS_ActionDrawLineAngle::reset() {
-	data.reset(new RS_LineData(RS_Vector(false), RS_Vector(false)));
+	data.reset(new RS_LineData{});
 }
 
 void RS_ActionDrawLineAngle::init(int status) {
@@ -94,7 +96,7 @@ void RS_ActionDrawLineAngle::trigger() {
     RS_PreviewActionInterface::trigger();
 
     preparePreview();
-	RS_Line* line = new RS_Line(container, *data);
+	RS_Line* line = new RS_Line{container, *data};
     line->setLayerToActive();
     line->setPenToActive();
     container->addEntity(line);
@@ -157,13 +159,11 @@ void RS_ActionDrawLineAngle::preparePreview() {
     }
 
     p2 += p1;
-	data.reset(new RS_LineData(p1, p2));
+	data.reset(new RS_LineData{p1, p2});
 }
 
 void RS_ActionDrawLineAngle::coordinateEvent(RS_CoordinateEvent* e) {
-	if (!e) {
-        return;
-    }
+	if (!e) return;
 
     switch (getStatus()) {
     case SetPos:

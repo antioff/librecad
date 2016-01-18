@@ -23,8 +23,9 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
-
+#include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawarctangential.h"
 
 #include "rs_dialogfactory.h"
@@ -34,6 +35,7 @@
 #include "ui_qg_arctangentialoptions.h"
 #include "rs_coordinateevent.h"
 #include "rs_math.h"
+#include "rs_debug.h"
 
 
 RS_ActionDrawArcTangential::RS_ActionDrawArcTangential(RS_EntityContainer& container,
@@ -48,7 +50,7 @@ RS_ActionDrawArcTangential::RS_ActionDrawArcTangential(RS_EntityContainer& conta
 
 
 
-RS_ActionDrawArcTangential::~RS_ActionDrawArcTangential() {}
+RS_ActionDrawArcTangential::~RS_ActionDrawArcTangential() = default;
 
 
 QAction* RS_ActionDrawArcTangential::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -85,7 +87,7 @@ void RS_ActionDrawArcTangential::init(int status) {
 void RS_ActionDrawArcTangential::trigger() {
     RS_PreviewActionInterface::trigger();
 
-    if (point.valid==false || baseEntity==NULL) {
+	if (!(point.valid && baseEntity)) {
         RS_DEBUG->print("RS_ActionDrawArcTangential::trigger: "
                         "conditions not met");
         return;
@@ -171,7 +173,7 @@ void RS_ActionDrawArcTangential::mouseReleaseEvent(QMouseEvent* e) {
             RS_Entity* entity = catchEntity(coord, RS2::ResolveAll);
             if (entity) {
                 if (entity->isAtomic()) {
-                    baseEntity = (RS_AtomicEntity*)entity;
+					baseEntity = static_cast<RS_AtomicEntity*>(entity);
                     if (baseEntity->getStartpoint().distanceTo(coord) <
                             baseEntity->getEndpoint().distanceTo(coord)) {
                         isStartPoint = true;

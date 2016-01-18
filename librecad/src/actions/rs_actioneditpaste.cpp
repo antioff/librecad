@@ -27,11 +27,13 @@
 #include "rs_actioneditpaste.h"
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_dialogfactory.h"
 #include "rs_graphicview.h"
 #include "rs_clipboard.h"
 #include "rs_modification.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 /**
  * Constructor.
@@ -45,7 +47,7 @@ RS_ActionEditPaste::RS_ActionEditPaste( RS_EntityContainer& container,
 
 
 
-RS_ActionEditPaste::~RS_ActionEditPaste() {}
+RS_ActionEditPaste::~RS_ActionEditPaste() = default;
 
 
 QAction* RS_ActionEditPaste::createGUIAction(RS2::ActionType /*type*/, QObject* parent) {

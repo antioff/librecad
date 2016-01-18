@@ -29,6 +29,7 @@
 #define RS_DIALOGFACTORYINTERFACE_H
 
 #include "rs.h"
+#include <QString>
 
 class RS_ActionInterface;
 struct RS_ArcData;
@@ -437,7 +438,7 @@ public:
     virtual void commandMessage(const QString& message) = 0;
 
 
-        virtual bool isAdapter() = 0;
+		virtual bool isAdapter() const= 0;
 
 };
 

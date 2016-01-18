@@ -28,15 +28,11 @@
 #ifndef RS_UNDOLISTITEM_H
 #define RS_UNDOLISTITEM_H
 
-#include <iostream>
-#include <QList>
+#include <iosfwd>
+#include <set>
 
 #include "rs_entity.h"
 #include "rs_undoable.h"
-
-#if QT_VERSION < 0x040400
-#include "emu_qt44.h"
-#endif
 
 /**
  * An Undo Cycle represents an action that was triggered and can 
@@ -69,6 +65,9 @@ public:
      */
 	void removeUndoable(RS_Undoable* u);
 
+	//! change undo state of all undoable in the current cycle
+	void changeUndoState();
+
     friend std::ostream& operator << (std::ostream& os,
 									  RS_UndoCycle& uc);
 
@@ -78,7 +77,7 @@ private:
     //! Undo type:
     //RS2::UndoType type;
     //! List of entity id's that were affected by this action
-    QList<RS_Undoable *> undoables;
+	std::set<RS_Undoable*> undoables;
 };
 
 #endif

@@ -28,8 +28,8 @@
 #ifndef RS_VECTOR_H
 #define RS_VECTOR_H
 
-#include <iostream>
 #include <vector>
+#include <iosfwd>
 #include "rs.h"
 
 /**
@@ -39,7 +39,7 @@
  */
 class RS_Vector {
 public:
-    RS_Vector();
+	RS_Vector()=default;
 #ifdef  RS_VECTOR2D
     RS_Vector(double vx, double vy);
 #else
@@ -50,13 +50,22 @@ public:
     explicit RS_Vector(bool valid);
 	~RS_Vector()=default;
 
-    void set(double angle); // set to unit vector by the direction of angle
+	//!
+	//! \brief operator bool explicit and implicit conversion to bool
+	//!
+	explicit operator bool() const;
+
+	void set(double angle); // set to unit vector by the direction of angle
 #ifdef  RS_VECTOR2D
     void set(double vx, double vy);
 #else
     void set(double vx, double vy, double vz=0.0);
 #endif
     void setPolar(double radius, double angle);
+	//! \{
+	//! construct by cartesian, or polar coordinates
+	static RS_Vector polar(double rho, double theta);
+	//! \}
 
     double distanceTo(const RS_Vector& v) const;
     double angle() const;
@@ -85,7 +94,9 @@ public:
 	double dotP(const RS_Vector& v1) const;
 
     RS_Vector operator + (const RS_Vector& v) const;
-    RS_Vector operator - (const RS_Vector& v) const;
+	RS_Vector operator + (double d) const;
+	RS_Vector operator - (const RS_Vector& v) const;
+	RS_Vector operator - (double d) const;
 	RS_Vector operator * (const RS_Vector& v) const;
 	RS_Vector operator / (const RS_Vector& v) const;
     RS_Vector operator * (const double& s) const;
@@ -103,6 +114,13 @@ public:
     bool operator != (const RS_Vector& v) const {
         return !operator==(v);
     }
+	//!
+	//! \brief operator == comparison of validity with bool
+	//! \param valid boolean parameter
+	//! \return true is the parameter valid is the same as validity
+	//!
+	bool operator == (bool valid) const;
+	bool operator != (bool valid) const;
 
     static RS_Vector minimum(const RS_Vector& v1, const RS_Vector& v2);
     static RS_Vector maximum(const RS_Vector& v1, const RS_Vector& v2);
@@ -123,12 +141,12 @@ public:
 #endif
 
 public:
-    double x;
-    double y;
+	double x=0.;
+	double y=0.;
 #ifndef RS_VECTOR2D
-    double z;
+	double z=0.;
 #endif
-    bool valid;
+	bool valid=false;
 };
 
 

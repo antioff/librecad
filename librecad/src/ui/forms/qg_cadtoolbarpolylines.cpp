@@ -23,6 +23,7 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
+#include<cassert>
 #include<QAction>
 #include "qg_cadtoolbarpolylines.h"
 #include "qg_cadtoolbar.h"
@@ -92,7 +93,7 @@ void QG_CadToolBarPolylines::restoreAction()
     }
 	m_pHidden->setChecked(true);
     RS_ActionInterface* currentAction =actionHandler->getCurrentAction();
-	if(currentAction != nullptr) {
+	if(currentAction ) {
         currentAction->finish(false); //finish the action, but do not update toolBar
     }
 }

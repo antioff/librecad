@@ -36,6 +36,7 @@
 #include "rs_painter.h"
 #include "lc_quadratic.h"
 #include "rs_painterqt.h"
+#include "rs_debug.h"
 
 
 #ifdef EMU_C99
@@ -133,8 +134,7 @@ bool RS_Arc::createFrom2PDirectionRadius(const RS_Vector& startPoint,
         const RS_Vector& endPoint,
         double direction1, double radius) {
 
-    RS_Vector ortho;
-	ortho.setPolar(radius, direction1 + M_PI_2);
+	RS_Vector ortho = RS_Vector::polar(radius, direction1 + M_PI_2);
     RS_Vector center1 = startPoint + ortho;
     RS_Vector center2 = startPoint - ortho;
 
@@ -172,8 +172,7 @@ bool RS_Arc::createFrom2PDirectionAngle(const RS_Vector& startPoint,
     if( fabs(remainder( angleLength, M_PI))<RS_TOLERANCE_ANGLE ) return false;
     data.radius=0.5*startPoint.distanceTo(endPoint)/sin(0.5*angleLength);
 
-    RS_Vector ortho;
-	ortho.setPolar(data.radius, direction1 + M_PI_2);
+	RS_Vector ortho = RS_Vector::polar(data.radius, direction1 + M_PI_2);
     RS_Vector center1 = startPoint + ortho;
     RS_Vector center2 = startPoint - ortho;
 
@@ -282,7 +281,8 @@ void RS_Arc::calculateBorders() {
 
 RS_VectorSolutions RS_Arc::getRefPoints() const
 {
-	return RS_VectorSolutions({startpoint, endpoint, data.center});
+	//order: start, end, center
+	return {startpoint, endpoint, data.center};
 }
 
 double RS_Arc::getDirection1() const {
@@ -423,9 +423,9 @@ RS_Vector RS_Arc::getNearestMiddle(const RS_Vector& coord,
         double amin=getAngle1();
         double amax=getAngle2();
         //std::cout<<"RS_Arc::getNearestMiddle(): middlePoints="<<middlePoints<<std::endl;
-        if( !(/*std::*/isnormal(amin) || /*std::*/isnormal(amax))){
+		if( !(isnormal(amin) || isnormal(amax))){
                 //whole circle, no middle point
-                if(dist != NULL) {
+				if(dist) {
                         *dist=RS_MAXDOUBLE;
                 }
                 return RS_Vector(false);
@@ -475,8 +475,7 @@ RS_Vector RS_Arc::getNearestDist(double distance,
     }
 
 
-    RS_Vector ret;
-    ret.setPolar(data.radius, a);
+	RS_Vector ret = RS_Vector::polar(data.radius, a);
     ret += getCenter();
 
     return ret;
@@ -493,7 +492,6 @@ RS_Vector RS_Arc::getNearestDist(double distance,
     }
 
     double a;
-    RS_Vector p;
     double aDist = distance / data.radius;
 
     if (isReversed()) {
@@ -510,7 +508,7 @@ RS_Vector RS_Arc::getNearestDist(double distance,
         }
     }
 
-    p.setPolar(data.radius, a);
+	RS_Vector p = RS_Vector::polar(data.radius, a);
     p += data.center;
 
     return p;
@@ -525,8 +523,7 @@ RS_Vector RS_Arc::getNearestOrthTan(const RS_Vector& coord,
                 return RS_Vector(false);
         }
         double angle=normal.getAngle1();
-        RS_Vector vp;
-        vp.setPolar(getRadius(),angle);
+		RS_Vector vp = RS_Vector::polar(getRadius(),angle);
 		std::vector<RS_Vector> sol;
         for(int i=0;i <= 1;i++){
                 if(!onEntity ||
@@ -614,10 +611,10 @@ bool RS_Arc::offset(const RS_Vector& coord, const double& distance) {
 }
 std::vector<RS_Entity* > RS_Arc::offsetTwoSides(const double& distance) const
 {
-	std::vector<RS_Entity*> ret(0,NULL);
-	ret.push_back(new RS_Arc(NULL,RS_ArcData(getCenter(),getRadius()+distance,getAngle1(),getAngle2(),isReversed())));
+	std::vector<RS_Entity*> ret(0,nullptr);
+	ret.push_back(new RS_Arc(nullptr,RS_ArcData(getCenter(),getRadius()+distance,getAngle1(),getAngle2(),isReversed())));
     if(getRadius()>distance)
-	ret.push_back(new RS_Arc(NULL,RS_ArcData(getCenter(),getRadius()-distance,getAngle1(),getAngle2(),isReversed())));
+	ret.push_back(new RS_Arc(nullptr,RS_ArcData(getCenter(),getRadius()-distance,getAngle1(),getAngle2(),isReversed())));
     return ret;
 }
 
@@ -854,16 +851,31 @@ void RS_Arc::mirror(const RS_Vector& axisPoint1, const RS_Vector& axisPoint2) {
 
 
 
-void RS_Arc::moveRef(const RS_Vector& ref, const RS_Vector& offset) {
-    if(fabs(fabs(getAngleLength()-M_PI)-M_PI)<RS_TOLERANCE_ANGLE){
+void RS_Arc::moveRef(const RS_Vector& ref, const RS_Vector& offset)
+{
+	//avoid moving start/end points for full circle arcs
+	//as start/end points coincident
+	if (fabs(fabs(getAngleLength()-M_PI)-M_PI) < RS_TOLERANCE_ANGLE){
         move(offset);
         return;
-    }
-    if (ref.distanceTo(startpoint)<1.0e-4) {
-        moveStartpoint(startpoint+offset);
-    }else if (ref.distanceTo(endpoint)<1.0e-4) {
-        moveEndpoint(endpoint+offset);
-    }
+	}
+	auto const refs = getRefPoints();
+	double dMin;
+	size_t index;
+	RS_Vector const vp = refs.getClosest(ref, &dMin, &index);
+
+	//reference points must be by the order: start, end, center
+	switch (index) {
+	case 0:
+		moveStartpoint(vp + offset);
+		return;
+	case 1:
+		moveEndpoint(vp + offset);
+		return;
+	default:
+		move(offset);
+	}
+
     correctAngles(); // make sure angleLength is no more than 2*M_PI
 }
 
@@ -894,6 +906,7 @@ void RS_Arc::stretch(const RS_Vector& firstCorner,
 /** find the visible part of the arc, and call drawVisible() to draw */
 void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
                   double& patternOffset) {
+	if (!( painter && view)) return;
 
     //only draw the visible portion of line
     RS_Vector vpMin(view->toGraph(0,view->getHeight()));
@@ -913,15 +926,15 @@ void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
 
     double baseAngle=isReversed()?getAngle2():getAngle1();
     for(unsigned short i=0;i<4;i++){
-        RS_Line line(NULL,RS_LineData(vertex.at(i),vertex.at((i+1)%4)));
-        auto&& vpIts=RS_Information::getIntersection(
+		RS_Line line{vertex.at(i),vertex.at((i+1)%4)};
+		auto vpIts=RS_Information::getIntersection(
                     static_cast<RS_Entity*>(this),
                     &line,
                     true);
         if( vpIts.size()==0) continue;
 		for(const RS_Vector& vp: vpIts){
-            auto&& ap1=getTangentDirection(vp).angle();
-            auto&& ap2=line.getTangentDirection(vp).angle();
+			auto ap1=getTangentDirection(vp).angle();
+			auto ap2=line.getTangentDirection(vp).angle();
             //ignore tangent points, because the arc doesn't cross over
             if( fabs( remainder(ap2 - ap1, M_PI) ) < RS_TOLERANCE_ANGLE) continue;
             crossPoints.push_back(
@@ -951,9 +964,7 @@ void RS_Arc::draw(RS_Painter* painter, RS_GraphicView* view,
 void RS_Arc::drawVisible(RS_Painter* painter, RS_GraphicView* view,
                   double& patternOffset) {
 
-    if (painter==NULL || view==NULL) {
-        return;
-    }
+	if (!( painter && view)) return;
     //visible in grahic view
     if(isVisibleInWindow(view)==false) return;
 
@@ -990,7 +1001,7 @@ void RS_Arc::drawVisible(RS_Painter* painter, RS_GraphicView* view,
         pat = view->getPattern(getPen().getLineType());
     }
 
-    if (pat==NULL|| ra<0.5) {//avoid division by zero from small ra
+	if (!pat || ra<0.5) {//avoid division by zero from small ra
 		RS_DEBUG->print("%s: Invalid line pattern or radius too small, drawing arc using solid line", __func__);
         painter->drawArc(cp, ra,
                          getAngle1(),getAngle2(),

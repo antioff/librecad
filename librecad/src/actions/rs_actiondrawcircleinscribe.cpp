@@ -21,6 +21,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawcircleinscribe.h"
 
 #include "rs_dialogfactory.h"
@@ -28,6 +29,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "rs_commandevent.h"
 #include "rs_circle.h"
 #include "rs_line.h"
+#include "rs_debug.h"
 
 /**
  * Constructor.
@@ -39,11 +41,12 @@ RS_ActionDrawCircleInscribe::RS_ActionDrawCircleInscribe(
         :RS_PreviewActionInterface("Draw circle inscribed",
                            container, graphicView),
 		  cData(new RS_CircleData(RS_Vector(0.,0.),1.))
+		,valid(false)
 {
 	actionType=RS2::ActionDrawCircleInscribe;
 }
 
-RS_ActionDrawCircleInscribe::~RS_ActionDrawCircleInscribe(){}
+RS_ActionDrawCircleInscribe::~RS_ActionDrawCircleInscribe() = default;
 
 QAction* RS_ActionDrawCircleInscribe::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
 	return new QAction(QIcon(":/extui/circleinscribe.png"), tr("Circle &Inscribed"), NULL);

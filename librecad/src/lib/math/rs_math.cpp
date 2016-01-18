@@ -30,7 +30,10 @@
 #include <boost/math/special_functions/ellint_2.hpp>
 #endif
 
+#include <cmath>
 #include <muParser.h>
+#include <QString>
+#include <QDebug>
 
 #include "rs_math.h"
 #include "rs_vector.h"
@@ -39,6 +42,8 @@
 #ifdef EMU_C99
 #include "emu_c99.h"
 #endif
+
+const double m_piX2 = M_PI*2; //2*PI
 
 /**
  * Rounds the given double to the closest int.
@@ -137,11 +142,11 @@ bool RS_Math::isAngleBetween(double a,
  * Corrects the given angle to the range of 0-2*Pi.
  */
 double RS_Math::correctAngle(double a) {
-    return M_PI + remainder(a - M_PI, 2*M_PI);
+    return M_PI + remainder(a - M_PI, m_piX2);
 }
 
 double RS_Math::correctAngleU(double a) {
-	return fabs(remainder(a, 2*M_PI));
+    return fabs(remainder(a, m_piX2));
 }
 
 
@@ -201,8 +206,10 @@ double RS_Math::makeAngleReadable(double angle, bool readable,
  */
 bool RS_Math::isAngleReadable(double angle) {
 	const double tolerance=0.001;
-	//return true for angle in 1st and 4th quadrants
-	return fabs(remainder(angle, 2.*M_PI)) < M_PI_2 - tolerance;
+    if (angle>M_PI_2)
+        return fabs(remainder(angle, m_piX2)) < (M_PI_2 - tolerance);
+    else
+        return fabs(remainder(angle, m_piX2)) < (M_PI_2 + tolerance);
 }
 
 /**
@@ -238,7 +245,7 @@ double RS_Math::eval(const QString& expr, double def) {
  */
 double RS_Math::eval(const QString& expr, bool* ok) {
     bool okTmp(false);
-    if(ok==NULL) ok=&okTmp;
+	if(!ok) ok=&okTmp;
     if (expr.isEmpty()) {
         *ok = false;
         return 0.0;
@@ -269,26 +276,24 @@ double RS_Math::eval(const QString& expr, bool* ok) {
  */
 QString RS_Math::doubleToString(double value, double prec) {
     if (prec< RS_TOLERANCE ) {
-        std::cerr << "RS_Math::doubleToString: invalid precision\n";
-        return "";
+		RS_DEBUG->print(RS_Debug::D_ERROR,
+						"RS_Math::doubleToString: invalid precision");
+		return QString().setNum(value, prec);
     }
 
-    QString ret;
-    QString exaStr;
-    int dotPos;
-    int num = RS_Math::round(value / prec)*prec;
+	double const num = RS_Math::round(value / prec)*prec;
 
-    exaStr = RS_Math::doubleToString(prec, 10);
-    dotPos = exaStr.indexOf('.');
+	QString exaStr = RS_Math::doubleToString(1./prec, 10);
+	int const dotPos = exaStr.indexOf('.');
 
     if (dotPos==-1) {
-        ret.sprintf("%d", RS_Math::round(num));
+		//big numbers for the precision
+		return QString().setNum(RS_Math::round(num));
     } else {
-        int digits = exaStr.length() - dotPos - 1;
-        ret = RS_Math::doubleToString(num, digits);
+		//number of digits after the point
+		int digits = dotPos - 1;
+		return RS_Math::doubleToString(num, digits);
     }
-
-    return ret;
 }
 
 /**
@@ -332,31 +337,27 @@ void RS_Math::test() {
 
     v = 0.1;
     s = RS_Math::doubleToString(v, 0.1);
-    assert(s=="0.1");
+	assert(s=="0.1");
     s = RS_Math::doubleToString(v, 0.01);
-    assert(s=="0.1");
-    s = RS_Math::doubleToString(v, 0.0);
-    assert(s=="0");
+	assert(s=="0.10");
 
     v = 0.01;
     s = RS_Math::doubleToString(v, 0.1);
-    assert(s=="0");
+	assert(s=="0.0");
     s = RS_Math::doubleToString(v, 0.01);
-    assert(s=="0.01");
-    s = RS_Math::doubleToString(v, 0.0);
-    assert(s=="0");
+	assert(s=="0.01");
+	s = RS_Math::doubleToString(v, 0.001);
+	assert(s=="0.010");
 
     v = 0.001;
     s = RS_Math::doubleToString(v, 0.1);
-    assert(s=="0");
+	assert(s=="0.0");
     s = RS_Math::doubleToString(v, 0.01);
-    assert(s=="0");
+	assert(s=="0.00");
     s = RS_Math::doubleToString(v, 0.001);
-    assert(s=="0.001");
-    s = RS_Math::doubleToString(v, 0.0);
-    assert(s=="0");
+	assert(s=="0.001");
 
-    std::cout << "RS_Math::test: complete\n";
+	std::cout << "RS_Math::test: complete"<<std::endl;
 }
 
 
@@ -376,13 +377,13 @@ std::vector<double> RS_Math::quadraticSolver(const std::vector<double>& ce)
 // x^2 + ce[0] x + ce[1] =0
 {
     std::vector<double> ans(0,0.);
-    if(ce.size() != 2) return ans;
+	if (ce.size() != 2) return ans;
     double const a=-0.5*ce[0];
     double b=a*a;
     double const discriminant=b-ce[1];
     if (discriminant >= - RS_TOLERANCE15*std::max(fabs(b), fabs(ce[1])) ){
-        b =  sqrt(fabs(discriminant));
-        if( b >= RS_TOLERANCE*fabs(a) ) {
+		b = sqrt(fabs(discriminant));
+		if (b >= RS_TOLERANCE*fabs(a)) {
             if(a>0.){
                 ans.push_back(a + b);
                 ans.push_back(ce[1]/ans[0]);
@@ -402,7 +403,7 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
 {
 //    std::cout<<"x^3 + ("<<ce[0]<<")*x^2+("<<ce[1]<<")*x+("<<ce[2]<<")==0"<<std::endl;
     std::vector<double> ans(0,0.);
-    if(ce.size() != 3) return ans;
+	if (ce.size() != 3) return ans;
     // depressed cubic, Tschirnhaus transformation, x= t - b/(3a)
     // t^3 + p t +q =0
     double shift=(1./3)*ce[0];
@@ -433,7 +434,7 @@ std::vector<double> RS_Math::cubicSolver(const std::vector<double>& ce)
         std::vector<double> ce2(2,0.);
         ce2[0]=q;
         ce2[1]=-1./27*p*p*p;
-        auto&& r=quadraticSolver(ce2);
+		auto r=quadraticSolver(ce2);
         if ( r.size()==0 ) { //should not happen
 			std::cerr<<__FILE__<<" : "<<__func__<<" : line"<<__LINE__<<" :cubicSolver()::Error cubicSolver("<<ce[0]<<' '<<ce[1]<<' '<<ce[2]<<")\n";
         }
@@ -546,7 +547,7 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
         cubic[1]=p;
         cubic[2]=q;
         ans.push_back(0.);
-        auto&& r=cubicSolver(cubic);
+		auto r=cubicSolver(cubic);
 		std::copy(r.begin(),r.end(), std::back_inserter(ans));
         for(size_t i=0; i<ans.size(); i++) ans[i] -= shift;
         return ans;
@@ -566,7 +567,7 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
     cubic[0]=2.*p;
     cubic[1]=p*p-4.*r;
     cubic[2]=-q*q;
-    auto&& r3= cubicSolver(cubic);
+	auto r3= cubicSolver(cubic);
     //std::cout<<"quartic_solver:: real roots from cubic: "<<ret<<std::endl;
     //for(unsigned int i=0; i<ret; i++)
     //   std::cout<<"cubic["<<i<<"]="<<cubic[i]<<" x= "<<croots[i]<<std::endl;
@@ -600,7 +601,7 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
         ans=quadraticSolver(ce2);
         ce2[0]=	sqrtz0;
         ce2[1]=0.5*(p+r3[0])-0.5*q/sqrtz0;
-        auto&& r1=quadraticSolver(ce2);
+		auto r1=quadraticSolver(ce2);
 		std::copy(r1.begin(),r1.end(),std::back_inserter(ans));
 		for(auto& x: ans){
 			x -= shift;
@@ -621,7 +622,6 @@ std::vector<double> RS_Math::quarticSolver(const std::vector<double>& ce)
 				break;
 		}
 	}
-
 
     return ans;
 }
@@ -930,7 +930,7 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
         std::cout<<qy[4]<<"*y^4 +("<<qy[3]<<")*y^3+("<<qy[2]<<")*y^2+("<<qy[1]<<")*y+("<<qy[0]<<")==0"<<std::endl;
 	}
     //quarticSolver
-    auto&& roots=quarticSolverFull(qy);
+	auto roots=quarticSolverFull(qy);
     if(RS_DEBUG->getLevel()>=RS_Debug::D_INFORMATIONAL){
         std::cout<<"roots.size()= "<<roots.size()<<std::endl;
     }
@@ -970,7 +970,7 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverFull(const std::vector<st
             ce2[1]=ce[2]/ce[0];
 //                DEBUG_HEADER
 //                        std::cout<<"x^2 +("<<ce2[0]<<")*x+("<<ce2[1]<<")==0"<<std::endl;
-            auto&& xRoots=quadraticSolver(ce2);
+			auto xRoots=quadraticSolver(ce2);
             for(size_t j0=0;j0<xRoots.size();j0++){
 //                DEBUG_HEADER
 //                std::cout<<"x="<<xRoots[j0]<<std::endl;
@@ -1025,9 +1025,9 @@ RS_VectorSolutions RS_Math::simultaneousQuadraticSolverMixed(const std::vector<s
       y (2 b c d-a c e)-a c g+c^2 d = y^2 (a^2 (-f)+a b e-b^2 d)+y (a b g-a^2 h)+a^2 (-i)
       */
     std::vector<double> ce(3,0.);
-    const double&& a2=a*a;
-    const double&& b2=b*b;
-    const double&& c2=c*c;
+	const double& a2=a*a;
+	const double& b2=b*b;
+	const double& c2=c*c;
     ce[0]= -f*a2+a*b*e-b2*d;
     ce[1]=a*b*g-a2*h- (2*b*c*d-a*c*e);
     ce[2]=a*c*g-c2*d-a2*i;
@@ -1085,7 +1085,7 @@ bool RS_Math::simultaneousQuadraticVerify(const std::vector<std::vector<double> 
       * verifying the equations to floating point tolerance by terms
       */
 	double sum0=0., sum1=0.;
-	double f00,f01;
+	double f00=0.,f01=0.;
 	double amax0, amax1;
 	for(size_t i0=0; i0<20; ++i0){
 		double& x=v.x;

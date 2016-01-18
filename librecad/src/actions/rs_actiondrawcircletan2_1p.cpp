@@ -21,7 +21,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 **********************************************************************/
 
 #include <QAction>
-#include <set>
+#include <QMouseEvent>
 #include "rs_actiondrawcircletan2_1p.h"
 
 #include "rs_dialogfactory.h"
@@ -31,9 +31,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
 #include "rs_circle.h"
 #include "lc_quadratic.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 namespace {
-const std::set<RS2::EntityType> enTypeList={RS2::EntityLine, RS2::EntityArc, RS2::EntityCircle};
+auto enTypeList={RS2::EntityLine, RS2::EntityArc, RS2::EntityCircle};
 }
 /**
  * Constructor.
@@ -45,11 +46,13 @@ RS_ActionDrawCircleTan2_1P::RS_ActionDrawCircleTan2_1P(
     :RS_PreviewActionInterface("Draw tangent circle 2P",
                                container, graphicView),
 	  cData(new RS_CircleData(RS_Vector(0.,0.),1.))
+	,radius(0.)
+	,valid(false)
 {
 	actionType=RS2::ActionDrawCircleTan2_1P;
 }
 
-RS_ActionDrawCircleTan2_1P::~RS_ActionDrawCircleTan2_1P(){}
+RS_ActionDrawCircleTan2_1P::~RS_ActionDrawCircleTan2_1P() = default;
 
 QAction* RS_ActionDrawCircleTan2_1P::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
     QAction* action;
@@ -125,10 +128,10 @@ bool RS_ActionDrawCircleTan2_1P::getCenters()
     LC_Quadratic lc0(circles[0], point);
     LC_Quadratic lc1(circles[1], point);
 
-    auto&& list=LC_Quadratic::getIntersection(lc0,lc1);
+	auto list=LC_Quadratic::getIntersection(lc0,lc1);
     centers.clean();
 	for(const RS_Vector& vp: list){
-        auto&& ds=vp.distanceTo(point)-RS_TOLERANCE;
+		auto ds=vp.distanceTo(point)-RS_TOLERANCE;
         bool validBranch(true);
         for(int j=0;j<2;j++){
             if(circles[j]->rtti()==RS2::EntityCircle||circles[j]->rtti()==RS2::EntityArc){
@@ -167,17 +170,17 @@ void RS_ActionDrawCircleTan2_1P::mouseMoveEvent(QMouseEvent* e) {
 }
 
 bool RS_ActionDrawCircleTan2_1P::preparePreview(){
-	if( getCenters() ==false) return false;
+	if (!getCenters()) return false;
 	cData->center=centers.getClosest(coord);
 	cData->radius=point.distanceTo(cData->center);
     return true;
 }
 
 RS_Entity* RS_ActionDrawCircleTan2_1P::catchCircle(QMouseEvent* e) {
-    RS_Entity* ret=NULL;
+	RS_Entity* ret=nullptr;
     RS_Entity*  en = catchEntity(e,enTypeList, RS2::ResolveAll);
-    if(en == NULL) return ret;
-    if(en->isVisible()==false) return ret;
+	if (!en) return ret;
+	if (!en->isVisible()) return ret;
 	for(auto p: circles){
 		if(p && en->getId() == p->getId()) return ret; //do not pull in the same line again
     }
@@ -197,7 +200,7 @@ void RS_ActionDrawCircleTan2_1P::mouseReleaseEvent(QMouseEvent* e) {
         {
             circles.resize(getStatus());
             RS_AtomicEntity*  en = static_cast<RS_AtomicEntity*>(catchCircle(e));
-            if (en==NULL) return;
+			if (!en) return;
 //            circle = static_cast<RS_AtomicEntity*>(en);
             en->setHighlighted(true);
 			circles.push_back(en);

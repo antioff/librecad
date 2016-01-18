@@ -26,6 +26,7 @@
 
 #include<cmath>
 #include <QAction>
+#include <QMouseEvent>
 #include "rs_actiondrawline.h"
 
 #include "rs_actioneditundo.h"
@@ -35,6 +36,7 @@
 #include "rs_commandevent.h"
 #include "rs_line.h"
 #include "rs_coordinateevent.h"
+#include "rs_debug.h"
 
 RS_ActionDrawLine::RS_ActionDrawLine(RS_EntityContainer& container,
                                      RS_GraphicView& graphicView)
@@ -49,7 +51,7 @@ RS_ActionDrawLine::RS_ActionDrawLine(RS_EntityContainer& container,
     RS_DEBUG->print("RS_ActionDrawLine::RS_ActionDrawLine: OK");
 }
 
-RS_ActionDrawLine::~RS_ActionDrawLine(){}
+RS_ActionDrawLine::~RS_ActionDrawLine() = default;
 
 
 QAction* RS_ActionDrawLine::createGUIAction(RS2::ActionType /*type*/, QObject* /*parent*/) {
@@ -116,8 +118,7 @@ RS_Vector RS_ActionDrawLine::snapToAngle(const RS_Vector &currentCoord)
     const double angularResolution=15.;
     angle -= remainder(angle,angularResolution);
     angle *= M_PI/180.;
-    RS_Vector res = currentCoord;
-	res.setPolar(data->startpoint.distanceTo(currentCoord),
+	RS_Vector res = RS_Vector::polar(data->startpoint.distanceTo(currentCoord),
                  angle);
 	res += data->startpoint;
     snapPoint(res, true);
@@ -140,8 +141,7 @@ void RS_ActionDrawLine::mouseMoveEvent(QMouseEvent* e) {
             mouse = snapToAngle(mouse);
 
         deletePreview();
-		preview->addEntity(new RS_Line(preview.get(),
-									   RS_LineData(data->startpoint, mouse)));
+		preview->addEntity(new RS_Line{preview.get(), data->startpoint, mouse});
         RS_DEBUG->print("RS_ActionDrawLine::mouseMoveEvent: draw preview");
         drawPreview();
     }
@@ -211,37 +211,36 @@ void RS_ActionDrawLine::commandEvent(RS_CommandEvent* e) {
         if (checkCommand("help", c)) {
             RS_DIALOGFACTORY->commandMessage(msgAvailableCommands()
                                              + getAvailableCommands().join(", "));
-        e->accept();
-            return;
-        }
-        break;
+			e->accept();
+			return;
+		}
+		break;
 
     case SetEndpoint:
         if (checkCommand("close", c)) {
             close();
-        e->accept();
-            updateMouseButtonHints();
-            return;
+			e->accept();
+			updateMouseButtonHints();
+			return;
         }
 
         if (checkCommand("undo", c)) {
             undo();
-        e->accept();
-            updateMouseButtonHints();
-            return;
+			e->accept();
+			updateMouseButtonHints();
+			return;
         }
-        break;
+		break;
 
     default:
-        break;
+		return;
     }
     if (checkCommand("redo", c)) {
         redo();
-        e->accept();
-        updateMouseButtonHints();
-        return;
-    }
-    //    RS_DEBUG->print("RS_ActionDrawLine::commandEvent: OK");
+		e->accept();
+		updateMouseButtonHints();
+	}
+	//    RS_DEBUG->print("RS_ActionDrawLine::commandEvent: OK");
 }
 
 QStringList RS_ActionDrawLine::getAvailableCommands() {

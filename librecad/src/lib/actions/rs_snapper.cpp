@@ -26,6 +26,7 @@
 
 
 #include<cmath>
+#include<QMouseEvent>
 #include "rs_snapper.h"
 
 #include "rs_circle.h"
@@ -37,6 +38,20 @@
 #include "rs_overlayline.h"
 #include "rs_entitycontainer.h"
 #include "rs_coordinateevent.h"
+#include "rs_pen.h"
+#include "rs_debug.h"
+
+struct RS_Snapper::ImpData {
+QString snap_indicator;
+RS_Pen line_pen;
+RS_Pen circle_pen;
+RS_Vector snapCoord;
+RS_Vector snapSpot;
+};
+
+namespace {
+RS_Pen const crossHairPen{RS_Color(255,194,0), RS2::Width00, RS2::DashLine2};
+}
 
 /**
   * Disable all snapping.
@@ -45,7 +60,8 @@
   *
   * @returns A refrence to itself.
   */
- RS_SnapMode const & RS_SnapMode::clear(void) {
+ RS_SnapMode const & RS_SnapMode::clear()
+{
 	snapFree     = false;
 	snapGrid     = false;
 	snapEndpoint     = false;
@@ -76,15 +92,15 @@ bool RS_SnapMode::operator ==(RS_SnapMode const& rhs) const{
 /**
  * Constructor.
  */
-RS_Snapper::RS_Snapper(RS_EntityContainer& container,
-                       RS_GraphicView& graphicView) {
-                       RS_DEBUG->print("RS_Snapper::RS_Snapper()");
-    this->container = &container;
-    this->graphicView = &graphicView;
-    finished = false;
+RS_Snapper::RS_Snapper(RS_EntityContainer& container, RS_GraphicView& graphicView)
+    :container(&container)
+    ,graphicView(&graphicView)
+	,pImpData(new ImpData{})
+{
     init();
 }
 
+RS_Snapper::~RS_Snapper() = default;
 
 /**
  * Initialize (called by all constructors)
@@ -93,8 +109,8 @@ void RS_Snapper::init() {
     snapMode = graphicView->getDefaultSnapMode();
     //snapRes = graphicView->getSnapRestriction();
 	keyEntity = nullptr;
-    snapSpot = RS_Vector(false);
-	snapCoord = RS_Vector(false);
+	pImpData->snapSpot = RS_Vector{false};
+	pImpData->snapCoord = RS_Vector{false};
 	m_SnapDistance = 1.0;
 //    RS_SETTINGS->beginGroup("/Snap");
 //    snapRange = RS_SETTINGS->readNumEntry("/Range", 20);
@@ -105,7 +121,9 @@ void RS_Snapper::init() {
 //    RS_SETTINGS->endGroup();
     RS_SETTINGS->beginGroup("/Appearance");
     showCrosshairs = (bool)RS_SETTINGS->readNumEntry("/ShowCrosshairs", 1);
+	pImpData->snap_indicator = RS_SETTINGS->readEntry("/SnapIndicator", "Crosshair");
     RS_SETTINGS->endGroup();
+
     snapRange=getSnapRange();
 }
 
@@ -116,22 +134,32 @@ void RS_Snapper::finish() {
 
 void RS_Snapper::setSnapMode(const RS_SnapMode& snapMode) {
     this->snapMode = snapMode;
-	if (RS_DIALOGFACTORY==nullptr) return;
+	if (!RS_DIALOGFACTORY) return;
 	RS_DIALOGFACTORY->requestSnapDistOptions(m_SnapDistance, snapMode.snapDistance);
     RS_DIALOGFACTORY->requestSnapMiddleOptions(middlePoints, snapMode.snapMiddle);
 //std::cout<<"RS_Snapper::setSnapMode(): middlePoints="<<middlePoints<<std::endl;
 }
+
+
+RS_SnapMode const* RS_Snapper::getSnapMode() const{
+	return &(this->snapMode);
+}
+
+RS_SnapMode* RS_Snapper::getSnapMode() {
+	return &(this->snapMode);
+}
+
 //get current mouse coordinates
 RS_Vector RS_Snapper::snapFree(QMouseEvent* e) {
-	if (e==nullptr) {
+	if (!e) {
                 RS_DEBUG->print(RS_Debug::D_WARNING,
 						"RS_Snapper::snapFree: event is nullptr");
         return RS_Vector(false);
     }
-    snapSpot=graphicView->toGraph(e->x(), e->y());
-    snapCoord=snapSpot;
+	pImpData->snapSpot=graphicView->toGraph(e->x(), e->y());
+	pImpData->snapCoord=pImpData->snapSpot;
     showCrosshairs=true;
-    return snapCoord;
+	return pImpData->snapCoord;
 }
 
 /**
@@ -143,13 +171,13 @@ RS_Vector RS_Snapper::snapFree(QMouseEvent* e) {
 RS_Vector RS_Snapper::snapPoint(QMouseEvent* e) {
         RS_DEBUG->print("RS_Snapper::snapPoint");
 
-    snapSpot = RS_Vector(false);
+	pImpData->snapSpot = RS_Vector(false);
     RS_Vector t(false);
 
-	if (e==nullptr) {
+	if (!e) {
                 RS_DEBUG->print(RS_Debug::D_WARNING,
 						"RS_Snapper::snapPoint: event is nullptr");
-        return snapSpot;
+		return pImpData->snapSpot;
     }
 
     RS_Vector mouseCoord = graphicView->toGraph(e->x(), e->y());
@@ -157,86 +185,86 @@ RS_Vector RS_Snapper::snapPoint(QMouseEvent* e) {
 
     if (snapMode.snapEndpoint) {
         t = snapEndpoint(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
 
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
     if (snapMode.snapCenter) {
         t = snapCenter(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
     if (snapMode.snapMiddle) {
         //this is still brutal force
         //todo: accept value from widget QG_SnapMiddleOptions
-		if(RS_DIALOGFACTORY != nullptr) {
+		if(RS_DIALOGFACTORY ) {
             RS_DIALOGFACTORY->requestSnapMiddleOptions(middlePoints, snapMode.snapMiddle);
         }
         t = snapMiddle(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
     if (snapMode.snapDistance) {
         //this is still brutal force
         //todo: accept value from widget QG_SnapDistOptions
-		if(RS_DIALOGFACTORY != nullptr) {
+		if(RS_DIALOGFACTORY ) {
 			RS_DIALOGFACTORY->requestSnapDistOptions(m_SnapDistance, snapMode.snapDistance);
         }
         t = snapDist(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
     if (snapMode.snapIntersection) {
         t = snapIntersection(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
 
     if (snapMode.snapOnEntity &&
-        snapSpot.distanceTo(mouseCoord) > snapMode.distance) {
+		pImpData->snapSpot.distanceTo(mouseCoord) > snapMode.distance) {
         t = snapOnEntity(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
 
     if (snapMode.snapGrid) {
         t = snapGrid(mouseCoord);
-        double&& ds2=mouseCoord.squaredTo(t);
+		double ds2=mouseCoord.squaredTo(t);
         if (ds2 < ds2Min){
             ds2Min=ds2;
-            snapSpot = t;
+			pImpData->snapSpot = t;
         }
     }
 
-    if( ! snapSpot.valid ) {
-        snapSpot=mouseCoord; //default to snapFree
+	if( !pImpData->snapSpot.valid ) {
+		pImpData->snapSpot=mouseCoord; //default to snapFree
     } else {
 //        std::cout<<"mouseCoord.distanceTo(snapSpot)="<<mouseCoord.distanceTo(snapSpot)<<std::endl;
         //        std::cout<<"snapRange="<<snapRange<<std::endl;
 
         //retreat to snapFree when distance is more than half grid
         if(snapMode.snapFree){
-            RS_Vector&& ds=mouseCoord - snapSpot;
-            RS_Vector&& grid=graphicView->getGrid()->getCellVector()*0.5;
-            if( fabs(ds.x) > fabs(grid.x) ||  fabs(ds.y) > fabs(grid.y) ) snapSpot = mouseCoord;
+			RS_Vector const& ds=mouseCoord - pImpData->snapSpot;
+			RS_Vector const& grid=graphicView->getGrid()->getCellVector()*0.5;
+			if( fabs(ds.x) > fabs(grid.x) ||  fabs(ds.y) > fabs(grid.y) ) pImpData->snapSpot = mouseCoord;
         }
 
         //another choice is to keep snapRange in GUI coordinates instead of graph coordinates
@@ -247,31 +275,31 @@ RS_Vector RS_Snapper::snapPoint(QMouseEvent* e) {
     //   to the ones above:
     //apply restriction
     RS_Vector rz = graphicView->getRelativeZero();
-    RS_Vector vpv(rz.x,snapSpot.y);
-    RS_Vector vph(snapSpot.x,rz.y);
+	RS_Vector vpv(rz.x, pImpData->snapSpot.y);
+	RS_Vector vph(pImpData->snapSpot.x,rz.y);
     switch (snapMode.restriction) {
     case RS2::RestrictOrthogonal:
-        snapCoord= ( mouseCoord.distanceTo(vpv)< mouseCoord.distanceTo(vph))?
+		pImpData->snapCoord= ( mouseCoord.distanceTo(vpv)< mouseCoord.distanceTo(vph))?
                     vpv:vph;
         break;
     case RS2::RestrictHorizontal:
-        snapCoord = vph;
+		pImpData->snapCoord = vph;
         break;
     case RS2::RestrictVertical:
-        snapCoord = vpv;
+		pImpData->snapCoord = vpv;
         break;
 
     //case RS2::RestrictNothing:
     default:
-        snapCoord = snapSpot;
+		pImpData->snapCoord = pImpData->snapSpot;
         break;
     }
     //}
     //else snapCoord = snapSpot;
 
-    snapPoint(snapSpot, false);
+	snapPoint(pImpData->snapSpot, false);
 
-    return snapCoord;
+	return pImpData->snapCoord;
 }
 
 
@@ -279,19 +307,19 @@ RS_Vector RS_Snapper::snapPoint(QMouseEvent* e) {
 RS_Vector RS_Snapper::snapPoint(const RS_Vector& coord, bool setSpot)
 {
     if(coord.valid){
-        snapSpot=coord;
-        if(setSpot) snapCoord = coord;
+		pImpData->snapSpot=coord;
+		if(setSpot) pImpData->snapCoord = coord;
         drawSnapper();
-		if (RS_DIALOGFACTORY!=nullptr) {
-            RS_DIALOGFACTORY->updateCoordinateWidget(snapCoord,
-                    snapCoord - graphicView->getRelativeZero());
+		if (RS_DIALOGFACTORY) {
+			RS_DIALOGFACTORY->updateCoordinateWidget(pImpData->snapCoord,
+					pImpData->snapCoord - graphicView->getRelativeZero());
         }
     }
     return coord;
 }
 double RS_Snapper::getSnapRange() const
 {
-	if(graphicView != nullptr)
+	if(graphicView )
     return (graphicView->getGrid()->getCellVector()*0.5).magnitude();
     return 20.;
 }
@@ -351,7 +379,7 @@ RS_Vector RS_Snapper::snapGrid(const RS_Vector& coord) {
  */
 RS_Vector RS_Snapper::snapOnEntity(const RS_Vector& coord) {
 
-    RS_Vector vec(false);
+	RS_Vector vec{};
 	vec = container->getNearestPointOnEntity(coord, true, nullptr, &keyEntity);
     return vec;
 }
@@ -365,7 +393,7 @@ RS_Vector RS_Snapper::snapOnEntity(const RS_Vector& coord) {
  * @return The coordinates of the point or an invalid vector.
  */
 RS_Vector RS_Snapper::snapCenter(const RS_Vector& coord) {
-    RS_Vector vec(false);
+	RS_Vector vec{};
 
 	vec = container->getNearestCenter(coord, nullptr);
     return vec;
@@ -411,7 +439,7 @@ RS_Vector RS_Snapper::snapDist(const RS_Vector& coord) {
  * @return The coordinates of the point or an invalid vector.
  */
 RS_Vector RS_Snapper::snapIntersection(const RS_Vector& coord) {
-    RS_Vector vec(false);
+	RS_Vector vec{};
 
     vec = container->getNearestIntersection(coord,
 											nullptr);
@@ -491,11 +519,11 @@ RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos,
     RS_Entity* entity = container->getNearestEntity(pos, &dist, level);
 
         int idx = -1;
-		if (entity!=nullptr && entity->getParent()!=nullptr) {
+		if (entity && entity->getParent()) {
                 idx = entity->getParent()->findEntity(entity);
         }
 
-	if (entity!=nullptr && dist<=getSnapRange()) {
+	if (entity && dist<=getSnapRange()) {
         // highlight:
         RS_DEBUG->print("RS_Snapper::catchEntity: found: %d", idx);
         return entity;
@@ -524,13 +552,25 @@ RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos, RS2::EntityType enType,
 
     // set default distance for points inside solids
 	RS_EntityContainer ec(nullptr,false);
-	for(RS_Entity* en= container->firstEntity(level);en!=nullptr;en=container->nextEntity(level)){
+	//isContainer
+	bool isContainer{false};
+	switch(enType){
+	case RS2::EntityPolyline:
+	case RS2::EntityContainer:
+	case RS2::EntitySpline:
+		isContainer=true;
+		break;
+	default:
+		break;
+	}
+
+	for(RS_Entity* en= container->firstEntity(level);en;en=container->nextEntity(level)){
         if(en->isVisible()==false) continue;
-        if(en->rtti() != enType && RS2::isContainer(enType)){
+		if(en->rtti() != enType && isContainer){
             //whether this entity is a member of member of the type enType
             RS_Entity* parent(en->getParent());
-            bool matchFound(false);
-			while(parent != nullptr) {
+			bool matchFound{false};
+			while(parent ) {
 //                    std::cout<<"RS_Snapper::catchEntity(): parent->rtti()="<<parent->rtti()<<" enType= "<<enType<<std::endl;
                 if(parent->rtti() == enType) {
                     matchFound=true;
@@ -539,7 +579,7 @@ RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos, RS2::EntityType enType,
                 }
                 parent=parent->getParent();
             }
-            if(matchFound==false) continue;
+			if(!matchFound) continue;
         }
         if (en->rtti() == enType){
             ec.addEntity(en);
@@ -551,11 +591,11 @@ RS_Entity* RS_Snapper::catchEntity(const RS_Vector& pos, RS2::EntityType enType,
     RS_Entity* entity = ec.getNearestEntity(pos, &dist, RS2::ResolveNone);
 
         int idx = -1;
-		if (entity!=nullptr && entity->getParent()!=nullptr) {
+		if (entity && entity->getParent()) {
                 idx = entity->getParent()->findEntity(entity);
         }
 
-	if (entity!=nullptr && dist<=getSnapRange()) {
+	if (entity && dist<=getSnapRange()) {
         // highlight:
         RS_DEBUG->print("RS_Snapper::catchEntity: found: %d", idx);
         return entity;
@@ -596,15 +636,15 @@ RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e,
 RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, RS2::EntityType enType,
                                    RS2::ResolveLevel level) {
     return catchEntity(
-               RS_Vector(graphicView->toGraphX(e->x()),
-                         graphicView->toGraphY(e->y())), enType,
-               level);
+			   {graphicView->toGraphX(e->x()), graphicView->toGraphY(e->y())},
+				enType,
+				level);
 }
 
-RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, const std::set<RS2::EntityType>& enTypeList,
+RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, const std::initializer_list<RS2::EntityType>& enTypeList,
                                    RS2::ResolveLevel level) {
 	RS_Entity* pten = nullptr;
-    RS_Vector coord(RS_Vector(graphicView->toGraphX(e->x()), graphicView->toGraphY(e->y())));
+	RS_Vector coord{graphicView->toGraphX(e->x()), graphicView->toGraphY(e->y())};
     switch(enTypeList.size()) {
     case 0:
         return catchEntity(coord, level);
@@ -615,7 +655,7 @@ RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, const std::set<RS2::EntityTyp
 		for( auto t0: enTypeList){
 			RS_Entity* en=catchEntity(coord, t0, level);
 			if(en) ec.addEntity(en);
-//			if(en!=nullptr) {
+//			if(en) {
 //            std::cout<<__FILE__<<" : "<<__func__<<" : lines "<<__LINE__<<std::endl;
 //            std::cout<<"caught id= "<<en->getId()<<std::endl;
 //            }
@@ -628,6 +668,12 @@ RS_Entity* RS_Snapper::catchEntity(QMouseEvent* e, const std::set<RS2::EntityTyp
 
     }
 	return nullptr;
+}
+
+void RS_Snapper::suspend() {
+			// RVT Don't delete the snapper here!
+	// RVT_PORT (can be deleted)();
+	pImpData->snapSpot = pImpData->snapCoord = RS_Vector{false};
 }
 
 /**
@@ -661,92 +707,116 @@ void RS_Snapper::deleteSnapper() {// RVT_PORT (can be deleted??)
  * We could properly speed this up by calling the draw function of this snapper within the paint event
  * this will avoid creating/deletion of the lines
  */
+
 void RS_Snapper::drawSnapper() {
-        graphicView->getOverlayContainer(RS2::Snapper)->clear();
-    if (!finished && snapSpot.valid) {
-                RS_EntityContainer *container=graphicView->getOverlayContainer(RS2::Snapper);
-                RS_Pen crossHairPen(RS_Color(255,194,0), RS2::Width00, RS2::DashLine2);
+	//clear the old snaper from overlay
+	graphicView->getOverlayContainer(RS2::Snapper)->clear();
+	if (!finished && pImpData->snapSpot) {
+		RS_EntityContainer *container=graphicView->getOverlayContainer(RS2::Snapper);
 
-        if (snapCoord.valid) {
-                        RS_DEBUG->print("RS_Snapper::Snapped draw start");
-                        // Pen for snapper
-                        RS_Pen pen(RS_Color(255,194,0), RS2::Width00, RS2::SolidLine);
-                        pen.setScreenWidth(1);
+		if (pImpData->snapCoord) {
+			RS_DEBUG->print("RS_Snapper::Snapped draw start");
+			// Pen for snapper
+			RS_Pen pen(RS_Color(255,194,0), RS2::Width00, RS2::SolidLine);
+			pen.setScreenWidth(1);
 
-                        // Circle to show snap area
-						RS_Circle *circle=new RS_Circle(nullptr, RS_CircleData(snapCoord, 4/graphicView->getFactor().x));
-                        circle->setPen(pen);
+			// Circle to show snap area
+			RS_Circle *circle=new RS_Circle(container,
+			{pImpData->snapCoord, 4/graphicView->getFactor().x});
+			circle->setPen(pen);
 
-                        container->addEntity(circle);
+			container->addEntity(circle);
 
-                        // crosshairs:
-                        if (showCrosshairs==true) {
-                            if(graphicView->isGridIsometric()) {//isometric crosshair
-                                RS2::CrosshairType chType=graphicView->getCrosshairType();
-                                RS_Vector direction1;
-                                RS_Vector direction2(0.,1.);
-                                double l=graphicView->getWidth()+graphicView->getHeight();
-                                switch(chType){
-                                case RS2::RightCrosshair:
-                                    direction1=RS_Vector(M_PI*5./6.)*l;
-                                    direction2*=l;
-                                    break;
-                                case RS2::LeftCrosshair:
-                                    direction1=RS_Vector(M_PI*1./6.)*l;
-                                    direction2*=l;
-                                    break;
-                                default:
-                                    direction1=RS_Vector(M_PI*1./6.)*l;
-                                    direction2=RS_Vector(M_PI*5./6.)*l;
-                                }
-                                RS_Vector center(graphicView->toGui(snapCoord));
-								RS_OverlayLine *line=new RS_OverlayLine(nullptr,RS_LineData(center-direction1,center+direction1));
-                                line->setPen(crossHairPen);
-                                container->addEntity(line);
-								line=new RS_OverlayLine(nullptr,RS_LineData(center-direction2,center+direction2));
-                                line->setPen(crossHairPen);
-                                container->addEntity(line);
-                            }else{//orthogonal crosshair
+			// crosshairs:
+			if (showCrosshairs) {
+				if(graphicView->isGridIsometric())
+					//isometric crosshair
+					drawCrossHairIso();
+				else
+					//orthogonal crosshair
+					drawCrossHairOrth();
+			}
+			graphicView->redraw(RS2::RedrawOverlay); // redraw will happen in the mouse movement event
+			RS_DEBUG->print("RS_Snapper::Snapped draw end");
+		}
+		if (pImpData->snapCoord && pImpData->snapCoord != pImpData->snapSpot) {
 
+			RS_OverlayLine *line=new RS_OverlayLine(container,
+			{graphicView->toGui(pImpData->snapSpot)+RS_Vector{-5.,0.},
+			 graphicView->toGui(pImpData->snapSpot)+RS_Vector{-1.,4.}});
+			line->setPen(crossHairPen);
+			container->addEntity(line);
+			line=new RS_OverlayLine(container,
+			{graphicView->toGui(pImpData->snapSpot)+RS_Vector{0.,5.},
+			 graphicView->toGui(pImpData->snapSpot)+RS_Vector{4.,1.}});
+			line->setPen(crossHairPen);
+			container->addEntity(line);
+			line=new RS_OverlayLine(container,
+			{graphicView->toGui(pImpData->snapSpot)+RS_Vector{5.,0.},
+			 graphicView->toGui(pImpData->snapSpot)+RS_Vector{1.,-4.}});
+			line->setPen(crossHairPen);
+			container->addEntity(line);
+			line=new RS_OverlayLine(container,
+			{graphicView->toGui(pImpData->snapSpot)+RS_Vector{0.,-5.},
+			 graphicView->toGui(pImpData->snapSpot)+RS_Vector{-4.,-1.}});
+			line->setPen(crossHairPen);
+			container->addEntity(line);
 
-								RS_OverlayLine *line=new RS_OverlayLine(nullptr, RS_LineData(RS_Vector(0, graphicView->toGuiY(snapCoord.y)),
-                                                                                          RS_Vector(graphicView->getWidth(), graphicView->toGuiY(snapCoord.y))));
-                                line->setPen(crossHairPen);
-                                container->addEntity(line);
+			graphicView->redraw(RS2::RedrawOverlay); // redraw will happen in the mouse movement event
+		}
+	}
+}
 
-								line=new RS_OverlayLine(nullptr, RS_LineData(RS_Vector(graphicView->toGuiX(snapCoord.x),0),
-                                                                          RS_Vector(graphicView->toGuiX(snapCoord.x), graphicView->getHeight())));
-                                line->setPen(crossHairPen);
-                                container->addEntity(line);
-                            }
+//draw crosshair isometric
+void RS_Snapper::drawCrossHairIso()
+{
+	auto container=graphicView->getOverlayContainer(RS2::Snapper);
+	RS2::CrosshairType chType=graphicView->getCrosshairType();
+	RS_Vector direction1;
+	RS_Vector direction2{0.,1.};
+	double const l=graphicView->getWidth()+graphicView->getHeight();
+	switch(chType){
+	case RS2::RightCrosshair:
+		direction1=RS_Vector(M_PI*5./6.)*l;
+		direction2*=l;
+		break;
+	case RS2::LeftCrosshair:
+		direction1=RS_Vector(M_PI*1./6.)*l;
+		direction2*=l;
+		break;
+	default:
+		direction1=RS_Vector(M_PI*1./6.)*l;
+		direction2=RS_Vector(M_PI*5./6.)*l;
+	}
+	RS_Vector const& center = graphicView->toGui(pImpData->snapCoord);
+	RS_OverlayLine *line=new RS_OverlayLine(container,
+	{center-direction1,center+direction1});
+	line->setPen(crossHairPen);
+	container->addEntity(line);
+	line=new RS_OverlayLine(container,
+	{center-direction2,center+direction2});
+	line->setPen(crossHairPen);
+	container->addEntity(line);
+}
 
-                        }
-                        graphicView->redraw(RS2::RedrawOverlay); // redraw will happen in the mouse movement event
-                        RS_DEBUG->print("RS_Snapper::Snapped draw end");
-        }
-        if (snapCoord.valid && snapCoord!=snapSpot) {
+//draw crosshair orthogonal
+void RS_Snapper::drawCrossHairOrth()
+{
+	auto container=graphicView->getOverlayContainer(RS2::Snapper);
 
-						RS_OverlayLine *line=new RS_OverlayLine(nullptr, RS_LineData(graphicView->toGui(snapSpot)+RS_Vector(-5,0),
-                                                                                                                                          graphicView->toGui(snapSpot)+RS_Vector(-1,4)));
-                        line->setPen(crossHairPen);
-                        container->addEntity(line);
-						line=new RS_OverlayLine(nullptr, RS_LineData(graphicView->toGui(snapSpot)+RS_Vector(0,5),
-                                                                                                                                          graphicView->toGui(snapSpot)+RS_Vector(4,1)));
-                        line->setPen(crossHairPen);
-                        container->addEntity(line);
-						line=new RS_OverlayLine(nullptr, RS_LineData(graphicView->toGui(snapSpot)+RS_Vector(5,0),
-                                                                                                                                          graphicView->toGui(snapSpot)+RS_Vector(1,-4)));
-                        line->setPen(crossHairPen);
-                        container->addEntity(line);
-						line=new RS_OverlayLine(nullptr, RS_LineData(graphicView->toGui(snapSpot)+RS_Vector(0,-5),
-                                                                                                                                          graphicView->toGui(snapSpot)+RS_Vector(-4,-1)));
-                        line->setPen(crossHairPen);
-                        container->addEntity(line);
+	RS_OverlayLine *line=new RS_OverlayLine(container,
+	{{0., graphicView->toGuiY(pImpData->snapCoord.y)},
+	 {double(graphicView->getWidth()), graphicView->toGuiY(pImpData->snapCoord.y)}
+											});
+	line->setPen(crossHairPen);
+	container->addEntity(line);
 
-                        graphicView->redraw(RS2::RedrawOverlay); // redraw will happen in the mouse movement event
-        }
-    }
-
+	line=new RS_OverlayLine(container,
+	{{graphicView->toGuiX(pImpData->snapCoord.x),0.},
+	 {graphicView->toGuiX(pImpData->snapCoord.x),
+	  double(graphicView->getHeight())}});
+	line->setPen(crossHairPen);
+	container->addEntity(line);
 }
 
 /**

@@ -32,6 +32,7 @@
 #include "rs_graphic.h"
 #include "rs_layer.h"
 #include "qg_layerwidget.h"
+#include "rs_debug.h"
 
 RS_ActionLayersEdit::RS_ActionLayersEdit(RS_EntityContainer& container,
         RS_GraphicView& graphicView)
@@ -46,10 +47,8 @@ QAction* RS_ActionLayersEdit::createGUIAction(RS2::ActionType /*type*/, QObject*
 void RS_ActionLayersEdit::trigger() {
     RS_DEBUG->print("RS_ActionLayersEdit::trigger");
 
-    RS_Layer* layer = NULL;
-
     if (graphic) {
-        layer =
+	RS_Layer* layer =
             RS_DIALOGFACTORY->requestEditLayerDialog(graphic->getLayerList());
 
         if (layer) {

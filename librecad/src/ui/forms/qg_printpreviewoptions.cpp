@@ -23,6 +23,7 @@
 ** This copyright notice MUST APPEAR in all copies of the script!
 **
 **********************************************************************/
+#include<cmath>
 #include "qg_printpreviewoptions.h"
 #include "rs_settings.h"
 
@@ -134,7 +135,7 @@ void QG_PrintPreviewOptions::setAction(RS_ActionInterface* a, bool update) {
 //                        std::cout<<"update="<<update<<" : updateDisabled="<<updateDisabled <<std::endl;
 //                        std::cout<<"update="<<update<<" : action->getPaperScaleFixed()="<<action->getPaperScaleFixed() <<std::endl;
             if(updateDisabled||action->getPaperScaleFixed()){
-                if(action->getPaperScaleFixed()==false){
+				if (!action->getPaperScaleFixed()){
                     RS_SETTINGS->beginGroup("/PrintPreview");
                     QString&& s=RS_SETTINGS->readEntry("/PrintScaleValue", "1:1");
                     RS_SETTINGS->endGroup();
@@ -144,7 +145,7 @@ void QG_PrintPreviewOptions::setAction(RS_ActionInterface* a, bool update) {
                 updateDisabled=true;
                 setScaleFixed(true);
             }else{
-                double&& currScale = action->getScale();
+				double currScale = action->getScale();
                 if(  currScale > RS_TOLERANCE)
                     scale (currScale);
                 else
@@ -212,7 +213,7 @@ void QG_PrintPreviewOptions::fit() {
 
 
 void QG_PrintPreviewOptions::scale(const double& factor) {
-    double&& f=fabs(factor); // do we need negative factor at all?
+	double f=fabs(factor); // do we need negative factor at all?
     if(action->setScale(f, false)){
         //        std::cout<<"QG_PrintPreviewOptions::scale(const QString& s): line: "<<__LINE__<<" s="<<factor<<std::endl;
         updateScaleBox(f);
