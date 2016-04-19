@@ -433,7 +433,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="262"/>
         <source>Draw point number</source>
-        <translation>رسم رقم النقطة</translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="263"/>
@@ -443,7 +443,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="263"/>
         <source>Draw point elevation</source>
-        <translation>أرسم علو النقطة</translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="264"/>
@@ -453,7 +453,7 @@
     <message>
         <location filename="../asciifile/asciifile.cpp" line="264"/>
         <source>Draw point code</source>
-        <translation>ارسم رمز نقطة</translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../asciifile/asciifile.cpp" line="278"/>
@@ -710,7 +710,7 @@
     <message>
         <location filename="../sample/sample.cpp" line="54"/>
         <source>Draw line</source>
-        <translation>خط الرسم</translation>
+        <translation></translation>
     </message>
     <message>
         <location filename="../sample/sample.cpp" line="60"/>

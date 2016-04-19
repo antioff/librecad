@@ -5,19 +5,19 @@
     <name>DlgSplinePoints</name>
     <message>
         <source>SplinePoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Sèrie de punts spline</translation>
     </message>
     <message>
         <source>Layer:</source>
-        <translation type="unfinished">Capa:</translation>
+        <translation>Capa:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished">Geometria</translation>
+        <translation>Geometria</translation>
     </message>
     <message>
         <source>Closed</source>
-        <translation type="unfinished">Tancat</translation>
+        <translation>Tancat</translation>
     </message>
     <message>
         <source>Spline Points</source>
@@ -41,8 +41,8 @@
     <message>
         <source>radius=%1 is too small for points selected
 distance between points=%2 is larger than diameter=%3</source>
-        <translation>El radi=%1 és massa petit pels punts seleccionats
-La distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
+        <translation>el radi=%1 és massa petit per als punts seleccionats
+la distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
     </message>
     <message>
         <source>Select from two possible circle centers</source>
@@ -108,11 +108,11 @@ La distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
     <name>LC_ActionFileExportMakerCam</name>
     <message>
         <source>Export as &amp;MakerCAM SVG...</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporta com a &amp;MakerCAM SVG...</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished">Exporta com</translation>
+        <translation>Exporta com</translation>
     </message>
 </context>
 <context>
@@ -126,34 +126,34 @@ La distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
     <name>LC_SimpleTests</name>
     <message>
         <source>De&amp;bugging</source>
-        <translation type="unfinished">De&amp;puració</translation>
+        <translation>De&amp;puració</translation>
     </message>
     <message>
         <source>Insert Image</source>
-        <translation type="unfinished">Insereix una imatge</translation>
+        <translation>Insereix una imatge</translation>
     </message>
 </context>
 <context>
     <name>LG_DimzerosBox</name>
     <message>
         <source>select:</source>
-        <translation type="unfinished"></translation>
+        <translation>seleccioneu:</translation>
     </message>
     <message>
         <source>remove left</source>
-        <translation type="unfinished"></translation>
+        <translation>suprimeix esquerre</translation>
     </message>
     <message>
         <source>remove right</source>
-        <translation type="unfinished"></translation>
+        <translation>suprimeix dret</translation>
     </message>
     <message>
         <source>remove 0&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>suprimeix 0&apos;</translation>
     </message>
     <message>
         <source>remove 0&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>suprimeix 0&quot;</translation>
     </message>
 </context>
 <context>
@@ -168,7 +168,7 @@ La distància entre els punts=%2 és més gran que el diàmetre=%3</translation>
     </message>
     <message>
         <source>Distance from original polyline</source>
-        <translation type="unfinished">Distància des de la polilínia original</translation>
+        <translation>Distància des de la línia poligonal original</translation>
     </message>
     <message>
         <source>Copies:</source>
@@ -222,7 +222,7 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
     </message>
     <message>
         <source>Focus on &amp;Command Line</source>
-        <translation>Cursor a la línia d&apos;&amp;ordres</translation>
+        <translation>&amp;Cursor a la línia d&apos;ordres</translation>
     </message>
     <message>
         <source>&amp;View</source>
@@ -278,7 +278,7 @@ http://forum.librecad.org/LibreCAD-dev-f4361976.html</translatorcomment>
     </message>
     <message>
         <source>About</source>
-        <translation>Quant a...</translation>
+        <translation>Quant a</translation>
     </message>
     <message>
         <source>&amp;Scripts</source>
@@ -497,7 +497,7 @@ S&apos;ha desactivat el desament automàtic.</translation>
     </message>
     <message>
         <source>Main Website : </source>
-        <translation>Lloc web principal : </translation>
+        <translation>Lloc web principal: </translation>
     </message>
     <message>
         <source>Version: %1</source>
@@ -513,11 +513,11 @@ S&apos;ha desactivat el desament automàtic.</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
-        <translation>Avís: El fitxer ja està obert : </translation>
+        <translation>Advertència: El fitxer ja està obert: </translation>
     </message>
     <message>
         <source>Cannot save the file </source>
-        <translation>No es pot desar el fitxer</translation>
+        <translation>No es pot desar el fitxer </translation>
     </message>
     <message>
         <source> , please check the filename and permissions.</source>
@@ -545,7 +545,7 @@ S&apos;ha desactivat el desament automàtic.</translation>
     </message>
     <message>
         <source>New document from template: </source>
-        <translation>Document nou des de plantilla:</translation>
+        <translation>Document nou des de plantilla: </translation>
     </message>
     <message>
         <source>Select Template aborted</source>
@@ -625,7 +625,7 @@ S&apos;ha desactivat el desament automàtic.</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporta</translation>
     </message>
     <message>
         <source>Cannot open the file
@@ -671,7 +671,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>&amp;Grid</source>
-        <translation>&amp;Graella</translation>
+        <translation>&amp;Quadrícula</translation>
     </message>
     <message>
         <source>&amp;Center</source>
@@ -707,7 +707,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>&amp;Statusbar</source>
-        <translation>Barra d&apos;&amp;estat</translation>
+        <translation>Barra d&apos;e&amp;stat</translation>
     </message>
     <message>
         <source>&amp;Draft</source>
@@ -731,7 +731,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>&amp;Print...</source>
-        <translation>&amp;Imprimeix...</translation>
+        <translation>Im&amp;primeix...</translation>
     </message>
     <message>
         <source>CTRL-G</source>
@@ -759,7 +759,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>Export as PDF</source>
-        <translation>Exporta a PDF</translation>
+        <translation>Exporta com a PDF</translation>
     </message>
     <message>
         <source>&amp;Block</source>
@@ -772,7 +772,7 @@ Please check its existence and permissions.</source>
     <message>
         <source>Ctrl+G</source>
         <comment>Toggle Grid</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+G</translation>
     </message>
     <message>
         <source>CAD ToolBar</source>
@@ -1778,7 +1778,7 @@ p, li { white-space: pre-wrap; }
     <name>QG_CommandEdit</name>
     <message>
         <source>clear</source>
-        <translation>Neteja</translation>
+        <translation>neteja</translation>
     </message>
 </context>
 <context>
@@ -1789,7 +1789,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>select&amp;All</source>
-        <translation type="unfinished">Seleccion&amp;a-ho tot</translation>
+        <translation>seleccion&amp;a-ho tot</translation>
     </message>
 </context>
 <context>
@@ -2265,7 +2265,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>insert (x):</source>
-        <translation>Insereix (x):</translation>
+        <translation>insereix (x):</translation>
     </message>
     <message>
         <source>Scale:</source>
@@ -2277,11 +2277,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>path:</source>
-        <translation>Camí:</translation>
+        <translation>camí:</translation>
     </message>
     <message>
         <source>insert (y):</source>
-        <translation>Insereix (y):</translation>
+        <translation>insereix (y):</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -2473,7 +2473,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>&amp;Default line spacing</source>
-        <translation>Espaiat entre línies &amp;predeterminat</translation>
+        <translation>Interlineat &amp;predeterminat</translation>
     </message>
     <message>
         <source>Alt+D</source>
@@ -2757,7 +2757,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
-        <translation>[1400-167F]Sil·làbic unificat d&apos;aborígens canadencs </translation>
+        <translation>[1400-167F]Sil·làbic unificat d&apos;aborígens canadencs</translation>
     </message>
     <message>
         <source>[1680-169F] Ogham</source>
@@ -2873,7 +2873,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>[27F0-27FF] Supplemental Arrows-A</source>
-        <translation>[27F0-27FF] Fletxes supplementàries-A</translation>
+        <translation>[27F0-27FF] Fletxes suplementàries-A</translation>
     </message>
     <message>
         <source>[2800-28FF] Braille Patterns</source>
@@ -2881,7 +2881,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>[2900-297F] Supplemental Arrows-B</source>
-        <translation>[2900-297F] Fletxes supplementàries-B</translation>
+        <translation>[2900-297F] Fletxes suplementàries-B</translation>
     </message>
     <message>
         <source>[2980-29FF] Miscellaneous Mathematical Symbols-B</source>
@@ -3281,7 +3281,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>units</source>
-        <translation>Unitats</translation>
+        <translation>unitats</translation>
     </message>
     <message>
         <source>1</source>
@@ -3397,11 +3397,11 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Grid Settings</source>
-        <translation>Paràmetres de la graella</translation>
+        <translation>Paràmetres de la quadrícula</translation>
     </message>
     <message>
         <source>Show Grid</source>
-        <translation>Mostra la graella</translation>
+        <translation>Mostra la quadrícula</translation>
     </message>
     <message>
         <source>X Spacing:</source>
@@ -3417,7 +3417,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>&amp;Grid</source>
-        <translation>&amp;Graella</translation>
+        <translation>&amp;Quadrícula</translation>
     </message>
     <message>
         <source>Splines</source>
@@ -3425,7 +3425,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Number of line segments per spline patch:</source>
-        <translation>Nombre de segments de línia per fragment de spline:</translation>
+        <translation>Nombre de segments de línia per fragment spline:</translation>
     </message>
     <message>
         <source>4</source>
@@ -3465,7 +3465,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Left crosshair with isometric grid</source>
-        <translation>Punt de mira esquerre amb la graella isomètrica</translation>
+        <translation>Punt de mira esquerre amb la quadrícula isomètrica</translation>
     </message>
     <message>
         <source>Left</source>
@@ -3473,7 +3473,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Top crosshair with isometric grid</source>
-        <translation>Punt de mira des de dalt amb la graella isomètrica</translation>
+        <translation>Punt de mira des de dalt amb la quadrícula isomètrica</translation>
     </message>
     <message>
         <source>Top</source>
@@ -3481,7 +3481,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Right crosshair with isometric grid</source>
-        <translation>Punt de mira dret amb la graella isomètrica</translation>
+        <translation>Punt de mira dret amb la quadrícula isomètrica</translation>
     </message>
     <message>
         <source>Right</source>
@@ -3489,19 +3489,19 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Use orthogonal grid</source>
-        <translation>Utilitza la graella ortogonal</translation>
+        <translation>Utilitza la quadrícula ortogonal</translation>
     </message>
     <message>
         <source>Orthogonal Grid</source>
-        <translation>Graella ortogonal</translation>
+        <translation>Quadrícula ortogonal</translation>
     </message>
     <message>
         <source>Use isometric grid</source>
-        <translation>Utilitza la graella isomètrica</translation>
+        <translation>Utilitza la quadrícula isomètrica</translation>
     </message>
     <message>
         <source>Isometric Grid</source>
-        <translation>Graella isomètrica</translation>
+        <translation>Quadrícula isomètrica</translation>
     </message>
     <message>
         <source>Tick size:</source>
@@ -3633,7 +3633,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Format units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unitats de formatació</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance gap around text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -3657,7 +3657,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Dimension lines, arrows &amp; ticks</source>
-        <translation type="unfinished"></translation>
+        <translation>Línies, fletxes i marques d&apos;acotació</translation>
     </message>
     <message>
         <source>Angular zeros:</source>
@@ -3716,7 +3716,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Translations:</source>
-        <translation>Traducions:</translation>
+        <translation>Traduccions:</translation>
     </message>
     <message>
         <source>Hatch Patterns:</source>
@@ -3796,7 +3796,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>&amp;Defaults</source>
-        <translation>Valors &amp;predeterminats</translation>
+        <translation>Valors pre&amp;determinats</translation>
     </message>
     <message>
         <source>&amp;Unit:</source>
@@ -3828,7 +3828,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>&amp;Meta Grid Color:</source>
-        <translation>Color de la &amp;meta graella:</translation>
+        <translation>Color de la &amp;meta quadrícula:</translation>
     </message>
     <message>
         <source>#404040</source>
@@ -3888,11 +3888,11 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>A&amp;utomatically scale grid</source>
-        <translation>&amp;Escala la graella automàticament</translation>
+        <translation>Escala a&amp;utomàticament la quadrícula</translation>
     </message>
     <message>
         <source>S&amp;elected Color:</source>
-        <translation>Color &amp;seleccionat:</translation>
+        <translation>Color del s&amp;eleccionat:</translation>
     </message>
     <message>
         <source>#739373</source>
@@ -3900,7 +3900,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>&amp;Highlighted Color:</source>
-        <translation>Color de ressal&amp;tat:</translation>
+        <translation>Color del ressal&amp;tat:</translation>
     </message>
     <message>
         <source>4</source>
@@ -3928,7 +3928,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Minimal Grid Spacing (px):</source>
-        <translation>Espaiat mínim de la graella (px):</translation>
+        <translation>Espaiat mínim de la quadrícula (px):</translation>
     </message>
     <message>
         <source>Program Defaults</source>
@@ -3936,7 +3936,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Auto save time:</source>
-        <translation>Temps per al desat automàtic:</translation>
+        <translation>Temps per al desament automàtic:</translation>
     </message>
     <message>
         <source>#FFFFFF</source>
@@ -3996,15 +3996,15 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>St&amp;art Handle Color:</source>
-        <translation>Inici&amp;a el gestor de color:</translation>
+        <translation>Color del punt inici&amp;al de maneig:</translation>
     </message>
     <message>
         <source>&amp;Handle Color:</source>
-        <translation>&amp;Gestor de color:</translation>
+        <translation>Color del p&amp;unt de maneig:</translation>
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
-        <translation>&amp;Finalitza el gestor de color:</translation>
+        <translation>Color del punt final de man&amp;eig:</translation>
     </message>
     <message>
         <source>Splash Window</source>
@@ -4080,15 +4080,15 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>White</source>
-        <translation type="unfinished">blanc</translation>
+        <translation>Blanc</translation>
     </message>
     <message>
         <source>GUI Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Colors de la interfície gràfica</translation>
     </message>
     <message>
         <source>Layer/ Block Selection:</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecció de la capa o del bloc:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, activation a layer would modify all selected entities to that new layer. To change layer of multiple entities: first select needed entities; activate a layer in the layer widget. This makes all selected entities are modified to belong to the new layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -4103,47 +4103,47 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     <name>QG_DlgOptionsMakerCam</name>
     <message>
         <source>Export as MakerCAM SVG</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporta com a MakerCAM SVG</translation>
     </message>
     <message>
         <source>Layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Capes</translation>
     </message>
     <message>
         <source>MakerCAM as of November 2014 does not hide SVG content that has been set invisibe (&quot;display: none;&quot; or &quot;visibility: hidden;&quot;).</source>
-        <translation type="unfinished"></translation>
+        <translation>MakerCAM a partir del novembre de 2014 no oculta el contingut SVG que hagi estat establert com a invisible (&quot;display: none;&quot; o &quot;visibility: hidden;&quot;).</translation>
     </message>
     <message>
         <source>Export invisible layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporta les capes invisibles</translation>
     </message>
     <message>
         <source>Export visible construction layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporta les capes visibles de construcció</translation>
     </message>
     <message>
         <source>Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>Blocs</translation>
     </message>
     <message>
         <source>MakerCAM as of November 2014 cannot correctly deal with blocks, because it does not take into account the reference point in the &lt;use&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>MakerCAM a partir del novembre de 2014 no pot tractar correctament els blocs, ja que no té en compte el punt de referència a l&apos;&lt;use&gt;.</translation>
     </message>
     <message>
         <source>Convert blocks to safe inline SVG content</source>
-        <translation type="unfinished"></translation>
+        <translation>Converteix els blocs a contingut segur SVG alineat</translation>
     </message>
     <message>
         <source>Ellipses / Ellipse arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>El·lipses i arcs de l&apos;el·lipse</translation>
     </message>
     <message>
         <source>MakerCAM as of March 2015 cannot display ellipses and ellipse arcs correctly, when they are created using the &lt;ellipse&gt; tag  with a rotation in the &quot;transform&quot; attribute or as &lt;path&gt; using elliptic arc segments.</source>
-        <translation type="unfinished"></translation>
+        <translation>MakerCAM a partir del març de 2015 no pot mostrar correctament les el·lipses i els arcs de l&apos;el·lipse, quan es creïn amb l&apos;etiqueta &lt;ellipse&gt; amb una rotació en l&apos;atribut &quot;transform&quot; o com a &lt;path&gt; mitjançant segments d&apos;arcs el·líptics.</translation>
     </message>
     <message utf8="true">
         <source>Approximate ellipses and ellipse arcs with cubic béziers</source>
-        <translation type="unfinished"></translation>
+        <translation>Aproximació de les el·lipses i els arcs de l&apos;el·lipse amb corbes cúbiques de Bézier</translation>
     </message>
 </context>
 <context>
@@ -4322,7 +4322,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     <name>QG_DlgScale</name>
     <message>
         <source>Scaling Options</source>
-        <translation>Opcions de Escala</translation>
+        <translation>Opcions d&apos;Escala</translation>
     </message>
     <message>
         <source>Number of copies</source>
@@ -4728,7 +4728,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
-        <translation>[1400-167F]Sil·làbic unificat d&apos;aborígens canadencs </translation>
+        <translation>[1400-167F]Sil·làbic unificat d&apos;aborígens canadencs</translation>
     </message>
     <message>
         <source>[1680-169F] Ogham</source>
@@ -4844,7 +4844,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>[27F0-27FF] Supplemental Arrows-A</source>
-        <translation>[27F0-27FF] Fletxes supplementàries-A</translation>
+        <translation>[27F0-27FF] Fletxes suplementàries-A</translation>
     </message>
     <message>
         <source>[2800-28FF] Braille Patterns</source>
@@ -4852,7 +4852,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>[2900-297F] Supplemental Arrows-B</source>
-        <translation>[2900-297F] Fletxes supplementàries-B</translation>
+        <translation>[2900-297F] Fletxes suplementàries-B</translation>
     </message>
     <message>
         <source>[2980-29FF] Miscellaneous Mathematical Symbols-B</source>
@@ -5131,7 +5131,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>again Still No Text supplied.</source>
-        <translation>Encara no heu escrit text.</translation>
+        <translation>encara no heu escrit text.</translation>
     </message>
     <message>
         <source>Save As...</source>
@@ -5142,11 +5142,11 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     <name>QG_FileDialog</name>
     <message>
         <source>Drawing Exchange DXF 2000 %1</source>
-        <translation>Dibuix d&apos;intercanvi DXF 2000 %1</translation>
+        <translation>Drawing Exchange DXF 2000 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF R12 %1</source>
-        <translation>Dibuix d&apos;intercanvi DXF R12 %1</translation>
+        <translation>Drawing Exchange DXF R12 %1</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
@@ -5162,7 +5162,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Drawing Exchange %1</source>
-        <translation>Dibuix d&apos;intercanvi %1</translation>
+        <translation>Drawing Exchange %1</translation>
     </message>
     <message>
         <source>QCad 1.x file %1</source>
@@ -5170,15 +5170,15 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Drawing Exchange DXF 2007 %1</source>
-        <translation>Dibuix d&apos;intercanvi DXF 2007 %1</translation>
+        <translation>Drawing Exchange DXF 2007 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF 2004 %1</source>
-        <translation>Dibuix d&apos;intercanvi DXF 2004 %1</translation>
+        <translation>Drawing Exchange DXF 2004 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF R14 %1</source>
-        <translation>Dibuix d&apos;intercanvi DXF R14 %1</translation>
+        <translation>Drawing Exchange DXF R14 %1</translation>
     </message>
     <message>
         <source>Block</source>
@@ -5271,7 +5271,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>White</source>
-        <translation>blanc</translation>
+        <translation>Blanc</translation>
     </message>
     <message>
         <source>Black</source>
@@ -5371,7 +5371,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>Black / White</source>
-        <translation>Blanc /  negre</translation>
+        <translation>Blanc / negre</translation>
     </message>
     <message>
         <source>Coloured</source>
@@ -5391,7 +5391,7 @@ Podreu canviar aquests paràmetres més endavant des del menú Edita/Preferènci
     </message>
     <message>
         <source>set same size</source>
-        <translation>Defineix la mateixa mida</translation>
+        <translation>estableix la mateixa mida</translation>
     </message>
 </context>
 <context>
@@ -5804,7 +5804,7 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     </message>
     <message>
         <source>Continuous</source>
-        <translation>Contínua</translation>
+        <translation>Continu</translation>
     </message>
     <message>
         <source>Dot</source>
@@ -5832,15 +5832,15 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     </message>
     <message>
         <source>Dash Dot</source>
-        <translation>Guió punt</translation>
+        <translation>Guió i punt</translation>
     </message>
     <message>
         <source>Dash Dot (small)</source>
-        <translation>Guió punt (petit)</translation>
+        <translation>Guió i punt (petits)</translation>
     </message>
     <message>
         <source>Dash Dot (large)</source>
-        <translation>Guió punt (gran)</translation>
+        <translation>Guió i punt (grans)</translation>
     </message>
     <message>
         <source>Divide</source>
@@ -5848,7 +5848,7 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     </message>
     <message>
         <source>Divide (small)</source>
-        <translation>Divisió (petit)</translation>
+        <translation>Divisió (petita)</translation>
     </message>
     <message>
         <source>Divide (large)</source>
@@ -5872,7 +5872,7 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     </message>
     <message>
         <source>Border (small)</source>
-        <translation>Vora (petit)</translation>
+        <translation>Vora (petita)</translation>
     </message>
     <message>
         <source>Border (large)</source>
@@ -5884,27 +5884,27 @@ El contingut d&apos;una capa de construcció no hauria d&apos;aparèixer en la s
     </message>
     <message>
         <source>Dot (tiny)</source>
-        <translation>Punt (petit)</translation>
+        <translation>Punt (minúscul)</translation>
     </message>
     <message>
         <source>Dash (tiny)</source>
-        <translation>Guió (petit)</translation>
+        <translation>Guió (minúscul)</translation>
     </message>
     <message>
         <source>Dash Dot (tiny)</source>
-        <translation>Guió i punt (petit)</translation>
+        <translation>Guió i punt (minúsculs)</translation>
     </message>
     <message>
         <source>Divide (tiny)</source>
-        <translation>Divisió (petit)</translation>
+        <translation>Divisió (minúscula)</translation>
     </message>
     <message>
         <source>Center (tiny)</source>
-        <translation>Centre (petit)</translation>
+        <translation>Centre (minúscul)</translation>
     </message>
     <message>
         <source>Border (tiny)</source>
-        <translation>Vora (petit)</translation>
+        <translation>Vora (minúscula)</translation>
     </message>
 </context>
 <context>
@@ -6080,7 +6080,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>fixed</source>
-        <translation>Fixat</translation>
+        <translation>fixat</translation>
     </message>
 </context>
 <context>
@@ -6218,7 +6218,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Snap to grid</source>
-        <translation>Força a la graella</translation>
+        <translation>Força a la quadrícula</translation>
     </message>
     <message>
         <source>Restrict Horizontally</source>
@@ -6238,11 +6238,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Free Snap</source>
-        <translation>Forçat lliure</translation>
+        <translation>Forçament lliure</translation>
     </message>
     <message>
         <source>Snap on grid</source>
-        <translation>Força a la graella</translation>
+        <translation>Força a la quadrícula</translation>
     </message>
     <message>
         <source>Snap on Endpoints</source>
@@ -6500,7 +6500,7 @@ p, li { white-space: pre-wrap; }
     <name>QMessageBox</name>
     <message>
         <source>Warning</source>
-        <translation>Avís</translation>
+        <translation>Advertència</translation>
     </message>
     <message>
         <source>Remove Layer</source>
@@ -6524,7 +6524,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Block &quot;%1&quot; and all its entities will be removed.</source>
-        <translation>S&apos;eliminaran el bloc &quot;%1&quot; i totes les seues entitats.</translation>
+        <translation>S&apos;eliminarà el bloc &quot;%1&quot; i totes les seves entitats.</translation>
     </message>
     <message>
         <source>Layer Properties</source>
@@ -6550,7 +6550,7 @@ This action can NOT be undone.</source>
         <source>%1 already exists.
 Do you want to replace it?</source>
         <translation>%1 ja existeix.
-Voleu reemplaçar-lo?</translation>
+Voleu substituir-ho?</translation>
     </message>
     <message>
         <source>Open Drawing</source>
@@ -6602,7 +6602,7 @@ Voleu reemplaçar-lo?</translation>
     </message>
     <message>
         <source>Drawing Exchange %1</source>
-        <translation>Dibuix d&apos;intercanvi %1</translation>
+        <translation>Drawing Exchange %1</translation>
     </message>
     <message>
         <source>QCad 1.x file %1</source>
@@ -6690,11 +6690,11 @@ Voleu reemplaçar-lo?</translation>
     </message>
     <message>
         <source>Astro</source>
-        <translation>Unitat astronòmica (UA)</translation>
+        <translation>Unitat astronòmica</translation>
     </message>
     <message>
         <source>Lightyear</source>
-        <translation>Any-llum</translation>
+        <translation>Any llum</translation>
     </message>
     <message>
         <source>Parsec</source>
@@ -6722,11 +6722,11 @@ Voleu reemplaçar-lo?</translation>
     </message>
     <message>
         <source>enter a number</source>
-        <translation>Introduïu un nombre</translation>
+        <translation>introduïu un nombre</translation>
     </message>
     <message>
         <source>enter text</source>
-        <translation>Introduïu el text</translation>
+        <translation>introduïu el text</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
@@ -6794,7 +6794,7 @@ Voleu reemplaçar-lo?</translation>
     </message>
     <message>
         <source>Old Drawing Exchange %1</source>
-        <translation>Dibuix d&apos;intercanvi vell %1</translation>
+        <translation>Old Drawing Exchange %1</translation>
     </message>
     <message>
         <source>Opened dwg file version %1.</source>
@@ -6802,39 +6802,39 @@ Voleu reemplaçar-lo?</translation>
     </message>
     <message>
         <source>unknown error opening dwg file</source>
-        <translation>S&apos;ha produit un error desconegut en obrir el fitxer dwg</translation>
+        <translation>s&apos;ha produït un error desconegut en obrir el fitxer dwg</translation>
     </message>
     <message>
         <source>can&apos;t open this dwg file</source>
-        <translation>No es pot obrir el fitxer dwg</translation>
+        <translation>no es pot obrir el fitxer dwg</translation>
     </message>
     <message>
         <source>unsupported dwg version</source>
-        <translation>Versió dwg sense suport</translation>
+        <translation>versió dwg sense suport</translation>
     </message>
     <message>
         <source>error reading file header in dwg file</source>
-        <translation>S&apos;ha produit un error en llegir la capçalera del fitxer dwg</translation>
+        <translation>s&apos;ha produït un error en llegir la capçalera del fitxer dwg</translation>
     </message>
     <message>
         <source>error reading header vars in dwg file</source>
-        <translation>S&apos;ha produït un error en llegir les variables d&apos;encapçalament del fitxer dwg</translation>
+        <translation>s&apos;ha produït un error en llegir les variables d&apos;encapçalament del fitxer dwg</translation>
     </message>
     <message>
         <source>error reading classes in dwg file</source>
-        <translation>S&apos;ha produït un error en llegir les classes en el fitxer dwg</translation>
+        <translation>s&apos;ha produït un error en llegir les classes en el fitxer dwg</translation>
     </message>
     <message>
         <source>error reading offsets in dwg file</source>
-        <translation>S&apos;ha produit un error de lectura de desfasaments en el fitxer dwg</translation>
+        <translation>s&apos;ha produït un error en llegir els desfasaments en el fitxer dwg</translation>
     </message>
     <message>
         <source>error reading tables in dwg file</source>
-        <translation>S&apos;ha produit un error de lectura de taules en el fitxer dwg</translation>
+        <translation>s&apos;ha produït un error en llegir les taules en el fitxer dwg</translation>
     </message>
     <message>
         <source>error reading entities in dwg file</source>
-        <translation>S&apos;ha produit un error de lectura d&apos;entitats en el fitxer dwg</translation>
+        <translation>s&apos;ha produït un error en llegir les entitats en el fitxer dwg</translation>
     </message>
     <message>
         <source>dwg Drawing %1</source>
@@ -6846,28 +6846,29 @@ Voleu reemplaçar-lo?</translation>
     </message>
     <message>
         <source>Hatch failed due to a gap=%1 between (%2, %3) and (%4, %5)</source>
-        <translation>L&apos;ombrejat ha fallat degut a una errada=%1 entre (%2, %3) i (%4, %5)</translation>
+        <translation>Ha fallat l&apos;ombreig a causa d&apos;un forat=%1 entre (%2, %3) i (%4, %5)</translation>
     </message>
     <message>
         <source>Warning</source>
-        <translation type="unfinished">Avís</translation>
+        <translation>Advertència</translation>
     </message>
     <message>
         <source>experimental, save your work first.
 Continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>experimental, deseu abans el vostre treball.
+Voleu continuar?</translation>
     </message>
     <message>
         <source>error reading blocks in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>s&apos;ha produït un error en llegir els blocs al fitxer dwg</translation>
     </message>
     <message>
         <source>error reading objects in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>s&apos;ha produït un error en llegir els objectes al fitxer dwg</translation>
     </message>
     <message>
         <source>All Image Files (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tots els fitxers d&apos;imatges (%1)</translation>
     </message>
     <message>
         <source>: duplicated command: %1 is already taken by %2</source>
@@ -6876,7 +6877,7 @@ Continue?</source>
     <message>
         <source>point</source>
         <comment>draw point</comment>
-        <translation type="unfinished">punt</translation>
+        <translation>punt</translation>
     </message>
     <message>
         <source>po</source>
@@ -6886,7 +6887,7 @@ Continue?</source>
     <message>
         <source>line</source>
         <comment>draw line</comment>
-        <translation type="unfinished">línia</translation>
+        <translation>línia</translation>
     </message>
     <message>
         <source>li</source>
@@ -6921,7 +6922,7 @@ Continue?</source>
     <message>
         <source>spline</source>
         <comment>draw spline</comment>
-        <translation type="unfinished"></translation>
+        <translation>spline</translation>
     </message>
     <message>
         <source>spl</source>
@@ -6941,7 +6942,7 @@ Continue?</source>
     <message>
         <source>offset</source>
         <comment>create offset</comment>
-        <translation type="unfinished">desfasament</translation>
+        <translation>desplaçament</translation>
     </message>
     <message>
         <source>parallel</source>
@@ -7001,32 +7002,32 @@ Continue?</source>
     <message>
         <source>vertical</source>
         <comment>vertical line</comment>
-        <translation type="unfinished"></translation>
+        <translation>vertical</translation>
     </message>
     <message>
         <source>ver</source>
         <comment>vertical line</comment>
-        <translation type="unfinished"></translation>
+        <translation>ver</translation>
     </message>
     <message>
         <source>horizontal</source>
         <comment>horizontal line</comment>
-        <translation type="unfinished"></translation>
+        <translation>horitzontal</translation>
     </message>
     <message>
         <source>hor</source>
         <comment>horizontal line</comment>
-        <translation type="unfinished"></translation>
+        <translation>hor</translation>
     </message>
     <message>
         <source>rectangle</source>
         <comment>draw rectangle</comment>
-        <translation type="unfinished">rectangle</translation>
+        <translation>rectangle</translation>
     </message>
     <message>
         <source>rectang</source>
         <comment>draw rectangle</comment>
-        <translation type="unfinished">rectang</translation>
+        <translation>rectang</translation>
     </message>
     <message>
         <source>rect</source>
@@ -7051,7 +7052,7 @@ Continue?</source>
     <message>
         <source>arc</source>
         <comment>draw arc</comment>
-        <translation type="unfinished">arc</translation>
+        <translation>arc</translation>
     </message>
     <message>
         <source>a</source>
@@ -7061,7 +7062,7 @@ Continue?</source>
     <message>
         <source>circle</source>
         <comment>draw circle</comment>
-        <translation type="unfinished">circumferencia</translation>
+        <translation>cercle</translation>
     </message>
     <message>
         <source>ci</source>
@@ -7136,22 +7137,22 @@ Continue?</source>
     <message>
         <source>mtext</source>
         <comment>draw mtext</comment>
-        <translation type="unfinished">textm</translation>
+        <translation>textm</translation>
     </message>
     <message>
         <source>mtxt</source>
         <comment>draw mtext</comment>
-        <translation type="unfinished"></translation>
+        <translation>mtxt</translation>
     </message>
     <message>
         <source>text</source>
         <comment>draw text</comment>
-        <translation type="unfinished">text</translation>
+        <translation>text</translation>
     </message>
     <message>
         <source>txt</source>
         <comment>draw text</comment>
-        <translation type="unfinished"></translation>
+        <translation>txt</translation>
     </message>
     <message>
         <source>regen</source>
@@ -7161,7 +7162,7 @@ Continue?</source>
     <message>
         <source>redraw</source>
         <comment>zoom - redraw</comment>
-        <translation type="unfinished">redibuixa</translation>
+        <translation>retraça</translation>
     </message>
     <message>
         <source>rg</source>
@@ -7216,7 +7217,7 @@ Continue?</source>
     <message>
         <source>kill</source>
         <comment>kill all actions</comment>
-        <translation type="unfinished">mata</translation>
+        <translation>mata</translation>
     </message>
     <message>
         <source>k</source>
@@ -7226,7 +7227,7 @@ Continue?</source>
     <message>
         <source>undo</source>
         <comment>undo cycle</comment>
-        <translation type="unfinished">desfés</translation>
+        <translation>desfés</translation>
     </message>
     <message>
         <source>u</source>
@@ -7236,7 +7237,7 @@ Continue?</source>
     <message>
         <source>redo</source>
         <comment>redo cycle</comment>
-        <translation type="unfinished">refés</translation>
+        <translation>refés</translation>
     </message>
     <message>
         <source>r</source>
@@ -7381,7 +7382,7 @@ Continue?</source>
     <message>
         <source>move</source>
         <comment>modify - move (copy)</comment>
-        <translation type="unfinished"></translation>
+        <translation>mou</translation>
     </message>
     <message>
         <source>mv</source>
@@ -7416,12 +7417,12 @@ Continue?</source>
     <message>
         <source>divide</source>
         <comment>modify - divide (cut)</comment>
-        <translation type="unfinished">divideix</translation>
+        <translation>divideix</translation>
     </message>
     <message>
         <source>cut</source>
         <comment>modify - divide (cut)</comment>
-        <translation type="unfinished">retalla</translation>
+        <translation>retalla</translation>
     </message>
     <message>
         <source>div</source>
@@ -7451,7 +7452,7 @@ Continue?</source>
     <message>
         <source>rotate</source>
         <comment>modify - rotate</comment>
-        <translation type="unfinished"></translation>
+        <translation>gira</translation>
     </message>
     <message>
         <source>ro</source>
@@ -7471,7 +7472,7 @@ Continue?</source>
     <message>
         <source>trim</source>
         <comment>modify - trim (extend)</comment>
-        <translation type="unfinished">redueix</translation>
+        <translation>redueix</translation>
     </message>
     <message>
         <source>tm</source>
@@ -7511,7 +7512,7 @@ Continue?</source>
     <message>
         <source>delete</source>
         <comment>modify - delete (erase)</comment>
-        <translation type="unfinished"></translation>
+        <translation>suprimeix</translation>
     </message>
     <message>
         <source>er</source>
@@ -7526,7 +7527,7 @@ Continue?</source>
     <message>
         <source>explode</source>
         <comment>explode block/polyline into entities</comment>
-        <translation type="unfinished"></translation>
+        <translation>esclata</translation>
     </message>
     <message>
         <source>xp</source>
@@ -7671,22 +7672,22 @@ Continue?</source>
     <message>
         <source>properties</source>
         <comment>modify properties</comment>
-        <translation type="unfinished"></translation>
+        <translation>propietats</translation>
     </message>
     <message>
         <source>prop</source>
         <comment>modify properties</comment>
-        <translation type="unfinished"></translation>
+        <translation>prop</translation>
     </message>
     <message>
         <source>distance</source>
         <comment>distance point to point</comment>
-        <translation type="unfinished"></translation>
+        <translation>distància</translation>
     </message>
     <message>
         <source>dist</source>
         <comment>distance point to point</comment>
-        <translation type="unfinished"></translation>
+        <translation>dist</translation>
     </message>
     <message>
         <source>dpp</source>
@@ -7696,34 +7697,34 @@ Continue?</source>
     <message>
         <source>angle</source>
         <comment>measure angle</comment>
-        <translation type="unfinished">angle</translation>
+        <translation>angle</translation>
     </message>
     <message>
         <source>ang</source>
         <comment>measure angle</comment>
-        <translation type="unfinished">ang</translation>
+        <translation>ang</translation>
     </message>
     <message>
         <source>area</source>
         <comment>measure area</comment>
-        <translation type="unfinished"></translation>
+        <translation>àrea</translation>
     </message>
     <message>
         <source>ar</source>
         <comment>measure area</comment>
-        <translation type="unfinished">ar</translation>
+        <translation>ar</translation>
     </message>
     <message>
         <source>angle</source>
-        <translation type="unfinished">angle</translation>
+        <translation>angle</translation>
     </message>
     <message>
         <source>dpi</source>
-        <translation type="unfinished">ppp</translation>
+        <translation>ppp</translation>
     </message>
     <message>
         <source>close</source>
-        <translation type="unfinished">tanca</translation>
+        <translation>tanca</translation>
     </message>
     <message>
         <source>chord length</source>
@@ -7731,7 +7732,7 @@ Continue?</source>
     </message>
     <message>
         <source>columns</source>
-        <translation type="unfinished">columnes</translation>
+        <translation>columnes</translation>
     </message>
     <message>
         <source>columnspacing</source>
@@ -7757,15 +7758,15 @@ Continue?</source>
     </message>
     <message>
         <source>number</source>
-        <translation type="unfinished">nombre</translation>
+        <translation>nombre</translation>
     </message>
     <message>
         <source>radius</source>
-        <translation type="unfinished">radi</translation>
+        <translation>radi</translation>
     </message>
     <message>
         <source>rows</source>
-        <translation type="unfinished">files</translation>
+        <translation>files</translation>
     </message>
     <message>
         <source>rowspacing</source>
@@ -7777,7 +7778,7 @@ Continue?</source>
     </message>
     <message>
         <source>trim</source>
-        <translation type="unfinished">redueix</translation>
+        <translation>redueix</translation>
     </message>
     <message>
         <source>ang</source>
@@ -7791,12 +7792,12 @@ Continue?</source>
     </message>
     <message>
         <source>center</source>
-        <translation type="unfinished">centre</translation>
+        <translation>centre</translation>
     </message>
     <message>
         <source>cen</source>
         <comment>center</comment>
-        <translation type="unfinished">cen</translation>
+        <translation>cen</translation>
     </message>
     <message>
         <source>ce</source>
@@ -7850,12 +7851,12 @@ Continue?</source>
     </message>
     <message>
         <source>help</source>
-        <translation type="unfinished">ajuda</translation>
+        <translation>ajuda</translation>
     </message>
     <message>
         <source>?</source>
         <comment>help</comment>
-        <translation type="unfinished">?</translation>
+        <translation>?</translation>
     </message>
     <message>
         <source>length</source>
@@ -7905,7 +7906,7 @@ Continue?</source>
     <message>
         <source>number</source>
         <comment>number</comment>
-        <translation type="unfinished">nombre</translation>
+        <translation>nombre</translation>
     </message>
     <message>
         <source>num</source>
@@ -7963,7 +7964,7 @@ Continue?</source>
     </message>
     <message>
         <source>undo</source>
-        <translation type="unfinished">desfés</translation>
+        <translation>desfés</translation>
     </message>
     <message>
         <source>u</source>
@@ -7972,7 +7973,7 @@ Continue?</source>
     </message>
     <message>
         <source>redo</source>
-        <translation type="unfinished">refés</translation>
+        <translation>refés</translation>
     </message>
     <message>
         <source>r</source>
@@ -7981,7 +7982,7 @@ Continue?</source>
     </message>
     <message>
         <source>back</source>
-        <translation type="unfinished">enrere</translation>
+        <translation>enrere</translation>
     </message>
     <message>
         <source>b</source>
@@ -7998,7 +7999,7 @@ Continue?</source>
     </message>
     <message>
         <source>Command: %1 (%2)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ordre: %1 (%2)</translation>
     </message>
     <message>
         <source>RS_Commands:: command not found: %1</source>
@@ -8006,7 +8007,7 @@ Continue?</source>
     </message>
     <message>
         <source>Command not found: %1</source>
-        <translation type="unfinished">No s&apos;ha trobat l&apos;ordre: %1</translation>
+        <translation>No s&apos;ha trobat l&apos;ordre: %1</translation>
     </message>
     <message>
         <source>Accepted keycode: %1</source>
@@ -8014,7 +8015,7 @@ Continue?</source>
     </message>
     <message>
         <source>Available commands:</source>
-        <translation type="unfinished">Odres disponibles:</translation>
+        <translation>Odres disponibles:</translation>
     </message>
     <message>
         <source>cal</source>
@@ -8024,12 +8025,12 @@ Continue?</source>
     <message>
         <source>calculate</source>
         <comment>command to trigger cli calculator</comment>
-        <translation type="unfinished">calcula</translation>
+        <translation>calcula</translation>
     </message>
     <message>
         <source>None</source>
         <comment>unknown length unit</comment>
-        <translation type="unfinished">Cap</translation>
+        <translation>Cap</translation>
     </message>
     <message>
         <source>error reading file metadata in dwg file</source>
@@ -8049,7 +8050,7 @@ Continue?</source>
     </message>
     <message>
         <source>color</source>
-        <translation type="unfinished"></translation>
+        <translation>color</translation>
     </message>
 </context>
 <context>
@@ -8391,7 +8392,7 @@ Continue?</source>
     </message>
     <message>
         <source>Not a valid chord length</source>
-        <translation>La lingitud de la corda no és vàlida</translation>
+        <translation>La longitud de la corda no és vàlida</translation>
     </message>
     <message>
         <source>Specify center</source>
@@ -8469,7 +8470,7 @@ Continue?</source>
     <name>RS_ActionDrawArcTangential</name>
     <message>
         <source>Specify base entity</source>
-        <translation>Espedifiqueu l&apos;entitat de base</translation>
+        <translation>Especifiqueu l&apos;entitat de base</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -8605,7 +8606,7 @@ Continue?</source>
     </message>
     <message>
         <source>radius=%1 is invalid</source>
-        <translation>El radi=%1 no és vàlid</translation>
+        <translation>el radi=%1 no és vàlid</translation>
     </message>
 </context>
 <context>
@@ -8824,7 +8825,7 @@ Continue?</source>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation>No es pot determinar unicament una el·lipse</translation>
+        <translation>No es pot determinar únicament una el·lipse</translation>
     </message>
 </context>
 <context>
@@ -8905,7 +8906,7 @@ Continue?</source>
     <name>RS_ActionDrawEllipseFociPoint</name>
     <message>
         <source>Ellipse &amp;Foci Point</source>
-        <translation>Els dos &amp;focus de l&apos;el·lipse </translation>
+        <translation>Els dos &amp;focus de l&apos;el·lipse</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -8972,7 +8973,7 @@ Continue?</source>
     </message>
     <message>
         <source>Can not determine uniquely an ellipse</source>
-        <translation>No es pot determinar unicament una el·lipse</translation>
+        <translation>No es pot determinar únicament una el·lipse</translation>
     </message>
 </context>
 <context>
@@ -8983,7 +8984,7 @@ Continue?</source>
     </message>
     <message>
         <source>Invalid hatch area. Please check that the entities chosen form one or more closed contours.</source>
-        <translation>L&apos;àrea d&apos;ombrejat no és vàlida. Comproveu que les entittats seleccionades formen un o més contorns tancats.</translation>
+        <translation>L&apos;àrea d&apos;ombrejat no és vàlida. Comproveu que les entitats seleccionades formen un o més contorns tancats.</translation>
     </message>
     <message>
         <source>Hatch created successfully.</source>
@@ -8991,23 +8992,23 @@ Continue?</source>
     </message>
     <message>
         <source>Hatch Error: Invalid contour found!</source>
-        <translation>S&apos;ha produit un error en l&apos;ombrejat: el contorn trobat no és vàlid.</translation>
+        <translation>S&apos;ha produït un error en ombrejar: El contorn trobat no és vàlid!</translation>
     </message>
     <message>
         <source>Hatch Error: Pattern not found!</source>
-        <translation>S&apos;ha produit un error en l&apos;ombrejat: no s&apos;ha trobat el patró.</translation>
+        <translation>S&apos;ha produït un error en ombrejar: No s&apos;ha trobat el patró!</translation>
     </message>
     <message>
         <source>Hatch Error: Contour or pattern too small!</source>
-        <translation>S&apos;ha produit un error en l&apos;ombrejat: el contorn o el patró és massa petit.</translation>
+        <translation>S&apos;ha produït un error en ombrejar: El contorn o el patró és massa petit!</translation>
     </message>
     <message>
         <source>Hatch Error: Contour too big!</source>
-        <translation>S&apos;ha produit un error en l&apos;ombrejat: el contorn és massa gran.</translation>
+        <translation>S&apos;ha produït un error en ombrejar: El contorn és massa gran!</translation>
     </message>
     <message>
         <source>Hatch Error: Undefined Error!</source>
-        <translation>S&apos;ha produit un error sense definir en l&apos;ombrejat.</translation>
+        <translation>S&apos;ha produït un error en ombrejar: Error sense definir!</translation>
     </message>
     <message>
         <source>Total hatch area = %1</source>
@@ -9046,7 +9047,7 @@ Continue?</source>
     </message>
     <message>
         <source>Enter dpi:</source>
-        <translation>Introduiu ppp:</translation>
+        <translation>Introduïu els ppp:</translation>
     </message>
 </context>
 <context>
@@ -9164,7 +9165,7 @@ Continue?</source>
     <message>
         <source>Number sector lines not in range: </source>
         <comment>number of bisector to create must be in [1, 200]</comment>
-        <translation>El nombre de línies del sector no està en el rang: </translation>
+        <translation>El nombre de línies del sector no està dins de l&apos;interval: </translation>
     </message>
 </context>
 <context>
@@ -9398,7 +9399,7 @@ Continue?</source>
     </message>
     <message>
         <source>Select base entity</source>
-        <translation>Espedifiqueu l&apos;entitat de base</translation>
+        <translation>Especifiqueu l&apos;entitat de base</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -9509,7 +9510,7 @@ Continue?</source>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation>Dibuixa polilínies</translation>
+        <translation type="obsolete">Dibuixa polilínies</translation>
     </message>
     <message>
         <source>Specify first point</source>
@@ -9648,21 +9649,21 @@ Continue?</source>
     </message>
     <message>
         <source>Nothing to redo!</source>
-        <translation>No hi ha res que refer!</translation>
+        <translation>No hi ha res a refer!</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionFileNew</name>
     <message>
         <source>&amp;New</source>
-        <translation>&amp;Nou...</translation>
+        <translation>&amp;Nou</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionFileNewTemplate</name>
     <message>
         <source>New From &amp;Template</source>
-        <translation>Nou des de plan&amp;tilla...</translation>
+        <translation>Nou des de plan&amp;tilla</translation>
     </message>
 </context>
 <context>
@@ -9729,7 +9730,7 @@ Continue?</source>
     </message>
     <message>
         <source>Circumference: %1</source>
-        <translation>Perímetre: %1</translation>
+        <translation>Circumferència: %1</translation>
     </message>
     <message>
         <source>Point: %1/%2</source>
@@ -9788,14 +9789,14 @@ Continue?</source>
     </message>
     <message>
         <source>Distance: %1 Cartesian: (%2 , %3), Polar: (%4&lt;%5)</source>
-        <translation type="unfinished">Distància: %1 Cartesiana: (%2 , %3), Polar: (%4&lt;%5  {1 ?} {2 ?} {3)?} {4&lt;?} {5)?}</translation>
+        <translation>Distància: %1 Cartesiana: (%2 , %3), Polar: (%4&lt;%5)</translation>
     </message>
 </context>
 <context>
     <name>RS_ActionInfoDist2</name>
     <message>
         <source>&amp;Distance Entity to Point</source>
-        <translation>Distància d&apos;&amp;entitat a punt</translation>
+        <translation>&amp;Distància d&apos;entitat a punt</translation>
     </message>
     <message>
         <source>Distance: %1</source>
@@ -10194,7 +10195,7 @@ Continue?</source>
     </message>
     <message>
         <source>Invalid number of copies, use %1 </source>
-        <translation>El nombre de còpies no és vàlid. Utilitzeu %1 </translation>
+        <translation>El nombre de còpies no és vàlid, utilitzeu %1 </translation>
     </message>
 </context>
 <context>
@@ -10424,7 +10425,7 @@ Continue?</source>
     </message>
     <message>
         <source>No entity found. </source>
-        <translation>No s&apos;ha trobat cap entitat.</translation>
+        <translation>No s&apos;ha trobat cap entitat. </translation>
     </message>
     <message>
         <source>The chosen Entity is in a block. Please edit the block.</source>
@@ -10440,7 +10441,7 @@ Continue?</source>
     </message>
     <message>
         <source>Select entity to trim or enter distance:</source>
-        <translation>Seleccioneu l&apos;entitat a reduir (o estendre) o introduïu la distància:</translation>
+        <translation>Seleccioneu l&apos;entitat a reduir o introduïu la distància:</translation>
     </message>
     <message>
         <source>Back</source>
@@ -10451,7 +10452,7 @@ Continue?</source>
     <name>RS_ActionOptionsDrawing</name>
     <message>
         <source>Current &amp;Drawing Preferences</source>
-        <translation>Preferències del d&amp;ibuix actual...</translation>
+        <translation>Preferències del d&amp;ibuix actual</translation>
     </message>
 </context>
 <context>
@@ -10462,7 +10463,7 @@ Continue?</source>
     </message>
     <message>
         <source>set to bottom</source>
-        <translation>Mou al capdavall</translation>
+        <translation type="obsolete">Mou al capdavall</translation>
     </message>
     <message>
         <source>lower after entity</source>
@@ -10470,7 +10471,7 @@ Continue?</source>
     </message>
     <message>
         <source>lower over entity</source>
-        <translation>Abaixa sota l&apos;entitat</translation>
+        <translation type="obsolete">Abaixa sota l&apos;entitat</translation>
     </message>
     <message>
         <source>raise over entity</source>
@@ -10482,7 +10483,7 @@ Continue?</source>
     </message>
     <message>
         <source>set to top</source>
-        <translation>Mou al capdamunt</translation>
+        <translation type="obsolete">Mou al capdamunt</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10505,7 +10506,7 @@ Continue?</source>
     </message>
     <message>
         <source>Add polyline&apos;s node</source>
-        <translation>Afegeix un node de polilínia</translation>
+        <translation type="obsolete">Afegeix un node de polilínia</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10548,7 +10549,7 @@ Continue?</source>
     </message>
     <message>
         <source>Append polyline&apos;s node</source>
-        <translation>Afegeix un node de polilínea</translation>
+        <translation type="obsolete">Afegeix un node de polilínea</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10599,7 +10600,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete polyline&apos;s node</source>
-        <translation>Suprimeix un node de polilínea</translation>
+        <translation type="obsolete">Suprimeix un node de polilínea</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10650,7 +10651,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation>Suprimeix entre dos nodes</translation>
+        <translation type="obsolete">Suprimeix entre dos nodes</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10705,7 +10706,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Equidistant Polylines</source>
-        <translation>Crea polilínies equidistants</translation>
+        <translation type="obsolete">Crea polilínies equidistants</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10732,7 +10733,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>Crea una polilínia a partir de segment existents</translation>
+        <translation type="obsolete">Crea una polilínia a partir de segment existents</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10767,7 +10768,7 @@ Continue?</source>
     </message>
     <message>
         <source>Trim polyline&apos;s segments</source>
-        <translation>Redueix segments de polilínia</translation>
+        <translation type="obsolete">Redueix segments de polilínia</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10885,7 +10886,7 @@ Continue?</source>
     </message>
     <message>
         <source>Select to mirror</source>
-        <translation>Seleccioneu  per simetria</translation>
+        <translation>Seleccioneu per simetria</translation>
     </message>
     <message>
         <source>Select to move and rotate</source>
@@ -10897,11 +10898,11 @@ Continue?</source>
     </message>
     <message>
         <source>Select to explode text</source>
-        <translation>Seleccioneu  per explotar el text</translation>
+        <translation>Seleccioneu per explotar el text</translation>
     </message>
     <message>
         <source>Select to create block</source>
-        <translation>Seleccioneu  per crear un bloc</translation>
+        <translation>Seleccioneu per crear un bloc</translation>
     </message>
     <message>
         <source>Select to copy</source>
@@ -10940,7 +10941,7 @@ Continue?</source>
     </message>
     <message>
         <source>Deselect &amp;all</source>
-        <translation>(&amp;De)selecciona-ho tot</translation>
+        <translation>Desselecciona-ho tot</translation>
     </message>
     <message>
         <source>Ctrl+K</source>
@@ -10966,7 +10967,7 @@ Continue?</source>
     </message>
     <message>
         <source>Deselect Intersected Entities</source>
-        <translation>(De)selecciona les entitats que s&apos;intersequen</translation>
+        <translation>Desselecciona les entitats que s&apos;intersequen</translation>
     </message>
     <message>
         <source>Choose first point of intersection line</source>
@@ -11014,7 +11015,7 @@ Continue?</source>
     </message>
     <message>
         <source>Deselect Window</source>
-        <translation>(De)selecciona la finestra</translation>
+        <translation>Desselecciona la finestra</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -11098,14 +11099,6 @@ Continue?</source>
     <message>
         <source>Zoom &amp;Out</source>
         <translation>&amp;Disminueix el zoom</translation>
-    </message>
-    <message>
-        <source>Zooms in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Zooms out</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

@@ -599,7 +599,7 @@ Auto-save disabled.</source>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>تصدير</translation>
     </message>
     <message>
         <source>Cannot open the file
@@ -8268,7 +8268,7 @@ Continue?</source>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation>رسم مُتعدّدات خطوط</translation>
+        <translation type="obsolete">رسم مُتعدّدات خطوط</translation>
     </message>
     <message>
         <source>Specify first point</source>
@@ -8484,7 +8484,7 @@ Continue?</source>
     </message>
     <message>
         <source>Circumference: %1</source>
-        <translation>محيط: 1%</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Point: %1/%2</source>
@@ -8519,7 +8519,7 @@ Continue?</source>
     </message>
     <message>
         <source>Specify first point of distance</source>
-        <translation>حدد أول نقطة من المسافة</translation>
+        <translation>حدد أول نقطة</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -8527,7 +8527,7 @@ Continue?</source>
     </message>
     <message>
         <source>Specify second point of distance</source>
-        <translation>حدد ثاني نقطة من المسافة</translation>
+        <translation>حدد ثاني نقطة</translation>
     </message>
     <message>
         <source>Back</source>
@@ -8865,7 +8865,7 @@ Continue?</source>
     <name>RS_ActionModifyDeleteQuick</name>
     <message>
         <source>&amp;Delete selected</source>
-        <translation type="unfinished"></translation>
+        <translation>احذف المختار</translation>
     </message>
     <message>
         <source>Pick entity to delete</source>
@@ -9200,15 +9200,7 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>set to bottom</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>lower after entity</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>lower over entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9217,10 +9209,6 @@ Continue?</source>
     </message>
     <message>
         <source>move to top</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>set to top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9244,7 +9232,7 @@ Continue?</source>
     </message>
     <message>
         <source>Add polyline&apos;s node</source>
-        <translation>أضف عقدة لمتعدّد الخطوط</translation>
+        <translation type="obsolete">أضف عقدة لمتعدّد الخطوط</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -9283,10 +9271,6 @@ Continue?</source>
     <name>RS_ActionPolylineAppend</name>
     <message>
         <source>A&amp;ppend node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Append polyline&apos;s node</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9337,10 +9321,6 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Delete polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>No Entity found.</source>
         <translation>لم يُعثر على كيان.</translation>
     </message>
@@ -9377,10 +9357,6 @@ Continue?</source>
     <name>RS_ActionPolylineDelBetween</name>
     <message>
         <source>Delete &amp;between two nodes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Delete between two nodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9436,7 +9412,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Equidistant Polylines</source>
-        <translation>إنشاء متعدّدات الخطوط متساوية البُعد</translation>
+        <translation type="obsolete">إنشاء متعدّدات الخطوط متساوية البُعد</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -9463,7 +9439,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>إنشاء متعدّد خطوط من القطاعات الموجودة</translation>
+        <translation type="obsolete">إنشاء متعدّد خطوط من القطاعات الموجودة</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -9494,10 +9470,6 @@ Continue?</source>
     <name>RS_ActionPolylineTrim</name>
     <message>
         <source>&amp;Trim segments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Trim polyline&apos;s segments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -9541,7 +9513,7 @@ Continue?</source>
     <name>RS_ActionPrintPreview</name>
     <message>
         <source>Print Pre&amp;view</source>
-        <translation>معاينة طباعة ومشاهدة</translation>
+        <translation>معاينة الطباعة</translation>
     </message>
     <message>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
@@ -9828,14 +9800,6 @@ Continue?</source>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Zooms in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Zooms out</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -25,7 +25,7 @@
     </message>
     <message>
         <source>Control Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Pontos de Controlo</translation>
     </message>
     <message>
         <source>Points on Spline</source>
@@ -36,7 +36,7 @@
     <name>LC_ActionDrawCircle2PR</name>
     <message>
         <source>2 Points, Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>2 Pontos, Raio</translation>
     </message>
     <message>
         <source>radius=%1 is too small for points selected
@@ -53,7 +53,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second point</source>
@@ -76,27 +76,27 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Specify first control point</source>
-        <translation type="unfinished">Indique o primeiro ponto de controle</translation>
+        <translation>Indique o primeiro ponto de controlo</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify next control point or [%1]</source>
-        <translation type="unfinished">Especifique o próximo ponto de controle ou [%1]</translation>
+        <translation>Especifique o próximo ponto de controlo ou [%1]</translation>
     </message>
     <message>
         <source>Back</source>
-        <translation type="unfinished"></translation>
+        <translation>Voltar</translation>
     </message>
     <message>
         <source>Specify next control point</source>
-        <translation type="unfinished">Especifique o próximo ponto de controle</translation>
+        <translation>Especifique o próximo ponto de controlo</translation>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished">Não é possível desfazer: Ainda não há suficientes entidades difinidas.</translation>
+        <translation>Não é possível desfazer: Ainda não há suficientes entidades definidas.</translation>
     </message>
     <message>
         <source>Cannot undo: Nothing could be redone.</source>
@@ -107,11 +107,11 @@ distance between points=%2 is larger than diameter=%3</source>
     <name>LC_ActionFileExportMakerCam</name>
     <message>
         <source>Export as &amp;MakerCAM SVG...</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportar como &amp;MakerCAM SVG...</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportar como</translation>
     </message>
 </context>
 <context>
@@ -136,7 +136,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <name>LG_DimzerosBox</name>
     <message>
         <source>select:</source>
-        <translation type="unfinished"></translation>
+        <translation>Selecione:</translation>
     </message>
     <message>
         <source>remove left</source>
@@ -171,7 +171,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Copies:</source>
-        <translation type="unfinished"></translation>
+        <translation>Cópias:</translation>
     </message>
 </context>
 <context>
@@ -545,7 +545,7 @@ Gravação automática desligada.</translation>
     </message>
     <message>
         <source>Print preview for %1</source>
-        <translation>Visualização prévia de impressão para %1</translation>
+        <translation>Pré-visualizar impressão para %1</translation>
     </message>
     <message>
         <source>Exiting application...</source>
@@ -653,7 +653,7 @@ Gravação automática desligada.</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Exportar como</translation>
     </message>
     <message>
         <source>Compiler: Clang %1.%2.%3</source>
@@ -2409,11 +2409,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Load Text From File</source>
-        <translation type="unfinished">Carregue Texto a Partir de Arquivo</translation>
+        <translation type="unfinished">Carregue Texto a Partir de Ficheiro</translation>
     </message>
     <message>
         <source>Save Text To File</source>
-        <translation type="unfinished">Salve Texto para Arquivo</translation>
+        <translation type="unfinished">Guarde Texto para Ficheiro</translation>
     </message>
     <message>
         <source>Cut</source>
@@ -4258,11 +4258,11 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Export invisible layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportar camadas invisíveis</translation>
     </message>
     <message>
         <source>Export visible construction layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Exportar camadas de construção visíveis</translation>
     </message>
     <message>
         <source>Blocks</source>
@@ -4926,7 +4926,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Save Text To File</source>
-        <translation>Salve Texto para Arquivo</translation>
+        <translation>Guardar Texto para Ficheiro</translation>
     </message>
     <message>
         <source>Number Forms</source>
@@ -5214,7 +5214,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     </message>
     <message>
         <source>Load Text From File</source>
-        <translation>Carregue Texto a Partir de Arquivo</translation>
+        <translation>Carregue Texto a Partir de Ficheiro</translation>
     </message>
     <message>
         <source>Enclosed CJK Letters and Months</source>
@@ -6411,35 +6411,35 @@ The contents of a Construction Layer should not appear in printout.</source>
     <name>QG_LayerWidget</name>
     <message>
         <source>Show all layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Mostrar todas as camadas</translation>
     </message>
     <message>
         <source>Hide all layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Esconder todas as camadas</translation>
     </message>
     <message>
         <source>Add a layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Adicionar uma camada</translation>
     </message>
     <message>
         <source>Remove the current layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Remova a camada atualmente ativa</translation>
     </message>
     <message>
         <source>Modify layer attributes / rename</source>
-        <translation type="unfinished"></translation>
+        <translation>Mudar os atributos/nome da camada</translation>
     </message>
     <message>
         <source>Layer Menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Menu de camadas</translation>
     </message>
     <message>
         <source>&amp;Defreeze all Layers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Desbloquear todas as camadas</translation>
     </message>
     <message>
         <source>&amp;Freeze all Layers</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Bloquear todas as camadas</translation>
     </message>
     <message>
         <source>&amp;Add Layer</source>
@@ -6459,19 +6459,19 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Looking for matching layer names</source>
-        <translation type="unfinished"></translation>
+        <translation>A procurar nomes de camadas</translation>
     </message>
     <message>
         <source>Edit Layer &amp;Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Editar &amp;Atributos de camada</translation>
     </message>
     <message>
         <source>Toggle Layer &amp;Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Comute a &amp;Visibilidade da camada</translation>
     </message>
     <message>
         <source>Toggle Layer &amp;Printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Comute a &amp;Impressão da camada</translation>
     </message>
     <message>
         <source>Toggle &amp;Construction Layer</source>
@@ -7395,7 +7395,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Middle Points:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pontos Centrais</translation>
     </message>
     <message>
         <source>Number of equidistant division points</source>
@@ -7831,7 +7831,7 @@ This action can NOT be undone.</source>
     </message>
     <message>
         <source>Save Drawing As</source>
-        <translation>Salve Desenho Como</translation>
+        <translation>Guardar Desenho Como</translation>
     </message>
     <message>
         <source>Graphics Interchange Format</source>
@@ -7847,7 +7847,7 @@ This action can NOT be undone.</source>
     </message>
     <message>
         <source>All Image Files (%1)</source>
-        <translation type="unfinished">Todos os Arquivos de Imagem (%1)</translation>
+        <translation type="unfinished">Todos os Ficheiross de Imagem (%1)</translation>
     </message>
     <message>
         <source>Windows Bitmap</source>
@@ -7863,7 +7863,7 @@ This action can NOT be undone.</source>
     </message>
     <message>
         <source>All Files (*.*)</source>
-        <translation>Todos os Arquivos (*.*)</translation>
+        <translation>Todos os Ficheiross (*.*)</translation>
     </message>
     <message>
         <source>X Bitmap Format</source>
@@ -8463,7 +8463,7 @@ This action can NOT be undone.</source>
     </message>
     <message>
         <source>Loading File %1..</source>
-        <translation>Carregando o Arquivo %1..</translation>
+        <translation>Carregando o Ficheiro %1..</translation>
     </message>
     <message>
         <source>Loading..</source>
@@ -9866,7 +9866,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarararare</translation>
     </message>
     <message>
         <source>Creates a new block from existing entities</source>
@@ -9968,7 +9968,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelararare</translation>
     </message>
     <message>
         <source>Enter row spacing:</source>
@@ -10091,7 +10091,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Aligned dimension</source>
@@ -10118,7 +10118,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Select first line or arc</source>
@@ -10165,7 +10165,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Not a circle or arc entity</source>
@@ -10195,7 +10195,7 @@ Continue?</source>
     <name>RS_ActionDimLeader</name>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Finish</source>
@@ -10238,7 +10238,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Linear dimension</source>
@@ -10316,7 +10316,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Not a circle or arc entity</source>
@@ -10386,7 +10386,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Specify start angle:</source>
@@ -10409,7 +10409,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>&amp;3 Points</source>
@@ -10463,7 +10463,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelare</translation>
     </message>
     <message>
         <source>Specify base entity</source>
@@ -10506,7 +10506,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelare</translation>
     </message>
     <message>
         <source>Draw circles with center and point</source>
@@ -10525,7 +10525,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>2 Points</source>
@@ -10560,7 +10560,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelare</translation>
     </message>
     <message>
         <source>3 Points</source>
@@ -10599,7 +10599,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>Specify circle center</source>
@@ -10843,7 +10843,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelare</translation>
     </message>
     <message>
         <source>Ellipse with center and two points</source>
@@ -10882,7 +10882,7 @@ Continue?</source>
     <name>RS_ActionDrawEllipseCenter3Points</name>
     <message>
         <source>Ellipse Center and &amp;3 Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Elipse Centro e &amp;3 Pontos</translation>
     </message>
     <message>
         <source>Specify the center of ellipse</source>
@@ -11054,7 +11054,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelare</translation>
     </message>
     <message>
         <source>Insert raster image (bitmap)</source>
@@ -11077,7 +11077,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelarare</translation>
     </message>
     <message>
         <source>&amp;2 Points</source>
@@ -11136,7 +11136,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Enter length:</source>
@@ -11187,7 +11187,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancela</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Enter bisector length:</source>
@@ -11219,7 +11219,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancela</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Draw freehand lines</source>
@@ -11242,7 +11242,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second point</source>
@@ -11284,7 +11284,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Select circle, arc or ellipse</source>
@@ -11322,7 +11322,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Para&amp;llel</source>
@@ -11361,7 +11361,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Number:</source>
@@ -11497,7 +11497,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second corner</source>
@@ -11532,7 +11532,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second corner</source>
@@ -11563,7 +11563,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>angle/length</source>
@@ -11626,7 +11626,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Select circle, arc or ellipse</source>
@@ -11657,7 +11657,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Select second circle or arc</source>
@@ -11703,7 +11703,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Enter text:</source>
@@ -11718,7 +11718,7 @@ Continue?</source>
     <name>RS_ActionDrawPoint</name>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Draw points</source>
@@ -11726,7 +11726,7 @@ Continue?</source>
     </message>
     <message>
         <source>&amp;Points</source>
-        <translation>&amp;Ponto</translation>
+        <translation>&amp;Pontos</translation>
     </message>
     <message>
         <source>Specify location</source>
@@ -11749,7 +11749,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify first point</source>
@@ -11761,7 +11761,7 @@ Continue?</source>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation>Desenhe Multilinhas</translation>
+        <translation type="obsolete">Desenhe Multilinhas</translation>
     </message>
     <message>
         <source>Specify next point</source>
@@ -11788,7 +11788,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Draw splines (NURBS)</source>
@@ -11827,7 +11827,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify insertion point</source>
@@ -11850,7 +11850,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>&amp;Copy with reference</source>
@@ -11922,7 +11922,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Factor</source>
@@ -12074,7 +12074,7 @@ Continue?</source>
     <name>RS_ActionFileSave</name>
     <message>
         <source>&amp;Save</source>
-        <translation>&amp;Salve</translation>
+        <translation>&amp;Guardar</translation>
     </message>
     <message>
         <source>Saves the current drawing</source>
@@ -12085,7 +12085,7 @@ Continue?</source>
     <name>RS_ActionFileSaveAs</name>
     <message>
         <source>Save &amp;as...</source>
-        <translation>Salve &amp;Como...</translation>
+        <translation>Guarde &amp;Como...</translation>
     </message>
     <message>
         <source>Saves the current drawing under a new filename</source>
@@ -12126,7 +12126,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second line</source>
@@ -12173,7 +12173,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify next point of polygon</source>
@@ -12228,7 +12228,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Measures the distance between two points</source>
@@ -12263,7 +12263,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Measures the distance between an entity and a point</source>
@@ -12282,7 +12282,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>&amp;Point inside contour</source>
@@ -12420,7 +12420,7 @@ Continue?</source>
     <name>RS_ActionLayersTogglePrint</name>
     <message>
         <source>Toggle Layer &amp;Print</source>
-        <translation type="unfinished"></translation>
+        <translation>Comute a &amp;Impressão da camada</translation>
     </message>
 </context>
 <context>
@@ -12450,7 +12450,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cannot open file &apos;%1&apos;</source>
-        <translation>Não pôde abrir o arquivo &apos;%1&apos;</translation>
+        <translation>Impossível abrir o ficheiro &apos;%1&apos;</translation>
     </message>
     <message>
         <source>Not a valid expression</source>
@@ -12470,7 +12470,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Insert Library Object</source>
@@ -12515,7 +12515,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>&amp;Chamfer / Bevel</source>
@@ -12570,7 +12570,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify cutting point</source>
@@ -12604,7 +12604,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second break point on the same polyline</source>
@@ -12659,7 +12659,7 @@ Continue?</source>
     <name>RS_ActionModifyDeleteQuick</name>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>&amp;Delete selected</source>
@@ -12839,7 +12839,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>&amp;Mirror</source>
@@ -12878,7 +12878,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify target point</source>
@@ -12905,7 +12905,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Enter rotation angle:</source>
@@ -12985,7 +12985,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify absolute reference point</source>
@@ -13028,7 +13028,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second entity</source>
@@ -13055,7 +13055,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Scale entities</source>
@@ -13074,7 +13074,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second corner</source>
@@ -13157,7 +13157,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Trim or extend entities to meet other entities</source>
@@ -13263,15 +13263,7 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>set to bottom</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>lower after entity</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>lower over entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13280,10 +13272,6 @@ Continue?</source>
     </message>
     <message>
         <source>move to top</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>set to top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13315,7 +13303,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify new node</source>
@@ -13331,10 +13319,6 @@ Continue?</source>
     </message>
     <message>
         <source>&amp;Add node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Add polyline&apos;s node</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13378,7 +13362,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>No polyline entity found.</source>
@@ -13390,10 +13374,6 @@ Continue?</source>
     </message>
     <message>
         <source>A&amp;ppend node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Append polyline&apos;s node</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13445,7 +13425,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>&amp;Delete Node</source>
@@ -13465,10 +13445,6 @@ Continue?</source>
     </message>
     <message>
         <source>&amp;Delete node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Delete polyline&apos;s node</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13512,7 +13488,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Deletes all segments between two nodes in existing polylines</source>
@@ -13532,10 +13508,6 @@ Continue?</source>
     </message>
     <message>
         <source>Delete &amp;between two nodes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Delete between two nodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13579,7 +13551,7 @@ Continue?</source>
     <name>RS_ActionPolylineEquidistant</name>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Draw equidistant polylines</source>
@@ -13599,10 +13571,6 @@ Continue?</source>
     </message>
     <message>
         <source>Create &amp;Equidistant Polylines</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Create Equidistant Polylines</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13644,10 +13612,6 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Create Polyline from Existing Segments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>No Entity found.</source>
         <translation type="unfinished">Nenhuma Entidade encontrada.</translation>
     </message>
@@ -13684,7 +13648,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>No polyline segment found</source>
@@ -13700,10 +13664,6 @@ Continue?</source>
     </message>
     <message>
         <source>&amp;Trim segments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Trim polyline&apos;s segments</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -13731,7 +13691,7 @@ Continue?</source>
     <name>RS_ActionPrintPreview</name>
     <message>
         <source>Print Pre&amp;view</source>
-        <translation type="unfinished">&amp;Prévia de Impressão</translation>
+        <translation type="unfinished">&amp;Pré-visualizar Impressão</translation>
     </message>
     <message>
         <source>RS_ActionPrintPreview::fit(): Invalid paper size</source>
@@ -13925,7 +13885,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Choose first point of intersection line</source>
@@ -13997,7 +13957,7 @@ Continue?</source>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Choose second edge</source>
@@ -14333,7 +14293,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     </message>
     <message>
         <source>Zooms in</source>
-        <translation type="unfinished">Aproxima Desenho</translation>
+        <translation type="obsolete">Aproxima Desenho</translation>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
@@ -14341,7 +14301,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     </message>
     <message>
         <source>Zooms out</source>
-        <translation type="unfinished">Afasta Desenho</translation>
+        <translation type="obsolete">Afasta Desenho</translation>
     </message>
 </context>
 <context>
@@ -14359,7 +14319,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     <name>RS_ActionZoomPan</name>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Realtime panning</source>
@@ -14447,7 +14407,7 @@ não são exibidas para melhorar a performance de exibição.</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translation>Cancele</translation>
+        <translation>Cancelar</translation>
     </message>
     <message>
         <source>Specify second edge</source>

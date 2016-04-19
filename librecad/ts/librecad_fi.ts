@@ -6,12 +6,12 @@
     <message>
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="26"/>
         <source>SplinePoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Splinipisteet</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="62"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="95"/>
@@ -21,7 +21,7 @@
     <message>
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="101"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>Suljettu</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="110"/>
@@ -37,7 +37,7 @@
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="135"/>
         <location filename="../src/ui/forms/lc_dlgsplinepoints.ui" line="138"/>
         <source>Points on Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Pisteet Splinillä</translation>
     </message>
 </context>
 <context>
@@ -66,7 +66,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/lc_actiondrawcircle2pr.cpp" line="229"/>
         <source>Cancel</source>
-        <translation type="unfinished">Peruuta</translation>
+        <translation>Peruuta</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawcircle2pr.cpp" line="232"/>
@@ -100,7 +100,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/actions/lc_actiondrawsplinepoints.cpp" line="241"/>
         <source>Cancel</source>
-        <translation type="unfinished">Peruuta</translation>
+        <translation>Peruuta</translation>
     </message>
     <message>
         <location filename="../src/actions/lc_actiondrawsplinepoints.cpp" line="264"/>
@@ -161,7 +161,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/test/lc_simpletests.cpp" line="76"/>
         <source>Insert Image</source>
-        <translation type="unfinished">Lisää kuva</translation>
+        <translation>Lisää Kuva</translation>
     </message>
 </context>
 <context>
@@ -169,7 +169,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/ui/lg_dimzerosbox.cpp" line="9"/>
         <source>select:</source>
-        <translation type="unfinished"></translation>
+        <translation>valitse:</translation>
     </message>
     <message>
         <location filename="../src/ui/lg_dimzerosbox.cpp" line="12"/>
@@ -208,7 +208,7 @@ distance between points=%2 is larger than diameter=%3</source>
         <location filename="../src/ui/forms/qg_polylineequidistantoptions.ui" line="84"/>
         <location filename="../src/ui/forms/qg_polylineequidistantoptions.ui" line="122"/>
         <source>Distance from original polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Etäisyys alkuperäisestä murtoviivasta</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_polylineequidistantoptions.ui" line="97"/>
@@ -234,7 +234,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetpoint.cpp" line="43"/>
         <source>Specify a point</source>
-        <translation type="unfinished"></translation>
+        <translation>Määritä piste</translation>
     </message>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetpoint.cpp" line="106"/>
@@ -247,7 +247,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetselect.cpp" line="41"/>
         <source>Select objects:</source>
-        <translation type="unfinished"></translation>
+        <translation>Valitse objektit:</translation>
     </message>
     <message>
         <location filename="../src/plugins/intern/qc_actiongetselect.cpp" line="49"/>
@@ -262,42 +262,42 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">&amp;Lisäosat</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="521"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="533"/>
         <source>Running script &apos;%1&apos;</source>
-        <translation>Suoritetaan skriptiä ’%1’</translation>
+        <translation>Suoritetaan skriptiä &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="563"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="575"/>
         <source>Inserting block &apos;%1&apos;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="770"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="782"/>
         <source>&amp;File</source>
         <translation>&amp;Tiedosto</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="780"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="792"/>
         <source>Import</source>
         <translation>Tuo</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="812"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="824"/>
         <source>&amp;Edit</source>
         <translation>&amp;Muokkaa</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="854"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="866"/>
         <source>&amp;View</source>
         <translation>&amp;Näytä</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="891"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="903"/>
         <source>&amp;Toolbars</source>
         <translation>&amp;Työkalupalkit</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="909"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="921"/>
         <source>Focus on &amp;Command Line</source>
         <translation>&amp;Tarkenna komentoriville</translation>
     </message>
@@ -306,132 +306,132 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">CTRL + M</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="925"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="937"/>
         <source>&amp;Select</source>
         <translation>&amp;Valitse</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="943"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="955"/>
         <source>&amp;Draw</source>
         <translation>&amp;Piirrä</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="952"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="964"/>
         <source>&amp;Line</source>
         <translation>&amp;Viiva</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="974"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="986"/>
         <source>&amp;Arc</source>
         <translation>&amp;Kaari</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="984"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="996"/>
         <source>&amp;Circle</source>
         <translation>&amp;Ympyrä</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1001"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1013"/>
         <source>&amp;Ellipse</source>
         <translation>&amp;Ellipsi</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1021"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1033"/>
         <source>&amp;Polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Murtoviiva</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1046"/>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1048"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1058"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1060"/>
         <source>&amp;Dimension</source>
         <translation>&amp;Mitoitus</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1064"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1076"/>
         <source>&amp;Modify</source>
         <translation>&amp;Muuta</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1092"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1104"/>
         <source>&amp;Snap</source>
         <translation>&amp;Tartu</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1102"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1114"/>
         <source>&amp;Info</source>
         <translation type="unfinished">&amp;Info</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1117"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1129"/>
         <source>&amp;Layer</source>
         <translation type="unfinished">&amp;Taso</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1131"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1143"/>
         <source>&amp;Block</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="224"/>
         <source>Draft Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Luonnostila</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="772"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="784"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiedosto</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="814"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="826"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation>Muokkaa</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="833"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="845"/>
         <source>Draw &amp;Order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="856"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="868"/>
         <source>View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1013"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1025"/>
         <source>&amp;Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Splini</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1034"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1046"/>
         <source>&amp;Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1154"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1166"/>
         <source>&amp;Scripts</source>
         <translation>&amp;Skriptit</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1169"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1181"/>
         <source>About</source>
         <translation>Tietoa ohjelmasta</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1176"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1188"/>
         <source>&amp;Manual</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ohjekirja</translation>
     </message>
     <message>
         <source>Insert Image</source>
         <translation type="obsolete">Lisää kuva</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1231"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1243"/>
         <source>&amp;Window</source>
         <translation>&amp;Ikkuna</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1241"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1254"/>
         <source>&amp;Help</source>
         <translation>&amp;Ohje</translation>
     </message>
@@ -440,17 +440,17 @@ distance between points=%2 is larger than diameter=%3</source>
         <translation type="obsolete">&amp;Virheenetsintä</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1274"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1287"/>
         <source>Pen Selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1280"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1293"/>
         <source>Snap Selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1289"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1302"/>
         <source>Tool Options</source>
         <translation type="unfinished"></translation>
     </message>
@@ -536,7 +536,7 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2214"/>
         <source>Select Template aborted</source>
-        <translation>Mallin valinta keskeytetty</translation>
+        <translation>Mallin Valinta keskeytetty</translation>
     </message>
     <message>
         <source>Opening recent file...</source>
@@ -545,17 +545,17 @@ distance between points=%2 is larger than diameter=%3</source>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2344"/>
         <source>Warning: File already opened : </source>
-        <translation>Varoitus: Tiedosto on jo avattu:</translation>
+        <translation>Varoitus: Tiedosto on jo avattu : </translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2923"/>
         <source>Export as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Vie PDF:nä</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3527"/>
         <source>Help files not found</source>
-        <translation type="unfinished"></translation>
+        <translation>Ohjetiedostoja ei löytynyt</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="2230"/>
@@ -617,12 +617,12 @@ Ei voitu tallentaa. Tiedoston oikeudet voivat olla väärin.</translation>
         <translation>Tallennetaan piirrosta toisella tiedostonimellä...</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="789"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="801"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Vie</translation>
     </message>
     <message>
-        <location filename="../src/main/qc_applicationwindow.cpp" line="1238"/>
+        <location filename="../src/main/qc_applicationwindow.cpp" line="1251"/>
         <source>Online (Wiki)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -737,17 +737,17 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3436"/>
         <source>Compiler: Clang %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Kääntäjä: Clang %1.%2.%3</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3438"/>
         <source>Compiler: GNU GCC %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Kääntäjä: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3440"/>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Kääntäjä: Microsoft Visual C++&lt;br&gt;</translation>
     </message>
     <message>
         <location filename="../src/main/qc_applicationwindow.cpp" line="3442"/>
@@ -819,7 +819,7 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="257"/>
         <source>&amp;Export as image</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Vie kuvana</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="263"/>
@@ -834,7 +834,7 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="289"/>
         <source>Export as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Vie PDF:nä</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="311"/>
@@ -850,7 +850,7 @@ Automaattitallennus otettu pois käytöstä.</translation>
         <location filename="../src/ui/qg_actionfactory.cpp" line="329"/>
         <source>Ctrl+G</source>
         <comment>Toggle Grid</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+G</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="337"/>
@@ -860,7 +860,7 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="346"/>
         <source>&amp;Statusbar</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tilarivi</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="375"/>
@@ -880,12 +880,12 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="1422"/>
         <source>&amp;Preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Asetukset</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="1424"/>
         <source>&amp;Application Preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sovellusasetukset</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="1447"/>
@@ -895,7 +895,7 @@ Automaattitallennus otettu pois käytöstä.</translation>
     <message>
         <location filename="../src/ui/qg_actionfactory.cpp" line="1457"/>
         <source>Run Script..</source>
-        <translation type="unfinished"></translation>
+        <translation>Suorita Skripti..</translation>
     </message>
 </context>
 <context>
@@ -915,23 +915,27 @@ Automaattitallennus otettu pois käytöstä.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_activelayername.ui" line="62"/>
+        <location filename="../src/ui/forms/qg_activelayername.ui" line="65"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_activelayername.ui" line="71"/>
+        <location filename="../src/ui/forms/qg_activelayername.ui" line="74"/>
         <source>Current Layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_activelayername.ui" line="96"/>
+        <location filename="../src/ui/forms/qg_activelayername.ui" line="93"/>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Name of Current Active Layer&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Helvetica&apos;; font-size:7pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Nykyisen Aktiivisen Tason Nimi&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -973,13 +977,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/ui/forms/qg_arctangentialoptions.ui" line="98"/>
         <source>Radius</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Säde</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_arctangentialoptions.ui" line="120"/>
         <source>Angle</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Kulma</translation>
     </message>
 </context>
 <context>
@@ -1149,7 +1153,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_circleoptions.ui" line="46"/>
         <source>Radius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Säde:</translation>
     </message>
 </context>
 <context>
@@ -1167,7 +1171,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_circletan2options.ui" line="59"/>
         <source>Radius:</source>
-        <translation type="unfinished"></translation>
+        <translation>Säde:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_circletan2options.ui" line="69"/>
@@ -1196,87 +1200,87 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="88"/>
         <source>Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Punainen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="91"/>
         <source>Dark Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummanpunainen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="92"/>
         <source>Yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Keltainen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="93"/>
         <source>Dark Yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummankeltainen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="94"/>
         <source>Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Vihreä</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="95"/>
         <source>Dark Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummanvihreä</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="96"/>
         <source>Cyan</source>
-        <translation type="unfinished"></translation>
+        <translation>Syaani</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="97"/>
         <source>Dark Cyan</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummansyaani</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="98"/>
         <source>Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Sininen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="99"/>
         <source>Dark Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummansininen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="100"/>
         <source>Magenta</source>
-        <translation type="unfinished"></translation>
+        <translation>Magenta</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="101"/>
         <source>Dark Magenta</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummanmagenta</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="102"/>
         <source>Black / White</source>
-        <translation type="unfinished"></translation>
+        <translation>Musta / Valkoinen</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="105"/>
         <source>Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Harmaa</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="106"/>
         <source>Dark Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Tummanharmaa</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="107"/>
         <source>Light Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Vaaleanharmaa</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_colorbox.cpp" line="110"/>
         <source>Others..</source>
-        <translation type="unfinished"></translation>
+        <translation>Muut..</translation>
     </message>
 </context>
 <context>
@@ -1292,12 +1296,12 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/qg_commandhistory.cpp" line="38"/>
         <source>&amp;Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Kopioi</translation>
     </message>
     <message>
         <location filename="../src/ui/qg_commandhistory.cpp" line="45"/>
         <source>select&amp;All</source>
-        <translation type="unfinished"></translation>
+        <translation>valitse&amp;Kaikki</translation>
     </message>
 </context>
 <context>
@@ -1305,33 +1309,33 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="14"/>
         <source>Command Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Komentorivi</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="44"/>
         <source>Command history and output</source>
-        <translation type="unfinished"></translation>
+        <translation>Komentohistoria ja tuloste</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="97"/>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="107"/>
         <source>Command:</source>
-        <translation type="unfinished"></translation>
+        <translation>Komento:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="113"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;kirjoita koordinaatteina tai komentoina&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.ui" line="120"/>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Tyhjennä</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="131"/>
         <source>Unknown command: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tuntematon komento: %1</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_commandwidget.cpp" line="211"/>
@@ -1343,13 +1347,13 @@ in a separate window</source>
 <context>
     <name>QG_CoordinateWidget</name>
     <message>
-        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="37"/>
-        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="69"/>
-        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="91"/>
-        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="127"/>
-        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="143"/>
+        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="32"/>
+        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="67"/>
+        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="83"/>
+        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="113"/>
+        <location filename="../src/ui/forms/qg_coordinatewidget.ui" line="123"/>
         <source>Coordinates</source>
-        <translation type="unfinished"></translation>
+        <translation>Koordinaatit</translation>
     </message>
 </context>
 <context>
@@ -1362,7 +1366,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dimlinearoptions.ui" line="59"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kulma:</translation>
     </message>
 </context>
 <context>
@@ -1380,38 +1384,38 @@ in a separate window</source>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="105"/>
         <source>°</source>
-        <translation type="unfinished"></translation>
+        <translation>°</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="110"/>
         <source>±</source>
-        <translation type="unfinished"></translation>
+        <translation>±</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="100"/>
         <source>⌀</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="115"/>
         <source>π</source>
-        <translation type="unfinished"></translation>
+        <translation>π</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="120"/>
         <source>×</source>
-        <translation type="unfinished"></translation>
+        <translation>×</translation>
     </message>
     <message utf8="true">
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="125"/>
         <source>÷</source>
-        <translation type="unfinished"></translation>
+        <translation>÷</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="133"/>
         <location filename="../src/ui/forms/qg_dimoptions.ui" line="154"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation>...</translation>
     </message>
 </context>
 <context>
@@ -1477,7 +1481,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgarc.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgarc.ui" line="71"/>
@@ -1487,7 +1491,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgarc.ui" line="77"/>
         <source>Radius:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Säde:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgarc.ui" line="97"/>
@@ -1525,7 +1529,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgattributes.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
 </context>
 <context>
@@ -1538,7 +1542,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgcircle.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgcircle.ui" line="71"/>
@@ -1548,7 +1552,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgcircle.ui" line="77"/>
         <source>Radius:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Säde:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgcircle.ui" line="97"/>
@@ -1571,7 +1575,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgdimlinear.ui" line="47"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgdimlinear.ui" line="79"/>
@@ -1581,7 +1585,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgdimlinear.ui" line="103"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
 </context>
 <context>
@@ -1594,7 +1598,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgdimension.ui" line="47"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
 </context>
 <context>
@@ -1607,7 +1611,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgellipse.ui" line="71"/>
@@ -1670,7 +1674,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlghatch.ui" line="34"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlghatch.ui" line="44"/>
@@ -1703,7 +1707,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="80"/>
@@ -1748,7 +1752,7 @@ in a separate window</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="223"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimage.ui" line="260"/>
@@ -1798,7 +1802,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="71"/>
@@ -1828,7 +1832,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="189"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlginsert.ui" line="209"/>
@@ -1861,7 +1865,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgline.ui" line="47"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgline.ui" line="80"/>
@@ -1899,7 +1903,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="39"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="72"/>
@@ -1979,7 +1983,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="480"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmtext.ui" line="523"/>
@@ -2682,7 +2686,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgmirror.ui" line="53"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
 </context>
 <context>
@@ -2693,44 +2697,44 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="39"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="32"/>
         <source>Number of copies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="57"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="50"/>
         <source>&amp;Delete Original</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="76"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="69"/>
         <source>&amp;Keep Original</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="95"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="88"/>
         <source>&amp;Multiple Copies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="102"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="95"/>
         <source>Number of copies. Maximum 100</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="128"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="121"/>
         <source>Use current &amp;attributes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="135"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="128"/>
         <source>Use current &amp;layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgmove.ui" line="142"/>
+        <location filename="../src/ui/forms/qg_dlgmove.ui" line="135"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
 </context>
 <context>
@@ -2743,7 +2747,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgmoverotate.ui" line="41"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgmoverotate.ui" line="54"/>
@@ -2867,7 +2871,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="322"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgoptionsdrawing.ui" line="328"/>
@@ -3277,27 +3281,27 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="556"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="559"/>
         <source>Backgr&amp;ound:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1001"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1004"/>
         <source>G&amp;rid Color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="308"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="311"/>
         <source>&amp;Meta Grid Color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="424"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="427"/>
         <source>S&amp;elected Color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="192"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="195"/>
         <source>&amp;Highlighted Color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3307,57 +3311,57 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="170"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="173"/>
         <source>Statusbar:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1120"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1123"/>
         <source>Graphic View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1126"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1129"/>
         <source>&amp;Show large crosshairs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1129"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1132"/>
         <source>Alt+S</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1136"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1139"/>
         <source>A&amp;utomatically scale grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1139"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1142"/>
         <source>Alt+U</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1146"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1149"/>
         <source>Number of p&amp;review entities:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1196"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1199"/>
         <source>Minimal Grid Spacing (px):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="546"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="549"/>
         <source>St&amp;art Handle Color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="878"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="881"/>
         <source>&amp;Handle Color:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="980"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="983"/>
         <source>&amp;End Handle Color:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3372,315 +3376,315 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="183"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="186"/>
         <source>Graphic Colors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="209"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="336"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="458"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="606"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="698"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="790"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="892"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1029"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1290"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="212"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="339"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="461"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="609"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="701"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="793"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="895"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1032"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1293"/>
         <source>Aquamarine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="214"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="341"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="463"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="611"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="703"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="795"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="897"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1034"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1295"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="217"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="344"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="466"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="614"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="706"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="798"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="900"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1037"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1298"/>
         <source>Azure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="224"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="351"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="473"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="621"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="713"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="805"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="907"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1044"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1305"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="227"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="354"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="476"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="624"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="716"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="808"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="910"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1047"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1308"/>
         <source>DeepSkyBlue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="229"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="356"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="478"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="626"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="718"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="810"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="912"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1049"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1310"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="232"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="359"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="481"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="629"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="721"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="813"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="915"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1052"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1313"/>
         <source>DodgerBlue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="234"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="361"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="483"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="631"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="723"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="815"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="917"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1054"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1315"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="237"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="364"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="486"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="634"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="726"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="818"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="920"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1057"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1318"/>
         <source>Gray</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Harmaa</translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="239"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="366"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="488"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="636"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="728"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="820"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="922"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1059"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1320"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="242"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="369"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="491"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="639"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="731"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="823"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="925"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1062"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1323"/>
         <source>HoneyDew</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="244"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="371"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="493"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="641"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="733"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="825"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="927"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1064"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1325"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="247"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="374"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="496"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="644"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="736"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="828"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="930"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1067"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1328"/>
         <source>Lavender</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="249"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="376"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="498"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="646"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="738"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="830"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="932"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1069"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1330"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="252"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="379"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="501"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="649"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="741"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="833"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="935"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1072"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1333"/>
         <source>LightGrey</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="254"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="381"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="503"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="651"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="743"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="835"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="937"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1074"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1335"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="257"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="384"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="506"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="654"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="746"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="838"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="940"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1077"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1338"/>
         <source>Navy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="259"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="386"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="508"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="656"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="748"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="840"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="942"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1079"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1340"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="262"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="389"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="511"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="659"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="751"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="843"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="945"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1082"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1343"/>
         <source>PaleGreen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="264"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="391"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="513"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="661"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="753"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="845"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="947"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1084"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1345"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="267"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="394"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="516"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="664"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="756"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="848"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="950"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1087"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1348"/>
         <source>Pink</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="269"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="396"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="518"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="666"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="758"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="850"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="952"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1089"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1350"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="272"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="399"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="521"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="669"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="761"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="853"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="955"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1092"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1353"/>
         <source>Salmon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="274"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="401"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="523"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="671"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="763"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="855"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="957"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1094"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1355"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="277"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="404"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="526"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="674"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="766"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="858"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="960"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1097"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1358"/>
         <source>Silver</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="279"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="406"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="528"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="676"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="768"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="860"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="962"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1099"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1360"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="282"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="409"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="531"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="679"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="771"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="863"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="965"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1102"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1363"/>
         <source>Violet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="284"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="411"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="533"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="681"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="773"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="865"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="967"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1104"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1365"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="287"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="414"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="536"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="684"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="776"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="868"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="970"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1107"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1368"/>
         <source>Wheat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="289"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="416"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="538"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="686"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="778"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="870"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="972"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1109"/>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1370"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="292"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="419"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="541"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="689"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="781"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="873"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="975"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1112"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1373"/>
         <source>White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1259"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1262"/>
         <source>GUI Colors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1268"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1271"/>
         <source>Layer/ Block Selection:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1382"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1385"/>
         <source>&amp;Paths</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1388"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1391"/>
         <source>Translations:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1398"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1401"/>
         <source>Hatch Patterns:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1408"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1411"/>
         <source>Fonts:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1418"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1421"/>
         <source>Scripts:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1428"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1431"/>
         <source>Part Libraries:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1438"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1441"/>
         <source>Template:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1507"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1510"/>
         <source>&amp;Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1554"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1557"/>
         <source>Defaults for new drawings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1566"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1569"/>
         <source>&amp;Unit:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1579"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1582"/>
         <source>Drawing unit.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1601"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1604"/>
         <source>Program Defaults</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1609"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1612"/>
         <source>Auto save time:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1616"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1619"/>
         <source>Time between automatic saving of the document in minutes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1631"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1634"/>
         <source>When set, LibreCAD will automatically generate a backup of your current drawing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1634"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1637"/>
         <source>Auto backup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1641"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1644"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, activation a layer would modify all selected entities to that new layer. To change layer of multiple entities: first select needed entities; activate a layer in the layer widget. This makes all selected entities are modified to belong to the new layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1644"/>
+        <location filename="../src/ui/forms/qg_dlgoptionsgeneral.ui" line="1647"/>
         <source>Modify layer of selected entities, at  layer activation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3763,7 +3767,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgpoint.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgpoint.ui" line="71"/>
@@ -3791,7 +3795,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgpolyline.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgpolyline.ui" line="77"/>
@@ -3801,7 +3805,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgpolyline.ui" line="115"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suljettu</translation>
     </message>
 </context>
 <context>
@@ -3834,7 +3838,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgrotate.ui" line="119"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgrotate.ui" line="138"/>
@@ -3882,7 +3886,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgrotate2.ui" line="119"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgrotate2.ui" line="138"/>
@@ -3915,7 +3919,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgscale.ui" line="129"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgscale.ui" line="155"/>
@@ -3978,7 +3982,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgspline.ui" line="44"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgspline.ui" line="77"/>
@@ -3993,7 +3997,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgspline.ui" line="125"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suljettu</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -4100,7 +4104,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="169"/>
         <source>Layer:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Taso:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="202"/>
@@ -4110,7 +4114,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="237"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="286"/>
@@ -4137,7 +4141,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="591"/>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="614"/>
         <source>...</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">...</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgtext.ui" line="588"/>
@@ -4883,17 +4887,17 @@ You can changes these settings later in the Options Dialog of QCad.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="150"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="151"/>
         <source>Open %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="234"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="235"/>
         <source>Untitled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="245"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="246"/>
         <source>Save %1 As</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4908,7 +4912,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_imageoptions.ui" line="44"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_imageoptions.ui" line="54"/>
@@ -4991,7 +4995,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="264"/>
         <source>Black / White</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Musta / Valkoinen</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_dlgimageoptions.ui" line="274"/>
@@ -5029,7 +5033,7 @@ You can changes these settings later in the Options Dialog of QCad.</source>
     <message>
         <location filename="../src/ui/forms/qg_insertoptions.ui" line="56"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_insertoptions.ui" line="78"/>
@@ -5202,7 +5206,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_libraryinsertoptions.ui" line="49"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_libraryinsertoptions.ui" line="59"/>
@@ -5243,7 +5247,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_lineangleoptions.ui" line="56"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_lineangleoptions.ui" line="81"/>
@@ -5439,7 +5443,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_linerelangleoptions.ui" line="47"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_linerelangleoptions.ui" line="63"/>
@@ -5621,7 +5625,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <message>
         <location filename="../src/ui/forms/qg_mtextoptions.ui" line="89"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
 </context>
 <context>
@@ -5650,17 +5654,17 @@ The contents of a Construction Layer should not appear in printout.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_mousewidget.ui" line="76"/>
+        <location filename="../src/ui/forms/qg_mousewidget.ui" line="71"/>
         <source>Right</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_mousewidget.ui" line="118"/>
+        <location filename="../src/ui/forms/qg_mousewidget.ui" line="108"/>
         <source>Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_mousewidget.ui" line="146"/>
+        <location filename="../src/ui/forms/qg_mousewidget.ui" line="136"/>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
@@ -5679,7 +5683,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_moverotateoptions.ui" line="46"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
 </context>
 <context>
@@ -5717,17 +5721,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_polylineoptions.ui" line="95"/>
         <source>Angle</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_polylineoptions.ui" line="103"/>
         <source>Radius:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Säde:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_polylineoptions.ui" line="126"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_polylineoptions.ui" line="204"/>
@@ -5806,7 +5810,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_roundoptions.ui" line="77"/>
         <source>Radius:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Säde:</translation>
     </message>
 </context>
 <context>
@@ -5817,17 +5821,17 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="80"/>
+        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="74"/>
         <source>Selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="114"/>
+        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="102"/>
         <source>Total Length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="139"/>
+        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="121"/>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
@@ -5836,7 +5840,7 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="177"/>
+        <location filename="../src/ui/forms/qg_selectionwidget.ui" line="153"/>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
@@ -6029,7 +6033,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_splineoptions.ui" line="91"/>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Suljettu</translation>
     </message>
     <message>
         <location filename="../src/ui/forms/qg_splineoptions.ui" line="106"/>
@@ -6052,7 +6056,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../src/ui/forms/qg_textoptions.ui" line="89"/>
         <source>Angle:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Kulma:</translation>
     </message>
 </context>
 <context>
@@ -6464,164 +6468,164 @@ This action can NOT be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1903"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1905"/>
         <source>Windows Bitmap</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1905"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1907"/>
         <source>Joint Photographic Experts Group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1907"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1909"/>
         <source>Graphics Interchange Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1909"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1911"/>
         <source>Multiple-image Network Graphics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1911"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1913"/>
         <source>Portable Bit Map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1913"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1915"/>
         <source>Portable Grey Map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1915"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1917"/>
         <source>Portable Network Graphic</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1917"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1919"/>
         <source>Portable Pixel Map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1919"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1921"/>
         <source>X Bitmap Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1921"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1923"/>
         <source>X Pixel Map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1923"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1925"/>
         <source>Scalable Vector Graphics</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1925"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1927"/>
         <source>SGI Black &amp; White</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1927"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1929"/>
         <source>Encapsulated PostScript</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1929"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1931"/>
         <source>Encapsulated PostScript Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1931"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1933"/>
         <source>Encapsulated PostScript Interchange</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1933"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1935"/>
         <source>Windows Icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1935"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1937"/>
         <source>JPEG 2000</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1937"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1939"/>
         <source>ZSoft Paintbrush</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1939"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1941"/>
         <source>PC Paint</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1941"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1943"/>
         <source>SGI-Bilddatei</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1943"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1945"/>
         <source>Targa Image File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_dialogfactory.cpp" line="1945"/>
+        <location filename="../src/ui/qg_dialogfactory.cpp" line="1947"/>
         <source>Tagged Image File Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="337"/>
-        <location filename="../src/ui/qg_filedialog.cpp" line="399"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="338"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="400"/>
         <source>Save Drawing As</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="400"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="401"/>
         <source>%1 already exists.
 Do you want to replace it?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="465"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="466"/>
         <source>Old Drawing Exchange %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="466"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="467"/>
         <source>Drawing Exchange %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="469"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="470"/>
         <source>dwg Drawing %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="471"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="472"/>
         <source>QCad 1.x file %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="472"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="473"/>
         <source>LFF Font %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="473"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="474"/>
         <source>Font %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="474"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="475"/>
         <source>Jww %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ui/qg_filedialog.cpp" line="498"/>
+        <location filename="../src/ui/qg_filedialog.cpp" line="499"/>
         <source>Open Drawing</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8667,33 +8671,33 @@ Continue?</source>
 <context>
     <name>RS_ActionDrawArcTangential</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="60"/>
+        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="61"/>
         <source>Arc &amp;Tangential</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="274"/>
+        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="271"/>
         <source>Specify base entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="275"/>
+        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="272"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="280"/>
+        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="277"/>
         <source>Specify end angle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="277"/>
         <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="280"/>
-        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="283"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="283"/>
+        <location filename="../src/actions/rs_actiondrawarctangential.cpp" line="280"/>
         <source>Specify end point</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8953,39 +8957,39 @@ Continue?</source>
 <context>
     <name>RS_ActionDrawCircleTan2_1P</name>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="60"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="62"/>
         <source>Tangential 2 Circles, 1 Point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="334"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="338"/>
         <source>Specify a line/arc/circle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="335"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="339"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="339"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="343"/>
         <source>Specify the another arc/circle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="340"/>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="345"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="344"/>
         <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="349"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="353"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="344"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="348"/>
         <source>Specify a point on the tangent circle</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="348"/>
+        <location filename="../src/actions/rs_actiondrawcircletan2_1p.cpp" line="352"/>
         <source>Select the center of the tangent circle</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9920,46 +9924,41 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="63"/>
         <source>&amp;Polyline</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Murtoviiva</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="64"/>
-        <source>Draw polylines</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="406"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="405"/>
         <source>Specify first point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="407"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="406"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="422"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="421"/>
         <source>Specify next point or [%1]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="423"/>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="427"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="422"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="426"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="426"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="425"/>
         <source>Specify next point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="473"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="472"/>
         <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="500"/>
+        <location filename="../src/actions/rs_actiondrawpolyline.cpp" line="499"/>
         <source>Cannot undo: Not enough entities defined yet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9969,7 +9968,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actiondrawspline.cpp" line="54"/>
         <source>&amp;Spline</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Splini</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actiondrawspline.cpp" line="255"/>
@@ -10040,22 +10039,22 @@ Continue?</source>
 <context>
     <name>RS_ActionEditCopy</name>
     <message>
-        <location filename="../src/actions/rs_actioneditcopy.cpp" line="57"/>
+        <location filename="../src/actions/rs_actioneditcopy.cpp" line="58"/>
         <source>&amp;Copy</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;Kopioi</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actioneditcopy.cpp" line="67"/>
+        <location filename="../src/actions/rs_actioneditcopy.cpp" line="68"/>
         <source>Cu&amp;t</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actioneditcopy.cpp" line="125"/>
+        <location filename="../src/actions/rs_actioneditcopy.cpp" line="132"/>
         <source>Specify reference point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actioneditcopy.cpp" line="126"/>
+        <location filename="../src/actions/rs_actioneditcopy.cpp" line="133"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
@@ -10543,7 +10542,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionmodifycut.cpp" line="158"/>
         <source>Back</source>
-        <translation>Takaisin</translation>
+        <translation type="unfinished">Takaisin</translation>
     </message>
 </context>
 <context>
@@ -10853,33 +10852,33 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="234"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="236"/>
         <source>Not a valid expression</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="320"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="322"/>
         <source>Specify first entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="321"/>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="325"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="323"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="327"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="324"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="326"/>
         <source>Specify second entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="328"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="330"/>
         <source>Enter radius:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionmodifyround.cpp" line="329"/>
+        <location filename="../src/actions/rs_actionmodifyround.cpp" line="331"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
@@ -11041,48 +11040,32 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="53"/>
-        <source>set to bottom</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="57"/>
+        <location filename="../src/actions/rs_actionorder.cpp" line="56"/>
         <source>lower after entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="59"/>
-        <source>lower over entity</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="63"/>
-        <location filename="../src/actions/rs_actionorder.cpp" line="65"/>
+        <location filename="../src/actions/rs_actionorder.cpp" line="61"/>
         <source>raise over entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="70"/>
+        <location filename="../src/actions/rs_actionorder.cpp" line="67"/>
         <source>move to top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="72"/>
-        <source>set to top</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="155"/>
+        <location filename="../src/actions/rs_actionorder.cpp" line="151"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="181"/>
+        <location filename="../src/actions/rs_actionorder.cpp" line="177"/>
         <source>Choose entity for order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionorder.cpp" line="182"/>
+        <location filename="../src/actions/rs_actionorder.cpp" line="178"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
@@ -11095,48 +11078,43 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="53"/>
-        <source>Add polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="114"/>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="132"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="113"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="131"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="118"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="117"/>
         <source>Entity must be a polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="134"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="133"/>
         <source>Adding point is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="142"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="141"/>
         <source>Adding point is not on entity.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="170"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="169"/>
         <source>Specify polyline to add nodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="171"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="170"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="174"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="173"/>
         <source>Specify adding node&apos;s point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="175"/>
+        <location filename="../src/actions/rs_actionpolylineadd.cpp" line="174"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
@@ -11149,58 +11127,53 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="49"/>
-        <source>Append polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="97"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="96"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="101"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="100"/>
         <source>Entity must be a polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="105"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="104"/>
         <source>Can not append nodes in a closed polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="125"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="124"/>
         <source>Click somewhere near the beginning or end of existing polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="197"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="196"/>
         <source>Specify the polyline somewhere near the beginning or end point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="198"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="197"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="213"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="212"/>
         <source>Specify next point or [%1]</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="214"/>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="218"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="213"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="217"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="217"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="216"/>
         <source>Specify next point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="236"/>
+        <location filename="../src/actions/rs_actionpolylineappend.cpp" line="235"/>
         <source>Cannot undo: Not enough entities defined yet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11213,48 +11186,43 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="49"/>
-        <source>Delete polyline&apos;s node</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="112"/>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="131"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="111"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="130"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="116"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="115"/>
         <source>Entity must be a polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="133"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="132"/>
         <source>Deleting point is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="136"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="135"/>
         <source>Deleting point is not on entity.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="162"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="161"/>
         <source>Specify polyline to delete node</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="163"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="162"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="166"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="165"/>
         <source>Specify deleting node&apos;s point</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="167"/>
+        <location filename="../src/actions/rs_actionpolylinedel.cpp" line="166"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
@@ -11267,65 +11235,60 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="50"/>
-        <source>Delete between two nodes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="117"/>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="142"/>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="155"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="116"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="141"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="154"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="121"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="120"/>
         <source>Entity must be a polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="157"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="156"/>
         <source>Deletinging point is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="147"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="146"/>
         <source>Deleting point is not on entity.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="144"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="143"/>
         <source>Deleting point is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="160"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="159"/>
         <source>Deleteinging point is not on entity.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="187"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="186"/>
         <source>Specify polyline to delete between two nodes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="188"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="187"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="191"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="190"/>
         <source>Specify first node</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="192"/>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="196"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="191"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="195"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="195"/>
+        <location filename="../src/actions/rs_actionpolylinedelbetween.cpp" line="194"/>
         <source>Specify second node</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11338,27 +11301,22 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="54"/>
-        <source>Create Equidistant Polylines</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="314"/>
+        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="313"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="318"/>
+        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="317"/>
         <source>Entity must be a polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="378"/>
+        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="377"/>
         <source>Choose the original polyline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="379"/>
+        <location filename="../src/actions/rs_actionpolylineequidistant.cpp" line="378"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
@@ -11371,32 +11329,27 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="55"/>
-        <source>Create Polyline from Existing Segments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="77"/>
+        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="74"/>
         <source>Polyline created</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="298"/>
+        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="293"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="301"/>
+        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="296"/>
         <source>Entity can not be a closed polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="342"/>
+        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="337"/>
         <source>Choose one of the segments on the original polyline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="343"/>
+        <location filename="../src/actions/rs_actionpolylinesegment.cpp" line="338"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
@@ -11409,57 +11362,52 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="50"/>
-        <source>Trim polyline&apos;s segments</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="114"/>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="131"/>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="150"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="113"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="130"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="149"/>
         <source>No Entity found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="117"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="116"/>
         <source>Entity must be a polyline.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="133"/>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="152"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="132"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="151"/>
         <source>Specifying point is invalid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="136"/>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="155"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="135"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="154"/>
         <source>No Segment found on entity.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="188"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="187"/>
         <source>Specify polyline to trim</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="189"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="188"/>
         <source>Cancel</source>
         <translation type="unfinished">Peruuta</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="192"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="191"/>
         <source>Specify first segment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="193"/>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="197"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="192"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="196"/>
         <source>Back</source>
         <translation type="unfinished">Takaisin</translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="196"/>
+        <location filename="../src/actions/rs_actionpolylinetrim.cpp" line="195"/>
         <source>Specify second segment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -11730,7 +11678,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="57"/>
         <source>Select Window</source>
-        <translation type="unfinished"></translation>
+        <translation>Valitse Ikkuna</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="61"/>
@@ -11740,7 +11688,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="173"/>
         <source>Cancel</source>
-        <translation type="unfinished">Peruuta</translation>
+        <translation>Peruuta</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="173"/>
@@ -11755,7 +11703,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionselectwindow.cpp" line="176"/>
         <source>Back</source>
-        <translation type="unfinished">Takaisin</translation>
+        <translation>Takaisin</translation>
     </message>
 </context>
 <context>
@@ -11773,7 +11721,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionsetrelativezero.cpp" line="97"/>
         <source>Cancel</source>
-        <translation type="unfinished">Peruuta</translation>
+        <translation>Peruuta</translation>
     </message>
 </context>
 <context>
@@ -11834,18 +11782,8 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/actions/rs_actionzoomin.cpp" line="65"/>
-        <source>Zooms in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionzoomin.cpp" line="68"/>
+        <location filename="../src/actions/rs_actionzoomin.cpp" line="67"/>
         <source>Zoom &amp;Out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/actions/rs_actionzoomin.cpp" line="75"/>
-        <source>Zooms out</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -11865,7 +11803,7 @@ Continue?</source>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="121"/>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="125"/>
         <source>Cancel</source>
-        <translation type="unfinished">Peruuta</translation>
+        <translation>Peruuta</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionzoompan.cpp" line="124"/>
@@ -11904,7 +11842,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionzoomwindow.cpp" line="161"/>
         <source>Cancel</source>
-        <translation type="unfinished">Peruuta</translation>
+        <translation>Peruuta</translation>
     </message>
     <message>
         <location filename="../src/actions/rs_actionzoomwindow.cpp" line="164"/>
@@ -11914,7 +11852,7 @@ Continue?</source>
     <message>
         <location filename="../src/actions/rs_actionzoomwindow.cpp" line="164"/>
         <source>Back</source>
-        <translation type="unfinished">Takaisin</translation>
+        <translation>Takaisin</translation>
     </message>
 </context>
 </TS>

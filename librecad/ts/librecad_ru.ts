@@ -8668,7 +8668,7 @@ Continue?</source>
     </message>
     <message>
         <source>: duplicated command: %1 is already taken by %2</source>
-        <translation>: повтор команды: %1 уже занято %2</translation>
+        <translation>: повтор команды: «%1» уже занято «%2»</translation>
     </message>
     <message>
         <source>point</source>
@@ -11786,7 +11786,7 @@ Continue?</source>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation>Начертить ломаную</translation>
+        <translation type="obsolete">Начертить ломаную</translation>
     </message>
     <message>
         <source>Specify first point</source>
@@ -13123,7 +13123,7 @@ Continue?</source>
     </message>
     <message>
         <source>set to bottom</source>
-        <translation>на задний план</translation>
+        <translation type="obsolete">на задний план</translation>
     </message>
     <message>
         <source>lower after entity</source>
@@ -13131,7 +13131,7 @@ Continue?</source>
     </message>
     <message>
         <source>lower over entity</source>
-        <translation>назад перед объектом</translation>
+        <translation type="obsolete">назад перед объектом</translation>
     </message>
     <message>
         <source>raise over entity</source>
@@ -13143,7 +13143,7 @@ Continue?</source>
     </message>
     <message>
         <source>set to top</source>
-        <translation>на верх</translation>
+        <translation type="obsolete">на верх</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13174,7 +13174,7 @@ Continue?</source>
     </message>
     <message>
         <source>Add polyline&apos;s node</source>
-        <translation>Добавить вершину ломаной</translation>
+        <translation type="obsolete">Добавить вершину ломаной</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13213,7 +13213,7 @@ Continue?</source>
     </message>
     <message>
         <source>Append polyline&apos;s node</source>
-        <translation>Добавить вершину ломаной</translation>
+        <translation type="obsolete">Добавить вершину ломаной</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13268,7 +13268,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete polyline&apos;s node</source>
-        <translation>Удалить вершину ломаной</translation>
+        <translation type="obsolete">Удалить вершину ломаной</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13315,7 +13315,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation>Удалить отрезок между двумя вершинами</translation>
+        <translation type="obsolete">Удалить отрезок между двумя вершинами</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13362,7 +13362,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Equidistant Polylines</source>
-        <translation>Создание равноудаленных ломаных</translation>
+        <translation type="obsolete">Создание равноудаленных ломаных</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13389,7 +13389,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>Создать ломаную из существующих отрезков</translation>
+        <translation type="obsolete">Создать ломаную из существующих отрезков</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13432,7 +13432,7 @@ Continue?</source>
     </message>
     <message>
         <source>Trim polyline&apos;s segments</source>
-        <translation>Подогнать отрезок ломаной</translation>
+        <translation type="obsolete">Подогнать отрезок ломаной</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -13886,7 +13886,7 @@ Continue?</source>
     </message>
     <message>
         <source>Zooms in</source>
-        <translation type="unfinished">Увеличивает масштаб документа</translation>
+        <translation type="obsolete">Увеличивает масштаб документа</translation>
     </message>
     <message>
         <source>Zoom out</source>
@@ -13898,7 +13898,7 @@ Continue?</source>
     </message>
     <message>
         <source>Zooms out</source>
-        <translation type="unfinished">Уменьшает масштаб документа</translation>
+        <translation type="obsolete">Уменьшает масштаб документа</translation>
     </message>
 </context>
 <context>

@@ -5,7 +5,7 @@
     <name>DlgSplinePoints</name>
     <message>
         <source>SplinePoints</source>
-        <translation type="unfinished"></translation>
+        <translation>スプライン点</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -17,19 +17,19 @@
     </message>
     <message>
         <source>Closed</source>
-        <translation type="unfinished"></translation>
+        <translation>閉じる</translation>
     </message>
     <message>
         <source>Spline Points</source>
-        <translation type="unfinished"></translation>
+        <translation>スプライン点</translation>
     </message>
     <message>
         <source>Control Points</source>
-        <translation type="unfinished"></translation>
+        <translation>制御点</translation>
     </message>
     <message>
         <source>Points on Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>スプライン上の点</translation>
     </message>
 </context>
 <context>
@@ -794,23 +794,23 @@ distance between points=%2 is larger than diameter=%3</source>
     <name>LG_DimzerosBox</name>
     <message>
         <source>select:</source>
-        <translation type="unfinished">選択:</translation>
+        <translation>選択:</translation>
     </message>
     <message>
         <source>remove left</source>
-        <translation type="unfinished">左側を取り除く</translation>
+        <translation>左側を取り除く</translation>
     </message>
     <message>
         <source>remove right</source>
-        <translation type="unfinished">右側を取り除く</translation>
+        <translation>右側を取り除く</translation>
     </message>
     <message>
         <source>remove 0&apos;</source>
-        <translation type="unfinished">０’ を取り除く</translation>
+        <translation>０’ を取り除く</translation>
     </message>
     <message>
         <source>remove 0&quot;</source>
-        <translation type="unfinished">０&quot; を取り除く</translation>
+        <translation>０&quot; を取り除く</translation>
     </message>
 </context>
 <context>
@@ -829,7 +829,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Copies:</source>
-        <translation type="unfinished">複写:</translation>
+        <translation>コピー:</translation>
     </message>
 </context>
 <context>
@@ -7477,24 +7477,24 @@ Continue?</source>
     <message>
         <source>circlecr</source>
         <comment>circle with center and radius</comment>
-        <translation type="unfinished"></translation>
+        <translation>circlecr</translation>
     </message>
     <message>
         <source>cc</source>
         <comment>circle with center and radius</comment>
-        <translation type="unfinished"></translation>
+        <translation>cc</translation>
     </message>
     <message>
         <source>bw</source>
-        <translation type="unfinished"></translation>
+        <translation>bw</translation>
     </message>
     <message>
         <source>blackwhite</source>
-        <translation type="unfinished"></translation>
+        <translation>blackwhite</translation>
     </message>
     <message>
         <source>color</source>
-        <translation type="unfinished"></translation>
+        <translation>color</translation>
     </message>
 </context>
 <context>
@@ -8943,7 +8943,7 @@ Continue?</source>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation>ポリライン作図</translation>
+        <translation type="obsolete">ポリライン作図</translation>
     </message>
     <message>
         <source>Cannot close sequence of lines: Not enough entities defined yet.</source>
@@ -9497,23 +9497,23 @@ Continue?</source>
     </message>
     <message>
         <source>Parent of second entity is nullptr</source>
-        <translation type="unfinished">２つ目の要素の親はnullptr</translation>
+        <translation>２つ目の要素の親はnullptr</translation>
     </message>
     <message>
         <source>One of the chosen entities is nullptr</source>
-        <translation type="unfinished">選ばれた要素のうちの1つがnullptr</translation>
+        <translation>選ばれた要素のうちの1つがnullptr</translation>
     </message>
     <message>
         <source>Parent of first entity is nullptr</source>
-        <translation type="unfinished">最初の要素の親はnullptr</translation>
+        <translation>最初の要素の親はnullptr</translation>
     </message>
     <message>
         <source>First entity is nullptr</source>
-        <translation type="unfinished">最初の要素はnullptr</translation>
+        <translation>最初の要素はnullptr</translation>
     </message>
     <message>
         <source>Second entity is nullptr</source>
-        <translation type="unfinished">２つ目の要素はnullptr</translation>
+        <translation>２つ目の要素はnullptr</translation>
     </message>
 </context>
 <context>
@@ -9857,7 +9857,7 @@ Continue?</source>
     </message>
     <message>
         <source>set to bottom</source>
-        <translation>最背面に設定</translation>
+        <translation type="obsolete">最背面に設定</translation>
     </message>
     <message>
         <source>lower after entity</source>
@@ -9865,7 +9865,7 @@ Continue?</source>
     </message>
     <message>
         <source>lower over entity</source>
-        <translation>上と入れ替え</translation>
+        <translation type="obsolete">上と入れ替え</translation>
     </message>
     <message>
         <source>raise over entity</source>
@@ -9877,7 +9877,7 @@ Continue?</source>
     </message>
     <message>
         <source>set to top</source>
-        <translation>最前面に設定</translation>
+        <translation type="obsolete">最前面に設定</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -9928,7 +9928,7 @@ Continue?</source>
     </message>
     <message>
         <source>Add polyline&apos;s node</source>
-        <translation>ポリライン・ノードを追加</translation>
+        <translation type="obsolete">ポリライン・ノードを追加</translation>
     </message>
     <message>
         <source>Adding point is not on entity.</source>
@@ -9971,7 +9971,7 @@ Continue?</source>
     </message>
     <message>
         <source>Append polyline&apos;s node</source>
-        <translation>ポリラインノード結合</translation>
+        <translation type="obsolete">ポリラインノード結合</translation>
     </message>
     <message>
         <source>Specify the polyline somewhere near the beginning or end point</source>
@@ -10018,7 +10018,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete polyline&apos;s node</source>
-        <translation>ポリライン・ノードを削除</translation>
+        <translation type="obsolete">ポリライン・ノードを削除</translation>
     </message>
     <message>
         <source>Deleting point is invalid.</source>
@@ -10065,7 +10065,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation>２ノード間を削除</translation>
+        <translation type="obsolete">２ノード間を削除</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -10108,7 +10108,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Equidistant Polylines</source>
-        <translation>等間隔ポリライン作成</translation>
+        <translation type="obsolete">等間隔ポリライン作成</translation>
     </message>
 </context>
 <context>
@@ -10131,7 +10131,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>既存セグメントからポリライン作成</translation>
+        <translation type="obsolete">既存セグメントからポリライン作成</translation>
     </message>
     <message>
         <source>Entity must be a line, arc or polyline.</source>
@@ -10143,7 +10143,7 @@ Continue?</source>
     </message>
     <message>
         <source>Polyline created</source>
-        <translation type="unfinished"></translation>
+        <translation>新規ポリライン</translation>
     </message>
 </context>
 <context>
@@ -10186,7 +10186,7 @@ Continue?</source>
     </message>
     <message>
         <source>Trim polyline&apos;s segments</source>
-        <translation>ポリラインのセグメントをトリム</translation>
+        <translation type="obsolete">ポリラインのセグメントをトリム</translation>
     </message>
     <message>
         <source>Specifying point is invalid.</source>
@@ -10233,11 +10233,11 @@ Continue?</source>
     </message>
     <message>
         <source>Printout in Black/White</source>
-        <translation type="unfinished"></translation>
+        <translation>モノクロで印刷</translation>
     </message>
     <message>
         <source>Printout in color</source>
-        <translation type="unfinished"></translation>
+        <translation>カラーで印刷</translation>
     </message>
 </context>
 <context>
@@ -10486,7 +10486,7 @@ Continue?</source>
     </message>
     <message>
         <source>Zooms in</source>
-        <translation>拡大</translation>
+        <translation type="obsolete">拡大</translation>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
@@ -10494,7 +10494,7 @@ Continue?</source>
     </message>
     <message>
         <source>Zooms out</source>
-        <translation>縮小</translation>
+        <translation type="obsolete">縮小</translation>
     </message>
 </context>
 <context>

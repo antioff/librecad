@@ -68,27 +68,27 @@
     <message>
         <location filename="../list/list.cpp" line="67"/>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="67"/>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="73"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Camada</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="75"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Cor</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="76"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Tipo de Linha</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="77"/>
@@ -98,12 +98,12 @@
     <message>
         <location filename="../list/list.cpp" line="78"/>
         <source>ID</source>
-        <translation type="unfinished"></translation>
+        <translation>ID</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="84"/>
         <source>POINT</source>
-        <translation type="unfinished"></translation>
+        <translation>PONTO</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="85"/>
@@ -114,23 +114,23 @@
     <message>
         <location filename="../list/list.cpp" line="90"/>
         <source>LINE</source>
-        <translation type="unfinished"></translation>
+        <translation>LINHA</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="95"/>
         <source>from point</source>
-        <translation type="unfinished"></translation>
+        <translation>do ponto</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="98"/>
         <source>to point</source>
-        <translation type="unfinished"></translation>
+        <translation>até ao ponto</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="103"/>
         <location filename="../list/list.cpp" line="127"/>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>comprimento</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="108"/>
@@ -145,21 +145,21 @@
     <message>
         <location filename="../list/list.cpp" line="114"/>
         <source>ARC</source>
-        <translation type="unfinished"></translation>
+        <translation>ARCO</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="115"/>
         <location filename="../list/list.cpp" line="131"/>
         <location filename="../list/list.cpp" line="141"/>
         <source>center point</source>
-        <translation type="unfinished"></translation>
+        <translation>centro</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="121"/>
         <location filename="../list/list.cpp" line="135"/>
         <location filename="../list/list.cpp" line="199"/>
         <source>radius</source>
-        <translation type="unfinished"></translation>
+        <translation>raio</translation>
     </message>
     <message>
         <location filename="../list/list.cpp" line="122"/>
@@ -551,7 +551,7 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="75"/>
         <source>Layer</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Camada</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="56"/>
@@ -583,12 +583,12 @@
     <message>
         <location filename="../importshp/importshp.cpp" line="88"/>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Cor</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="101"/>
         <source>Line type</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Tipo de Linha</translation>
     </message>
     <message>
         <location filename="../importshp/importshp.cpp" line="114"/>

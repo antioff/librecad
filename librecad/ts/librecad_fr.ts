@@ -5,7 +5,7 @@
     <name>DlgSplinePoints</name>
     <message>
         <source>SplinePoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Points de Spline</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -21,31 +21,32 @@
     </message>
     <message>
         <source>Spline Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Points de Spline</translation>
     </message>
     <message>
         <source>Control Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Points de contrôle</translation>
     </message>
     <message>
         <source>Points on Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Points sur la Spline</translation>
     </message>
 </context>
 <context>
     <name>LC_ActionDrawCircle2PR</name>
     <message>
         <source>2 Points, Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>2 points, rayon</translation>
     </message>
     <message>
         <source>radius=%1 is too small for points selected
 distance between points=%2 is larger than diameter=%3</source>
-        <translation type="unfinished"></translation>
+        <translation>le rayon=%1 est trop petit pour les points sélectionnés
+l&apos;écartement des points=%2 est supérieur au diamètre=%3</translation>
     </message>
     <message>
         <source>Select from two possible circle centers</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner deux centres de cercles possibles</translation>
     </message>
     <message>
         <source>Specify first point</source>
@@ -65,14 +66,14 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Select circle center</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner le centre du cercle</translation>
     </message>
 </context>
 <context>
     <name>LC_ActionDrawSplinePoints</name>
     <message>
         <source>&amp;Spline through points</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Points de Spline</translation>
     </message>
     <message>
         <source>Specify first control point</source>
@@ -96,29 +97,29 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Cannot undo: Not enough entities defined yet.</source>
-        <translation type="unfinished">Impossible d&apos;annuler : Pas encore assez d&apos;objets définis.</translation>
+        <translation>Impossible d&apos;annuler : Pas assez d&apos;objets définis.</translation>
     </message>
     <message>
         <source>Cannot undo: Nothing could be redone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible d&apos;annuler: rein ne peut être refait</translation>
     </message>
 </context>
 <context>
     <name>LC_ActionFileExportMakerCam</name>
     <message>
         <source>Export as &amp;MakerCAM SVG...</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporte comme &amp;MakerCAM SVG...</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporte comme</translation>
     </message>
 </context>
 <context>
     <name>LC_ActionLayersToggleConstruction</name>
     <message>
         <source>Toggle &amp;Construction Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Basculer &amp;Calque de Construction</translation>
     </message>
 </context>
 <context>
@@ -136,30 +137,30 @@ distance between points=%2 is larger than diameter=%3</source>
     <name>LG_DimzerosBox</name>
     <message>
         <source>select:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner</translation>
     </message>
     <message>
         <source>remove left</source>
-        <translation type="unfinished"></translation>
+        <translation>retirer à gauche</translation>
     </message>
     <message>
         <source>remove right</source>
-        <translation type="unfinished"></translation>
+        <translation>retirer à droite</translation>
     </message>
     <message>
         <source>remove 0&apos;</source>
-        <translation type="unfinished"></translation>
+        <translation>retirer 0&apos;</translation>
     </message>
     <message>
         <source>remove 0&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>retirer 0&apos;&apos;</translation>
     </message>
 </context>
 <context>
     <name>PolylineEquidistantOptions</name>
     <message>
         <source>Line Relative Angle Options</source>
-        <translation type="unfinished">Options de Ligne avec un Angle Relatif</translation>
+        <translation>Options de Ligne avec Angle Relatif</translation>
     </message>
     <message>
         <source>Spacing:</source>
@@ -167,11 +168,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Distance from original polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance de la polyligne d&apos;origine</translation>
     </message>
     <message>
         <source>Copies:</source>
-        <translation type="unfinished"></translation>
+        <translation>Copies:</translation>
     </message>
 </context>
 <context>
@@ -215,7 +216,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Edit</source>
-        <translation>&amp;Edition</translation>
+        <translation>&amp;Éditer</translation>
     </message>
     <message>
         <source>Focus on Command Line</source>
@@ -223,7 +224,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Focus on &amp;Command Line</source>
-        <translation>Curseur dans la Ligne de &amp;Commande</translation>
+        <translation>Activer Ligne de &amp;Commande</translation>
     </message>
     <message>
         <source>&amp;View</source>
@@ -307,11 +308,11 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>&amp;Tile</source>
-        <translation>&amp;Partage</translation>
+        <translation>&amp;Tuile</translation>
     </message>
     <message>
         <source>Tile &amp;Horizontally</source>
-        <translation>Partage &amp;Horizontal</translation>
+        <translation>Tuile &amp;Horizontal</translation>
     </message>
     <message>
         <source>Creating new file...</source>
@@ -319,7 +320,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>unnamed document %1</source>
-        <translation>document non nommé %1</translation>
+        <translation>document sans nom %1</translation>
     </message>
     <message>
         <source>Opening recent file...</source>
@@ -351,7 +352,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edition</translation>
+        <translation>Édition</translation>
     </message>
     <message>
         <source>Vie&amp;ws</source>
@@ -387,7 +388,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Print preview for %1</source>
-        <translation>Impression de la prévisualisation de %1</translation>
+        <translation>Prévisualisation de l&apos;Impression de %1</translation>
     </message>
     <message>
         <source>New Drawing created.</source>
@@ -403,7 +404,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Saving drawing under new filename...</source>
-        <translation>Enrgistre le dessin sous un nouveau nom...</translation>
+        <translation>Enregistre le dessin sous un nouveau nom...</translation>
     </message>
     <message>
         <source>Exporting drawing...</source>
@@ -423,7 +424,7 @@ distance between points=%2 is larger than diameter=%3</source>
     </message>
     <message>
         <source>Export failed!</source>
-        <translation>Echec de l&apos;exportation !</translation>
+        <translation>Échec de l&apos;exportation !</translation>
     </message>
     <message>
         <source>Printing complete</source>
@@ -443,7 +444,7 @@ distance between points=%2 is larger than diameter=%3</source>
 Please check the permissions.</source>
         <translation>Impossible d&apos;ouvrir le fichier 
 %1 
-Vérifiez les permissions SVP.</translation>
+Vérifiez les autorisations SVP.</translation>
     </message>
     <message>
         <source>Cannot save the file
@@ -451,7 +452,7 @@ Vérifiez les permissions SVP.</translation>
 Please check the permissions.</source>
         <translation>Impossible d&apos;enregistrer le fichier 
 %1 
-Vérifiez les permissions SVP.</translation>
+Vérifiez les autorisations SVP.</translation>
     </message>
     <message>
         <source>Launch the online manual</source>
@@ -509,7 +510,7 @@ Vous pouvez enregistrer votre travail maintenant.</translation>
     </message>
     <message>
         <source>&amp;Spline</source>
-        <translation>&amp;Courbe</translation>
+        <translation>&amp;Spline</translation>
     </message>
     <message>
         <source>Running script &apos;%1&apos;</source>
@@ -537,7 +538,7 @@ Vous pouvez enregistrer votre travail maintenant.</translation>
     </message>
     <message>
         <source>Auto-saved drawing</source>
-        <translation>Dessins sauvegardés automatiquement</translation>
+        <translation>Dessin sauvegardé automatiquement</translation>
     </message>
     <message>
         <source>Cannot auto-save the file
@@ -546,7 +547,7 @@ Please check the permissions.
 Auto-save disabled.</source>
         <translation>Impossible de sauvegarder automatiquement le fichier
 %1
-Merci de vérifier les permissions.
+Merci de vérifier les autorisations.
 Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
@@ -567,7 +568,7 @@ Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
         <source>Import</source>
-        <translation>Import</translation>
+        <translation>Importer</translation>
     </message>
     <message>
         <source>&amp;Toolbars</source>
@@ -595,7 +596,7 @@ Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
         <source>SCM Revision: %1</source>
-        <translation>Révision : %1</translation>
+        <translation>Révision SCM : %1</translation>
     </message>
     <message>
         <source>Please donate to LibreCAD to help maintain the sourcecode and it&apos;s website.</source>
@@ -603,19 +604,19 @@ Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
         <source>Warning: File already opened : </source>
-        <translation type="unfinished"></translation>
+        <translation>Attention: fichier déjà ouvert</translation>
     </message>
     <message>
         <source>Cannot save the file </source>
-        <translation type="unfinished"></translation>
+        <translation>Sauvegarde impossible</translation>
     </message>
     <message>
         <source> , please check the filename and permissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>, vérifier nom du fichier et autorisation</translation>
     </message>
     <message>
         <source>Please consider donating to LibreCAD to help maintain the source code and website.</source>
-        <translation type="unfinished"></translation>
+        <translation>Considérer une donation à LibreCAD pour le maintien du code source et du site Web</translation>
     </message>
     <message>
         <source>Su&amp;b-Window mode</source>
@@ -623,35 +624,35 @@ Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
         <source>Tile &amp;Vertically</source>
-        <translation type="unfinished"></translation>
+        <translation>Tuile verticale</translation>
     </message>
     <message>
         <source>Ta&amp;b mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode tabulation</translation>
     </message>
     <message>
         <source>Draw &amp;Order</source>
-        <translation type="unfinished"></translation>
+        <translation>Dessin &amp;Disposition</translation>
     </message>
     <message>
         <source>New document from template: </source>
-        <translation type="unfinished"></translation>
+        <translation>Nouveau à partir d&apos;un modèle:</translation>
     </message>
     <message>
         <source>Select Template aborted</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionner modèle avorté</translation>
     </message>
     <message>
         <source>Auto-saving failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Échec de l&apos;Auto-enregistrement</translation>
     </message>
     <message>
         <source>Pen Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélection Stylo</translation>
     </message>
     <message>
         <source>Snap Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélection Accrochage</translation>
     </message>
     <message>
         <source>CAD Tools</source>
@@ -659,35 +660,35 @@ Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
         <source>Export as</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter comme</translation>
     </message>
     <message>
         <source>Compiler: Clang %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilateur: Clang %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: GNU GCC %1.%2.%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilateur: GNU GCC %1.%2.%3</translation>
     </message>
     <message>
         <source>Compiler: Microsoft Visual C++&lt;br&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Compilateur: Microsoft Visual C++&lt;br&gt;</translation>
     </message>
     <message>
         <source>Qt Version: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Version Qt: %1</translation>
     </message>
     <message>
         <source>Help files not found</source>
-        <translation type="unfinished"></translation>
+        <translation>Aide non trouvée</translation>
     </message>
     <message>
         <source>Draft Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode Brouillon</translation>
     </message>
     <message>
         <source>Export as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter comme PDF</translation>
     </message>
     <message>
         <source>&amp;Text</source>
@@ -695,21 +696,23 @@ Sauvegarde automatique désactivée.</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter</translation>
     </message>
     <message>
         <source>Cannot open the file
 %1
 Please check its existence and permissions.</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible d&apos;ouvrir le fichier
+%1
+Vérifier qu&apos;il existe et les autorisations</translation>
     </message>
     <message>
         <source>File &apos;%1&apos; does not exist. Opening aborted</source>
-        <translation type="unfinished"></translation>
+        <translation>Fichier &apos;%1&apos; inexistant. Ouverture avortée</translation>
     </message>
     <message>
         <source>Online (Wiki)</source>
-        <translation type="unfinished"></translation>
+        <translation>En ligne (Wiki)</translation>
     </message>
 </context>
 <context>
@@ -717,11 +720,12 @@ Please check its existence and permissions.</source>
     <message>
         <source>Do you really want to close the file
 %1?</source>
-        <translation>Voulez-vous vraiment fermer le fichier %1 ?</translation>
+        <translation>Voulez-vous vraiment fermer le fichier
+%1?</translation>
     </message>
     <message>
         <source>Do you really want to close the drawing?</source>
-        <translation>Voulez-vous vraiment fermer le document?</translation>
+        <translation>Voulez-vous vraiment fermer le dessin?</translation>
     </message>
     <message>
         <source>Closing Drawing</source>
@@ -928,7 +932,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>&amp;Statusbar</source>
-        <translation>&amp;Barre d&apos;Etat</translation>
+        <translation>&amp;Barre d’État</translation>
     </message>
     <message>
         <source>Enables/disables the statusbar</source>
@@ -1008,7 +1012,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>Export as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter comme PDF</translation>
     </message>
     <message>
         <source>&amp;Block</source>
@@ -1016,16 +1020,16 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>&amp;Export as image</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Exporter comme image</translation>
     </message>
     <message>
         <source>Ctrl+G</source>
         <comment>Toggle Grid</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+G</translation>
     </message>
     <message>
         <source>CAD ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Barre d&apos;outils CAD</translation>
     </message>
 </context>
 <context>
@@ -1033,7 +1037,7 @@ Please check its existence and permissions.</source>
     <message>
         <source>escape</source>
         <comment>escape, go back from action steps</comment>
-        <translation type="unfinished"></translation>
+        <translation>échappe</translation>
     </message>
 </context>
 <context>
@@ -1048,7 +1052,7 @@ Please check its existence and permissions.</source>
     </message>
     <message>
         <source>Current Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calque actuel</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -1075,7 +1079,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Counterclockwise</source>
-        <translation type="unfinished"></translation>
+        <translation>Sens anti-horaire</translation>
     </message>
 </context>
 <context>
@@ -1090,16 +1094,16 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Radius of the tangential arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Rayon de l&apos;arc tangentiel</translation>
     </message>
     <message>
         <source>Total subtending angle of the tangential arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Total de l&apos;angle sous-tendant l&apos;arc tangentiel</translation>
     </message>
     <message>
         <source>Radius</source>
         <extracomment>Draw Tangential Arc by the given radius</extracomment>
-        <translation type="unfinished"></translation>
+        <translation>Rayon</translation>
     </message>
     <message>
         <source>Angle</source>
@@ -1115,7 +1119,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Trim</source>
-        <translation>Ajustement</translation>
+        <translation>Ajuster</translation>
     </message>
     <message>
         <source>Check to trim both entities to the bevel</source>
@@ -1150,7 +1154,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Could not name block. A block named &quot;%1&quot; already exists.</source>
-        <translation>Impossible de donner un nom au bloc. Le bloc nommé &quot;%1&quot; existe déjà.</translation>
+        <translation>Impossible de nommer le bloc. Un bloc nommé &quot;%1&quot; existe déjà.</translation>
     </message>
     <message>
         <source>&amp;OK</source>
@@ -1173,7 +1177,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Remove the active block</source>
-        <translation>Effacer le bloc actif</translation>
+        <translation>Retirer le bloc actif</translation>
     </message>
     <message>
         <source>Rename the active block</source>
@@ -1182,7 +1186,8 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Edit the active block
 in a separate window</source>
-        <translation>Edition du bloc actif dans une nouvelle fenêtre</translation>
+        <translation>Édition du bloc actif
+dans une nouvelle fenêtre</translation>
     </message>
     <message>
         <source>Insert the active block</source>
@@ -1194,11 +1199,11 @@ in a separate window</source>
     </message>
     <message>
         <source>&amp;Defreeze all Blocks</source>
-        <translation>&amp;Voir tous les blocs</translation>
+        <translation>&amp;Libérer tous les blocs</translation>
     </message>
     <message>
         <source>&amp;Freeze all Blocks</source>
-        <translation>&amp;Cacher tous les blocs</translation>
+        <translation>&amp;Figer tous les blocs</translation>
     </message>
     <message>
         <source>&amp;Add Block</source>
@@ -1206,15 +1211,15 @@ in a separate window</source>
     </message>
     <message>
         <source>&amp;Remove Block</source>
-        <translation>&amp;Effacer Bloc</translation>
+        <translation>&amp;Retirer Bloc</translation>
     </message>
     <message>
         <source>&amp;Edit Block</source>
-        <translation>&amp;Editer Bloc</translation>
+        <translation>&amp;Éditer Bloc</translation>
     </message>
     <message>
         <source>&amp;Toggle Visibility</source>
-        <translation>&amp;Visibilité Courant</translation>
+        <translation>&amp;Basculer Visibilité</translation>
     </message>
     <message>
         <source>Show all blocks</source>
@@ -1230,7 +1235,7 @@ in a separate window</source>
     </message>
     <message>
         <source>&amp;Insert Block</source>
-        <translation>&amp;Insère Bloc</translation>
+        <translation>&amp;Insérer Bloc</translation>
     </message>
     <message>
         <source>&amp;Create New Block</source>
@@ -1242,11 +1247,11 @@ in a separate window</source>
     </message>
     <message>
         <source>Add an empty block</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajouter un bloc vide</translation>
     </message>
     <message>
         <source>save the active block to a file</source>
-        <translation type="unfinished"></translation>
+        <translation>sauvegarder le bloc actif vers fichier</translation>
     </message>
 </context>
 <context>
@@ -1886,11 +1891,11 @@ in a separate window</source>
     <name>QG_CircleTan2Options</name>
     <message>
         <source>Circle Tangential2 Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Options tangente2 de cercle</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Radius of the tangential circle to draw&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Rayon du cercle tangentiel à dessiner&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Radius:</source>
@@ -1898,7 +1903,7 @@ in a separate window</source>
     </message>
     <message>
         <source>Radius of tangential circle</source>
-        <translation type="unfinished"></translation>
+        <translation>Rayon du cercle tangentiel</translation>
     </message>
 </context>
 <context>
@@ -1957,38 +1962,38 @@ in a separate window</source>
     </message>
     <message>
         <source>Dark Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Rouge Foncé</translation>
     </message>
     <message>
         <source>Dark Yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Jaune Foncé</translation>
     </message>
     <message>
         <source>Dark Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Vert Foncé</translation>
     </message>
     <message>
         <source>Dark Cyan</source>
-        <translation type="unfinished"></translation>
+        <translation>Cyan Foncé</translation>
     </message>
     <message>
         <source>Dark Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Bleu Foncé</translation>
     </message>
     <message>
         <source>Dark Magenta</source>
-        <translation type="unfinished"></translation>
+        <translation>Magenta Foncé</translation>
     </message>
     <message>
         <source>Dark Gray</source>
-        <translation type="unfinished"></translation>
+        <translation>Gris Foncé</translation>
     </message>
 </context>
 <context>
     <name>QG_CommandEdit</name>
     <message>
         <source>clear</source>
-        <translation type="unfinished"></translation>
+        <translation>libérer</translation>
     </message>
 </context>
 <context>
@@ -1999,7 +2004,7 @@ in a separate window</source>
     </message>
     <message>
         <source>select&amp;All</source>
-        <translation type="unfinished"></translation>
+        <translation>Tout&amp;sélectionner</translation>
     </message>
 </context>
 <context>
@@ -2014,7 +2019,7 @@ in a separate window</source>
     </message>
     <message>
         <source>Unknown command: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Commande inconnue: %1</translation>
     </message>
     <message>
         <source>Command history and output</source>
@@ -2022,11 +2027,11 @@ in a separate window</source>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Libérer</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;type in coordinates or commands&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;écrire coordonnées ou commandes&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
@@ -2035,7 +2040,7 @@ in a separate window</source>
     <message>
         <source>escape</source>
         <comment>escape, go back from action steps</comment>
-        <translation type="unfinished"></translation>
+        <translation>échappe</translation>
     </message>
 </context>
 <context>
@@ -2064,7 +2069,7 @@ in a separate window</source>
     </message>
     <message>
         <source>Label:</source>
-        <translation>Etiquette :</translation>
+        <translation>Étiquette :</translation>
     </message>
     <message utf8="true">
         <source>ø</source>
@@ -2096,26 +2101,26 @@ in a separate window</source>
     </message>
     <message utf8="true">
         <source>⌀</source>
-        <translation type="unfinished"></translation>
+        <translation>⌀</translation>
     </message>
     <message utf8="true">
         <source>π</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">π</translation>
     </message>
 </context>
 <context>
     <name>QG_DimensionLabelEditor</name>
     <message>
         <source>Dimension Label Editor</source>
-        <translation>Editeur d&apos;Etiquettes de Cotation</translation>
+        <translation>Éditeur d’Étiquettes de Cotation</translation>
     </message>
     <message>
         <source>Dimension Label:</source>
-        <translation>Etiquette de Cotation :</translation>
+        <translation>Étiquette de Cotation :</translation>
     </message>
     <message>
         <source>Label:</source>
-        <translation>Etiquette :</translation>
+        <translation>Étiquette :</translation>
     </message>
     <message>
         <source>Insert:</source>
@@ -2147,11 +2152,11 @@ in a separate window</source>
     </message>
     <message utf8="true">
         <source>⌀ (Diameter)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">⌀ (Diamètre)</translation>
     </message>
     <message utf8="true">
         <source>π (Pi)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">π (Pi)</translation>
     </message>
 </context>
 <context>
@@ -2381,11 +2386,11 @@ in a separate window</source>
     </message>
     <message>
         <source>Minor:</source>
-        <translation>Court :</translation>
+        <translation>Petit :</translation>
     </message>
     <message>
         <source>Major:</source>
-        <translation>Long :</translation>
+        <translation>Grand :</translation>
     </message>
     <message>
         <source>Reversed</source>
@@ -2455,7 +2460,7 @@ in a separate window</source>
     <name>QG_DlgImage</name>
     <message>
         <source>Image</source>
-        <translation type="unfinished">Images</translation>
+        <translation>Image</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -2483,15 +2488,15 @@ in a separate window</source>
     </message>
     <message>
         <source>Size (px):</source>
-        <translation type="unfinished"></translation>
+        <translation>Taille (px):</translation>
     </message>
     <message>
         <source>path:</source>
-        <translation type="unfinished"></translation>
+        <translation>chemin:</translation>
     </message>
     <message>
         <source>insert (y):</source>
-        <translation type="unfinished"></translation>
+        <translation>insére (y):</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -2515,7 +2520,7 @@ in a separate window</source>
     </message>
     <message>
         <source>DPI</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">PPP (Points Par Pouce)</translation>
     </message>
 </context>
 <context>
@@ -2561,7 +2566,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     <name>QG_DlgInsert</name>
     <message>
         <source>Insert</source>
-        <translation>Insertion</translation>
+        <translation>Insérer</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -2617,11 +2622,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Scale X:</source>
-        <translation type="unfinished"></translation>
+        <translation>Échelle X:</translation>
     </message>
     <message>
         <source>Scale Y:</source>
-        <translation type="unfinished"></translation>
+        <translation>Échelle Y:</translation>
     </message>
 </context>
 <context>
@@ -2671,7 +2676,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     <name>QG_DlgMText</name>
     <message>
         <source>MText</source>
-        <translation type="unfinished"></translation>
+        <translation>Texte Multi-lignes</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -2687,7 +2692,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Line &amp;spacing:</source>
-        <translation type="unfinished">E&amp;spacement des Lignes :</translation>
+        <translation>&amp;Espacement des Lignes :</translation>
     </message>
     <message>
         <source>&amp;Default line spacing</source>
@@ -2815,7 +2820,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message utf8="true">
         <source>Pound (£)</source>
-        <translation type="unfinished">Livres (£)</translation>
+        <translation>Livre sterling (£)</translation>
     </message>
     <message utf8="true">
         <source>Yen (¥)</source>
@@ -2831,7 +2836,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Insert Unicode</source>
-        <translation type="unfinished">Insère Unicode</translation>
+        <translation>Insérer Unicode</translation>
     </message>
     <message>
         <source>Page:</source>
@@ -2871,7 +2876,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[0370-03FF] Greek and Coptic</source>
-        <translation type="unfinished">[0370-03FF] Grec et Copt</translation>
+        <translation>[0370-03FF] Grec et Copte</translation>
     </message>
     <message>
         <source>[0400-04FF] Cyrillic</source>
@@ -2899,7 +2904,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[0780-07BF] Thaana</source>
-        <translation type="unfinished">[0780-07BF] Thaana</translation>
+        <translation>[0780-07BF] Maldivien</translation>
     </message>
     <message>
         <source>[0900-097F] Devanagari</source>
@@ -2959,15 +2964,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[10A0-10FF] Georgian</source>
-        <translation type="unfinished">[10A0-10FF] Georgien</translation>
+        <translation>[10A0-10FF] Géorgien</translation>
     </message>
     <message>
         <source>[1100-11FF] Hangul Jamo</source>
-        <translation type="unfinished">[1100-11FF] Hangul Jamo</translation>
+        <translation>[1100-11FF] Jamos hangeuls</translation>
     </message>
     <message>
         <source>[1200-137F] Ethiopic</source>
-        <translation type="unfinished">[1200-137F] Ethiopien</translation>
+        <translation>[1200-137F] Éthiopien</translation>
     </message>
     <message>
         <source>[13A0-13FF] Cherokee</source>
@@ -2975,7 +2980,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
-        <translation type="unfinished">[1400-167F] Unified Canadian Aboriginal Syllabic</translation>
+        <translation>[1400-167F] Syllabaire autochtone canadien unifié</translation>
     </message>
     <message>
         <source>[1680-169F] Ogham</source>
@@ -2983,7 +2988,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[16A0-16FF] Runic</source>
-        <translation type="unfinished">[16A0-16FF] Runic</translation>
+        <translation>[16A0-16FF] Runique</translation>
     </message>
     <message>
         <source>[1700-171F] Tagalog</source>
@@ -3007,15 +3012,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[1800-18AF] Mongolian</source>
-        <translation type="unfinished">[1800-18AF] Mongolian</translation>
+        <translation>[1800-18AF] Mongolien</translation>
     </message>
     <message>
         <source>[1E00-1EFF] Latin Extended Additional</source>
-        <translation type="unfinished">[1E00-1EFF] Latin Etendu Additionnel</translation>
+        <translation>[1E00-1EFF] Latin Étendu Additionnel</translation>
     </message>
     <message>
         <source>[1F00-1FFF] Greek Extended</source>
-        <translation type="unfinished">[1F00-1FFF] Grec Etendu</translation>
+        <translation>[1F00-1FFF] Grec Étendu</translation>
     </message>
     <message>
         <source>[2000-206F] General Punctuation</source>
@@ -3027,7 +3032,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[20A0-20CF] Currency Symbols</source>
-        <translation type="unfinished">[20A0-20CF] Symboles Courants</translation>
+        <translation>[20A0-20CF] Symboles monétaires</translation>
     </message>
     <message>
         <source>[20D0-20FF] Combining Marks for Symbols</source>
@@ -3035,11 +3040,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2100-214F] Letterlike Symbols</source>
-        <translation type="unfinished">[2100-214F] Symboles Lettres</translation>
+        <translation>[2100-214F] Symboles Lettrés</translation>
     </message>
     <message>
         <source>[2150-218F] Number Forms</source>
-        <translation type="unfinished">[2150-218F] Nombres de Formulaires</translation>
+        <translation>[2150-218F] Format des Nombres</translation>
     </message>
     <message>
         <source>[2190-21FF] Arrows</source>
@@ -3051,11 +3056,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2300-23FF] Miscellaneous Technical</source>
-        <translation type="unfinished">[2300-23FF] Divers Technique</translation>
+        <translation>[2300-23FF] Signes Techniques Divers</translation>
     </message>
     <message>
         <source>[2400-243F] Control Pictures</source>
-        <translation type="unfinished">[2400-243F] Caractères de Contrôle Graphiques</translation>
+        <translation>[2400-243F] Pictogrammes de commande</translation>
     </message>
     <message>
         <source>[2440-245F] Optical Character Recognition</source>
@@ -3063,7 +3068,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2460-24FF] Enclosed Alphanumerics</source>
-        <translation type="unfinished">[2460-24FF] Caractères Alphanumeriques Entourés</translation>
+        <translation>[2460-24FF] Caractères Alphanumériques Entourés</translation>
     </message>
     <message>
         <source>[2500-257F] Box Drawing</source>
@@ -3071,7 +3076,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2580-259F] Block Elements</source>
-        <translation type="unfinished">[2580-259F] Eléments de Bordure</translation>
+        <translation>[2580-259F] Éléments de Bordure</translation>
     </message>
     <message>
         <source>[25A0-25FF] Geometric Shapes</source>
@@ -3119,7 +3124,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2FF0-2FFF] Ideographic Description Characters</source>
-        <translation type="unfinished">[2FF0-2FFF] Description idéophonographique</translation>
+        <translation>[2FF0-2FFF] Description idéographique</translation>
     </message>
     <message>
         <source>[3000-303F] CJK Symbols and Punctuation</source>
@@ -3139,7 +3144,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[3130-318F] Hangul Compatibility Jamo</source>
-        <translation type="unfinished">[3130-318F] Hangul Compatibility Jamo</translation>
+        <translation>[3130-318F] Jamos de compatibilité hangûls</translation>
     </message>
     <message>
         <source>[3190-319F] Kanbun</source>
@@ -3147,11 +3152,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[31A0-31BF] Bopomofo Extended</source>
-        <translation type="unfinished">[31A0-31BF] Bopomofo Extended</translation>
+        <translation>[31A0-31BF] Bopomofo étendu</translation>
     </message>
     <message>
         <source>[3200-32FF] Enclosed CJK Letters and Months</source>
-        <translation type="unfinished">[3200-32FF] Lettes et mois CJK cerclés</translation>
+        <translation>[3200-32FF] Lettres et mois CJC cerclés</translation>
     </message>
     <message>
         <source>[3300-33FF] CJK Compatibility</source>
@@ -3159,11 +3164,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[3400-4DBF] CJK Unified Ideographs Extension A</source>
-        <translation type="unfinished">[3400-4DBF] Supplément A aux idéophonogrammes unifiés CJC</translation>
+        <translation>[3400-4DBF] Idéogrames unifiés CJC Extension A</translation>
     </message>
     <message>
         <source>[4E00-9FAF] CJK Unified Ideographs</source>
-        <translation type="unfinished">[4E00-9FAF] Idéophonogrammes unifiés CJC</translation>
+        <translation>[4E00-9FAF] Idéographes unifiés CJC</translation>
     </message>
     <message>
         <source>[A000-A48F] Yi Syllables</source>
@@ -3171,11 +3176,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[A490-A4CF] Yi Radicals</source>
-        <translation type="unfinished">[A490-A4CF] Clefs Yi</translation>
+        <translation>[A490-A4CF] Clés yi</translation>
     </message>
     <message>
         <source>[AC00-D7AF] Hangul Syllables</source>
-        <translation type="unfinished">[AC00-D7AF] Syllabaire Hangul</translation>
+        <translation>[AC00-D7AF] Syllabes Hangûles</translation>
     </message>
     <message>
         <source>[D800-DBFF] High Surrogates</source>
@@ -3191,7 +3196,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[F900-FAFF] CJK Compatibility Ideographs</source>
-        <translation type="unfinished">[F900-FAFF] Idéogrammes de compatibilité CJC</translation>
+        <translation>[F900-FAFF] Idéographes de Compatibilité CJC</translation>
     </message>
     <message>
         <source>[FB00-FB4F] Alphabetic Presentation Forms</source>
@@ -3251,15 +3256,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[1D400-1D7FF] Mathematical Alphanumeric Symbols</source>
-        <translation type="unfinished">[1D400-1D7FF] Symboles Alphanumériques Mathématiques</translation>
+        <translation>[1D400-1D7FF] Symboles mathématiques alphanumériques</translation>
     </message>
     <message>
         <source>[20000-2A6DF] CJK Unified Ideographs Extension B</source>
-        <translation type="unfinished">[20000-2A6DF] Supplément B aux idéogrammes unifiés CJC</translation>
+        <translation>[20000-2A6DF] Idéographes unifiés CJC Extension B</translation>
     </message>
     <message>
         <source>[2F800-2FA1F] CJK Compatibility Ideographs Supplement</source>
-        <translation type="unfinished">[2F800-2FA1F] Supplément aux idéogrammes de compatibilité CJC</translation>
+        <translation>[2F800-2FA1F] Idéographes de compatibilité CJC supplémentaires</translation>
     </message>
     <message>
         <source>[E0000-E007F] Tags</source>
@@ -3267,22 +3272,22 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[F0000-FFFFD] Supplementary Private Use Area-A</source>
-        <translation type="unfinished">[F0000-FFFFD] Zone supplémentaire A à usage privé</translation>
+        <translation>[F0000-FFFFD] Zone à usage privée - extension A</translation>
     </message>
     <message>
         <source>[100000-10FFFD] Supplementary Private Use Area-B</source>
-        <translation type="unfinished">[100000-10FFFD] Zone supplémentaire B à usage privé</translation>
+        <translation>[100000-10FFFD] Zone à usage privée - extension B</translation>
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Diamètre (⌀)</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgMirror</name>
     <message>
         <source>Mirroring Options</source>
-        <translation>Options de Mirroir</translation>
+        <translation>Options de Miroir</translation>
     </message>
     <message>
         <source>Number of copies</source>
@@ -3373,18 +3378,18 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Move/Copy Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Options Copier/Déplacer</translation>
     </message>
     <message>
         <source>Number of copies. Maximum 100</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de copies. Maximum 100</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgMoveRotate</name>
     <message>
         <source>Move/Rotate Options</source>
-        <translation>Options de Déplacement et de Rotation</translation>
+        <translation>Options de Déplacement /Rotation</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -3432,7 +3437,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Ctrl+S</source>
-        <translation>CTRL+S</translation>
+        <translation type="unfinished">Ctrl+S</translation>
     </message>
 </context>
 <context>
@@ -3643,7 +3648,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Splines</source>
-        <translation>Courbes</translation>
+        <translation>Splines</translation>
     </message>
     <message>
         <source>Number of line segments per spline patch:</source>
@@ -3683,11 +3688,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Crosshair</source>
-        <translation type="unfinished"></translation>
+        <translation>Réticule</translation>
     </message>
     <message>
         <source>Left crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Réticule gauche avec grille isométrique</translation>
     </message>
     <message>
         <source>Left</source>
@@ -3695,15 +3700,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Top crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Réticule supérieur avec grille isométrique</translation>
     </message>
     <message>
         <source>Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Haut</translation>
     </message>
     <message>
         <source>Right crosshair with isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Réticule droit avec grille isométrique</translation>
     </message>
     <message>
         <source>Right</source>
@@ -3711,27 +3716,27 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Use orthogonal grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Utiliser grille orthogonale</translation>
     </message>
     <message>
         <source>Orthogonal Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Grille orthogonale</translation>
     </message>
     <message>
         <source>Use isometric grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Utiliser grille isométrique</translation>
     </message>
     <message>
         <source>Isometric Grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Grille Isométrique</translation>
     </message>
     <message>
         <source>Tick size:</source>
-        <translation type="unfinished"></translation>
+        <translation>Taille d&apos;oblique:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension Tick size. Set it to 0 will disable the dimension tick. Dimension arrow won&apos;t be drawn when dimension tick is enabled.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille d&apos;oblique de cote. Régler à 0 déactive l&apos;oblique de cote. La flèche de cote n&apos;est pas dessinée quand l&apos;oblique est activée.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0</source>
@@ -3743,11 +3748,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>General Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Échelle Générale:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension values.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Échelle pour multiplier toutes les valeurs de cotes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>0.5</source>
@@ -3795,27 +3800,27 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Scale to multiply all dimension geometries.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Échelle pour multiplier les éléments de cotes.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Text style:</source>
-        <translation type="unfinished"></translation>
+        <translation>Style de texte:</translation>
     </message>
     <message>
         <source>&apos;.&apos; (Period)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&apos;.&apos; (Point)</translation>
     </message>
     <message>
         <source>&apos;,&apos; (Comma)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&apos;,&apos; (Virgule)</translation>
     </message>
     <message>
         <source>Decimal separator:</source>
-        <translation type="unfinished"></translation>
+        <translation>Séparateur décimal:</translation>
     </message>
     <message>
         <source>Linear units:</source>
-        <translation type="unfinished"></translation>
+        <translation>Unités linéaires:</translation>
     </message>
     <message>
         <source>Color:</source>
@@ -3823,35 +3828,35 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Length Factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Facteur de longueur:</translation>
     </message>
     <message>
         <source>Angular units:</source>
-        <translation type="unfinished"></translation>
+        <translation>Unités angulaires:</translation>
     </message>
     <message>
         <source>Linear zeros:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zéros linéaires:</translation>
     </message>
     <message>
         <source>Format units</source>
-        <translation type="unfinished"></translation>
+        <translation>Unités de format</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Distance gap around text&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Espace autour du texte&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Text size &amp; position</source>
-        <translation type="unfinished"></translation>
+        <translation>Taille &amp; position de texte</translation>
     </message>
     <message>
         <source>Length to enlarge over dimension line</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur au delà de la ligne de cote</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dimension arrow size. &lt;a name=&quot;result_box&quot;/&gt;without effect when tick size &lt;a name=&quot;result_box&quot;/&gt;is other than 0&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Taille de flèche de cote. &lt;a name=&quot;result_box&quot;/&gt;sans effet quand la taille d&apos;oblique &lt;a name=&quot;result_box&quot;/&gt;est différente de 0&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Width:</source>
@@ -3859,55 +3864,55 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Dimension lines, arrows &amp; ticks</source>
-        <translation type="unfinished"></translation>
+        <translation>Lignes, flèches et obliques de cotes</translation>
     </message>
     <message>
         <source>Angular zeros:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zéro angulaire</translation>
     </message>
     <message>
         <source>Angular precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Précision angulaire:</translation>
     </message>
     <message>
         <source>Enlarge:</source>
-        <translation type="unfinished"></translation>
+        <translation>Dépassement</translation>
     </message>
     <message>
         <source>Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Séparation</translation>
     </message>
     <message>
         <source>Linear precision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Précision linéaire:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Text alignment &lt;a name=&quot;result_box&quot;/&gt;relative to the dimension line.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alignement du texte &lt;a name=&quot;result_box&quot;/&gt;sur la ligne de cote.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Aligned</source>
-        <translation type="unfinished">Alignée</translation>
+        <translation>Aligné</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Offset from origin point.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Séparation du point d&apos;origine.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Text alignment:</source>
-        <translation type="unfinished"></translation>
+        <translation>Alignement du texte:</translation>
     </message>
     <message>
         <source>Extension lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Lignes d&apos;attache</translation>
     </message>
     <message>
         <source>Fixed length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur fixe:</translation>
     </message>
     <message>
         <source>fixed extension line legth</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur fixée de ligne d&apos;attache</translation>
     </message>
 </context>
 <context>
@@ -4042,7 +4047,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Statusbar:</source>
-        <translation>Barre d&apos;Etat :</translation>
+        <translation>Barre d’état :</translation>
     </message>
     <message>
         <source>5</source>
@@ -4170,15 +4175,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Drawing unit.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unité du dessin</translation>
     </message>
     <message>
         <source>Time between automatic saving of the document in minutes.</source>
-        <translation type="unfinished"></translation>
+        <translation>Temps entre les sauvegardes auto en minutes.</translation>
     </message>
     <message>
         <source>When set, LibreCAD will automatically generate a backup of your current drawing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionné, LibreCAD génèrera automatiquement une sauvegarde du dessin courant</translation>
     </message>
     <message>
         <source>Auto backup</source>
@@ -4186,47 +4191,47 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Template:</source>
-        <translation type="unfinished"></translation>
+        <translation>Modèle:</translation>
     </message>
     <message>
         <source>St&amp;art Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur de poignée de départ</translation>
     </message>
     <message>
         <source>&amp;Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur de poignée</translation>
     </message>
     <message>
         <source>&amp;End Handle Color:</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleur de poignée de fin</translation>
     </message>
     <message>
         <source>Splash Window</source>
-        <translation type="unfinished"></translation>
+        <translation>Fenêtre d&apos;ouverture</translation>
     </message>
     <message>
         <source>Display Splash</source>
-        <translation type="unfinished"></translation>
+        <translation>Afficher la fenêtre d&apos;ouverture</translation>
     </message>
     <message>
         <source>Graphic Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleurs graphiques</translation>
     </message>
     <message>
         <source>Aquamarine</source>
-        <translation type="unfinished"></translation>
+        <translation>Aigue-marine</translation>
     </message>
     <message>
         <source>Azure</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Azur</translation>
     </message>
     <message>
         <source>DeepSkyBlue</source>
-        <translation type="unfinished"></translation>
+        <translation>Bleu ciel profond</translation>
     </message>
     <message>
         <source>DodgerBlue</source>
-        <translation type="unfinished"></translation>
+        <translation>Bleu Dodger</translation>
     </message>
     <message>
         <source>Gray</source>
@@ -4234,43 +4239,43 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>HoneyDew</source>
-        <translation type="unfinished"></translation>
+        <translation>Vert printemps</translation>
     </message>
     <message>
         <source>Lavender</source>
-        <translation type="unfinished"></translation>
+        <translation>Lavande</translation>
     </message>
     <message>
         <source>LightGrey</source>
-        <translation type="unfinished"></translation>
+        <translation>Gris claire</translation>
     </message>
     <message>
         <source>Navy</source>
-        <translation type="unfinished"></translation>
+        <translation>Bleu marine</translation>
     </message>
     <message>
         <source>PaleGreen</source>
-        <translation type="unfinished"></translation>
+        <translation>Vert pâle</translation>
     </message>
     <message>
         <source>Pink</source>
-        <translation type="unfinished"></translation>
+        <translation>Rose</translation>
     </message>
     <message>
         <source>Salmon</source>
-        <translation type="unfinished"></translation>
+        <translation>Saumon</translation>
     </message>
     <message>
         <source>Silver</source>
-        <translation type="unfinished"></translation>
+        <translation>Argent</translation>
     </message>
     <message>
         <source>Violet</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Violet</translation>
     </message>
     <message>
         <source>Wheat</source>
-        <translation type="unfinished"></translation>
+        <translation>Blé</translation>
     </message>
     <message>
         <source>White</source>
@@ -4278,66 +4283,66 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>GUI Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Couleurs d&apos;interface graphique</translation>
     </message>
     <message>
         <source>Layer/ Block Selection:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélection de Calque/Bloc</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, activation a layer would modify all selected entities to that new layer. To change layer of multiple entities: first select needed entities; activate a layer in the layer widget. This makes all selected entities are modified to belong to the new layer.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Lorsqu&apos;elle est activée, le choix d&apos;un calque modifiera toutes les entités sélectionnées aux attributs de ce calque. Pour changer plusieurs entités de calque: d&apos;abord sélectionner les entités concernées; activer un calque dans la fenêtre des calques. Toutes les entités sélectionnées seront modifiées pour faire partie du nouveau calque.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Modify layer of selected entities, at  layer activation</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifier le calque de l&apos;entité sélectionnée, à l&apos;activation d&apos;un calque</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgOptionsMakerCam</name>
     <message>
         <source>Export as MakerCAM SVG</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporte en MakerCAM SVG</translation>
     </message>
     <message>
         <source>Layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Calques</translation>
     </message>
     <message>
         <source>MakerCAM as of November 2014 does not hide SVG content that has been set invisibe (&quot;display: none;&quot; or &quot;visibility: hidden;&quot;).</source>
-        <translation type="unfinished"></translation>
+        <translation>Depuis novembre 2014 MakerCAM ne cache pas les contenus SVG qui ont été réglés sur invisible (&quot;afficher: rien&quot;, ou &quot;visibilité: caché,&quot;)</translation>
     </message>
     <message>
         <source>Export invisible layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter les calques invisibles</translation>
     </message>
     <message>
         <source>Export visible construction layers</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporter les calques de construction visibles</translation>
     </message>
     <message>
         <source>Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>Blocs</translation>
     </message>
     <message>
         <source>MakerCAM as of November 2014 cannot correctly deal with blocks, because it does not take into account the reference point in the &lt;use&gt;.</source>
-        <translation type="unfinished"></translation>
+        <translation>Depuis novembre 2014 MakerCAM ne peut pas traiter correctement les blocs, car il ne prend pas en compte le point de référence dans &lt;use&gt;</translation>
     </message>
     <message>
         <source>Convert blocks to safe inline SVG content</source>
-        <translation type="unfinished"></translation>
+        <translation>Converti les blocs en lignes SVG stables</translation>
     </message>
     <message>
         <source>Ellipses / Ellipse arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipses/Arcs d&apos;ellipses</translation>
     </message>
     <message>
         <source>MakerCAM as of March 2015 cannot display ellipses and ellipse arcs correctly, when they are created using the &lt;ellipse&gt; tag  with a rotation in the &quot;transform&quot; attribute or as &lt;path&gt; using elliptic arc segments.</source>
-        <translation type="unfinished"></translation>
+        <translation>Depuis mars 2015 MakerCAM ne peux afficher correctement les ellipses ou arcs d&apos;ellipses, quand ils sont créés en utilisant l’icône &lt;ellipse&gt;    avec rotation dans les attributs de &quot;transformation&quot; ou comme &lt;path&gt; utilisant des segments d&apos;arc d&apos;ellipse.</translation>
     </message>
     <message utf8="true">
         <source>Approximate ellipses and ellipse arcs with cubic béziers</source>
-        <translation type="unfinished"></translation>
+        <translation>Ellipses et arcs d&apos;ellipses approximatifs avec courbe de Bézier cubique </translation>
     </message>
 </context>
 <context>
@@ -4414,7 +4419,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     <name>QG_DlgPolyline</name>
     <message>
         <source>Polyline</source>
-        <translation type="unfinished"></translation>
+        <translation>Polyligne</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -4551,7 +4556,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     <name>QG_DlgScale</name>
     <message>
         <source>Scaling Options</source>
-        <translation>Options d&apos;Echelle</translation>
+        <translation>Options d’Échelle</translation>
     </message>
     <message>
         <source>Number of copies</source>
@@ -4599,7 +4604,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Scale by the same factor at both x- and y- directions</source>
-        <translation type="unfinished"></translation>
+        <translation>Même facteur d&apos;échelle pour les axes x- et y-</translation>
     </message>
     <message>
         <source>Isotropic Scaling</source>
@@ -4607,7 +4612,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>X</source>
-        <translation type="unfinished"></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>1.0</source>
@@ -4615,14 +4620,14 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Y</translation>
     </message>
 </context>
 <context>
     <name>QG_DlgSpline</name>
     <message>
         <source>Spline</source>
-        <translation>Courbe</translation>
+        <translation type="unfinished">Spline</translation>
     </message>
     <message>
         <source>Layer:</source>
@@ -4833,11 +4838,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[02B0-02FF] Spacing Modifier Letters</source>
-        <translation>[02B0-02FF] Caractères sous forme d&apos;Exposants</translation>
+        <translation>[02B0-02FF] Lettres modificatives avec chasse</translation>
     </message>
     <message>
         <source>[0300-036F] Combining Diacritical Marks</source>
-        <translation>[0300-036F] Caractères de Ponctuation</translation>
+        <translation>[0300-036F] Signes diacritiques</translation>
     </message>
     <message>
         <source>[0370-03FF] Greek and Coptic</source>
@@ -4929,7 +4934,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[10A0-10FF] Georgian</source>
-        <translation>[10A0-10FF] Georgien</translation>
+        <translation>[10A0-10FF] Géorgien</translation>
     </message>
     <message>
         <source>[1100-11FF] Hangul Jamo</source>
@@ -4937,7 +4942,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[1200-137F] Ethiopic</source>
-        <translation>[1200-137F] Ethiopien</translation>
+        <translation>[1200-137F] Éthiopien</translation>
     </message>
     <message>
         <source>[13A0-13FF] Cherokee</source>
@@ -4945,7 +4950,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[1400-167F] Unified Canadian Aboriginal Syllabic</source>
-        <translation>[1400-167F] Unified Canadian Aboriginal Syllabic</translation>
+        <translation>[1400-167F] Syllabaire Autochtone Canadien Unifié</translation>
     </message>
     <message>
         <source>[1680-169F] Ogham</source>
@@ -4953,7 +4958,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[16A0-16FF] Runic</source>
-        <translation>[16A0-16FF] Runic</translation>
+        <translation>[16A0-16FF] Runique</translation>
     </message>
     <message>
         <source>[1700-171F] Tagalog</source>
@@ -4977,15 +4982,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[1800-18AF] Mongolian</source>
-        <translation>[1800-18AF] Mongolian</translation>
+        <translation>[1800-18AF] Mongolien</translation>
     </message>
     <message>
         <source>[1E00-1EFF] Latin Extended Additional</source>
-        <translation>[1E00-1EFF] Latin Etendu Additionnel</translation>
+        <translation>[1E00-1EFF] Latin Étendu Additionnel</translation>
     </message>
     <message>
         <source>[1F00-1FFF] Greek Extended</source>
-        <translation>[1F00-1FFF] Grec Etendu</translation>
+        <translation>[1F00-1FFF] Grec Étendu</translation>
     </message>
     <message>
         <source>[2000-206F] General Punctuation</source>
@@ -4997,7 +5002,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[20A0-20CF] Currency Symbols</source>
-        <translation>[20A0-20CF] Symboles Courants</translation>
+        <translation>[20A0-20CF] Symboles Monétaires</translation>
     </message>
     <message>
         <source>[20D0-20FF] Combining Marks for Symbols</source>
@@ -5005,11 +5010,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2100-214F] Letterlike Symbols</source>
-        <translation>[2100-214F] Symboles Lettres</translation>
+        <translation>[2100-214F] Symboles lettrés</translation>
     </message>
     <message>
         <source>[2150-218F] Number Forms</source>
-        <translation>[2150-218F] Nombres de Formulaires</translation>
+        <translation>[2150-218F] Formes Numériques</translation>
     </message>
     <message>
         <source>[2190-21FF] Arrows</source>
@@ -5025,7 +5030,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2400-243F] Control Pictures</source>
-        <translation>[2400-243F] Caractères de Contrôle Graphiques</translation>
+        <translation>[2400-243F] Pictogrammes de commande</translation>
     </message>
     <message>
         <source>[2440-245F] Optical Character Recognition</source>
@@ -5089,11 +5094,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[2FF0-2FFF] Ideographic Description Characters</source>
-        <translation>[2FF0-2FFF] Description idéophonographique</translation>
+        <translation>[2FF0-2FFF] Symboles de description idéographiques</translation>
     </message>
     <message>
         <source>[3000-303F] CJK Symbols and Punctuation</source>
-        <translation>[3000-303F] Symboles et ponctuation CJK</translation>
+        <translation>[3000-303F] Symboles et ponctuation CJC</translation>
     </message>
     <message>
         <source>[3040-309F] Hiragana</source>
@@ -5109,7 +5114,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[3130-318F] Hangul Compatibility Jamo</source>
-        <translation>[3130-318F] Hangul Compatibility Jamo</translation>
+        <translation>[3130-318F] Jamos de compatibilité hangûls</translation>
     </message>
     <message>
         <source>[3190-319F] Kanbun</source>
@@ -5121,7 +5126,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[3200-32FF] Enclosed CJK Letters and Months</source>
-        <translation>[3200-32FF] Lettes et mois CJK cerclés</translation>
+        <translation>[3200-32FF] Lettres et mois CJC cerclés</translation>
     </message>
     <message>
         <source>[3300-33FF] CJK Compatibility</source>
@@ -5129,11 +5134,11 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[3400-4DBF] CJK Unified Ideographs Extension A</source>
-        <translation>[3400-4DBF] Supplément A aux idéophonogrammes unifiés CJC</translation>
+        <translation>[3400-4DBF] Supplément A aux idéogrammes unifiés CJC</translation>
     </message>
     <message>
         <source>[4E00-9FAF] CJK Unified Ideographs</source>
-        <translation>[4E00-9FAF] Idéophonogrammes unifiés CJC</translation>
+        <translation>[4E00-9FAF] Idéogrammes unifiés CJC</translation>
     </message>
     <message>
         <source>[A000-A48F] Yi Syllables</source>
@@ -5145,7 +5150,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[AC00-D7AF] Hangul Syllables</source>
-        <translation>[AC00-D7AF] Syllabaire Hangul</translation>
+        <translation>[AC00-D7AF] Syllabes hangûles</translation>
     </message>
     <message>
         <source>[D800-DBFF] High Surrogates</source>
@@ -5209,7 +5214,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>[10400-1044F] Deseret</source>
-        <translation>[10400-1044F] Déséret</translation>
+        <translation>[10400-1044F] Deseret</translation>
     </message>
     <message>
         <source>[1D000-1D0FF] Byzantine Musical Symbols</source>
@@ -5289,7 +5294,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Font settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Réglages de police</translation>
     </message>
     <message>
         <source>Angle:</source>
@@ -5297,19 +5302,19 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Oblique:</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Oblique:</translation>
     </message>
     <message>
         <source>Width factor:</source>
-        <translation type="unfinished"></translation>
+        <translation>Facteur d&apos;écartement:</translation>
     </message>
     <message>
         <source>Font:</source>
-        <translation type="unfinished"></translation>
+        <translation>Police:</translation>
     </message>
     <message>
         <source>Baseline Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Base à gauche</translation>
     </message>
     <message>
         <source>...</source>
@@ -5317,15 +5322,15 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Baseline Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Base à droite</translation>
     </message>
     <message>
         <source>Baseline Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Base au centre</translation>
     </message>
     <message>
         <source>Fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Ajuster</translation>
     </message>
     <message>
         <source>Aligned</source>
@@ -5337,7 +5342,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message utf8="true">
         <source>Diameter (⌀)</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Diamètre (⌀)</translation>
     </message>
 </context>
 <context>
@@ -5368,34 +5373,34 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>again Still No Text supplied.</source>
-        <translation>Toujours pas de texte spécifié.</translation>
+        <translation>Toujours pas de texte fourni.</translation>
     </message>
     <message>
         <source>Save As...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sauvegarder comme...</translation>
     </message>
 </context>
 <context>
     <name>QG_FileDialog</name>
     <message>
         <source>Drawing Exchange DXF 2000 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Drawing Exchange DXF 2000 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF R12 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Drawing Exchange DXF R12 %1</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Police LFF %1</translation>
     </message>
     <message>
         <source>QCad Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Police QCad %1</translation>
     </message>
     <message>
         <source>Jww Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dessin Jww %1</translation>
     </message>
     <message>
         <source>Drawing Exchange %1</source>
@@ -5415,20 +5420,20 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Drawing Exchange DXF 2007 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Drawing Exchange DXF 2007 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF 2004 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Drawing Exchange DXF 2004 %1</translation>
     </message>
     <message>
         <source>Drawing Exchange DXF R14 %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Drawing Exchange DXF R14 %1</translation>
     </message>
     <message>
         <source>Block</source>
         <comment>block file</comment>
-        <translation type="unfinished"></translation>
+        <translation>Bloc</translation>
     </message>
     <message>
         <source>Drawing</source>
@@ -5437,19 +5442,19 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Open %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Ouvert %1</translation>
     </message>
     <message>
         <source>Save %1 As</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Sauvegare %1 Comme</translation>
     </message>
     <message>
         <source>dwg Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dessin dwg %1</translation>
     </message>
     <message>
         <source>Untitled</source>
-        <translation type="unfinished"></translation>
+        <translation>Sans titre</translation>
     </message>
 </context>
 <context>
@@ -5476,11 +5481,12 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>DPI</source>
-        <translation type="unfinished"></translation>
+        <translatorcomment>Points Par Pouces</translatorcomment>
+        <translation>PPP</translation>
     </message>
     <message>
         <source>DPI of Image</source>
-        <translation type="unfinished"></translation>
+        <translation>PPP de l&apos;image</translation>
     </message>
 </context>
 <context>
@@ -5611,7 +5617,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Colouring</source>
-        <translation type="unfinished"></translation>
+        <translation>Coloration</translation>
     </message>
     <message>
         <source>Black / White</source>
@@ -5619,23 +5625,23 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Coloured</source>
-        <translation type="unfinished"></translation>
+        <translation>Coloré</translation>
     </message>
     <message>
         <source>Borders</source>
-        <translation type="unfinished"></translation>
+        <translation>Bordures</translation>
     </message>
     <message>
         <source>Top / Bottom - Border:</source>
-        <translation type="unfinished"></translation>
+        <translation>Bordure Haute/Basse:</translation>
     </message>
     <message>
         <source>Left / Right - Border:</source>
-        <translation type="unfinished"></translation>
+        <translation>Bordure Gauche/Droite;</translation>
     </message>
     <message>
         <source>set same size</source>
-        <translation type="unfinished"></translation>
+        <translation>même taille</translation>
     </message>
 </context>
 <context>
@@ -5658,7 +5664,7 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     </message>
     <message>
         <source>Scale Factor</source>
-        <translation>Facteur d&apos;Echelle</translation>
+        <translation>Facteur d’Échelle</translation>
     </message>
     <message>
         <source>Array:</source>
@@ -5725,11 +5731,12 @@ Vous pouvez changer plus tard ces paramètres dans le menu Options de QCad.</tra
     <message>
         <source>A Construction Layer has entities of infinite straight lines intended to be used for geometric construction.
 The contents of a Construction Layer should not appear in printout.</source>
-        <translation type="unfinished"></translation>
+        <translation>Un calque de construction est composé de lignes sans fin destinées à la construction géométrique.
+Le contenu du calque de construction ne devrait pas apparaitre à l&apos;impression.</translation>
     </message>
     <message>
         <source>Construction Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Calque de construction</translation>
     </message>
 </context>
 <context>
@@ -5752,7 +5759,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Modify layer attributes / rename</source>
-        <translation>Modifier les attributs du calque / renomme</translation>
+        <translation>Modifier les attributs du calque / renommer</translation>
     </message>
     <message>
         <source>Layer Menu</source>
@@ -5784,23 +5791,23 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Looking for matching layer names</source>
-        <translation type="unfinished"></translation>
+        <translation>Recherche de calques par mots clés </translation>
     </message>
     <message>
         <source>Edit Layer &amp;Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Éditer les Attributs de Calque</translation>
     </message>
     <message>
         <source>Toggle Layer &amp;Visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>Bascule la visibilité du calque</translation>
     </message>
     <message>
         <source>Toggle Layer &amp;Printing</source>
-        <translation type="unfinished"></translation>
+        <translation>Bascule l&apos;impression du Calque</translation>
     </message>
     <message>
         <source>Toggle &amp;Construction Layer</source>
-        <translation type="unfinished"></translation>
+        <translation>Bascule le mode Construction du Calque</translation>
     </message>
 </context>
 <context>
@@ -5823,7 +5830,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Scale Factor</source>
-        <translation>Facteur d&apos;Echelle</translation>
+        <translation>Facteur d’Échelle</translation>
     </message>
 </context>
 <context>
@@ -5896,7 +5903,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Number:</source>
-        <translation>Nombre :Nombre :</translation>
+        <translation>Nombre:</translation>
     </message>
     <message>
         <source>Number of bisectors to create</source>
@@ -5919,15 +5926,15 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Form a closed contour from lines drawn</source>
-        <translation type="unfinished"></translation>
+        <translation>Former un contour fermé de lignes tracées</translation>
     </message>
     <message>
         <source>Undo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Annuler la dernière ligne dessinée</translation>
     </message>
     <message>
         <source>Redo the last line drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Rétablir la dernière ligne dessinée</translation>
     </message>
     <message>
         <source>Redo</source>
@@ -5946,7 +5953,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Distance to original entity</source>
-        <translation>Distance avec l&apos;Objet Original</translation>
+        <translation>Distance avec l&apos;Objet d&apos;origine</translation>
     </message>
     <message>
         <source>Number:</source>
@@ -6081,15 +6088,15 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Divide</source>
-        <translation>Trait Mixte avec Tirets</translation>
+        <translation>Trait Mixte à 2 Tirets</translation>
     </message>
     <message>
         <source>Divide (small)</source>
-        <translation>Trait Mixte avec Tirets (petit)</translation>
+        <translation>Trait Mixte à 2 Tirets (petit)</translation>
     </message>
     <message>
         <source>Divide (large)</source>
-        <translation>Trait Mixte avec Tirets (grand)</translation>
+        <translation>Trait Mixte à 2 Tirets (grand)</translation>
     </message>
     <message>
         <source>Center</source>
@@ -6121,27 +6128,27 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Dot (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pointillés (très petits)</translation>
     </message>
     <message>
         <source>Dash (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Tirets (très petits)</translation>
     </message>
     <message>
         <source>Dash Dot (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Trait mixe (très petits)</translation>
     </message>
     <message>
         <source>Divide (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Trait mixe à 2 tirets (très petits)</translation>
     </message>
     <message>
         <source>Center (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Axe (très petits)</translation>
     </message>
     <message>
         <source>Border (tiny)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bordure (très petite)</translation>
     </message>
 </context>
 <context>
@@ -6163,7 +6170,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     <name>QG_ModifyOffsetOptions</name>
     <message>
         <source>Modify Offset Options</source>
-        <translation type="unfinished"></translation>
+        <translation>Modifier les options de décalage</translation>
     </message>
     <message>
         <source>Distance:</source>
@@ -6171,7 +6178,7 @@ The contents of a Construction Layer should not appear in printout.</source>
     </message>
     <message>
         <source>Offset from original entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Décalage de l&apos;entité d&apos;origine</translation>
     </message>
 </context>
 <context>
@@ -6274,11 +6281,11 @@ p, li { white-space: pre-wrap; }
     <name>QG_PrintPreviewOptions</name>
     <message>
         <source>Print Preview Options</source>
-        <translation>Options d&apos;&apos;Aperçu Avant Impression</translation>
+        <translation>Options d&apos;Aperçu Avant Impression</translation>
     </message>
     <message>
         <source>Toggle Black / White mode</source>
-        <translation>Mode Blanc et Noir</translation>
+        <translation>Basculer Mode Blanc et Noir</translation>
     </message>
     <message>
         <source>Center to page</source>
@@ -6290,18 +6297,18 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Print Scale is locked to the current value&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Échelle d&apos;impression verrouillée à la valeur actuelle&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>fixe</translation>
     </message>
 </context>
 <context>
     <name>QG_RecentFiles</name>
     <message>
         <source>&amp;%1 %2</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">&amp;%1 %2</translation>
     </message>
     <message>
         <source>Opening recent file...</source>
@@ -6343,11 +6350,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Sélectionné</translation>
     </message>
     <message>
         <source>Total Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Longueur Totale</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -6385,11 +6392,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Middle Points:</source>
-        <translation type="unfinished"></translation>
+        <translation>Points milieu</translation>
     </message>
     <message>
         <source>Number of equidistant division points</source>
-        <translation type="unfinished"></translation>
+        <translation>Nombre de points de division équidistants</translation>
     </message>
 </context>
 <context>
@@ -6404,19 +6411,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Snap to equidistant points of entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrocher à des points équidistants de l&apos;entité</translation>
     </message>
     <message>
         <source>Snap to center points</source>
-        <translation type="unfinished">Accrocher au centre</translation>
+        <translation>Accrocher au centres</translation>
     </message>
     <message>
         <source>Snap to intersections automatically</source>
-        <translation type="unfinished">Accrocher à l&apos;intersection manuellement</translation>
+        <translation>Accrocher à l&apos;intersection automatiquement</translation>
     </message>
     <message>
         <source>Snap to closest point on entity</source>
-        <translation type="unfinished">Accrocher au points le plus près sur l&apos;objet</translation>
+        <translation>Accrocher au points le plus près de l&apos;objet</translation>
     </message>
     <message>
         <source>Snap to point with given distance to endpoint</source>
@@ -6448,66 +6455,66 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Free Snap</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage libre</translation>
     </message>
     <message>
         <source>Snap on grid</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage à la grille</translation>
     </message>
     <message>
         <source>Snap on Endpoints</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage aux extrémités</translation>
     </message>
     <message>
         <source>Snap on Entity</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage aux entités</translation>
     </message>
     <message>
         <source>Snap Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage au centre</translation>
     </message>
     <message>
         <source>Snap Middle</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage au milieu</translation>
     </message>
     <message>
         <source>Snap Distance</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage à distance</translation>
     </message>
     <message>
         <source>Snap Intersection</source>
-        <translation type="unfinished"></translation>
+        <translation>Accrochage à l&apos;intersection</translation>
     </message>
     <message>
         <source>Restrict Horizontal</source>
-        <translation type="unfinished"></translation>
+        <translation>Restriction Horizontale</translation>
     </message>
     <message>
         <source>Restrict Vertical</source>
-        <translation type="unfinished"></translation>
+        <translation>Restriction Verticale</translation>
     </message>
     <message>
         <source>Restrict Orthogonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Restriction Orthogonale</translation>
     </message>
     <message>
         <source>Restrict Nothing</source>
-        <translation type="unfinished">Aucune Restriction</translation>
+        <translation>Aucune Restriction</translation>
     </message>
     <message>
         <source>Set relative zero position</source>
-        <translation type="unfinished"></translation>
+        <translation>Définir l&apos;origine relative</translation>
     </message>
     <message>
         <source>Lock relative zero position</source>
-        <translation type="unfinished"></translation>
+        <translation>Verrouiller l&apos;origine relative</translation>
     </message>
 </context>
 <context>
     <name>QG_SplineOptions</name>
     <message>
         <source>Spline Options</source>
-        <translation>Options de Courbe</translation>
+        <translation>Options de Spline</translation>
     </message>
     <message>
         <source>Degree:</source>
@@ -6557,7 +6564,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Distance. Negative values for trimming, positive values for extending.</source>
-        <translation>Distance. valeurs négatives pour raccourcir, positives pour étirer.</translation>
+        <translation>Distance. Valeurs négatives pour raccourcir, positives pour étirer.</translation>
     </message>
     <message>
         <source>Amount:</source>
@@ -6569,11 +6576,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Distance. Negative values for trimming, positive values for extending. Negative sign is ignored when trimming to final total length.</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance. Valeurs négatives pour raccourcir, positives pour étirer. Le signe négatif est ignoré pour ajuster toute la longueur.</translation>
     </message>
     <message>
         <source>The input length is used as total length after trimming, instead of length increase</source>
-        <translation type="unfinished"></translation>
+        <translation>La longueur inscrite sert à ajuster toute la longueur, au lieu d&apos;un allongement d&apos;extrémité</translation>
     </message>
 </context>
 <context>
@@ -6751,7 +6758,8 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Layer &quot;%1&quot; and all entities on it will be removed.
 This action can NOT be undone.</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Le calque &quot;%1&quot; et toutes ses entités seront effacés.
+Retour arrière IMPOSSIBLE.</translation>
     </message>
 </context>
 <context>
@@ -6792,35 +6800,35 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Joint Photographic Experts Group</source>
-        <translation>Joint Photographic Experts Group</translation>
+        <translation>JPEG (Joint Photographic Experts Group)</translation>
     </message>
     <message>
         <source>Multiple-image Network Graphics</source>
-        <translation>Multiple-image Network Graphics</translation>
+        <translation>MNG (Multiple-image Network Graphics)</translation>
     </message>
     <message>
         <source>Portable Bit Map</source>
-        <translation>Portable Bit Map</translation>
+        <translation type="unfinished">PBM (Portable Bit Map)</translation>
     </message>
     <message>
         <source>Portable Grey Map</source>
-        <translation>Portable Grey Map</translation>
+        <translation type="unfinished">PGM (Portable Grey Map)</translation>
     </message>
     <message>
         <source>Portable Network Graphic</source>
-        <translation>Portable Network Graphic</translation>
+        <translation type="unfinished">PNG (Portable Network Graphic)</translation>
     </message>
     <message>
         <source>Portable Pixel Map</source>
-        <translation>Portable Pixel Map</translation>
+        <translation type="unfinished">PPM (Portable Pixel Map)</translation>
     </message>
     <message>
         <source>X Bitmap Format</source>
-        <translation>X Bitmap Format</translation>
+        <translation type="unfinished">XBM (X Bitmap Format)</translation>
     </message>
     <message>
         <source>X Pixel Map</source>
-        <translation>X Pixel Map</translation>
+        <translation type="unfinished">XPM (X Pixel Map)</translation>
     </message>
     <message>
         <source>All Image Files (%1)</source>
@@ -6828,11 +6836,11 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Graphics Interchange Format</source>
-        <translation>Graphics Interchange Format</translation>
+        <translation type="unfinished">GIF (Graphics Interchange Format)</translation>
     </message>
     <message>
         <source>Drawing Exchange %1</source>
-        <translation>Drawing Exchange %1</translation>
+        <translation type="unfinished">DXF (Drawing Exchange %1)</translation>
     </message>
     <message>
         <source>QCad 1.x file %1</source>
@@ -6884,7 +6892,7 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Mil</source>
-        <translation>Mil</translation>
+        <translation>Millième de pouce</translation>
     </message>
     <message>
         <source>Yard</source>
@@ -6920,7 +6928,7 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Astro</source>
-        <translation>Astre</translation>
+        <translation>ua unité astronomique</translation>
     </message>
     <message>
         <source>Lightyear</source>
@@ -6952,7 +6960,7 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>enter an integer number</source>
-        <translation>entrez un nombre entier</translation>
+        <translation>entrer un nombre entier</translation>
     </message>
     <message>
         <source>LibreCAD query</source>
@@ -6968,7 +6976,7 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>LFF Font %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Police LFF %1</translation>
     </message>
     <message>
         <source>Jww %1</source>
@@ -6976,7 +6984,7 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Scalable Vector Graphics</source>
-        <translation type="unfinished"></translation>
+        <translation>SVG (graphique vectoriel adaptable)</translation>
     </message>
     <message>
         <source>SGI Black &amp; White</source>
@@ -6984,11 +6992,11 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Encapsulated PostScript</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">EPS (Encapsulated PostScript)</translation>
     </message>
     <message>
         <source>Encapsulated PostScript Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Format EPS (Encapsulated PostScript)</translation>
     </message>
     <message>
         <source>Encapsulated PostScript Interchange</source>
@@ -6996,11 +7004,11 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Windows Icon</source>
-        <translation type="unfinished"></translation>
+        <translation>Icône Windows</translation>
     </message>
     <message>
         <source>JPEG 2000</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">JPEG 2000</translation>
     </message>
     <message>
         <source>ZSoft Paintbrush</source>
@@ -7016,11 +7024,11 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>Targa Image File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fichier Image Targa</translation>
     </message>
     <message>
         <source>Tagged Image File Format</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">TIFF (Tagged Image File Format)</translation>
     </message>
     <message>
         <source>Old Drawing Exchange %1</source>
@@ -7036,15 +7044,15 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>can&apos;t open this dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>ne peut ouvrir ce fichier dwg</translation>
     </message>
     <message>
         <source>unsupported dwg version</source>
-        <translation type="unfinished"></translation>
+        <translation>Version dwg non prise en charge</translation>
     </message>
     <message>
         <source>error reading file header in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>erreur de lecture d&apos;entête du fichier dwg</translation>
     </message>
     <message>
         <source>error reading header vars in dwg file</source>
@@ -7064,11 +7072,11 @@ Voulez-vous le remplacer ?</translation>
     </message>
     <message>
         <source>error reading entities in dwg file</source>
-        <translation type="unfinished"></translation>
+        <translation>erreur de lecture des entités dans le fichier dwg</translation>
     </message>
     <message>
         <source>dwg Drawing %1</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Dessin dwg %1</translation>
     </message>
     <message>
         <source>File on disk modified. Please save to another file to avoid data loss! File modified: %1</source>
@@ -7132,12 +7140,12 @@ Continue?</source>
     <message>
         <source>pl</source>
         <comment>draw polyline</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">pl</translation>
     </message>
     <message>
         <source>free</source>
         <comment>draw freehand line</comment>
-        <translation type="unfinished"></translation>
+        <translation>libre</translation>
     </message>
     <message>
         <source>fhl</source>
@@ -7147,17 +7155,17 @@ Continue?</source>
     <message>
         <source>spline</source>
         <comment>draw spline</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">spline</translation>
     </message>
     <message>
         <source>spl</source>
         <comment>draw spline</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">spl</translation>
     </message>
     <message>
         <source>spline2</source>
         <comment>spline through points</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">spline2</translation>
     </message>
     <message>
         <source>stp</source>
@@ -7197,22 +7205,22 @@ Continue?</source>
     <message>
         <source>bisect</source>
         <comment>angle bisector</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bissect</translation>
     </message>
     <message>
         <source>bi</source>
         <comment>angle bisector</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">bi</translation>
     </message>
     <message>
         <source>tangentpc</source>
         <comment>tangent point and circle</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tangentpc</translation>
     </message>
     <message>
         <source>tanpc</source>
         <comment>tangent point and circle</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tanpc</translation>
     </message>
     <message>
         <source>perp</source>
@@ -7222,27 +7230,27 @@ Continue?</source>
     <message>
         <source>ortho</source>
         <comment>perpendicular line</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ortho</translation>
     </message>
     <message>
         <source>vertical</source>
         <comment>vertical line</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">vertical</translation>
     </message>
     <message>
         <source>ver</source>
         <comment>vertical line</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ver</translation>
     </message>
     <message>
         <source>horizontal</source>
         <comment>horizontal line</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">horizontal</translation>
     </message>
     <message>
         <source>hor</source>
         <comment>horizontal line</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">hor</translation>
     </message>
     <message>
         <source>rectangle</source>
@@ -7257,7 +7265,7 @@ Continue?</source>
     <message>
         <source>rect</source>
         <comment>draw rectangle</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">rect</translation>
     </message>
     <message>
         <source>rec</source>
@@ -7292,12 +7300,12 @@ Continue?</source>
     <message>
         <source>ci</source>
         <comment>draw circle</comment>
-        <translation type="unfinished"></translation>
+        <translation>ce</translation>
     </message>
     <message>
         <source>circle2</source>
         <comment>circle 2 points</comment>
-        <translation type="unfinished"></translation>
+        <translation>cercle2</translation>
     </message>
     <message>
         <source>c2</source>
@@ -7307,7 +7315,7 @@ Continue?</source>
     <message>
         <source>circle3</source>
         <comment>circle 3 points</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cercle3</translation>
     </message>
     <message>
         <source>c3</source>
@@ -7317,57 +7325,57 @@ Continue?</source>
     <message>
         <source>circlecr</source>
         <comment>circle with center and radius</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cerclecr</translation>
     </message>
     <message>
         <source>cc</source>
         <comment>circle with center and radius</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">cc</translation>
     </message>
     <message>
         <source>tan3</source>
         <comment>circle tangent to 3</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">tan3</translation>
     </message>
     <message>
         <source>ct3</source>
         <comment>circle tangent to 3</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ct3</translation>
     </message>
     <message>
         <source>ellipseinscribed</source>
         <comment>inscribed ellipse</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ellipseinscrite</translation>
     </message>
     <message>
         <source>ei</source>
         <comment>inscribed ellipse</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ei</translation>
     </message>
     <message>
         <source>ie</source>
         <comment>inscribed ellipse</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ie</translation>
     </message>
     <message>
         <source>hatch</source>
         <comment>draw hatch</comment>
-        <translation type="unfinished"></translation>
+        <translation>hachures</translation>
     </message>
     <message>
         <source>ha</source>
         <comment>draw hatch</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">ha</translation>
     </message>
     <message>
         <source>mtext</source>
         <comment>draw mtext</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mtext</translation>
     </message>
     <message>
         <source>mtxt</source>
         <comment>draw mtext</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">mtxt</translation>
     </message>
     <message>
         <source>text</source>
@@ -7377,17 +7385,17 @@ Continue?</source>
     <message>
         <source>txt</source>
         <comment>draw text</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">txt</translation>
     </message>
     <message>
         <source>regen</source>
         <comment>zoom - redraw</comment>
-        <translation type="unfinished">regénérer</translation>
+        <translation>régénérer</translation>
     </message>
     <message>
         <source>redraw</source>
         <comment>zoom - redraw</comment>
-        <translation type="unfinished"></translation>
+        <translation>régén</translation>
     </message>
     <message>
         <source>rg</source>
@@ -7402,17 +7410,17 @@ Continue?</source>
     <message>
         <source>zoomwindow</source>
         <comment>zoom - window</comment>
-        <translation type="unfinished"></translation>
+        <translation>fenetrezoom</translation>
     </message>
     <message>
         <source>zw</source>
         <comment>zoom - window</comment>
-        <translation type="unfinished">zf</translation>
+        <translation>fz</translation>
     </message>
     <message>
         <source>zoomauto</source>
         <comment>zoom - auto</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">zoomauto</translation>
     </message>
     <message>
         <source>za</source>
@@ -7467,7 +7475,7 @@ Continue?</source>
     <message>
         <source>r</source>
         <comment>redo cycle</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">r</translation>
     </message>
     <message>
         <source>dimaligned</source>
@@ -7492,7 +7500,7 @@ Continue?</source>
     <message>
         <source>dimvertical</source>
         <comment>dimension - vertical</comment>
-        <translation type="unfinished"></translation>
+        <translation>coteverticale</translation>
     </message>
     <message>
         <source>dv</source>
@@ -7652,12 +7660,12 @@ Continue?</source>
     <message>
         <source>div</source>
         <comment>modify - divide (cut)</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">div</translation>
     </message>
     <message>
         <source>mirror</source>
         <comment>modify -  mirror</comment>
-        <translation type="unfinished"></translation>
+        <translation>miroir</translation>
     </message>
     <message>
         <source>mi</source>
@@ -7677,7 +7685,7 @@ Continue?</source>
     <message>
         <source>rotate</source>
         <comment>modify - rotate</comment>
-        <translation type="unfinished"></translation>
+        <translation>rotation</translation>
     </message>
     <message>
         <source>ro</source>
@@ -7687,7 +7695,7 @@ Continue?</source>
     <message>
         <source>scale</source>
         <comment>modify - scale</comment>
-        <translation type="unfinished"></translation>
+        <translation>echelle</translation>
     </message>
     <message>
         <source>sz</source>
@@ -7697,7 +7705,7 @@ Continue?</source>
     <message>
         <source>trim</source>
         <comment>modify - trim (extend)</comment>
-        <translation type="unfinished">épurer</translation>
+        <translation>ajuster</translation>
     </message>
     <message>
         <source>tm</source>
@@ -10193,7 +10201,7 @@ Continue?</source>
     </message>
     <message>
         <source>Draw polylines</source>
-        <translation>Dessiner polylignes</translation>
+        <translation type="obsolete">Dessiner polylignes</translation>
     </message>
     <message>
         <source>Specify first point</source>
@@ -11537,15 +11545,7 @@ Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>set to bottom</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>lower after entity</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>lower over entity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11554,10 +11554,6 @@ Continue?</source>
     </message>
     <message>
         <source>move to top</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>set to top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -11581,7 +11577,7 @@ Continue?</source>
     </message>
     <message>
         <source>Add polyline&apos;s node</source>
-        <translation>Ajouter un nœud à la polyligne</translation>
+        <translation type="obsolete">Ajouter un nœud à la polyligne</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11624,7 +11620,7 @@ Continue?</source>
     </message>
     <message>
         <source>Append polyline&apos;s node</source>
-        <translation>Apposer un nœud à la polyligne</translation>
+        <translation type="obsolete">Apposer un nœud à la polyligne</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11675,7 +11671,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete polyline&apos;s node</source>
-        <translation>Supprimer le nœud de la polyligne</translation>
+        <translation type="obsolete">Supprimer le nœud de la polyligne</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11726,7 +11722,7 @@ Continue?</source>
     </message>
     <message>
         <source>Delete between two nodes</source>
-        <translation>Supprimer entre deux nœuds</translation>
+        <translation type="obsolete">Supprimer entre deux nœuds</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11781,7 +11777,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Equidistant Polylines</source>
-        <translation>Créer des polylignes équidistantes</translation>
+        <translation type="obsolete">Créer des polylignes équidistantes</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11808,7 +11804,7 @@ Continue?</source>
     </message>
     <message>
         <source>Create Polyline from Existing Segments</source>
-        <translation>Créer une polyligne à partir de segments existant</translation>
+        <translation type="obsolete">Créer une polyligne à partir de segments existant</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -11843,7 +11839,7 @@ Continue?</source>
     </message>
     <message>
         <source>Trim polyline&apos;s segments</source>
-        <translation>Épurer les segments de la polyligne</translation>
+        <translation type="obsolete">Épurer les segments de la polyligne</translation>
     </message>
     <message>
         <source>No Entity found.</source>
@@ -12301,7 +12297,7 @@ Continue?</source>
     </message>
     <message>
         <source>Zooms in</source>
-        <translation type="unfinished">Agrandir</translation>
+        <translation type="obsolete">Agrandir</translation>
     </message>
     <message>
         <source>Zoom out</source>
@@ -12313,7 +12309,7 @@ Continue?</source>
     </message>
     <message>
         <source>Zooms out</source>
-        <translation type="unfinished">Réduire</translation>
+        <translation type="obsolete">Réduire</translation>
     </message>
 </context>
 <context>
