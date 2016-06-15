@@ -1,3 +1,2 @@
-copy: .gear/*.patch
+copy: *.patch
 tar: @version@:.
-spec: .gear/librecad.spec
