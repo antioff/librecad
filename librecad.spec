@@ -1,6 +1,6 @@
 Name:     librecad
 Version:  2.1.3
-Release:  alt1
+Release:  alt0.M80P.1
 
 Summary:  Computer-aided design (CAD) system
 Packager: Andrey Cherepanov <cas@altlinux.org>
@@ -121,6 +121,9 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
+* Thu Oct 06 2016 Andrey Cherepanov <cas@altlinux.org> 2.1.3-alt0.M80P.1
+- Backport new version to p8 branch
+
 * Thu Oct 06 2016 Andrey Cherepanov <cas@altlinux.org> 2.1.3-alt1
 - new version 2.1.3
 
