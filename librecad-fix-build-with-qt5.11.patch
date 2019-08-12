@@ -1,17 +1,41 @@
+diff --git a/librecad/src/main/qc_applicationwindow.cpp b/librecad/src/main/qc_applicationwindow.cpp
+index 8f8808e89..414479bff 100644
+--- a/librecad/src/main/qc_applicationwindow.cpp
++++ b/librecad/src/main/qc_applicationwindow.cpp
+@@ -29,6 +29,7 @@
+ 
+ #include "qc_applicationwindow.h"
+ 
++#include <QAction>
+ #include <QStatusBar>
+ #include <QMenuBar>
+ #include <QDockWidget>
 diff --git a/librecad/src/ui/forms/qg_commandwidget.cpp b/librecad/src/ui/forms/qg_commandwidget.cpp
-index 7cd6939..e12927b 100644
+index 835e47d67..2c878e833 100644
 --- a/librecad/src/ui/forms/qg_commandwidget.cpp
 +++ b/librecad/src/ui/forms/qg_commandwidget.cpp
-@@ -24,6 +24,7 @@
- **
- **********************************************************************/
- #include "qg_commandwidget.h"
-+#include <QAction>
- #include <QKeyEvent>
+@@ -27,6 +27,7 @@
+ 
  #include <algorithm>
  
++#include <QAction>
+ #include <QKeyEvent>
+ #include <QFileDialog>
+ #include <QSettings>
+diff --git a/librecad/src/ui/generic/colorwizard.cpp b/librecad/src/ui/generic/colorwizard.cpp
+index 2beaceb9c..84068ad75 100644
+--- a/librecad/src/ui/generic/colorwizard.cpp
++++ b/librecad/src/ui/generic/colorwizard.cpp
+@@ -27,6 +27,7 @@
+ #include "colorwizard.h"
+ #include "ui_colorwizard.h"
+ 
++#include <QAction>
+ #include <QColorDialog>
+ #include <QLineEdit>
+ #include <QListWidget>
 diff --git a/librecad/src/ui/generic/widgetcreator.cpp b/librecad/src/ui/generic/widgetcreator.cpp
-index ca89ab1..260d9af 100644
+index 7c35144ff..d51190842 100644
 --- a/librecad/src/ui/generic/widgetcreator.cpp
 +++ b/librecad/src/ui/generic/widgetcreator.cpp
 @@ -27,6 +27,8 @@

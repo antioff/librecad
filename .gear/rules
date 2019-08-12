@@ -1,2 +1,2 @@
 copy: *.patch
-tar: @version@:.
+tar: @version@-rc1:.
