@@ -21,7 +21,7 @@ BuildRequires: libmuparser-devel
 BuildRequires: libfreetype-devel
 BuildRequires: qt5-base-devel
 BuildRequires: qt5-svg-devel
-BuildRequires: qt5-sql-interbase qt5-sql-mysql qt5-sql-odbc qt5-sql-postgresql qt5-sql-sqlite3
+BuildRequires: qt5-sql-mysql qt5-sql-odbc qt5-sql-postgresql
 BuildRequires: qt5-tools
 
 %description
