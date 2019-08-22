@@ -1,6 +1,6 @@
 Name:     librecad
 Version:  2.1.3
-Release:  alt0.M80P.1
+Release:  alt1.M80C.1
 
 Summary:  Computer-aided design (CAD) system
 Packager: Andrey Cherepanov <cas@altlinux.org>
@@ -12,6 +12,7 @@ Group:    Graphics
 Source:   librecad-%version.tar
 Patch:    0001-Adding-DXF-.desktop-file.patch
 Patch1:   librecad-fix-desktop.patch
+Patch2:   alt-qt5.12.patch
 
 Requires: librecad-data
 
@@ -62,6 +63,7 @@ Contains the plugins files for LibreCAD.
 
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 find . -type f -executable -a \( -name '*.cpp' -o -name '*.h' \) | xargs -i{} chmod 644 {}
 
 %build
@@ -121,6 +123,9 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
+* Thu Aug 22 2019 Sergey V Turchin <zerg at altlinux dot org> 2.1.3-alt1.M80C.1
+- fix to build with new Qt
+
 * Thu Oct 06 2016 Andrey Cherepanov <cas@altlinux.org> 2.1.3-alt0.M80P.1
 - Backport new version to p8 branch
 
