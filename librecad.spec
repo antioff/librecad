@@ -115,8 +115,10 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
-* Thu Jan 27 2022 Andrey Cherepanov <cas@altlinux.org> 2.2.0-alt0.5.rc3
+* Wed Feb 02 2022 Andrey Cherepanov <cas@altlinux.org> 2.2.0-alt0.5.rc3
 - New release candidate.
+- Fix default application paths.
+- Set default language according to user locale.
 
 * Tue May 11 2021 Michael Shigorin <mike@altlinux.org> 2.2.0-alt0.4.rc1
 - E2K: avoid lcc-unsupported option
