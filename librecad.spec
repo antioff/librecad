@@ -8,8 +8,9 @@ Group:    Graphics
 
 Url: 	  http://www.librecad.org
 Source:   librecad-%version.tar
-Patch0:    0001-Adding-DXF-.desktop-file.patch
+Patch0:   0001-Adding-DXF-.desktop-file.patch
 Patch1:   librecad-fix-desktop.patch
+Patch2:   librecad-alt-paths.patch
 Patch4:   alt-boost-1.76-compat.patch
 
 Requires: librecad-data
@@ -48,9 +49,10 @@ Contains the plugins files for LibreCAD.
 
 %prep
 %setup
-
 %patch0 -p1
 %patch1 -p1
+subst 's|/usr/lib|%_libdir|' %PATCH2
+%patch2 -p1
 %patch4 -p1
 find . -type f -executable -a \( -name '*.cpp' -o -name '*.h' \) | xargs -i{} chmod 644 {}
 

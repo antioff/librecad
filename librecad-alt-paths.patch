@@ -1,0 +1,63 @@
+diff --git a/librecad/src/lib/engine/rs_system.cpp b/librecad/src/lib/engine/rs_system.cpp
+index 2093f31c7..22a31af46 100644
+--- a/librecad/src/lib/engine/rs_system.cpp
++++ b/librecad/src/lib/engine/rs_system.cpp
+@@ -79,7 +79,7 @@ void RS_System::initLanguageList() {
+     QStringList lst = getFileList("qm", "qm");
+ 
+     RS_SETTINGS->beginGroup("/Paths");
+-    lst += (RS_SETTINGS->readEntry("/Translations", "")).split(";", QString::SkipEmptyParts);
++    lst += (RS_SETTINGS->readEntry("/Translations", "/usr/share/librecad/qm")).split(";", QString::SkipEmptyParts);
+     RS_SETTINGS->endGroup();
+ 
+     for (QStringList::Iterator it = lst.begin();
+@@ -384,7 +384,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& /*langCmd*/)
+     QStringList lst = getDirectoryList( "qm");
+ 
+     RS_SETTINGS->beginGroup( "/Paths");
+-    lst += (RS_SETTINGS->readEntry( "/Translations", "")).split( ";", QString::SkipEmptyParts);
++    lst += (RS_SETTINGS->readEntry( "/Translations", "/usr/share/librecad/qm")).split( ";", QString::SkipEmptyParts);
+     RS_SETTINGS->endGroup();
+ 
+     if( tLibreCAD != NULL) {
+@@ -578,9 +578,9 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
+     dirList.append( QDir::cleanPath( appDir + "/../share/doc/" + appDirName + "/" + subDirectory));
+ 
+     // Redhat style:
+-    dirList.append( QDir::cleanPath( appDir + "/../share/" + appDirName + "/" + subDirectory));
++    dirList.append( QDir::cleanPath( "/usr/share/" + appDirName + "/" + subDirectory));
+     // Debian style:
+-    dirList.append( QDir::cleanPath( appDir + "/../lib/" + appDirName + "/" + subDirectory));
++    dirList.append( QDir::cleanPath( "/usr/lib/" + appDirName + "/" + subDirectory));
+ 
+     if (QStringLiteral( "plugins") == subDirectory) {
+         dirList.append( QDir::cleanPath( appDir + "/../lib/" + appDirName));
+@@ -603,23 +603,23 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
+     // Individual directories:
+     RS_SETTINGS->beginGroup( "/Paths");
+     if (subDirectory == "fonts") {
+-        dirList += (RS_SETTINGS->readEntry( "/Fonts", "")).split( QRegExp("[;]"),
++        dirList += (RS_SETTINGS->readEntry( "/Fonts", "/usr/share/librecad/fonts")).split( QRegExp("[;]"),
+                                                                   QString::SkipEmptyParts);
+     }
+     else if (subDirectory == "patterns") {
+-        dirList += (RS_SETTINGS->readEntry( "/Patterns", "")).split( QRegExp("[;]"),
++        dirList += (RS_SETTINGS->readEntry( "/Patterns", "/usr/share/librecad/patterns")).split( QRegExp("[;]"),
+                                                                      QString::SkipEmptyParts);
+     }
+     else if (subDirectory.startsWith( "scripts")) {
+-        dirList += (RS_SETTINGS->readEntry( "/Scripts", "")).split( QRegExp("[;]"),
++        dirList += (RS_SETTINGS->readEntry( "/Scripts", "/usr/lib/librecad/plugins")).split( QRegExp("[;]"),
+                                                                     QString::SkipEmptyParts);
+     }
+     else if (subDirectory.startsWith( "library")) {
+-        dirList += (RS_SETTINGS->readEntry( "/Library", "")).split( QRegExp("[;]"),
++        dirList += (RS_SETTINGS->readEntry( "/Library", "/usr/share/librecad/library")).split( QRegExp("[;]"),
+                                                                     QString::SkipEmptyParts);
+     }
+     else if (subDirectory.startsWith( "po")) {
+-        dirList += (RS_SETTINGS->readEntry( "/Translations", "")).split( QRegExp("[;]"),
++        dirList += (RS_SETTINGS->readEntry( "/Translations", "/usr/share/librecad/qm")).split( QRegExp("[;]"),
+                                                                          QString::SkipEmptyParts);
+     }
+     RS_SETTINGS->endGroup();
