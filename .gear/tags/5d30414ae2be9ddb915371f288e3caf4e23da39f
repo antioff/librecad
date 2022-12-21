@@ -1,0 +1,22 @@
+object 4b91d9b0f919be41f7e7568c87c5c67dfac189aa
+type commit
+tag 2.2.0
+tagger Armin Stebich <home@mail.lordofbikes.de> 1671275609 +0100
+
+official stable release 2.2.0
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEeT9z9ibTIbA4rai82reSMUBi02sFAmOdpFkACgkQ2reSMUBi
+02s4PA//WuVo3p8VnaQL8VmrtLoKz6AQ/ULZ6gog5mjpiw/A6LEALixkpI7Q2IFQ
+La1csWkJAfszxfwo1zmoI9tEAhC577Xf68qauzqXHEOd1sfX/0qANgY3SI01FcL7
+csk8C7CcJe2CTL22kilLVCWE/ix24hvUjemMk+RK+VOi6z0mLX/KsEl0hEO/ZmBD
+vk7L3vjcx5QwE8mCVRNft5SAVp6/rfjZ1jSUYo5qM84tdhoVLnfaIPexaSbfvV2h
+KywAawffFO/tamFMZ4mJmkFM9KxvONxYL026fY3KM1Zx9awzk82ocWhR01hUZdGL
+C8A5JILTH6w2R2INmLtGTo/xI01hWRCaxYsIXNgLyD9qBX7erHNQQFThi5oUdGTt
+ibp/2ElMmJ5Zr48HoHttccyAu+cVto/f3YtOh5A0IzVVgsgiqtIn+3LoQ2Uav7D5
+AsC5tM+TIe66w452MOCYs7OvSGGruzfOzARdIAnzfEut0vubqF77+efMu7h11zVH
+zOeKg6XikyQLIlq17dxZyhyvC0fncyUi8zizdwLhh9ysKBWLFfborw4xb/iqy9XV
+ROQ3gu2B09rnp4TnaBDNZwH5kz3b+/mX7eoxfXnjsuhSMWEOtCrOEnGyFTOAEQiz
+OWG88GYJqZq/SXf5cauqorELvTR8K7y9dwnSvD8bENkBzRufJjI=
+=LTgl
+-----END PGP SIGNATURE-----

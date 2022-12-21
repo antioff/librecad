@@ -1,8 +1,8 @@
 diff --git a/librecad/src/lib/engine/rs_system.cpp b/librecad/src/lib/engine/rs_system.cpp
-index 2093f31c7..22a31af46 100644
+index db81b075a..72870af12 100644
 --- a/librecad/src/lib/engine/rs_system.cpp
 +++ b/librecad/src/lib/engine/rs_system.cpp
-@@ -79,7 +79,7 @@ void RS_System::initLanguageList() {
+@@ -88,7 +88,7 @@ void RS_System::initLanguageList() {
      QStringList lst = getFileList("qm", "qm");
  
      RS_SETTINGS->beginGroup("/Paths");
@@ -11,7 +11,7 @@ index 2093f31c7..22a31af46 100644
      RS_SETTINGS->endGroup();
  
      for (QStringList::Iterator it = lst.begin();
-@@ -384,7 +384,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& /*langCmd*/)
+@@ -393,7 +393,7 @@ void RS_System::loadTranslation(const QString& lang, const QString& /*langCmd*/)
      QStringList lst = getDirectoryList( "qm");
  
      RS_SETTINGS->beginGroup( "/Paths");
@@ -20,19 +20,30 @@ index 2093f31c7..22a31af46 100644
      RS_SETTINGS->endGroup();
  
      if( tLibreCAD != NULL) {
-@@ -578,9 +578,9 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
-     dirList.append( QDir::cleanPath( appDir + "/../share/doc/" + appDirName + "/" + subDirectory));
+@@ -585,16 +585,16 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
+     // from package manager the executable is in /usr/bin
+     // in AppImage the executable is APPDIR/usr/bin
+     // so this should work for package manager and AppImage distribution
+-    dirList.append( QDir::cleanPath( appDir + "/../share/doc/" + appDirName + "/" + subDirectory));
++    dirList.append( QDir::cleanPath( "/usr/share/doc/" + appDirName + "/" + subDirectory));
  
-     // Redhat style:
+     // try various locations for different Linux distributions
 -    dirList.append( QDir::cleanPath( appDir + "/../share/" + appDirName + "/" + subDirectory));
-+    dirList.append( QDir::cleanPath( "/usr/share/" + appDirName + "/" + subDirectory));
-     // Debian style:
+-    dirList.append( QDir::cleanPath( appDir + "/../lib64/" + appDirName + "/" + subDirectory));
 -    dirList.append( QDir::cleanPath( appDir + "/../lib/" + appDirName + "/" + subDirectory));
++    dirList.append( QDir::cleanPath( "/usr/share/" + appDirName + "/" + subDirectory));
++    dirList.append( QDir::cleanPath( "/usr/lib64/" + appDirName + "/" + subDirectory));
 +    dirList.append( QDir::cleanPath( "/usr/lib/" + appDirName + "/" + subDirectory));
  
      if (QStringLiteral( "plugins") == subDirectory) {
-         dirList.append( QDir::cleanPath( appDir + "/../lib/" + appDirName));
-@@ -603,23 +603,23 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
+-        dirList.append( QDir::cleanPath( appDir + "/../lib64/" + appDirName));
+-        dirList.append( QDir::cleanPath( appDir + "/../lib/" + appDirName));
++        dirList.append( QDir::cleanPath( "/usr/lib64/" + appDirName));
++        dirList.append( QDir::cleanPath( "/usr/lib/" + appDirName));
+     }
+ #endif
+ 
+@@ -614,23 +614,23 @@ QStringList RS_System::getDirectoryList(const QString& _subDirectory) {
      // Individual directories:
      RS_SETTINGS->beginGroup( "/Paths");
      if (subDirectory == "fonts") {
@@ -55,7 +66,7 @@ index 2093f31c7..22a31af46 100644
 +        dirList += (RS_SETTINGS->readEntry( "/Library", "/usr/share/librecad/library")).split( QRegExp("[;]"),
                                                                      QString::SkipEmptyParts);
      }
-     else if (subDirectory.startsWith( "po")) {
+     else if (subDirectory.startsWith( "qm")) {
 -        dirList += (RS_SETTINGS->readEntry( "/Translations", "")).split( QRegExp("[;]"),
 +        dirList += (RS_SETTINGS->readEntry( "/Translations", "/usr/share/librecad/qm")).split( QRegExp("[;]"),
                                                                           QString::SkipEmptyParts);
