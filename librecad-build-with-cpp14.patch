@@ -1,0 +1,15 @@
+diff --git a/common.pri b/common.pri
+index 736c8f36..44860a4b 100644
+--- a/common.pri
++++ b/common.pri
+@@ -74,8 +74,8 @@ unix:!macx {
+     } else {
+         message("use system muparser")
+     }
+-    QMAKE_CXXFLAGS += -std=c++11
+-    QMAKE_CXXFLAGS_DEBUG += -std=c++11
++    QMAKE_CXXFLAGS += -std=c++14
++    QMAKE_CXXFLAGS_DEBUG += -std=c++14
+ }
+ 
+ # All the build here is static linking
