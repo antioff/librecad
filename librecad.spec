@@ -13,7 +13,6 @@ Patch1:   librecad-fix-desktop.patch
 Patch2:   librecad-alt-paths.patch
 Patch3:   librecad-alt-init-localized.patch
 Patch4:   alt-boost-1.76-compat.patch
-Patch5:   librecad-build-with-cpp14.patch
 
 Requires: librecad-data
 
@@ -57,7 +56,6 @@ subst 's|/usr/lib|%_libdir|' %PATCH2
 %patch2 -p1
 %patch3 -p1
 %patch4 -p1
-%patch5 -p1
 find . -type f -executable -a \( -name '*.cpp' -o -name '*.h' \) | xargs -i{} chmod 644 {}
 
 %ifarch %e2k
