@@ -1,6 +1,6 @@
 Name:     librecad
-Version:  2.2.0.2
-Release:  alt1.1
+Version:  2.2.1.5
+Release:  alt1
 
 Summary:  Computer-aided design (CAD) system
 License:  GPLv2
@@ -112,6 +112,9 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
+* Mon Aug 24 2026 Vitaly Lipatov <lav@altlinux.ru> 2.2.1.5-alt1
+- New version 2.2.1.5.
+
 * Mon Aug 24 2026 Vitaly Lipatov <lav@altlinux.ru> 2.2.0.2-alt1.1
 - Build with C++14 for Boost compatibility.
 
