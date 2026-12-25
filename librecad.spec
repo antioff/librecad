@@ -1,6 +1,6 @@
 Name:     librecad
 Version:  2.2.1.6
-Release:  alt1
+Release:  alt1.afalina1
 
 Summary:  Computer-aided design (CAD) system
 License:  GPLv2
@@ -112,6 +112,9 @@ install -Dm 644 desktop/graphics_icons_and_splash/Icon\ LibreCAD/Icon_Librecad.s
 %_libdir/%name/plugins/
 
 %changelog
+* Fri Dec 25 2026 antioff <nobody@altlinux.org> 2.2.1.6-alt1.afalina1
+- Rebuild the Sisyphus package for p11.
+
 * Sat Oct 24 2026 Vitaly Lipatov <lav@altlinux.ru> 2.2.1.6-alt1
 - New version 2.2.1.6.
 
